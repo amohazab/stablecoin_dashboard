@@ -16,7 +16,7 @@
    "ids": []
   }
  },
- "behavioral_as_of": "2026-11-22",
+ "behavioral_as_of": "2026-11-28",
  "behavioral_status": {
   "fetched_at": "2026-11-22T01:31:37+00:00",
   "notes": {
@@ -27,13 +27,13 @@
   "snapshot_stamp": "20261122T013100Z"
  },
  "branch": "master",
- "log_rows": 47,
+ "log_rows": 48,
  "repo_url": "https://github.com/amohazab/stablecoin_dashboard",
  "tokens": {
   "GHO": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-22",
+    "age_days": 6,
+    "as_of": "2026-11-28",
     "block_sha256": "d3393fbc6312fcbb7b6f0f586e0100cfca73932defa02fb6a58cbf49b7824dbb",
     "captions": [
      "7-day max |deviation|: 27.4 bp",
@@ -117,8 +117,8 @@
   },
   "LUSD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-22",
+    "age_days": 6,
+    "as_of": "2026-11-28",
     "block_sha256": "135890e1cd8bea19bf0263b5e3475cfd28632cd48945c1b29b9ee8c6d42dbb75",
     "captions": [
      "7-day max |deviation|: 100.9 bp",
@@ -162,12 +162,12 @@
    "figures": "Supply $23.5M · Bad debt, headline scenario $0, structurally zero · Exit liquidity, headline scenario $10.2M",
    "finding": "The structural-zero flag is set because no trove reaches the minimum collateral ratio on the ruled grid, with the first liquidation occurring at an ETH shock of -30.26% (min ICR 1.5773 -> 1.1), recovery mode activating at -77.50% (TCR 6.6679 -> 1.5), and TCR falling below MCR at -83.50%; Liquity v1 is wound down to 62 troves.",
    "outcome": "published",
-   "pill": "<span class=\"pill green\">No warnings this run</span>",
-   "report_hash": "3c7fb9940f2e62705c8685666a89b42442e83a41eab01999e7578bbfe0ac8424",
+   "pill": "<span class=\"pill amber\">1 notice(s): gate failure</span>",
+   "report_hash": "af4bfec6ae590abae4d3887c14fe7e1bad286472ea75289722ce27b0b2de33b5",
    "rewrites": {
     "index.html": {
-     "after": "e6477321013f82bf3d8fd99fc1399b8808aa925f638ade3264d79dfa64b6ec90",
-     "before": "08045d46ca8c68583e99891b2f96436cce659f466d7790edb9b464f4f0743f96",
+     "after": "9ba52a6580ab777eb8e5c03653e2b42bd4b7489df08ebee4cbfb4ef259dbcbf9",
+     "before": "b37949f2a5527b9f708930716bf169125ec2c35e89b69fe447be797a0d7aacc9",
      "substitutions": [
       {
        "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-1-cdp.md\"",
@@ -200,8 +200,8 @@
   },
   "USDe": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-22",
+    "age_days": 6,
+    "as_of": "2026-11-28",
     "block_sha256": "b7b4bcd9b82ea40623b64acc0acd3af4aabb88a53160987a1fde2a0c39cc6000",
     "captions": [
      "7-day max |deviation|: 14.3 bp",
@@ -285,8 +285,8 @@
   },
   "crvUSD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-22",
+    "age_days": 6,
+    "as_of": "2026-11-28",
     "block_sha256": "d44d1dc306af9c945bb00e87dcdafa6363cb78d2f86279c1c717a8c0450d8863",
     "captions": [
      "7-day max |deviation|: 56.6 bp",

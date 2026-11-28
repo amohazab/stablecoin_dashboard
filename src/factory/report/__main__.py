@@ -934,7 +934,7 @@ if __name__ == "__main__":
               f"{_rr.report_hash[:8]} | slots missing {_rr.slots_missing} | triggers "
               f"{[(x['trigger'], x['level'], x['source_entry']) for x in _rr.triggers]}")
         sys.exit(0)
-    if len(sys.argv) == 4 and sys.argv[2] == "--from-record":
+    if len(sys.argv) in (4, 6) and sys.argv[2] == "--from-record":
         # P-8.10: republish at a record's block from its guard-passed slot texts, the missing
         # slots as the A-25 notice; no model call
         _tok, _blk = sys.argv[1], int(sys.argv[3])
@@ -946,7 +946,10 @@ if __name__ == "__main__":
             print(f"AssemblyStop: {_tok}'s latest promoted bundle is {_latest}, not {_blk}",
                   file=sys.stderr)
             sys.exit(1)
-        r = build(_repo, _tok, client=ReplayClient(_rec), replay=_rec)
+        # P-11.02: `--withhold <slots>` leaves them as the A-25 notice, no model call
+        _held = (tuple(sys.argv[5].split(","))
+                 if len(sys.argv) == 6 and sys.argv[4] == "--withhold" else ())
+        r = build(_repo, _tok, client=ReplayClient(_rec), replay=_rec, withhold=_held)
         _rr = r["record"]
         print(f"from-record {_tok}@{_blk} | outcome {_rr.outcome} | report "
               f"{_rr.report_hash[:8]} | slots reused "

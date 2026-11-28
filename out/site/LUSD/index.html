@@ -13,7 +13,7 @@
   <p class="lede">An automated structural risk report on LUSD: every number below is read from Ethereum at block 26330244 and can be reproduced (see the verify page).</p>
   <div class="meta">
     read 2026-11-02 23:00 UTC · block 26330244 ·
-    report <code title="3c7fb9940f2e62705c8685666a89b42442e83a41eab01999e7578bbfe0ac8424">3c7fb994</code> · intake sheet <code>45614b2b</code>
+    report <code title="af4bfec6ae590abae4d3887c14fe7e1bad286472ea75289722ce27b0b2de33b5">af4bfec6</code> · intake sheet <code>45614b2b</code>
   </div>
   <nav class="links meta">
     <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
@@ -25,11 +25,12 @@
 
 
 <div class="pills">
-<span class="pill green">No collateral depends on off-chain disclosures</span><span class="pill green">Rules cannot be changed: immutable contracts</span><span class="pill green">No warnings this run</span>
+<span class="pill green">No collateral depends on off-chain disclosures</span><span class="pill green">Rules cannot be changed: immutable contracts</span><span class="pill amber">1 notice(s): gate failure</span>
 </div>
 
 <section class="finding" id="finding">
 <h2>The finding <span class="tip" tabindex="0" role="button" aria-label="The three figures that summarise this report, read at block 26330244; the written summary arrives with the prose stage.">?<span class="tip-text" role="tooltip">The three figures that summarise this report, read at block 26330244; the written summary arrives with the prose stage.</span></span></h2>
+<p class="flag" data-section="—" data-entry="LUSD:28">Notice: gate failure (entry LUSD:28, first fired 2026-11-02)</p>
 
 <div class="prose-slot" data-slot="structural_summary"><p>The structural-zero flag is set because no trove reaches the minimum collateral ratio on the ruled grid, with the first liquidation occurring at an ETH shock of -30.26% (min ICR 1.5773 -&gt; 1.1), recovery mode activating at -77.50% (TCR 6.6679 -&gt; 1.5), and TCR falling below MCR at -83.50%; Liquity v1 is wound down to 62 troves.</p><p>The token&#39;s backing consists of assets whose value can be checked directly on-chain, accounting for 100.0% of the total backing value; no portion relies on wrappers or disclosures. The supply totals $23.5M, fully backed by traced collateral with zero bad debt and zero forced sales relative to exit liquidity of $10.2M. Off-venue DEX liquidity discovered for the token amounts to $13.6M, where 0.3% lies outside modeled venues.</p></div>
 <div class="cards">
@@ -95,7 +96,7 @@
 <!-- behavioral:end -->
 <section id="check">
 <h2>How to check this <span class="tip" tabindex="0" role="button" aria-label="Every figure is pinned to block 26330244; the verify page lists the calls that reproduce them.">?<span class="tip-text" role="tooltip">Every figure is pinned to block 26330244; the verify page lists the calls that reproduce them.</span></span></h2>
-<p class="prose">Every figure on this page comes from one data table built from on-chain reads at a single block. Reproduce any of them from the verify page. <a href="verify.html">Verify page</a> · report fingerprint <code title="3c7fb9940f2e62705c8685666a89b42442e83a41eab01999e7578bbfe0ac8424">3c7fb9940f2e6270</code></p>
+<p class="prose">Every figure on this page comes from one data table built from on-chain reads at a single block. Reproduce any of them from the verify page. <a href="verify.html">Verify page</a> · report fingerprint <code title="af4bfec6ae590abae4d3887c14fe7e1bad286472ea75289722ce27b0b2de33b5">af4bfec6ae590aba</code></p>
 <p class="prose">The behavioral tier — how the token trades — is shown under "How it trades", from Webacy's data fetched at a timestamp rather than read at this report's block. This report is the structural tier only: what backs the token, how far that backing can be checked on-chain, and how it holds up under stress.</p>
 </section>
 
@@ -184,7 +185,7 @@
 <p class="meta">Modeling rule: single-sided withdrawal of the paired asset.</p>
 <p class="meta">modeled pools: the largest pools covering 90% of the frozen set, which itself covered 95% of discovered on-Curve liquidity at freeze time (2026-09-10). K-subset share of the frozen set: 100.0%</p>
 <div class="prose-slot" data-slot="member1_opening"><p>A price crash for LUSD triggers the Stability Pool and debt redistribution, not forced sales. Before the shock, collateral coverage sits at 3.33; after the shock it rises to 3.38 as the mechanism restores balance. The system records no bad debt because no trove reaches the minimum collateral ratio on the ruled grid, and the first liquidation would require an ETH shock of -30.26%.</p><p>The exit liquidity available in this scenario is $10.2M, yet forced sales equal zero since absorption offsets debt against the pool rather than selling collateral. Liquidity providers leave with a share of zero, leaving the full Stability Pool balance to absorb the impact.</p><p>This outcome holds across all shock levels shown: even when exit liquidity drops to $6.8M in later scenarios, the ratio of forced sales to exit liquidity remains zero because no forced sale exists on the absorption path.</p></div>
-<div class="prose-slot" data-slot="member2_opening"><p>A depeg of the paired stablecoin fits this token&#39;s mechanism because it is structurally insulated by construction, meaning exposure occurs only through exit venues rather than forced sales. The recomputed exit-liquidity curves show that when the paired stablecoin trades at its middle target of 0.93, the available depth is $9.5M at a price impact of 1.0%. At lower targets like 0.88, liquidity drops to $7.7M at the same impact level, while higher targets such as 0.97 provide $9.3M under identical conditions.</p><p>The stability-module contribution remains zero across all these scenarios, confirming that no forced sales occur in the Member-2 headline depeg scenario. Instead, the system relies entirely on the existing pool depth to absorb shocks without triggering liquidations. This design ensures that the token&#39;s value adjusts through market mechanics rather than internal sell-offs.</p></div>
+<div class="slot-missing" data-slot="member2_opening"><p>No written summary for this section this run: the local model&#39;s draft did not pass the figure guard.</p></div>
 </details>
 
 <details id="assumptions"><summary>The modelling assumptions and the data behind each</summary>

@@ -52,6 +52,7 @@
     "tree.node.0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.share"
    ],
    "rejected": [],
+   "replayed_from": 26330244,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -117,6 +118,7 @@
     "panel.M1-s70-d0-lp30.m3.exit_depth"
    ],
    "rejected": [],
+   "replayed_from": 26330244,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -183,6 +185,7 @@
     "exit.curve.s0.01.s"
    ],
    "rejected": [],
+   "replayed_from": 26330244,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -234,6 +237,7 @@
    "references_added": [],
    "references_field_ids": [],
    "rejected": [],
+   "replayed_from": 26330244,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -350,6 +354,7 @@
      "text": "The counterfactual where the price feed falls back from Chainlink to the Tellor oracle affects the measure that relies on that specific data source. This change alters how the system observes prices when the primary feed is unavailable, shifting reliance to an alternative network.\n\nBecause LUSD carries no lagged moving-average price line and lacks a per-market price EMA, the fallback does not introduce smoothing delays found in other protocols. The price basis remains the bundle's own total collateral value divided by the total collateral amount, which is read instantly at the report's block rather than from a re-simulated fresh price-feed read.\n\nThe last good price is disclosed beside the current reading and lags by design, as only a fresh price-feed read rewrites it. This structural behavior means the fallback to Tellor operates within the existing lag framework without creating new latency."
     }
    ],
+   "replayed_from": 26330244,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -437,6 +442,7 @@
     "admin.seize.None.upgradeability"
    ],
    "rejected": [],
+   "replayed_from": 26330244,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -629,6 +635,7 @@
      "text": "The structural-zero flag is set because no trove reaches the minimum collateral ratio on the ruled grid, with the first liquidation occurring at an ETH shock of -30.26% and recovery mode activating at -77.50%; Liquity v1 is wound down to 62 troves when the total collateral ratio falls below the minimum.\n\nThe token's backing consists entirely of assets whose value can be checked directly on-chain, representing 100.0% of the backing value, while no portion relies on wrappers or disclosures. The supply totals $23.5M, fully backed by traced collateral with zero bad debt and zero forced sales relative to exit liquidity of $10.2M.\n\nOff-venue DEX liquidity discovered for the token amounts to $13.6M, with 0.3% of this total lying outside modeled venues as of 2026-11-02."
     }
    ],
+   "replayed_from": 26330244,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -662,7 +669,7 @@
  "pass2_skipped": null,
  "pipeline_version": "0.1.0",
  "publication": null,
- "report_hash": "3c7fb9940f2e62705c8685666a89b42442e83a41eab01999e7578bbfe0ac8424",
+ "report_hash": "af4bfec6ae590abae4d3887c14fe7e1bad286472ea75289722ce27b0b2de33b5",
  "results": [
   {
    "entry_id": "DET-02",
@@ -1159,13 +1166,13 @@
   {
    "entry_id": "DET-12-S3",
    "result": "pass",
-   "scope_condition": "no triggers; flags line empty",
+   "scope_condition": "1 trigger(s) on the flags line; log entries on the printed table",
    "stage": "S3"
   },
   {
    "entry_id": "DET-58",
    "result": "pass",
-   "scope_condition": "0 open Level-1 entr(ies) flagged",
+   "scope_condition": "1 open Level-1 entr(ies) flagged",
    "stage": "S3"
   },
   {
@@ -1177,7 +1184,7 @@
   {
    "entry_id": "DET-60",
    "result": "pass",
-   "scope_condition": "12 quarantine line(s); every fired trigger has one entry",
+   "scope_condition": "13 quarantine line(s); every fired trigger has one entry",
    "stage": "S3"
   },
   {
@@ -1188,8 +1195,8 @@
   },
   {
    "entry_id": "DET-80",
-   "result": "pass",
-   "scope_condition": "7 slots present and bounded",
+   "result": "fail",
+   "scope_condition": "DET-80: slot(s) absent or empty ['member2_opening']",
    "stage": "S3"
   },
   {
@@ -1246,13 +1253,21 @@
  "rubric_hash": "833a0be7",
  "run_block": 26330244,
  "sheet_hash": "45614b2b",
- "slots_missing": [],
+ "slots_missing": [
+  "member2_opening"
+ ],
  "stress_hash": "3283839240e57710a2760e5599a83e7afb0e26dfc3b7a4630c22115083645c02",
  "table_hash": "c6d64d0c3524580646306189ea33f31d2f061cb38576a430dd2db5a8106460f0",
- "template_hash": "3b41febec0120819698d78a3b44bbe2637b42d795af56e0b37f246a198c73482",
+ "template_hash": "9412b384055d8e11da102d4621009f6c472f4ba66d0c0ef2a8d0b9db93c49291",
  "token": "LUSD",
  "tree_hash": "9404569ae92a3b395c002013adb180f0e3255fc5a10ee694d8820e6d0454f0b8",
- "triggers": [],
+ "triggers": [
+  {
+   "level": 1,
+   "source_entry": "DET-80",
+   "trigger": "T-28"
+  }
+ ],
  "unregistered": [
   {
    "entry_id": "DET-09",
@@ -1277,6 +1292,12 @@
   {
    "entry_id": "DET-64",
    "queue_item": "P-4.01 (GHO attribution cross-check: aggregate reads)"
+  }
+ ],
+ "withheld": [
+  {
+   "note": "withheld, judge withdrawn",
+   "slot": "member2_opening"
   }
  ]
 }
