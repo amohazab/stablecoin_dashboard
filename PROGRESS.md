@@ -11459,3 +11459,40 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   prompts/slots.toml}` · `tests/{test_small_fixes,test_c1_wording}.py`; `PROGRESS.md`.
 - **Follow-ups spawned:** C-USDE-WORST; GHO's flag text before 12-02 (Amin's read-back); crvUSD's live page
   takes these at its next run.
+
+## P-11.23 — USDe's Liquid Stables takes its most overdue issuer, chosen at each run's date
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 2288feb94df653d0a3f178e70b1ad20760d20df1fc71149af4f7725df99f67bb
+- **Content:**
+  **P-11.22 APPENDED** at `0a18021`, pushed: confirmed `0695537d…`, slice `324cfd8d…`; suite last 488;
+  review call 324,297 agent tokens. Per its review (ruling 2), the narrowing of the summary writer's inputs
+  it lists under "BEYOND THE FOUR" is also an implementer default.
+  **RULE** (P-11.20 reviewer decision (c); Amin's item 3, verbatim in P-11.21): "the worst issuer cadence
+  among its label rows" (memo #2 §4; the sheet) is the issuer row most overdue against its own cadence:
+  the largest age ÷ cadence at the run's date, ties to the shorter cadence.
+  **CODE:** the config now carries Liquid Stables' issuer rows (it took the oldest date, ties by row
+  order); `synthetic_tree.worst_issuer` picks at fold time. **IMPLEMENTER DEFAULTS:** a remaining tie takes
+  the symbol sorting first (same date and cadence, so the node is the same); a row whose cadence P-10.07
+  does not assess is left out of the ranking, and if none is assessable the oldest-dated row dates a node
+  that is not assessed (no limit, no T-29).
+  **AS-COUNTED, the Builder's:** the first version stopped the fold on an unreadable cadence, against
+  P-10.07's "not assessed" default and in a form A-63 does not log.
+  **REHEARSAL** (throwaway copy, no `.env` copied, deleted after;
+  `out/reports/step11-C-USDE-WORST-rehearsal/`), block 26516498: S0/S1 21/21 (T-07 Level 1), tree 11/11,
+  stress 7/7; the offline report's three offline fails only. Liquid Stables is now dated by a monthly
+  issuer (PYUSD's row: 09-30, 59 days, limit 60), not USDT's quarterly one; average age 40.5 days.
+  **FOR USDe's 12-04 run:** the same bundle folded as read at 12-03 23:00 UTC: Liquid Stables 64 days
+  against 60, so **T-29 fires at Level 1** unless October reports for PYUSD, USDtb, USDG and RLUSD are
+  entered first. Nothing else is overdue.
+  **NOT LIVE:** USDe's page changes at the 12-04 run; no other token's tree uses this.
+  **PROOFS:** suite **491 passed** (3 new; the old oldest-row test replaced); ruff clean. The rehearsal ran
+  before the last change, which no readable row reaches, so it was not re-run.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T21:32:57Z --until 2026-11-28T21:45:42Z`):
+  claude-opus-5-5: 2 msgs, input 6, output 4,822, cache write 319,691, cache read 316,475 ·
+  claude-sonnet-5-5: 10 msgs, input 20, output 10,492, cache write 20,835, cache read 6,519,922.
+- **Artifacts:** `src/factory/{config,synthetic_tree}.py` · `tests/test_usde_{config,tree}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** Amin's call on GHO's flag text before 12-02 01:00 (P-11.22); October issuer
+  reports on 12-03 if published; the Guardian's count (P-11.21 FLAG); crvUSD's quarterly set refresh;
+  GHO's breakdown rows; the GHO pause row's scope; DET-50's two unasserted limbs.

@@ -74,6 +74,23 @@ def dated(b: Bundle, row: dict) -> tuple[str, int | None]:
     return max(sheet, por), cadence_days("weekly")
 
 
+def worst_issuer(b: Bundle, issuers: dict[str, dict]) -> str:
+    """Memo #2 §4 and the sheet's Liquid Stables row, "the worst issuer cadence among its
+    label rows", read as the row most overdue against its own cadence (reviewer decision,
+    P-11.20 (c)): the largest age ÷ cadence, a tie to the shorter cadence. NAMED DEFAULTS: a
+    remaining tie takes the symbol that sorts first (such rows share date and cadence, so the
+    node is the same either way); a row whose cadence is "not assessed" (P-10.07,
+    `cadence_days`) is left out of the ranking, and if no row is assessable the oldest-dated
+    one dates the node, which is then not assessed (no limit, no T-29)."""
+    limits = {s: cadence_days(row["disclosure_cadence"]) for s, row in issuers.items()}
+    ranked = [s for s in issuers if limits[s] is not None]
+    if not ranked:
+        return min(issuers, key=lambda s: (str(issuers[s]["last_disclosure_date"]), s))
+    return min(ranked, key=lambda s: (
+        -Decimal(_days(b, str(issuers[s]["last_disclosure_date"]))) / Decimal(limits[s]),
+        limits[s], s))
+
+
 def qualifier_synthetic(b: Bundle) -> tuple[list[QualifierRow], str]:
     """A-51 (DET-70, archetype #2): the qualifying set adds `set_parameters` (memo #2
     §13, Q12), and the banner ends with Q13's off-chain sentence, n = the route's
@@ -105,11 +122,14 @@ def fold_synthetic(b: Bundle, cfg: Config) -> VerifiabilityTree:
     share = {c: Decimal(v) / Decimal(backing) for c, v in cats.items()}
 
     # staleness: the `recurses` category nodes (Liquid Stables' row derived, P-10.05)
-    D, limits = [], {}
+    D, limits, texts = [], {}, {}
     for c in cats:
         if label[c] != "recurses":
             continue
         d = cfg.disclosures.get(c)
+        if d and "issuers" in d:
+            d = d["issuers"][worst_issuer(b, d["issuers"])]
+        texts[c] = d["disclosure_cadence"] if d else None
         last, limits[c] = dated(b, d) if d else (None, None)
         D.append(StalenessNode(category=c, symbol=c, share=share[c], last_disclosure_date=last,
                                staleness_days=_days(b, last) if last else None))
@@ -160,7 +180,7 @@ def fold_synthetic(b: Bundle, cfg: Config) -> VerifiabilityTree:
                           for c, row in cfg.attested_rows.items()},
         "t29": [{"category": x.symbol, "last_disclosure_date": x.last_disclosure_date,
                  "age_days": x.staleness_days,
-                 "cadence": cfg.disclosures[x.symbol]["disclosure_cadence"],
+                 "cadence": texts[x.symbol],
                  "cadence_days": limits[x.symbol],
                  "overdue": (x.staleness_days is not None and limits[x.symbol] is not None
                              and x.staleness_days > 2 * limits[x.symbol])}

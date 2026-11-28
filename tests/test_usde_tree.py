@@ -7,7 +7,7 @@ from decimal import Decimal
 from types import SimpleNamespace as NS
 
 from factory.config import load
-from factory.synthetic_tree import cadence_days, fold_synthetic
+from factory.synthetic_tree import cadence_days, fold_synthetic, worst_issuer
 from factory.validate.harness import det90_figures, det_90
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
@@ -54,7 +54,7 @@ def test_fold_is_0_0_100_over_the_six_categories():
     assert {n.category for n in t.truncated_nodes} == {"DeFi Lending", "RWA"}
     assert all(x["weight"] == "0" for x in t.synthetic["label_rows"])
     assert t.synthetic["supply_classes"]["free_float"] == 489 * USDE18
-    assert t.staleness.worst.symbol == "Liquid Stables"                  # derived from USDT
+    assert t.staleness.worst.symbol == "Liquid Stables"            # its worst issuer row
     assert "2 custodians under issuer discretion" in t.banner
 
 
@@ -114,3 +114,48 @@ def test_a_por_that_dates_the_node_fires_t29_after_two_weeks():
                                 _cfg(sheet_date="2026-09-27")))
     assert got["Crypto Basis"] == ("2026-10-10", 7, True)              # 15 days > 14
     assert got["Institutional Lending"] == ("2026-09-27", 30, False)   # 28 days <= 60
+
+
+def _issuers(**rows):
+    """`{symbol: (cadence text, date)}` as Liquid Stables' issuer rows."""
+    return {k: {"disclosure_cadence": c, "last_disclosure_date": d} for k, (c, d) in rows.items()}
+
+
+def test_liquid_stables_takes_the_issuer_most_overdue_against_its_own_cadence():
+    b = bundle()                                                         # run date 10-25
+    rows = _issuers(USDT=("quarterly BDO attestation", "2026-08-01"),    # 85 / 92
+                    USDC=("monthly, Deloitte", "2026-09-26"),            # 29 / 30
+                    PYUSD=("monthly, KPMG", "2026-10-01"))               # 24 / 30
+    assert worst_issuer(b, rows) == "USDC"
+    assert worst_issuer(b, dict(reversed(list(rows.items())))) == "USDC"   # not row order
+    tie = _issuers(USDT=("quarterly BDO", "2026-07-25"), USDC=("monthly", "2026-09-25"))
+    assert worst_issuer(b, tie) == "USDC"                              # 92/92 = 30/30
+
+
+def test_an_unassessable_issuer_is_left_out_and_none_assessable_is_not_assessed():
+    b = bundle()
+    rows = _issuers(NAV=("NAV per fund", "2026-01-01"),                  # oldest, unread
+                    USDC=("monthly", "2026-09-26"))
+    assert worst_issuer(b, rows) == "USDC"                              # P-10.07
+    cfg = _cfg()
+    cfg.disclosures["Liquid Stables"]["issuers"] = _issuers(
+        B=("NAV per fund", "2026-08-01"), A=("continuous", "2026-09-01"))
+    t = fold_synthetic(bundle(), cfg)
+    ls = {x["category"]: x for x in t.synthetic["t29"]}["Liquid Stables"]
+    assert (ls["last_disclosure_date"], ls["cadence_days"], ls["overdue"]) == (
+        "2026-08-01", None, False)
+
+
+def test_a_monthly_issuer_past_two_months_fires_t29_on_liquid_stables():
+    """The 12-04 run's case: monthly issuers dated 09-30 at 64 days beside USDT's quarterly."""
+    b = bundle(por="2026-11-27T00:05:50.000Z")
+    b.header.block_timestamp = 1796338800                    # 2026-12-03 23:00 UTC
+    cfg = _cfg(sheet_date="2026-11-27")
+    cfg.disclosures["Liquid Stables"]["issuers"] = _issuers(    # pinned: sheet refreshes
+        USDT=("quarterly BDO attestation", "2026-09-30"),
+        PYUSD=("monthly, KPMG LLP New York (AICPA)", "2026-09-30"),
+        USDC=("monthly, Deloitte & Touche LLP (AICPA)", "2026-10-30"))
+    t = fold_synthetic(b, cfg)
+    ls = {x["category"]: x for x in t.synthetic["t29"]}["Liquid Stables"]
+    assert ls["overdue"] and ls["cadence_days"] == 30 and ls["last_disclosure_date"] == "2026-09-30"
+    assert "monthly" in ls["cadence"]

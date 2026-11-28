@@ -310,8 +310,9 @@ def join_category_disclosures(categories: dict, label_rows: dict, sheet_raw: dic
     """DET-76(e) for archetype #2 (P-10.05): each disclosure-carrying category node and
     label row gets exactly one mirror row, matched by the row's leading name and KEYED
     BY CATEGORY / SYMBOL. Liquid Stables carries no sheet cadence (round-4a flag 8): its
-    row is DERIVED here as the oldest `last_disclosure_date` among its buffer label
-    rows - the sheet states the rule ("the worst issuer cadence"), never a value to mirror."""
+    row carries its buffer label rows as `issuers`, and the tree takes the worst of them at
+    the run's date (`synthetic_tree.worst_issuer`) - the sheet states the rule ("the worst
+    issuer cadence"), never a value to mirror."""
     rows = sheet_raw.get("disclosure", [])
 
     def hit(name: str) -> dict:
@@ -332,10 +333,9 @@ def join_category_disclosures(categories: dict, label_rows: dict, sheet_raw: dic
             out[s] = dict(out[r.as_], inherited_from=r.as_)
     for c in categories:
         if c == "Liquid Stables":
-            worst = min(buffer, key=lambda s: out[s]["last_disclosure_date"])
-            out[c] = dict(out[worst], row_key=c, memo_row="Liquid Stables",
-                          derived="worst issuer cadence among its label rows",
-                          inherited_from=worst)
+            out[c] = {"row_key": c, "memo_row": "Liquid Stables",
+                      "derived": "worst issuer cadence among its label rows",
+                      "issuers": {s: out[s] for s in buffer}}
         else:
             out[c] = dict(hit(c), inherited_from=None)
     return out

@@ -26,10 +26,14 @@ def test_usde_loads_with_six_nodes_nine_label_rows_four_classes():
         r["assumption_applied"] == "attested_value" for r in c.attested_rows.values())
 
 
-def test_liquid_stables_cadence_is_derived_from_the_oldest_buffer_row():
-    d = load(CFG, "USDe").disclosures
-    assert d["Liquid Stables"]["inherited_from"] == "USDT"
-    assert d["Liquid Stables"]["last_disclosure_date"] == d["USDT"]["last_disclosure_date"]
+def test_liquid_stables_carries_its_issuer_rows_for_the_fold_to_choose_from():
+    c = load(CFG, "USDe")
+    d = c.disclosures
+    buffer = {s for s, r in c.label_rows.items()
+              if r.label == "recurses" and r.as_ is None and "buffer" in r.roles}
+    assert set(d["Liquid Stables"]["issuers"]) == buffer >= {"USDT", "USDC", "PYUSD", "RLUSD"}
+    assert all(d["Liquid Stables"]["issuers"][s] == d[s] for s in buffer)
+    assert "last_disclosure_date" not in d["Liquid Stables"]      # chosen at the run's date
     assert d["USDT0"]["inherited_from"] == "USDT"
 
 
