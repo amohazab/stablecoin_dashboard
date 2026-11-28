@@ -16,21 +16,18 @@ description: Run one Step 11 build round end to end - execute the round, write i
 3. **Read-back.** Write `out/reports/step11-<round>-readback.md`: what was done, counts from the measuring scripts and from this turn's runs (suite count last), every stop or mismatch as `verified value was X (source, date); live read is Y`, every implementer default taken, files changed, the entry draft path and its `tools/measure_entry.py` output, `/usage` as pasted. A read-back over ~120 lines is the file; the chat carries path + ten lines.
 4. **Review.** Invoke the `design-reviewer` agent (Agent tool, `subagent_type: design-reviewer`, model Opus) with the read-back path. Nothing else is sent; it reads the repo itself.
 5. **Apply.** Act on its reply exactly:
-   - `REVISE` → make the numbered changes, rewrite the read-back, call it again. At most three review calls per round; a third REVISE becomes a GATE (template/design defect, not a patch).
-   - `CONFIRMED <sha256>` → recompute the sha256 of your draft; if it differs, stop (the review does not cover this text). If equal: append the entry to `PROGRESS.md` (CRLF, one blank line before it), prove the append (slice equals the draft, both sha256 reported), run the full suite and ruff **last**, commit with the round's message and the attribution line, push. Reviewer confirmation is the signature only for what is not a GATE (below). From P-11.05 the entry header reads `Confirmed by: Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on <sha256>` (gate 5, A).
+   - `REVISE` → make the numbered changes, rewrite the read-back, call it again. At most three review calls per round; a third REVISE is a template/design defect, not a patch: stop and report it (no gate number) rather than patch a fourth time.
+   - `CONFIRMED <sha256>` → recompute the sha256 of your draft; if it differs, stop (the review does not cover this text). If equal: append the entry to `PROGRESS.md` (CRLF, one blank line before it), prove the append (slice equals the draft, both sha256 reported), run the full suite and ruff **last**, commit with the round's message and the attribution line, push. Reviewer confirmation is the signature for everything that is not one of the four gates (below). From P-11.05 the entry header reads `Confirmed by: Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on <sha256>` (gate 5, A).
    - `GATE <n>` → step 6.
 6. **GATE.** Write `out/reports/step11-gate-<n>.md`: the question, the options, the reviewer's recommendation, the files to read, and the state. Notify: `uv run python tools/notify.py "stable_dash gate <n>" "<three lines: gate <n>, round id, path of the gate file>"` (no values, keys or quotes in the body). Set the state to `waiting_gate`. Stop. Amin answers in the chat as `gate <n>: <letter or text>`; record the answer verbatim at the end of the gate file, set state `running`, and resume from step 2 or 5 with that answer as the ruling.
-7. **Notify** (same script, title `stable_dash <what>`) at every step close and on any quarantine of Level 2 or 3 that a round fires or finds open.
+7. **Notify** (same script, title `stable_dash <what>`) only on a gate (including a Level-2 or Level-3 quarantine) and at a step close (Amin, 2026-11-28: "notify me only on a gate").
 
-## GATES — exhaustive (B4)
-A reviewer verdict or your own judgement that touches any of these is a GATE, never a ruling:
-1. a new rubric amendment or memo section;
-2. an edit of a signed sheet or memo other than a dated value refresh by the researcher;
-3. a threshold change;
-4. a Level-2 or Level-3 quarantine (firing, closing or waiving);
-5. the first publication of a new token's page (Amin reads the page);
-6. a reviewer ruling with no cited precedent;
-7. a failing suite the round did not cause.
+## GATES — exactly four (Amin, 2026-11-28; replaces B4's list)
+(a) a new archetype memo or a new memo section; (b) a threshold change; (c) a Level-2 or Level-3 quarantine (firing, closing, waiving); (d) the first publication of a new token's page (Amin reads it). Nothing else is a gate and you do not stop for it.
+Everything else is decided without Amin:
+- **Implementer default** (yours, named in the entry): page wording that changes no figure, no table value and no rubric literal; a config row a ruled gate needs, from a chain read.
+- **Reviewer decision, overrulable by Amin** (the reviewer's, recorded with its reasoning in the entry under "Reviewer decisions, overrulable by Amin"): any point with no exact precedent, a rubric amendment that extends an existing rule to another archetype or token, a signed-sheet value refresh, a premise the live state contradicts, a failing suite the round did not cause.
+- Builder work stays on Sonnet; anything non-mechanical goes to the reviewer, not to Amin.
 Also stop, without a gate number, when the reviewer cannot be reached or returns a reply outside its format: report and wait.
 
 ## Limits
