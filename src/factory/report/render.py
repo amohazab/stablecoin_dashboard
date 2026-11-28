@@ -233,7 +233,13 @@ def power_sentences(rows: dict, w: dict) -> list[str]:
             out.append(f"{name[0].upper()}{name[1:]}: {w['holders']['none']}.")
             continue
         veto = f"; {w['governance']['veto']}" if a["veto"] else ""
-        out.append(f"{name[0].upper()}{name[1:]}: {w['holders'][a['holder_type']]}, "
+        who = w["holders"][a["holder_type"]]
+        if f"{a['prefix']}.signers.threshold" in rows:                       # P-11.22
+            note = w["signers_note"].format(
+                threshold=rows[f"{a['prefix']}.signers.threshold"]["value"],
+                count=rows[f"{a['prefix']}.signers.count"]["value"])
+            who = f"{who} ({note})"
+        out.append(f"{name[0].upper()}{name[1:]}: {who}, "
                    f"{w['delays'][a['bucket'] or 'none']}{veto}.")
     return out
 

@@ -173,7 +173,8 @@
 {{ flags('chart_b') }}
 <figure class="wide">{{ chart_b | safe }}<figcaption>{{ w.charts.b_caption }}</figcaption></figure>
 <p class="meta">Depeg scenario target: {% if 'exit.member2_target_symbol' in rows %}{{ v('exit.member2_target_symbol') }} (<code>{{ v('exit.member2_target') }}</code>){% else %}<code>{{ v('exit.member2_target') }}</code>{% endif %} · <a href="appendix.html">every scenario in the appendix</a></p>
-<p class="meta">{{ w.rubric.lp_sticky_line.format(exit=v('headline.m3.exit_depth')) }}</p>
+{% if 'exit.depth_leader_share' in rows %}<p class="meta" data-line="depth-leader">{{ w.depth_leader_line.format(block=v('header.run_block'), leader=(v('exit.depth_leader_symbol') if 'exit.depth_leader_symbol' in rows else v('exit.depth_leader_address')), share=v('exit.depth_leader_share'), target=(v('exit.member2_target_symbol') if 'exit.member2_target_symbol' in rows else v('exit.member2_target')), date=v('header.freeze_date')) }}</p>
+{% endif %}<p class="meta">{{ w.rubric.lp_sticky_line.format(exit=v('headline.m3.exit_depth')) }}</p>
 <p class="meta">{{ w.rubric.lp_grid_line }}</p>
 {# DET-36's "once": the appendix prints the lp_flight literal verbatim where the stress model carries it #}
 {% if 'assumption.lp_flight' not in rows %}<p class="meta">{{ w.rubric.lp_rule_line }}</p>{% endif %}
@@ -205,7 +206,7 @@
 {{ slot('admin_surface_narrative') }}
 <table class="striped"><tr><th>power</th><th>holder</th><th>type</th><th>delay</th><th>veto</th><th>upgradeable</th><th>scope</th><th>evidence</th></tr>
 {% for f in ids('admin.') if f.endswith('.holder_type') %}{% set p = f[:-12] %}
-<tr><td>{{ w.powers[f.split('.')[1]] }}</td><td><code>{{ v(p ~ '.holder_address') }}</code></td><td>{{ w.holders[raw(f)] if raw(f) != 'none' else 'none' }}</td>
+<tr><td>{{ w.powers[f.split('.')[1]] }}</td><td><code>{{ v(p ~ '.holder_address') }}</code></td><td>{{ w.holders[raw(f)] if raw(f) != 'none' else 'none' }}{% if (p ~ '.signers.threshold') in rows %}: {{ w.signers_note.format(threshold=v(p ~ '.signers.threshold'), count=v(p ~ '.signers.count')) }}, {{ w.signer_identity[raw(p ~ '.signers.identity')] }}{% endif %}</td>
 <td>{{ v(p ~ '.delay_bucket') }}</td><td>{{ v(p ~ '.veto_address') }}</td><td>{{ v(p ~ '.upgradeability') }}</td>
 <td>{% for a in raw(p ~ '.scope') %}<code>{{ a | fmt('address') }}</code> {% endfor %}</td>
 <td>{{ v(p ~ '.A8') | replace('_', ' ') }}{% if (p ~ '.A8.function') in rows %}: {{ v(p ~ '.A8.function') }}{% endif %}{% if admin_shared %} ({{ w.admin_evidence.cell }}){% else %}{% for e in ids(p ~ '.reads.') %}<br>{{ e.split('.reads.')[1].split(':')[0] | replace('_', ' ') }} {{ e.split(':')[1] | fmt('address') }} ({{ v(e) | replace('_', ' ') }}){% endfor %}{% endif %}</td></tr>

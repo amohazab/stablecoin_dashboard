@@ -11412,3 +11412,50 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   `src/factory/{adapters/gho.py,validate/harness.py}` · `tests/` · `out/logs/events_{crvusd,gho,lusd}.jsonl`.
 - **Follow-ups spawned:** part 2 (small fixes) and C-USDE-WORST; Amin's re-verification of the Guardian's
   count; the GHO breakdown rows (Amin: later); the pause row's scope.
+
+## P-11.22 — The queued small fixes; the writer's summary inputs narrowed for crvUSD and GHO
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 0695537d4f30a5d4133830f5823d0283bb2d7d3676acc8b1ca60132adc1ca743
+- **Content:**
+  **P-11.21 APPENDED** at `f750662`, pushed: confirmed `67824e67…`, slice `251a7229…`; suite last 479;
+  review calls 313,790 and 316,397 agent tokens. Amin's order is verbatim in P-11.21.
+  **BOLD'S LABEL:** the near-limit measure's label carried "fires at 0.80 or more"; the writer quoted it and
+  BOLD's flag section was withheld. It now reads "(the near-limit measure)". A dry run on 26515002 writes
+  the section; its DET-87 / T-23 L2 is the known same-bundle replay (no new bundle clears T-28).
+  **DEPTH LEADER:** when the run's leader (DET-50's `select_member2`) is not the frozen depeg target, three
+  rows (`exit.depth_leader_{address,share,symbol}`, owner DET-50, replayed from the candidate table) and
+  one line under the target: crvUSD dry, 26516354: "PYUSD leads the paired stablecoins in exit liquidity
+  (55.2% of it). The depeg scenario still shocks USDT…". GHO's, LUSD's and BOLD's get no row. PYUSD and
+  frxUSD join the symbol words.
+  **MULTISIG:** the admin table reads "a multisig: 5 of 9 signers, members publicly identified" (GHO: "4 of
+  7 signers, members not publicly identified"); the power list adds "(m of n signers)".
+  **"÷":** the writer's row labels say "divided by" (`llm.slot_input`); the two rules that printed the sign
+  are reworded and forbid it and "w". Both dry summaries write "divided by".
+  **BEYOND THE FOUR:** part 1's writer rule did not hold. In dry runs the writer wrote "The supply is backed
+  by … $57.8M" (BOLD, where it is true) and, with GHO's amount removed, "GHO minted by its facilitators,
+  whether or not it has been issued is backed by assets…" through the minted row's label. So the summary
+  writer gets no `tree.root.backing_value` for crvUSD and GHO, nor GHO's `backed_supply`, so a figure for
+  either fails the number check; a rule words the classes as shares of the traced backing.
+  **REHEARSALS** (throwaway copy, no `.env` copied, deleted after; `out/reports/step11-C-SMALL-rehearsal/`),
+  writer `qwen/qwen3.8-27b`, dry: crvUSD fresh 26516354: S0/S1 26/26, tree 14/14, stress 26/26, report 90
+  pass, 6 not_evaluated, no triggers. GHO 26516187: the same counts, T-20 and T-02 Level 1.
+  **FINDING (writer, open):** the checks test figures, not meaning. GHO's summary was clean in the 3 runs
+  made after both exclusions (one grammar slip). Its flag text carried a false statement in 4 of the 6 GHO
+  dry runs today, e.g. "The exit-liquidity figures cover all DEX liquidity in all Curve pools" (they cover
+  the frozen set) and "The freeze coverage below target notice fired because the freeze date is
+  2026-09-08". An off-venue rule rewrite (both runs made with it were false) was reverted. The live pages'
+  flag text is correct. GHO's next run is 12-02. Five of the six pages are saved (the second was
+  overwritten).
+  **NOT LIVE:** every change reaches a page at its token's next run (GHO 12-02, USDe 12-04, BOLD 12-05,
+  crvUSD 01-01).
+  **IMPLEMENTER DEFAULTS:** the new page words; "m of n" for "m-of-n".
+  **PROOFS:** suite **488 passed** (9 new); ruff clean.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T20:49:16Z --until 2026-11-28T21:32:57Z`):
+  claude-opus-5-5: 7 msgs, input 18, output 7,137, cache write 315,426, cache read 1,844,042 ·
+  claude-sonnet-5-5: 33 msgs, input 68, output 43,031, cache write 62,040, cache read 20,062,813.
+- **Artifacts:** `src/factory/report/{llm,render,table}.py` · `templates/{index.html.j2,wording.toml,
+  prompts/slots.toml}` · `tests/{test_small_fixes,test_c1_wording}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** C-USDE-WORST; GHO's flag text before 12-02 (Amin's read-back); crvUSD's live page
+  takes these at its next run.

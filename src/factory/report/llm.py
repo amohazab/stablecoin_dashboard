@@ -620,7 +620,8 @@ def slot_input(slot: str, spec: dict, doc: dict, displays: dict, flags: list[dic
             impact = lvl[0] if lvl else f"{Decimal(m[2]) * 100:.1f}%"
             return wording["m2_curve"]["label"].format(target=m[1], impact=impact)
         pre = next((p for p in fam if r["field_id"].startswith(p)), None)
-        return fam[pre] if pre else plain_label(r["field_id"], r["label"], labels)
+        text = fam[pre] if pre else plain_label(r["field_id"], r["label"], labels)
+        return text.replace("÷", "divided by")       # P-11.22: the writer garbled the sign
 
     chosen = [r for r in doc["rows"]
               if any(r["field_id"].startswith(p) for p in spec["prefixes"])

@@ -15,15 +15,23 @@ max_entities_per_group = 8
 paragraphs = [1, 2]
 page_section = "finding"
 prefixes = ["supply.", "stabilizer.slice.", "tree.root.", "verif.bar.", "headline.m2.", "headline.m3.", "stress.structural_zero.", "exit.offvenue."]
+# P-11.22: crvUSD's and GHO's traced backing does not stand behind their whole supply, and a
+# rehearsal showed the writer breaking the rule below (on BOLD, where the sentence happens to be
+# true). Their summaries are not given the amount, so a figure for it fails the number check.
+# GHO's also loses the minted amount: a rehearsal wrote that the GHO its facilitators minted
+# "is backed by" the classes, through that row's label.
+exclude_for = { crvUSD = ['^tree\.root\.backing_value$'], GHO = ['^tree\.root\.back(ing_value|ed_supply)$'] }
 obligations = """- The first paragraph states the single structural fact a reader must know; when the structural-zero flag is set, that finding appears in the summary with its reason.
 - The backing classes describe how backing can be checked, not whether it exists; never describe a class as unbacked.
 - The second class can be verified only on another layer: never say that backing was verified or checked on-chain.
 - Never write "not backed", "unbacked" or "untraced" for the residual; say what it is.
 - When the unexplained part of the residual is mentioned, use the wording of "how to state the unexplained amount" with {abs} as the absolute unexplained amount.
 - Never call the residual unexplained; if you mention it, say what it is from the "what the residual is" row; the unexplained amount only in the wording of "how to state the unexplained amount".
-- The exit-liquidity ratio is forced sales ÷ exit liquidity, never bad debt ÷ exit liquidity.
+- The exit-liquidity ratio is forced sales divided by exit liquidity, never bad debt divided by exit liquidity.
+- Write a ratio in words, "divided by"; never write a division sign or a stand-in for one such as "w" or "w/".
 - Summarise what backs the token, how much of that backing can be checked on-chain, and what the headline stress scenario shows, in that order.
 - Never say that the token or its supply is backed by a dollar amount, and never set an amount of backing against the supply; describe a backing amount only in the words of its row's label.
+- Give the three backing classes as shares of the traced backing, in words such as "of the traced backing, ..."; never make the token, its supply or any minted amount the subject of "is backed".
 - State no conclusion the rows do not support; no grades, scores or verdicts.
 - One to two paragraphs."""
 
@@ -48,7 +56,8 @@ obligations = """- Open with why a collateral price crash fits this token's liqu
 - Where the rows give per-branch figures, say for each branch how many troves were liquidated, what its pool absorbed, what was passed to other troves, and whether it ends below its safety line or its shutdown line.
 - When the structural-zero flag is set, state the zero finding in the reason row's own terms (structurally zero, and why); no paraphrase such as 'near zero' or 'reprices the book'.
 - Where the rows show exit-exhausted cells, explain what they mean for this token.
-- The exit-liquidity ratio is forced sales ÷ exit liquidity, never bad debt ÷ exit liquidity.
+- The exit-liquidity ratio is forced sales divided by exit liquidity, never bad debt divided by exit liquidity.
+- Write a ratio in words, "divided by"; never write a division sign or a stand-in for one such as "w" or "w/".
 - Say what a value means for the token; never say that a value is "printed" or "recorded as" something.
 - Coverage figures are taken at the shocked price: write "at the shocked price" with them, and never write that coverage "starts" at a figure.
 - Give a scenario's price-fall or liquidity-flight percentage only where a row prints that figure; otherwise name the scenario without one (the headline scenario, a deeper fall, more liquidity leaving).

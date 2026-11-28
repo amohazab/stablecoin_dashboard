@@ -330,6 +330,19 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
     if tgt and tgt in (wording or {}).get("member2_symbol", {}):     # Step 11, gate 6 (6b A)
         t.add("exit.member2_target_symbol", "Member-2 target symbol",
               f"wording/member2_symbol/{tgt}", "literal", "stress (Member 2)", "DET-50")
+    from factory.schema import Member2Candidate
+    from factory.stress import select_member2  # DET-50 owns the selection rule
+    cands = stress["exit_depth"].get("member2_candidates") or []
+    lead = select_member2([Member2Candidate.model_validate(c) for c in cands])
+    if tgt and lead and lead != tgt:          # P-11.22: the leader has moved since the freeze
+        base = f"{ed}/member2_candidates/[asset={lead}]"
+        t.add("exit.depth_leader_address", "paired stablecoin leading exit depth this run",
+              f"{base}/asset", "address", "stress (Member 2)", "DET-50")
+        t.add("exit.depth_leader_share", "the leading paired stablecoin's share of exit depth",
+              f"{base}/share", "ratio", "stress (Member 2)", "DET-50", "exit_depth")
+        if lead in (wording or {}).get("member2_symbol", {}):
+            t.add("exit.depth_leader_symbol", "leading paired stablecoin symbol",
+                  f"wording/member2_symbol/{lead}", "literal", "stress (Member 2)", "DET-50")
     for addr in sorted(stress["exit_depth"]["base_virtual_price"]):
         t.add(f"exit.base_virtual_price.{addr}", "base pool virtual price (par numeraire)",
               f"{ed}/base_virtual_price/{addr}", "base_units", "exit liquidity", "DET-31")
@@ -487,8 +500,9 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
         for k, u, lab in (
                 ("tcr", "ratio", f"{branch} branch collateral ratio"),
                 ("bound", "ratio", f"{branch} branch {side}"),
-                ("u", "ratio", f"{branch} branch {side} divided by its collateral ratio; "
-                               "the near-limit notice fires at 0.80 or more"),
+                # no figure in a label: the writer quoted one from here (P-11.12's "0.80")
+                ("u", "ratio", f"{branch} branch {side} divided by its collateral ratio "
+                               "(the near-limit measure)"),
                 ("state", "literal",
                  f"{branch} branch collateral ratio against its {side} now")):
             t.add(f"near_bound.{name}.{k}", lab, f"gate/DET-61/{name}/{k}", u,

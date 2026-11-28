@@ -29,7 +29,10 @@ def test_the_label_overlay_is_lusd_only_and_q49_words_the_sp_label():
 def test_the_member2_symbol_table_and_the_page_line():
     assert W["member2_symbol"] == {"0xdac17f958d2ee523a2206206994597c13d831ec7": "USDT",
                                    # P-11.12: BOLD's Member-2 target
-                                   "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "USDC"}
+                                   "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "USDC",
+                                   # P-11.22: paired stablecoins that can lead exit depth
+                                   "0x6c3ea9036406852006290770bedfcaba0e23a0e8": "PYUSD",
+                                   "0xcacd6fd266af91b8aed52accc382b4e165586e29": "frxUSD"}
     src = (REPO / "templates/index.html.j2").read_text(encoding="utf-8")
     line = next(x for x in src.splitlines() if "Depeg scenario target" in x)
     assert "exit.member2_target_symbol" in line and "<code>" in line

@@ -16,6 +16,10 @@ flag = "Notice: {name} (entry {id}, first fired {date})"
 behavioral_pending = "behavioral tier: pending"
 # A-25 (P-8.10): a prose slot whose draft failed the guard after its re-ask; no figure in it
 slot_missing = "No written summary for this section this run."
+# P-11.22: printed only when another paired stablecoin leads exit depth than the frozen target
+depth_leader_line = "At block {block}, {leader} leads the paired stablecoins in exit liquidity ({share} of it). The depeg scenario still shocks {target}, which was fixed when the pool set was frozen on {date}."
+# P-11.22: a multisig row's threshold, owner count and the signed sheet's member identity
+signers_note = "{threshold} of {count} signers"
 # P-11.21: the supply table's row for the originated supply the tree folds
 supply_covered_row = "supply the tree covers"
 
@@ -84,6 +88,12 @@ none = "none yet"
 immutable = "No one can change the rules: the contracts are immutable."
 all_none = "No one holds any admin power: every contract is immutable and ownership was renounced."
 veto = "a veto holder can cancel the change"
+
+# P-11.22: the signed sheet's A3 identity word, in reader's words
+[signer_identity]
+disclosed = "members publicly identified"
+partial = "some members publicly identified"
+undisclosed = "members not publicly identified"
 
 [holders]
 dao_governance = "the DAO"
@@ -701,6 +711,8 @@ troves_liquidated = "troves liquidated"
 [member2_symbol]
 "0xdac17f958d2ee523a2206206994597c13d831ec7" = "USDT"
 "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48" = "USDC"
+"0x6c3ea9036406852006290770bedfcaba0e23a0e8" = "PYUSD"
+"0xcacd6fd266af91b8aed52accc382b4e165586e29" = "frxUSD"
 
 # Step 11 (C-3; P-10.14's flag): a depth-truncated node that is an analyzed-set link names the
 # link beside the generic reason (display words, no figure; the labels row owns the label).
