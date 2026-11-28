@@ -1,0 +1,76 @@
+# BOLD (Liquity v2) discovery roots - signed with the BOLD intake sheet (P-11.09).
+#
+# No factory: the contract set is reached by closure from ONE analyst anchor (BoldToken)
+# plus one AddressesRegistry per branch - PriceFeed, GasPool and CollSurplusPool have no
+# forward getter (P-11.09's root re-ruling). Everything else is DERIVED per run.
+#
+# THIS KEY MUST PRECEDE EVERY `[[root]]` TABLE (TOML: a bare key after a table header
+# belongs to that table).
+lend_factory = []
+
+schema_version = 1
+
+[[root]]
+id = "bold_token"
+address = "0x6440f144b7e50d6a8439336510312d2f54beb01d"
+role = "numeraire + closure anchor; totalSupply(), balanceOf(), collateralRegistryAddress()"
+derivation_route = "analyst anchor"
+closure_evidence = "CollateralRegistry.boldToken() closes on it at block 26512409"
+source = "AGENT-SUPPLIED 2026-11-28: boldToken; https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json; as-of NOT-STATED; sha256 e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+date = 2026-11-28
+
+[[root]]
+id = "addresses_registry_weth"
+address = "0x20f7c9ad66983f6523a0881d0f82406541417526"
+role = "branch AddressesRegistry; priceFeed(), gasPoolAddress(), collSurplusPool()"
+derivation_route = "reverse closure"
+closure_evidence = "troveManager() = CollateralRegistry.getTroveManager(0) and ten further getters equal the forward chain at block 26512409"
+source = "AGENT-SUPPLIED 2026-11-28: WETH addressesRegistry; https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json; as-of NOT-STATED; sha256 e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+date = 2026-11-28
+
+[[root]]
+id = "addresses_registry_wsteth"
+address = "0x8d733f7ea7c23cbea7c613b6ebd845d46d3aac54"
+role = "branch AddressesRegistry; priceFeed(), gasPoolAddress(), collSurplusPool()"
+derivation_route = "reverse closure"
+closure_evidence = "troveManager() = CollateralRegistry.getTroveManager(1) and ten further getters equal the forward chain at block 26512409"
+source = "AGENT-SUPPLIED 2026-11-28: wstETH addressesRegistry; https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json; as-of NOT-STATED; sha256 e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+date = 2026-11-28
+
+[[root]]
+id = "addresses_registry_reth"
+address = "0x6106046f031a22713697e04c08b330ddaf3e8789"
+role = "branch AddressesRegistry; priceFeed(), gasPoolAddress(), collSurplusPool()"
+derivation_route = "reverse closure"
+closure_evidence = "troveManager() = CollateralRegistry.getTroveManager(2) and ten further getters equal the forward chain at block 26512409"
+source = "AGENT-SUPPLIED 2026-11-28: rETH addressesRegistry; https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json; as-of NOT-STATED; sha256 e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+date = 2026-11-28
+
+# ---- Curve enumeration: PIN-ONLY REUSE, not a new discovery root ------------
+[[root]]
+id = "pool_factory_stable_ng"
+address = "0x6a8cbed756804b16e05e741edabd5cb544ae21bf"
+role = "Curve stableswap-NG pool enumeration (pool_count/pool_list) for DET-10(d)-ii"
+derivation_route = "pin-only reuse of a signed root"
+closure_evidence = "the address crvUSD signed at P-3.35 and GHO reused (config/gho_roots.toml)"
+source = "sourced to config/discovery_roots.toml's `pool_factory_stable_ng` row (P-3.35), unchanged"
+date = 2026-11-28
+
+# ---- DET-10(d)-ii disappearance test: each frozen pool's factory index -----
+[[frozen_pool_index]]
+pool = "0xefc6516323fbd28e80b85a497b65a86243a54b3e"
+factory_root = "pool_factory_stable_ng"
+index = 455
+found_at_block = 26512619
+date = 2026-11-28
+method = "pool_list walk at freeze time (tools/freeze_pools.py): pool_count() = 1090, the pool at exactly one index"
+member_coins = ["0x6440f144b7e50d6a8439336510312d2f54beb01d", "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"]
+
+[[frozen_pool_index]]
+pool = "0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b"
+factory_root = "pool_factory_stable_ng"
+index = 456
+found_at_block = 26512619
+date = 2026-11-28
+method = "pool_list walk at freeze time (tools/freeze_pools.py): pool_count() = 1090, the pool at exactly one index"
+member_coins = ["0x6440f144b7e50d6a8439336510312d2f54beb01d", "0x5f98805a4e8be255a32880fdec7f6728c6568ba0"]

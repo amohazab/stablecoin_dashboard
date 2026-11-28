@@ -14,6 +14,7 @@ import sys
 import time
 from decimal import Decimal
 
+from factory.adapters import bold as bold_adapter
 from factory.adapters import gho as gho_adapter
 from factory.adapters import lusd as lusd_adapter
 from factory.adapters import usde as usde_adapter
@@ -66,6 +67,7 @@ from factory.schema import (
     serialise_for_disk,
 )
 from factory.spotcheck import write as write_spotcheck
+from factory.spotcheck import write_bold as write_spotcheck_bold
 from factory.spotcheck import write_gho as write_spotcheck_gho
 from factory.spotcheck import write_lusd as write_spotcheck_lusd
 from factory.validate.harness import run_harness
@@ -692,7 +694,8 @@ def _event_log(repo: pathlib.Path, token: str) -> pathlib.Path:
 # network. Steps 4B and 4C delete their `OWED` row when the adapter lands.
 ASSEMBLIES = {"crvUSD": assemble, "GHO": gho_adapter.assemble,
               "LUSD": lusd_adapter.assemble,
-              "USDe": usde_adapter.assemble}                    # P-10.06
+              "USDe": usde_adapter.assemble,                    # P-10.06
+              "BOLD": bold_adapter.assemble}                    # P-11.10
 # EMPTY at P-4.16: the three pilot adapters all exist. The dict stays because
 # the shape is the contract - a fourth token (USDe, Step 10) gets a row here
 # and stops before any RPC call until its adapter lands.
@@ -704,7 +707,8 @@ OWED: dict[str, str] = {}
 # and a token with no such root returns "" rather than a wrong address, which
 # `fetch_supply_confirmations` reads as a MISSING confirmation (P-4.16).
 _TOKEN_ROOT = {"GHO": "gho_token", "LUSD": "lusd_token",
-               "USDe": "usde_token"}                     # P-10.05, with TOKEN_FILES["USDe"]
+               "USDe": "usde_token",                     # P-10.05, with TOKEN_FILES["USDe"]
+               "BOLD": "bold_token"}                     # P-11.10
 
 
 def _token_address(cfg: Config, token: str) -> str:
@@ -823,6 +827,10 @@ def _promote(repo, cfg, token, bundle, extra, outcome, t0) -> dict:
     elif token == "USDe":                              # P-10.09: archetype #2's sheet
         from factory.spotcheck import write_spotcheck_usde
         sheet_path = write_spotcheck_usde(stamped, repo / "out/spotcheck")
+    elif token == "BOLD":                              # P-11.10
+        sheet_path = write_spotcheck_bold(stamped, repo / "out/spotcheck/BOLD",
+                                          bold=cfg.root("bold_token").address,
+                                          extra=extra)
     elif token == "LUSD":
         sheet_path = write_spotcheck_lusd(stamped, repo / "out/spotcheck/LUSD",
                                           lusd=cfg.root("lusd_token").address,

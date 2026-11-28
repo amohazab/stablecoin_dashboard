@@ -150,6 +150,9 @@ TOKEN_FILES: dict[str, dict[str, str]] = {
     # they are there.
     "LUSD": {"roots": "lusd_roots.toml", "labels": "lusd_labels.toml",
              "sheet": "lusd_sheet.toml", "frozen_set": "frozen_set_lusd.json"},
+    # P-11.10: BOLD, declared with its roots and labels; the frozen set lands at its freeze.
+    "BOLD": {"roots": "bold_roots.toml", "labels": "bold_labels.toml",
+             "sheet": "bold_sheet.toml", "frozen_set": "frozen_set_bold.json"},
     # P-10.05 (ruling 1(a) of P-10.02): declared together with its roots and labels,
     # because `tree.analyzed_set` loads every declared token's config. The frozen
     # set stays absent until the first freeze; the loader never reads it.
@@ -418,6 +421,8 @@ def load(config_dir: Path, token: str) -> Config:
                for b in list(roots_raw.get("bridge", [])) + list(labels_raw.get("bridge", []))]
     refs = [{"node_address": r["node_address"].lower(), "kind": r["kind"],
              "feed_address": r.get("feed_address"), "source": r["source"],
+             # P-11.10: the signed description() text BOLD's adapter checks on chain
+             "description": r.get("description"),
              "date": _date(r["date"])} for r in labels_raw.get("reference_feed", [])]
     pors = [{"node_address": r["node_address"].lower(),
              "feed_address": r["feed_address"].lower(), "source": r["source"],

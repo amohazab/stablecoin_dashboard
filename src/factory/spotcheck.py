@@ -504,6 +504,94 @@ def generate_lusd(bundle: Bundle, lusd: str, extra: dict | None = None) -> str:
     return "\n".join(L)
 
 
+def generate_bold(bundle: Bundle, bold: str, extra: dict | None = None) -> str:
+    """BOLD's items (P-11.10), LUSD's transport and bindings: no key in the file, item 0
+    the pin self-test, every address read from the bundle."""
+    b = bundle
+    rb = b.header.run_block
+    brs = b.branched.branches
+    L = [f"# Spot-check - BOLD @ run_block {rb}", "",
+         f"Bundle `{b.header.bundle_hash[:16]}...`, block **{rb}**, sheet "
+         f"`{b.header.sheet_hash}`, frozen set `{b.header.frozen_set_hash}`.", "",
+         "Two keyless archive RPCs, **A and B must agree** (P-3.39).", "",
+         f"* A = `{PRIMARY}`", f"* B = `{SECOND}` (spare: `{SPARE}`)", "",
+         "**Item 0 first.** It proves the transport pins the block.", "",
+         "| # | what | expected (decoded) | expected (raw hex) | A=B? | pass/fail |",
+         "|---|---|---|---|---|---|"]
+    cmds: list[str] = []
+    n = [0]
+
+    def item(what, decoded, raw, body=None):
+        i = n[0]
+        n[0] += 1
+        L.append(f"| {i} | {what} | `{decoded}` | `{raw}` |  |  |")
+        if body:
+            cmds.extend([f"# --- item {i} --- expect {raw}", f'"item {i} A"',
+                         _cmd(PRIMARY, body), f'"item {i} B"', _cmd(SECOND, body), ""])
+
+    def u(v: int) -> str:
+        return format(v, "x").rjust(64, "0")
+
+    supply_call = _call_body(bold, _calldata("totalSupply()"), rb)
+    item(f"PIN SELF-TEST - `totalSupply()` at the run block, then at {PIN_TEST_BLOCK}. "
+         "**They must DIFFER.**", "the two must differ", _hexint(b.supply.total_supply),
+         supply_call)
+    cmds.extend([f"# --- item 0, old block {PIN_TEST_BLOCK}: must DIFFER from the above",
+                 _cmd(PRIMARY, _call_body(bold, _calldata("totalSupply()"), PIN_TEST_BLOCK)),
+                 ""])
+    item("BOLD `totalSupply()` = supply_ruled", f"{b.supply.total_supply}",
+         _hexint(b.supply.total_supply), supply_call)
+    reg = b.branched.collateral_registry
+    item(f"CollateralRegistry `{reg[:10]}...` `totalCollaterals()`", f"{len(brs)}",
+         _hexint(len(brs)), _call_body(reg, _calldata("totalCollaterals()"), rb))
+    troves = (extra or {}).get("troves") or []
+    if troves:
+        t = max(troves, key=lambda x: x["debt"])
+        br = next(x for x in brs if x.symbol == t["branch"])
+        item(f"largest trove ({t['branch']}) `getLatestTroveData(id)` - FIRST TWO words: "
+             "entire debt, entire collateral", f"debt {t['debt']} / coll {t['coll']}",
+             _hexint(t["debt"]) + " then " + _hexint(t["coll"]),
+             _call_body(br.trove_manager,
+                        _calldata("getLatestTroveData(uint256)") + u(int(t["id"])), rb))
+    for br, m in zip(brs, b.markets, strict=True):
+        ap_debt = m.position_completeness.controller_total_debt - br.default_pool_debt
+        item(f"{br.symbol} ActivePool `getBoldDebt()` (with DefaultPool, DET-82's side of "
+             "the trove sum)", f"{ap_debt}", _hexint(ap_debt),
+             _call_body(br.active_pool, _calldata("getBoldDebt()"), rb))
+        item(f"{br.symbol} ActivePool `getCollBalance()` (with DefaultPool, the branch's "
+             "backing)", f"{br.collateral - br.default_pool_collateral}",
+             _hexint(br.collateral - br.default_pool_collateral),
+             _call_body(br.active_pool, _calldata("getCollBalance()"), rb))
+        item(f"{br.symbol} StabilityPool `getTotalBoldDeposits()`", f"{br.sp_deposits}",
+             _hexint(br.sp_deposits),
+             _call_body(br.stability_pool, _calldata("getTotalBoldDeposits()"), rb))
+        item(f"{br.symbol} PriceFeed `fetchPrice()` SIMULATION - FIRST word: the protocol "
+             "price", f"{br.price}", _hexint(br.price),
+             _call_body(br.price_feed, _calldata("fetchPrice()"), rb))
+    for pool in [x for x in b.pools if x.in_frozen_set]:
+        item(f"frozen pool `{pool.address[:10]}...` `balances(0)` - the BOLD side",
+             "compare to the set file's tvl_at_par", "(read; not pre-stated)",
+             _call_body(pool.address, _calldata("balances(uint256)") + u(0), rb))
+    for br_row in b.supply.bridges:
+        item(f"CCIP lock-release pool `{br_row.bridge_address[:10]}...` BOLD balance "
+             "(lock_and_mint, amount only)", f"{br_row.amount}", _hexint(br_row.amount),
+             _call_body(bold, _calldata("balanceOf(address)", br_row.bridge_address), rb))
+    item("BoldToken `owner()` - ownership renounced", "zero address", "0x" + "0" * 64,
+         _call_body(bold, _calldata("owner()"), rb))
+    item("BoldToken EIP-1967 implementation slot - the `upgrade` row's evidence",
+         "all-zero => immutable at the standard slot", "0x" + "0" * 64,
+         _storage_body(bold, EIP1967_IMPL, rb))
+    L += ["", "## Commands", "", "```powershell", *cmds, "```", ""]
+    return "\n".join(L)
+
+
+def write_bold(bundle: Bundle, out_dir: pathlib.Path, **kw) -> pathlib.Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    p = out_dir / f"{bundle.header.run_block}.md"
+    p.write_text(generate_bold(bundle, **kw), encoding="utf-8", newline="")
+    return p
+
+
 def write_lusd(bundle: Bundle, out_dir: pathlib.Path, **kw) -> pathlib.Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     p = out_dir / f"{bundle.header.run_block}.md"

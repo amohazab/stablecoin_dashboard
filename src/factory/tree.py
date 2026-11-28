@@ -50,14 +50,14 @@ IMMUTABLE_BANNER = "No admin power can alter backing — immutable."
 
 # Named implementer default (R3), citing each adapter's own entry: the unit
 # `nodes[].value` is emitted in. A token absent here stops - no guessed scale.
-VALUE_SCALE = {"crvUSD": 1, "GHO": 10**8, "LUSD": 10**18}
+VALUE_SCALE = {"crvUSD": 1, "GHO": 10**8, "LUSD": 10**18, "BOLD": 10**18}
 
 # R5: before Step 9, "last published tree" = the latest artifact in
 # `out/trees/<token>/`. Ruled first for crvUSD's rows, widened to GHO at
 # P-5.04 once GHO's tree existed: each tree links the other by `token@block`,
-# never by hash, so the pair converges in one re-fold. LUSD is in no frozen
-# pool's paired assets, so it has nothing to link.
-LINKABLE = ("crvUSD", "GHO")
+# never by hash, so the pair converges in one re-fold. LUSD joins at P-11.10:
+# BOLD's frozen set pairs BOLD with LUSD (memo §4.1).
+LINKABLE = ("crvUSD", "GHO", "LUSD")
 
 
 def _perimeter(b: Bundle) -> str:
@@ -84,6 +84,10 @@ def _perimeter(b: Bundle) -> str:
                 "the Aave collateral attributed per §11.1 and the GSM boxed assets (C2)")
     if b.header.token == "LUSD":
         return "all troves; identity exact"
+    if b.header.token == "BOLD":
+        # NAMED IMPLEMENTER DEFAULT (P-11.10): the branch names are the bundle's own rows
+        branches = ", ".join(br.symbol for br in b.branched.branches)
+        return f"all troves of the {len(b.branched.branches)} branches ({branches})"
     raise KeyError(f"no perimeter ruled for token {b.header.token!r}")
 
 

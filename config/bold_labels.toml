@@ -1,0 +1,83 @@
+# BOLD label config - signed with the BOLD intake sheet (P-11.09). Address-keyed (DET-02).
+
+schema_version = 1
+
+# ---- §4 node rows: three branches, three nodes (BOLD sheet) -----------------
+[[node]]
+address = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+symbol = "WETH"
+label = "terminal"
+node_class = "volatile"
+lst_discount_applies = false
+label_source = "memo 4.3 transparent wrapper -> ETH; memo 4.5 WETH row (BOLD sheet node table)"
+date = 2026-11-28
+
+[[node]]
+address = "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+symbol = "wstETH"
+label = "terminal_other_layer"
+node_class = "volatile"
+lst_discount_applies = true
+label_source = "memo 4.4/4.5 LST row (BOLD sheet node table)"
+date = 2026-11-28
+
+[[node]]
+address = "0xae78736cd615f374d3085123a210448e74fc6393"
+symbol = "rETH"
+label = "terminal_other_layer"
+node_class = "volatile"
+lst_discount_applies = true
+label_source = "memo 4.4/4.5 LST row (BOLD sheet node table); the address is CollateralRegistry.getToken(2) at block 26512409"
+date = 2026-11-28
+
+# ---- paired assets (DET-11) -------------------------------------------------
+[[paired_asset]]
+address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+symbol = "USDC"
+label = "recurses"
+label_source = "memo 4.5 USDC row - Circle attestation; same row config/labels.toml signed at P-3.24"
+date = 2026-11-28
+
+[[paired_asset]]
+address = "0x5f98805a4e8be255a32880fdec7f6728c6568ba0"
+symbol = "LUSD"
+label = "recurses_truncated"
+label_source = "memo 4.1 analyzed-set linking rule (BOLD sheet, Pool set)"
+note = "Analyzed-set token: linked to LUSD's last published tree; recurses_truncated with Level 1 'analyzed token, tree pending' only where no LUSD tree exists. Not shocked in Member 2 (memo 6.2.5)."
+date = 2026-11-28
+
+# ---- bridges (DET-33) -------------------------------------------------------
+[[bridge]]
+address = "0xf05a207442f14e446b0e32b12d2043bfc68cb1c9"
+name = "Chainlink CCIP LockReleaseTokenPool 1.5.1"
+bridge_type = "lock_and_mint"
+verification = "typeAndVersion() = LockReleaseTokenPool 1.5.1 and getToken() = BOLD at block 26512409"
+source = "AGENT-SUPPLIED 2026-11-28: tokenPoolType lockRelease; https://docs.chain.link/ccip/directory/mainnet/token/BOLD; as-of NOT-STATED; sha256 144f8a7ca6fef51a5f92f59a88134b31c2bf6b82f2542b345ba84e25349ce076"
+date = 2026-11-28
+
+# ---- DET-55 reference feeds (R-49 gap column) -------------------------------
+[[reference_feed]]
+node_address = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+symbol = "WETH"
+kind = "no_reference_feed"
+literal = "the BOLD WETH price feed IS the Chainlink ETH/USD aggregator, so there is no second feed to compare against (as LUSD)"
+source = "BOLD sheet, Oracle feed table (P-11.09)"
+date = 2026-11-28
+
+[[reference_feed]]
+node_address = "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+symbol = "wstETH"
+kind = "chainlink"
+feed_address = "0x164b276057258d81941e97b0a900d4c7b358bce0"
+description = "wstETH / USD Calculated"
+decimals = 8
+source = "reused from config/labels.toml's wstETH reference row (P-3.35 flag 3); BOLD sheet, Reference feeds"
+date = 2026-11-28
+
+[[reference_feed]]
+node_address = "0xae78736cd615f374d3085123a210448e74fc6393"
+symbol = "rETH"
+kind = "no_reference_feed"
+literal = "no rETH / USD or Calculated rETH feed in the Chainlink feed directory; composing one would be our composite (P-3.35 flag 3)"
+source = "AGENT-SUPPLIED 2026-11-28: no rETH / USD record; https://reference-data-directory.vercel.app/feeds-mainnet.json; as-of NOT-STATED; sha256 00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+date = 2026-11-28

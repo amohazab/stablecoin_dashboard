@@ -10689,3 +10689,77 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   source cell through `render.provenance_form` (A-58; CDP sources carry no tag, so their pages stay
   byte-identical); DET-73's source-conflict limb and DET-74's BOLD class rows in the harness; P-11.07's
   class-D label (decision (e)).
+
+## P-11.10 — BOLD: config, the first pool freeze, the adapter and a rehearsal run
+
+- **Date:** 2026-11-28
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 97d4abe8824febc8136fa2c7be168978efc2de1bf44ee41c2b482b9d28a6aa9e
+- **Content:**
+  **P-11.06-A1 / P-11.09 APPENDED** at `26c7ec5`, pushed: confirmed on `21e31c15…` / `15cec9a9…`, appended
+  slices `d5e3febc…` / `4debf9a6…`, each equal to its draft with the header placeholder restored; suite last
+  448; three review calls (119,819 / 132,805 / 136,671 agent tokens).
+  **CONFIG:** `config/bold_roots.toml` (anchor, three AddressesRegistry roots, the stable-ng factory as a
+  pin-only reuse, two `frozen_pool_index` rows, `lend_factory = []`), `config/bold_labels.toml` (three nodes,
+  paired USDC and LUSD, the CCIP bridge row, three reference-feed rows), `TOKEN_FILES["BOLD"]`.
+  **FREEZE** (`tools/freeze_pools.py`, new and committed, through `factory.freeze`'s functions), block
+  26512619: scope `factory-stable-ng`, the only Curve class holding BOLD pools (12 candidates, 0 §5.4
+  exclusions); DET-09 legs 14,478,502 (Curve) / 14,477,786 (DefiLlama) / 14,340,273 (chain par), M = 0.95%;
+  F = BOLD/USDC `0xefc65163…` ($12.82M) and BOLD/LUSD `0x7ed17e03…` ($1.48M), coverage 99.72%, 10 below the
+  floor, no waiver; Member-2 target **USDC** (95.4% of s = 2% depth; LUSD is the linked analyzed token and
+  not eligible); factory pins 455 / 456; set file `4c6e8d16`; `events_bold.jsonl`: one `freeze`, one
+  `intake_trigger` (`bee4691c`).
+  **ADAPTER** `src/factory/adapters/bold.py`: P-11.06-A1's closure, every mismatch stops; troves by id array
+  (active and zombie); DET-03 gross from `getLatestTroveData`, principal from `Troves(id)` or the batch
+  (`getLatestBatchData` × shares, zero where the batch holds no shares — the deployed rule, found when the
+  first rehearsal divided by zero); DET-82 gross against `getBoldDebt()`; protocol price a `fetchPrice()`
+  simulation; admin surface in absence form over 36 contracts; two redemption paths. Schema: a `branched`
+  block (per branch ratios, prices, debt, pools), left out of serialisation when absent: the stored crvUSD,
+  GHO, LUSD and USDe bundles replay byte-identical with their hashes. `spotcheck.generate_bold` (21 items);
+  the 16 pre-stated values matched a public RPC, and one read-only row that came back empty once matched on
+  three public RPCs.
+  **HARNESS (A-59's S1 instances):** DET-15(b), DET-55, DET-61, DET-63, DET-66, DET-67, DET-71. DET-61's LUSD
+  `recovery_mode` (never coded) is now coded; BOLD's DET-63 counts `branched.contract_set` (36), any delta ⇒
+  T-15; LUSD's DET-63 `contract_set_count` clause stays uncoded (decision (b)). Tree: BOLD value scale and
+  perimeter line; `LINKABLE` adds LUSD.
+  **REHEARSAL** (not promoted, `out/rehearsal/BOLD/`), block 26512645, 891 reads: S0/S1 worst level 1,
+  trigger **T-07** only. `supply_ruled` 26,082,249.57 BOLD = originated debt, residual 0; DET-82 differences
+  of order 1e-21; WETH TCR 144.6% (CCR 150%, `ccr_WETH` u = 1.04), wstETH 303.6%, rETH 264.1%; system
+  222.3%; Stability Pools 14,670,655 BOLD; CCIP-locked 72,220 BOLD; redemption rate 0.505%.
+  **OPEN (memo §5.1):** discovered DEX liquidity outside the modeled venues is 31.9%, above the 25% extension
+  trigger; T-02 (Level 1) is printed at the tree stage (DET-32, `run_tree_checks`: X 0.318797, 14,477,786 /
+  21,253,248), its quarantine event at the report stage; recorded as the dated open point the memo asks for,
+  not built.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) **DET-61's LUSD `recovery_mode` coded here** (P-11.09 (b);
+  A-59 gives BOLD the LUSD form per branch, one function serves both): the literal `1.50 / TCR ≥ 0.80` on the
+  existing `system_tcr`; LUSD bundle 26330244's TCR is 666.8% (u = 0.22); no figure, bundle or printed row
+  moves. (b) **DET-63's LUSD `contract_set_count` clause left to its own round** (P-3.45 §2(b)): LUSD's bundle
+  carries no contract-set field, and a T-15 on `mint_market_count` would be a consequence on a field the
+  rubric does not name; BOLD's instance counts `branched.contract_set`, which a `totalCollaterals` change
+  always moves (P-11.06 ruling 2). (c) **T-02 for BOLD by DET-32's letter**: X = 31.9% > 25% fires Level 1
+  (DET-32 at the tree stage, the event at the report stage), publish, dated open point; memo §5.1's "Pilot
+  handling" names pilot tokens, but DET-32 and the T-02 row carry no pilot qualifier, and a second depth model
+  would be a memo section (gate (a)), not raised here.
+  **IMPLEMENTER DEFAULTS (named):** the `branched` bundle block, absent from serialisation when None (the
+  `synthetic` block's pattern); `tools/freeze_pools.py` committed as the first freeze's producer (P-3.43
+  (ii)); the two `[[frozen_pool_index]]` rows (P-10.09); `config.py` passing a reference row's `description`;
+  a BOLD prior bundle without `branched` raises Level 3 in `det_63` (present by construction).
+  **AS-COUNTED.** Builder: the first rehearsal divided by zero on a batch without shares; a lint `--fix` over
+  all of `tools/` rewrote two unrelated tools (reverted before commit); the new spot-check generator first had
+  a broken newline escape; the freeze tool's first two runs failed on `env()`'s argument order; DET-63 was
+  coded on `mint_market_count` instead of the `contract_set_count` the rubric and A-59 name, and reported as
+  the LUSD clause coded; the TOKENS window ended before the draft and read-back were written; the read-back
+  gave LUSD's TCR as "far above 187.5%" with no figure or source; the freeze tool changed after the run that
+  wrote the set file (an import-sort lint fix) without the read-back saying so. Design layer: call 1's text
+  placed T-02's firing at the report stage; DET-32 runs at the tree stage (flagged by the Builder).
+  **PROOFS:** suite **448 passed**; ruff clean on `src`, `tests` and the new tool.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T08:41:45Z --until 2026-11-28T09:02:33Z`): Opus 26
+  msgs, output 26,074; Sonnet 59 msgs, output 76,573. Reviewer calls 1 and 2 (this round): 74,181 and 85,203
+  agent tokens.
+- **Artifacts:** `config/{bold_roots,bold_labels}.toml` · `config/frozen_set_bold.json` ·
+  `out/logs/events_bold.jsonl` · `src/factory/{config,run,schema,spotcheck,tree}.py` ·
+  `src/factory/adapters/bold.py` · `src/factory/validate/harness.py` · `tools/freeze_pools.py`;
+  `PROGRESS.md`.
+- **Follow-ups spawned:** the BOLD tree; stress, the first promoted run and its spot-check sheet; the memo
+  §5.1 extension open point for BOLD (31.9%); LUSD's DET-63 `contract_set_count` clause, its own round (needs
+  a bundle field).

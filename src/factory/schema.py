@@ -674,6 +674,62 @@ class SyntheticBlock(BaseModel):
     reads: dict[str, SyntheticRead]
 
 
+class Branch(BaseModel):
+    """One branch of a multi-branch trove protocol (BOLD, Step 11; BOLD sheet). Amounts are
+    integer base units; `price` and `redemption_price` are 1e18-scaled USD from the
+    branch PriceFeed's eth_call simulations; ratios are the contracts' own 1e18 values."""
+
+    index: int
+    symbol: str                                              # display only
+    collateral_address: Address
+    trove_manager: Address
+    borrower_operations: Address
+    stability_pool: Address
+    active_pool: Address
+    default_pool: Address
+    price_feed: Address
+    addresses_registry: Address
+    gas_pool: Address
+    coll_surplus_pool: Address
+    interest_router: Address
+    ccr: int
+    mcr: int
+    scr: int
+    bcr: int
+    penalty_sp: int
+    penalty_redistribution: int
+    shutdown_time: int
+    has_been_shut_down: bool
+    sp_deposits: int
+    collateral: int                                          # ActivePool + DefaultPool
+    default_pool_collateral: int
+    coll_surplus_collateral: int                             # recorded, never backing
+    agg_recorded_debt: int
+    default_pool_debt: int
+    branch_debt: int                                         # getEntireBranchDebt()
+    gross_debt: int                                          # sum of trove entire debt
+    price: int
+    redemption_price: int
+    tcr: Decimal
+    redeemable: bool
+    n_troves: int
+    n_batched: int
+    n_zombie: int
+    reads: dict[str, Provenance]
+
+
+class BranchedBlock(BaseModel):
+    collateral_registry: Address
+    branches: list[Branch]
+    base_rate: int
+    redemption_rate: int                                     # with decay, 1e18
+    redeemable_branch_count: int
+    shut_down_branch_count: int
+    shutdown_collateral_value: int
+    contract_set: list[Address]                              # DET-63 contract_set_count
+    reads: dict[str, Provenance]
+
+
 class Bundle(BaseModel):
     header: Header
     markets: list[Market]
@@ -715,6 +771,7 @@ class Bundle(BaseModel):
     attribution_method: Literal["per_position", "protocol_level_fallback", "direct"]
     first_run_literals: FirstRunLiterals | None = None
     synthetic: SyntheticBlock | None = None                  # archetype #2 (P-10.06)
+    branched: BranchedBlock | None = None                    # BOLD (P-11.10)
     # B-9 (P-7.05 S14): `gate_results` and `log_entries` REMOVED. The first was
     # stamped after `finalise()`, so no stored bundle replayed its own hash
     # (Step-3 as-counted); the gate record owns results (R13) and `eventlog.py`
@@ -771,6 +828,10 @@ class PriorPool(BaseModel, extra="ignore"):
     ratio_to_frozen_coverage: Decimal
 
 
+class PriorBranched(BaseModel, extra="ignore"):
+    contract_set: list[Address]
+
+
 class PriorBundle(BaseModel, extra="ignore"):
     """A stored bundle read as HISTORY, not as a current bundle.
 
@@ -810,6 +871,7 @@ class PriorBundle(BaseModel, extra="ignore"):
     supply: PriorSupply
     nodes: list[PriorNode]
     pools: list[PriorPool] = []
+    branched: PriorBranched | None = None                    # DET-63, BOLD (A-59)
 
 
 # ------------------------------------------------- verifiability tree -------
@@ -1053,7 +1115,10 @@ def serialise_for_disk(bundle: Bundle) -> str:
 def _bundle_exclude(bundle: Bundle, base: dict) -> dict:
     """P-10.06: an archetype-#1 bundle carries no `synthetic` key (the tree's
     `off_mainnet_line` convention), so its bytes and hash do not move."""
-    return {**base, "synthetic": True} if bundle.synthetic is None else base
+    out = {**base, "synthetic": True} if bundle.synthetic is None else dict(base)
+    if bundle.branched is None:                              # BOLD only (P-11.10)
+        out["branched"] = True
+    return out
 
 
 def finalise(bundle: Bundle) -> tuple[Bundle, str]:

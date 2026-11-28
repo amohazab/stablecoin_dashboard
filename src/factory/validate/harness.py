@@ -380,7 +380,24 @@ def det_61(b: Bundle, ctx) -> tuple[str, int] | None:
     for op in b.stabilizer.operations:
         if op.utilization is not None and op.utilization >= thr:
             return ("T-07", 1)
+    if any(u >= thr for _, u in near_bound_ratios(b)):
+        return ("T-07", 1)
     return None
+
+
+def near_bound_ratios(b: Bundle) -> list[tuple[str, Decimal]]:
+    """DET-61's lower-bound instances, u = bound / TCR: LUSD `recovery_mode`
+    (1.50 / TCR) and, A-59, BOLD's `ccr_<collateral>` and `scr_<collateral>` per branch
+    with the branch's own contract ratios."""
+    out = []
+    if b.header.token == "LUSD" and b.system_tcr:
+        out.append(("recovery_mode", Decimal("1.50") / b.system_tcr))
+    if b.branched is not None:
+        for br in b.branched.branches:
+            if br.tcr:
+                out += [(f"ccr_{br.symbol}", Decimal(br.ccr) / 10 ** 18 / br.tcr),
+                        (f"scr_{br.symbol}", Decimal(br.scr) / 10 ** 18 / br.tcr)]
+    return out
 
 
 def det_63(b: Bundle, ctx) -> tuple[str, int] | None:
@@ -396,6 +413,14 @@ def det_63(b: Bundle, ctx) -> tuple[str, int] | None:
     # implementer-invented consequence at a level the rubric does not assign
     # (DET-63's nearest is "wrong route = Level 2"), gating our own emitted
     # field, and retiring after exactly one run.
+    if b.header.token == "BOLD":
+        # A-59: BOLD counts `contract_set_count`; any delta ⇒ T-15 (immutable protocol)
+        seen = ctx["prior_bundle"].branched
+        if seen is None:
+            raise Level3("DET-63: the prior BOLD bundle carries no contract set")
+        if len(b.branched.contract_set) != len(seen.contract_set):
+            return ("T-15", 3)
+        return None
     prior = ctx["prior_bundle"].counts.mint_market_count
     now = b.counts.mint_market_count
     if now > prior:
@@ -519,7 +544,7 @@ def det_71(b: Bundle, ctx) -> None:
     each row's `reads` evidencing no owner: `owner()` read at `run_block` (a zero
     answer) or its selector absent, on every contract. Not applicable to a token
     that is not the control."""
-    if b.header.token != "LUSD":
+    if b.header.token not in ("LUSD", "BOLD"):          # A-59: BOLD too
         return None
     rows = b.admin_surface
     if len(rows) != 9 or len({r.power for r in rows}) != 9:
@@ -618,7 +643,8 @@ def det_33(b: Bundle, ctx) -> tuple[str, int] | None:
 # counterfactual (B-9, set from each sheet's §7 assumption line).
 DET55_ENUMS = {"crvUSD": ("instant_optimistic_counterfactual", "EMA_lag"),
                "GHO": ("instant", None),
-               "LUSD": ("instant_with_fallback_counterfactual", "Tellor_fallback")}
+               "LUSD": ("instant_with_fallback_counterfactual", "Tellor_fallback"),
+               "BOLD": ("instant", None)}                                       # A-59
 
 
 def det_55(b: Bundle, ctx) -> None:
@@ -809,6 +835,20 @@ def det_66(b: Bundle, ctx) -> None:
         if paths[0].r2_who != "anyone":
             raise Level3("DET-66: LUSD's path is open to anyone (sheet R2); got "
                          f"{paths[0].r2_who!r}")
+    elif token == "BOLD":
+        # A-59 (BOLD sheet, holder paths: 2): redemption and urgent redemption, both
+        # `direct_on_chain`, open to anyone, each state_conditional + capacity_limited.
+        if [p.r1_path for p in paths] != ["direct_on_chain"] * 2:
+            raise Level3("DET-66: BOLD requires two direct_on_chain paths; got "
+                         f"{[p.r1_path for p in paths]}")
+        for p, param in zip(paths, ("branched.redeemable_branch_count",
+                                    "branched.shut_down_branch_count"), strict=True):
+            if p.r2_who != "anyone":
+                raise Level3(f"DET-66: BOLD's paths are open to anyone; got {p.r2_who!r}")
+            if [(g.get("kind"), g.get("param")) for g in p.r6_gates] != [
+                    ("state_conditional", param), ("capacity_limited", None)]:
+                raise Level3(f"DET-66: BOLD R6 = {{state_conditional({param}), "
+                             f"capacity_limited}}; got {p.r6_gates}")
     elif token == "USDe":
         # A-39 (P-10.09): one `module_on_chain` path (EthenaMinting V2), R2 =
         # whitelisted, R6 = {capacity_limited, pausable}, R7 = globalMaxRedeemPerBlock
@@ -1390,7 +1430,10 @@ def det_34(b: Bundle, t: VerifiabilityTree) -> str:
 # R8. The bundle's C is a FIELD REF (P-4.16 R3); the rubric's verified string
 # renders the condition, `enforceable_unless_TCR<MCR (see R7)`, and the sheet's
 # R6 cell names it `state_conditional(TCR < MCR)`. An unmapped ref is an error.
-R8_CONDITION_TEXT = {"system_tcr": "TCR<MCR"}
+R8_CONDITION_TEXT = {"system_tcr": "TCR<MCR",
+                     # A-59: BOLD's two state gates, named by their bundle fields
+                     "branched.redeemable_branch_count": "no redeemable branch",
+                     "branched.shut_down_branch_count": "branch not shut down"}
 
 
 def _derive_r8(p) -> str:
@@ -1532,6 +1575,10 @@ def det_15(b: Bundle, t: VerifiabilityTree) -> str:
         o = sum(f.bucket_level for f in b.facilitators)
     elif token == "LUSD":
         o = sum(m.gross_debt_sum for m in b.markets)
+    elif token == "BOLD":
+        # A-59: recorded debt per branch; interest and batch fee not yet minted are in
+        # no term, so the identity closes on minted supply with no named cause.
+        o = sum(br.agg_recorded_debt + br.default_pool_debt for br in b.branched.branches)
     elif b.synthetic is not None:
         # A-29: O = mainnet totalSupply(), with minter() uniqueness as evidence that no
         # second mint path exists; residual zero by construction; holder classes.
