@@ -8,6 +8,7 @@ pattern, so nothing is written inside the repo.
 from __future__ import annotations
 
 import hashlib
+import json
 import pathlib
 from decimal import Decimal
 
@@ -135,32 +136,75 @@ def _with_cands(r: StressReport, target=None) -> StressReport:
     return r.model_copy(update={"exit_depth": ed, "member2_target": target})
 
 
-def test_det50_records_the_owed_fill_rather_than_failing_on_a_null_target():
-    """P-3.09 R-a1's precedent: nothing consumes `member2_target` until the
-    Member-2 cells exist, so a null is an OWED fill. The scope condition names
-    the address the fill must carry, which is what makes the pass auditable
-    instead of permissive."""
-    from factory.validate.harness import det_50
+USDT, USDC = "0x" + "d" * 40, "0x" + "c" * 40
+
+
+def _det50(r, set_target, stamp=None, cells=False):
+    """Run DET-50 on LUSD's bundle re-stamped to a set file carrying `set_target`."""
+    from factory.validate import harness
     b, t = latest_bundle(REPO, "LUSD"), latest_tree(REPO, "LUSD")
-    scope = det_50(b, t, _with_cands(_report()))
-    assert scope.startswith("target owed: fill event lands 0x" + "d" * 40)
+    raw = json.dumps({"member2_target": set_target}).encode()
+    stamp = stamp or hashlib.sha256(raw).hexdigest()[:8]
+    b = b.model_copy(update={"header": b.header.model_copy(update={"frozen_set_hash": stamp})})
+    if cells:
+        r = r.model_copy(update={"cells": [object()]})
+    token = harness._SET_FILE.set(raw)
+    try:
+        return harness.det_50(b, t, r)
+    finally:
+        harness._SET_FILE.reset(token)
 
 
-def test_det50_asserts_identity_once_the_target_is_filled():
-    from factory.validate.harness import Level3, det_50
+def test_det50_is_identity_with_the_set_file_even_when_the_leader_has_moved():
+    """DET-50: "not re-selected per run (identity with set file)". This run's
+    largest share is USDT's; the set file froze USDC: the run passes and the
+    scope condition records the new leader."""
+    scope = _det50(_with_cands(_report(), USDC), USDC)
+    assert scope.startswith(f"target {USDC}: identity with set file")
+    assert f"largest `recurses` share: {USDT} at 0.9" in scope
+    assert scope.endswith("; compound-tail and joint-cell limbs not asserted")
+
+
+def test_det50_fails_a_target_that_is_not_the_set_files():
+    from factory.validate.harness import Level3
+    with pytest.raises(Level3, match="is not the set file's"):
+        _det50(_with_cands(_report(), USDT), USDC)       # re-selected: refused
+    with pytest.raises(Level3, match="is not the set file's"):
+        _det50(_with_cands(_report()), USDC)             # dropped by the fold
+
+
+def test_det50_refuses_another_set_file_and_errors_without_one():
+    from factory.validate.harness import Level3, det_50, run_stress_checks
+    with pytest.raises(Level3, match="is not the one the bundle"):
+        _det50(_with_cands(_report(), USDC), USDC, stamp="00000000")
     b, t = latest_bundle(REPO, "LUSD"), latest_tree(REPO, "LUSD")
-    usdt, usdc = "0x" + "d" * 40, "0x" + "c" * 40
-    assert "share 0.9" in det_50(b, t, _with_cands(_report(), usdt))
-    with pytest.raises(Level3, match="!= the largest"):
-        det_50(b, t, _with_cands(_report(), usdc))       # not the argmax
+    with pytest.raises(ValueError, match="no set file"):
+        det_50(b, t, _with_cands(_report(), USDC))
+    got = {g.entry_id: g for g in run_stress_checks(b, t, _report())}
+    assert got["DET-50"].result == "error"
 
 
-def test_det50_fails_when_a_target_is_asserted_with_no_table():
-    from factory.validate.harness import Level3, det_50
-    b, t = latest_bundle(REPO, "LUSD"), latest_tree(REPO, "LUSD")
-    r = _report().model_copy(update={"member2_target": "0x" + "d" * 40})
-    with pytest.raises(Level3, match="no candidate table"):
-        det_50(b, t, r)
+def test_det50_keeps_the_owed_fill_clause_for_a_null_set_file():
+    """P-6.06: a null target passes while no cell consumes it, and fails after."""
+    from factory.validate.harness import Level3
+    owed = _det50(_with_cands(_report()), None)
+    assert owed.startswith("target owed") and owed.endswith("limbs not asserted")
+    with pytest.raises(Level3, match="fill event was never logged"):
+        _det50(_with_cands(_report()), None, cells=True)
+
+
+def test_det50_passes_each_promoted_cdp_report_against_its_set_file():
+    from factory.config import load
+    from factory.schema import StressReport as SR
+    from factory.validate.harness import run_stress_checks
+    for token in ("crvUSD", "GHO", "LUSD", "BOLD"):
+        b, t = latest_bundle(REPO, token), latest_tree(REPO, token)
+        r = SR.model_validate_json(
+            (REPO / f"out/stress/{token}/{b.header.run_block}.json").read_text(encoding="utf-8"))
+        cfg = load(REPO / "config", token)
+        got = {g.entry_id: g for g in run_stress_checks(
+            b, t, r, cfg.m4_fields, cfg.frozen_set_path.read_bytes())}["DET-50"]
+        assert got.result == "pass", token
 
 
 def test_the_kill_flag_decodes_as_two_independent_bits():

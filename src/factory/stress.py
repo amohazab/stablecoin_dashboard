@@ -1292,7 +1292,8 @@ def fold(inputs: dict, rpc=None) -> StressReport:
 
 
 def emit(repo: pathlib.Path, bundle, tree, report: StressReport,
-         m4_fields: tuple[str, ...] | None = None) -> tuple[pathlib.Path, bool]:
+         m4_fields: tuple[str, ...] | None = None,
+         set_file: bytes | None = None) -> tuple[pathlib.Path, bool]:
     """Run the stress checks, stamp, and route. The routing is the only write.
 
     Promotion needs THREE things: every check passing, a non-empty cell set,
@@ -1302,7 +1303,7 @@ def emit(repo: pathlib.Path, bundle, tree, report: StressReport,
     """
     from factory.validate.harness import run_stress_checks
     report = report.model_copy(update={
-        "checks": run_stress_checks(bundle, tree, report, m4_fields)})
+        "checks": run_stress_checks(bundle, tree, report, m4_fields, set_file)})
     ok = (all(r.result == "pass" for r in report.checks)
           and (bool(report.cells) or report.synthetic is not None)   # P-10.09
           and not report.header.stale_sheet)
@@ -1344,7 +1345,8 @@ def main(repo: pathlib.Path, token: str, allow_stale_sheet: bool = False,
             " — R-13 requires one block per run and it is the bundle's.")
     report = fold(inputs, rpc)
     path, ok = emit(repo, inputs["bundle"], inputs["tree"], report,
-                    inputs["cfg"].m4_fields)
+                    inputs["cfg"].m4_fields,
+                    inputs["cfg"].frozen_set_path.read_bytes())
     written = StressReport.model_validate_json(path.read_text(encoding="utf-8"))
     return path, ok, written
 

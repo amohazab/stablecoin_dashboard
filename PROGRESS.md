@@ -11244,3 +11244,47 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** C-DET50 (`det_50`: identity with the set file, Level 2), then crvUSD's re-run by
   `schtasks /run`, before 12-01 01:00 local; GHO's A3 before 12-02; GHO's $331.6M work; USDe's dates;
   crvUSD's quarterly set refresh; the admin table's m-of-n and identity; the 25 older bundles' drift.
+
+## P-11.19 — DET-50's run check is identity with the set file; the depeg target is not re-selected
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 7e5eec3d1b7baac88f548c01ae3cb757b15656f2163770df7744e65dd82a5d33
+- **Content:**
+  **P-11.18 APPENDED** at `9e43cd3`, pushed: confirmed `b5a85c0a…`, slice `d69d936f…`; suite last 468;
+  review calls 266,871 and 271,502 agent tokens.
+  **AS-COUNTED. Builder:** (1) P-11.18's STOP line and decision (a) put the Level 3 on `det_50`. The
+  registry holds DET-50 at Level 2, as printed; the Level 3 is the T-31 "run halted" line A-63 logs when the
+  stress stage refuses to promote on any failed check. Gate file and read-back 1 said the same. The
+  decision's ground (re-selection each run against "not re-selected per run") stands; no level moved.
+  (2) This round's first version of the scope text dropped the old text's mention of the unasserted limbs.
+  **Design layer:** C-CRVUSD call 1 ruling 3 and decision (a) said `det_50` halts at Level 3; the Level 3 is
+  A-63's halt line and DET-50 is registered at Level 2.
+  **FIX** (P-11.18 reviewer decision (a); DET-50; memo §6.2.5): `det_50` now requires the report's
+  `member2_target` to equal the one in the set file whose SHA-256 first-8 is the bundle's
+  `frozen_set_hash`; another file fails, no file errors. This run's largest `recurses` share is written into
+  the check's scope text and never compared; every passing scope text ends "compound-tail and joint-cell
+  limbs not asserted". "Largest at freeze" is verified in the freeze round.
+  **IMPLEMENTER DEFAULTS:** (a) the stress stage passes the set file's bytes in through a context variable,
+  the `_M4_FIELDS` form (the harness reads no file, P-3.43); (b) P-6.06's clause stays: a null set-file
+  target fails once Member-2 cells exist and a candidate is eligible; (c) the old "target with no candidate
+  table" fail is removed, since it asked this run's table to justify the frozen target.
+  **NOT ASSERTED (finding, unchanged):** DET-50's compound-tail and joint-cell limbs are still not checked
+  by `det_50`, though its old text tied them to cells that now exist.
+  **EFFECT:** on the latest promoted reports of crvUSD, GHO, LUSD and BOLD all 26 stress checks keep their
+  results; only DET-50's scope text differs, and it will differ in each token's next stress artifact. No
+  figure moves. Each of those four targets is also this run's leader there.
+  **REHEARSAL** (throwaway copy, no `.env` copied, deleted after; evidence
+  `out/reports/step11-C-DET50-rehearsal/`; run before the scope text's last clause), block 26515753, nothing
+  skipped: S0/S1 26/26, tree 14/14, stress 26/26. DET-50 passes with the target USDT; its scope text names
+  PYUSD at 54.8%. The offline report's fails are the three offline ones (DET-79, DET-80, DET-85). Headline
+  exit liquidity $4.9M.
+  **FOR THE RE-RUN:** no `template_hash` file has changed since `faaf1db` (checked: 0 files), so
+  `crvUSD:31` resolves by its sheet.
+  **PROOFS:** suite **470 passed** (3 DET-50 tests replaced by 5); ruff clean.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T19:05:15Z --until 2026-11-28T19:19:24Z`):
+  claude-opus-5-5: 7 msgs, input 18, output 10,680, cache write 270,075, cache read 1,556,064 ·
+  claude-sonnet-5-5: 27 msgs, input 52, output 47,560, cache write 85,437, cache read 6,865,511.
+- **Artifacts:** `src/factory/{stress.py,validate/harness.py}` · `tests/test_stress.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** crvUSD's re-run by `schtasks /run`; a page line saying the depth leader has moved
+  (after the re-run, with the GHO templates work); DET-50's two unasserted limbs; those open in P-11.18.

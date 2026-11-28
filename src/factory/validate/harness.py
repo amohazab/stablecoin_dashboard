@@ -11,6 +11,8 @@ lesson, P-3.27).
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
+import json
 import re
 from collections.abc import Callable
 from contextvars import ContextVar
@@ -1885,6 +1887,9 @@ def _code_m4_keys(b: Bundle) -> tuple:
 # IMPLEMENTER DEFAULT: the stress arity stays `fn(bundle, tree, report)` and the
 # harness still does no file I/O of its own (P-3.43 ruling 1).
 _M4_FIELDS: ContextVar[tuple[str, ...] | None] = ContextVar("m4_fields", default=None)
+# DET-50's set file, the same way: the stress stage reads the bytes, the check
+# verifies them against the bundle's `frozen_set_hash` (P-11.19).
+_SET_FILE: ContextVar[bytes | None] = ContextVar("set_file", default=None)
 
 
 def _m4_keys(b: Bundle) -> tuple:
@@ -2539,49 +2544,42 @@ def _m4v(c, key):
 def det_50(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
     """Target stable, compound tail, joint cell — the TARGET limb only (B-3a).
 
-    The entry has three limbs. This one replays the selection: the recorded
-    candidate table must pick the artifact's `member2_target`, and the value the
-    fold copied out of the set file must be that same address — identity, not
-    re-selection, which is the entry's own wording ("not re-selected per run").
-    The replay runs against `exit_depth.member2_candidates`, RECORDED at fold
-    for exactly this reason: the harness takes no config and reads no chain.
-
-    DORMANT until the cells exist (B-4/5/6), named here rather than silently
-    unimplemented: the compound-tail limb (every `recurses` paired stable at
-    0.93, LP 0, once, with the DET-42 literal) and the joint-cell limb (axes
-    exactly (−0.50, 0.93, LST 0, LP 0), linked paired assets unshocked). A
-    zero-cell report cannot fail either, so asserting them now would assert
-    nothing; the scope condition says so on every pass.
+    DET-50 fixes the target AT FREEZE, "not re-selected per run (identity with
+    set file)"; memo §6.2.5 refreshes it quarterly with the set, so the scenario
+    does not flicker. The run's check is that identity: the report's
+    `member2_target` equals the one in the set file whose hash the bundle
+    carries. "The largest `recurses` share at freeze" is verified in the freeze
+    round and recorded there (P-6.07's form). This run's depth leader goes into
+    the scope condition and is never compared (P-11.19; before it, a new leader
+    between freezes failed the run). One clause stays from P-6.06: a set file
+    still carrying null fails once Member-2 cells exist and a candidate is
+    eligible. The compound-tail and joint-cell limbs are not asserted here.
     """
     from factory.stress import select_member2
 
+    raw = _SET_FILE.get()
+    if raw is None:                                  # fail-closed: `error`
+        raise ValueError("DET-50: no set file was passed to the stress checks")
+    stamp = hashlib.sha256(raw).hexdigest()[:8]
+    if stamp != b.header.frozen_set_hash:
+        raise Level3(f"DET-50: the set file read ({stamp}) is not the one the bundle "
+                     f"carries ({b.header.frozen_set_hash})")
+    target = json.loads(raw).get("member2_target") or None
+    if r.member2_target != target:
+        raise Level3(f"DET-50: {b.header.token} member2_target {r.member2_target} is not "
+                     f"the set file's {target}")
     cands = r.exit_depth.member2_candidates
-    if not cands:
-        if r.member2_target is not None:
-            raise Level3(f"DET-50: {b.header.token} carries a member2_target "
-                         "with no candidate table to justify it")
-        return "no candidates: no paired asset carries depth at s = 2%"
-    want = select_member2(cands)
-    if r.member2_target is None and want is not None:
-        # PRESENT-AND-EMPTY, on P-3.09 R-a1's own precedent: "nothing in Step 3
-        # consumes the field, so its null is not a DET-77 failure". The fill is
-        # one logged `intake_trigger` at B-3b and nothing consumes the target
-        # until the Member-2 cells exist, so a null here is an OWED fill, not a
-        # broken one — and the scope condition records which address the fill
-        # must carry, so the artifact commits to it before the event is written.
-        # The moment a cell exists, the branch below is the only passing one.
-        if r.cells:
+    want = select_member2(cands) if cands else None
+    unasserted = "; compound-tail and joint-cell limbs not asserted"   # every pass says so
+    if target is None:
+        if r.cells and want is not None:
             raise Level3("DET-50: cells exist with no member2_target; the fill "
                          "event was never logged")
-        return f"target owed: fill event lands {want}; set file carries null"
-    if r.member2_target != want:
-        raise Level3(f"DET-50: member2_target {r.member2_target} != the "
-                     f"largest `recurses` share {want} in the recorded table")
-    if want is None:
-        return "no eligible `recurses` candidate; target null"
-    top = next(c for c in cands if c.asset == want)
-    return (f"target {want} at share {top.share} via {top.basis}; compound-tail "
-            "and joint-cell limbs dormant until the cells exist (B-4/5/6)")
+        return f"target owed: the set file carries null; this run's leader is {want}{unasserted}"
+    lead = next((c for c in cands if c.asset == want), None)
+    return (f"target {target}: identity with set file {stamp}, frozen "
+            f"{b.header.freeze_date}; this run's largest `recurses` share: "
+            + (f"{want} at {lead.share} via {lead.basis}" if lead else "none") + unasserted)
 
 
 def det_35(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
@@ -2611,13 +2609,16 @@ def det_35(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
 
 def run_stress_checks(bundle: Bundle, tree: VerifiabilityTree,
                       report: StressReport,
-                      m4_fields: tuple[str, ...] | None = None) -> list[GateResult]:
+                      m4_fields: tuple[str, ...] | None = None,
+                      set_file: bytes | None = None) -> list[GateResult]:
     """The stress entries, same fail-closed shape as `run_tree_checks`: an
     exception is `error`, never `pass`, and every entry yields a result so a
     rehearsal artifact records WHICH failed. `m4_fields` is the mirror's
-    DET-38 key set (C5); without it DET-38 errors on any report with cells."""
+    DET-38 key set (C5); without it DET-38 errors on any report with cells.
+    `set_file` is DET-50's; without it DET-50 errors."""
     results = []
     token = _M4_FIELDS.set(tuple(m4_fields) if m4_fields else None)
+    set_token = _SET_FILE.set(set_file)
     try:
         for chk in (c for c in CHECKS if c.stage == "S2" and c.consumer == "stress"
                     and applies(c, bundle.header.token)):
@@ -2632,6 +2633,7 @@ def run_stress_checks(bundle: Bundle, tree: VerifiabilityTree,
                 results.append(GateResult(entry_id=chk.entry_id, result="error"))
     finally:
         _M4_FIELDS.reset(token)
+        _SET_FILE.reset(set_token)
     return results
 
 
