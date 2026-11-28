@@ -347,7 +347,8 @@ def render_token(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: dic
     green S3). The stylesheet goes beside `out`, where `../style.css` finds it."""
     tpl = repo / "templates"
     mf = tomllib.loads((tpl / "manifest.toml").read_text(encoding="utf-8"))
-    w = tomllib.loads((tpl / "wording.toml").read_text(encoding="utf-8"))
+    from factory.report.llm import token_wording
+    w = token_wording(tomllib.loads((tpl / "wording.toml").read_text(encoding="utf-8")), token)
     rows = {r["field_id"]: r for r in doc["rows"]}
     fmt = Formatter(mf["display_rule"], mf["compact"], int(rows["tree.root.value_scale"]["value"]))
 

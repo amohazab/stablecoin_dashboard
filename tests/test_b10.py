@@ -51,8 +51,13 @@ def test_every_row_replays_and_the_committed_table_matches(built):
                                .read_text(encoding="utf-8"))
         # P-10.14c: the recorded bundle is re-stamped to the current sheet, so the rebuild
         # equals the committed table in every row except `header.sheet_hash`
+        # Step 11 (gate 6, 6b A): the one new row, `exit.member2_target_symbol`, is not in
+        # the recorded tables; it appears at each token's next monthly run
+        sym = [row for row in doc["rows"] if row["field_id"] == "exit.member2_target_symbol"]
+        assert [row["value"] for row in sym] == ["USDT"], t
+        rebuilt = [row for row in doc["rows"] if row["field_id"] != "exit.member2_target_symbol"]
         diff = [(a["field_id"], a["value"], b["value"])
-                for a, b in zip(committed["rows"], doc["rows"], strict=True) if a != b]
+                for a, b in zip(committed["rows"], rebuilt, strict=True) if a != b]
         assert diff == [("header.sheet_hash", "29682310", "45614b2b")], t
     gho = {row["field_id"]: row for row in built["GHO"]["doc"]["rows"]}
     assert gho["supply.off_mainnet.share"]["denominator"] == "supply_ruled"

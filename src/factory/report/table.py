@@ -319,6 +319,10 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
                   f"{ed}/concentration/{k}", u, "exit liquidity", "DET-11", d)
     t.add("exit.member2_target", "Member-2 target", "stress/member2_target", "address",
           "stress (Member 2)", "DET-50")
+    tgt = stress.get("member2_target")
+    if tgt and tgt in (wording or {}).get("member2_symbol", {}):     # Step 11, gate 6 (6b A)
+        t.add("exit.member2_target_symbol", "Member-2 target symbol",
+              f"wording/member2_symbol/{tgt}", "literal", "stress (Member 2)", "DET-50")
     for addr in sorted(stress["exit_depth"]["base_virtual_price"]):
         t.add(f"exit.base_virtual_price.{addr}", "base pool virtual price (par numeraire)",
               f"{ed}/base_virtual_price/{addr}", "base_units", "exit liquidity", "DET-31")

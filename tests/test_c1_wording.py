@@ -1,0 +1,39 @@
+"""Step 11 round C-1 (gate 6): Q49's labels (LUSD alone names the Stability Pool depositors) and
+Q38's Member-2 target symbol. No network."""
+
+from __future__ import annotations
+
+import pathlib
+import re
+import tomllib
+
+from factory.report import llm
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+W = tomllib.loads((REPO / "templates/wording.toml").read_text(encoding="utf-8"))
+
+
+def test_the_label_overlay_is_lusd_only_and_q49_words_the_sp_label():
+    assert llm.token_wording(W, "LUSD")["labels"]["lp_flight_share"] == \
+        "share of liquidity providers and Stability Pool depositors leaving"
+    for tok in ("crvUSD", "GHO", "USDe"):
+        assert llm.token_wording(W, tok) is W
+        assert W["labels"]["lp_flight_share"] == (
+            "share of liquidity providers leaving in this scenario")
+    assert W["labels"]["sp_effective_cell"] == \
+        "Stability Pool balance less the scenario's depositor-flight share"
+
+
+def test_the_member2_symbol_table_and_the_page_line():
+    assert W["member2_symbol"] == {"0xdac17f958d2ee523a2206206994597c13d831ec7": "USDT"}
+    src = (REPO / "templates/index.html.j2").read_text(encoding="utf-8")
+    line = next(x for x in src.splitlines() if "Depeg scenario target" in x)
+    assert "exit.member2_target_symbol" in line and "<code>" in line
+    import jinja2
+    out = jinja2.Template(re.sub(r"^.*?Depeg", "Depeg", line)).render(
+        rows={"exit.member2_target_symbol": 1}, v=lambda f: {"exit.member2_target_symbol": "USDT",
+                                                           "exit.member2_target": "0xdac1…1ec7"}[f])
+    assert "USDT (<code>0xdac1…1ec7</code>)" in out
+    bare = jinja2.Template(re.sub(r"^.*?Depeg", "Depeg", line)).render(
+        rows={}, v=lambda f: "0xdac1…1ec7")
+    assert "target: <code>0xdac1…1ec7</code>" in bare

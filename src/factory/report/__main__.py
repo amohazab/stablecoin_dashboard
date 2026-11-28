@@ -360,7 +360,8 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
     s01 = evaluate_harness(b, harness_ctx(repo, load(repo / "config", token), b, token))
     rubric = _lf(repo / "docs/context/rubic_v1.md")
     ttable = trigger_table(rubric)
-    wording = tomllib.loads((repo / "templates/wording.toml").read_text(encoding="utf-8"))
+    wording = llm.token_wording(
+        tomllib.loads((repo / "templates/wording.toml").read_text(encoding="utf-8")), token)
     mf = tomllib.loads((repo / "templates/manifest.toml").read_text(encoding="utf-8"))
     arch = archetype(token)
     declared = llm.declared_slots(mf, arch)                       # A-31 (P-10.10)

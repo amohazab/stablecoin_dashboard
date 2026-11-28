@@ -199,7 +199,7 @@ freezer_state = "the GSM's freezer routing: freezer_effective means the freezer 
 counterfactual_ref = "the counterfactual lines printed with this scenario"
 exit_depth_cell = "exit liquidity in this scenario"
 lp_flight_share = "share of liquidity providers leaving in this scenario"
-sp_effective_cell = "Stability Pool balance available to absorb liquidations in this scenario: the balance less the scenario's liquidity-provider flight share"
+sp_effective_cell = "Stability Pool balance less the scenario's depositor-flight share"
 redistributed_debt = "debt passed to surviving troves when the Stability Pool cannot absorb it; a reallocation, not an absorption"
 redistributed_positions_below_100 = "redistributed trove debt left below full collateral, which is how bad debt is defined for LUSD"
 tcr_post = "system collateral ratio after the shock"
@@ -618,3 +618,14 @@ venue_loss_shock = "A failed hedge exchange leaves its hedges unhedged into a 30
 redemption_fraction = "A quarter of the free float is redeemed within seven days, plus a quarter of staked supply when the sUSDe cooldown is under seven days."
 blocks_7d = "Seven days of blocks at twelve seconds each bound the per-block redemption cap."
 freeze_reference = "Exit venues are the pool set frozen on the freeze date shown."
+
+# Step 11 (gate 6, 6a B; Q49): a label overlay per token. LUSD alone has a Stability Pool, so
+# its `lp_flight_share` label names the depositors; crvUSD and GHO keep the shared [labels] words.
+[token_labels.LUSD]
+lp_flight_share = "share of liquidity providers and Stability Pool depositors leaving"
+
+# Step 11 (gate 6, 6b A; Q38 G9(a)): the display symbol of the Member-2 depeg target, by address
+# (template-owned display word; labels.toml's signed paired-asset rows own the identity). A target
+# with no entry here prints as its address alone.
+[member2_symbol]
+"0xdac17f958d2ee523a2206206994597c13d831ec7" = "USDT"

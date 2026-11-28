@@ -162,7 +162,7 @@
 <details id="exit-liquidity"><summary>{{ w.summaries.chart_b }}</summary>
 {{ flags('chart_b') }}
 <figure class="wide">{{ chart_b | safe }}<figcaption>{{ w.charts.b_caption }}</figcaption></figure>
-<p class="meta">Depeg scenario target: <code>{{ v('exit.member2_target') }}</code> · <a href="appendix.html">every scenario in the appendix</a></p>
+<p class="meta">Depeg scenario target: {% if 'exit.member2_target_symbol' in rows %}{{ v('exit.member2_target_symbol') }} (<code>{{ v('exit.member2_target') }}</code>){% else %}<code>{{ v('exit.member2_target') }}</code>{% endif %} · <a href="appendix.html">every scenario in the appendix</a></p>
 <p class="meta">{{ w.rubric.lp_sticky_line.format(exit=v('headline.m3.exit_depth')) }}</p>
 <p class="meta">{{ w.rubric.lp_grid_line }}</p>
 {# DET-36's "once": the appendix prints the lp_flight literal verbatim where the stress model carries it #}

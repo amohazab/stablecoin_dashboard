@@ -253,6 +253,13 @@ def prompts(repo: pathlib.Path, archetype: str = "cdp") -> dict[str, Any]:
             "slots": _slots(tpl / name)}
 
 
+def token_wording(w: dict, token: str) -> dict:
+    """Step 11 (gate 6, 6a B): `[token_labels.<token>]` overlays the shared `[labels]` words
+    for that token only (LUSD's `lp_flight_share` names the Stability Pool depositors)."""
+    extra = w.get("token_labels", {}).get(token)
+    return {**w, "labels": {**w["labels"], **extra}} if extra else w
+
+
 def declared_slots(mf: dict, archetype: str) -> list[str]:
     """A-31: the template's `prose_slots[]` declared for the token's archetype
     (`archetype`, default `cdp`)."""
