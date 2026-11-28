@@ -444,7 +444,8 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
                                   row_displays(repo, doc), client, repo, rubric,
                                   {"rubric_version": "v1", "report_id": f"{token}@{blk}",
                                    "bundle_hash": man["report_hash"],
-                                   "prompt_schema_version": str(mf["prompt_schema_version"])})
+                                   "prompt_schema_version": str(mf["prompt_schema_version"])},
+                                  arch)
             env, lost = llm.post_check(env, judge_state["sections"])
             env, outside = llm.drop_outside_prose(env, judge_state["sections"],
                                                   judge_state["prose_paras"])
@@ -640,6 +641,8 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
                                               "references_field_ids":
                                               g1.get("references_field_ids", [])})
                 continue
+            if own is not None and slot not in own:
+                continue            # Step 11 default: a slot empty at pass 1 has nothing to revise
             sp = spec[slot]
             user = users[slot]
             bounds = llm.paragraph_bounds(sp, json.loads(user))
@@ -663,7 +666,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
                 llm_rec["generation"].append({
                     "pass": pass_no, "slot": slot, "error": str(exc),
                     "reasks": 1 if "guard failed" in str(exc) else len(exc.calls) - 1,
-                    "calls": exc.calls, "model": llm.GENERATOR_MODEL,
+                    "calls": exc.calls, "model": llm.llm_header(client)["model"],
                     **{k: sum(c.get(k) or 0 for c in exc.calls)
                        for k in ("prompt_eval_count", "eval_count")}})
         return prose
@@ -957,10 +960,12 @@ if __name__ == "__main__":
     try:
         _client = None
         if "--llm" in sys.argv[2:]:          # B-13 NAMED DEFAULT: the model only on request
-            from factory.report.llm import OllamaClient
-            _client = OllamaClient()         # P-8.04: the local Ollama model only
+            from factory.report.hosted import client_for
+            _client = client_for(_repo)      # Step 11: hosted by default, LLM_BACKEND=ollama local
         _preview = "--preview" in sys.argv[2:]   # generation only, needs --llm (seventh run)
-        r = build(_repo, sys.argv[1], client=_client, preview=_preview)
+        # A-24 still stands until its amendment is signed: `--judge` runs the judge (R2)
+        r = build(_repo, sys.argv[1], client=_client, preview=_preview,
+                  judge_withdrawn=None if "--judge" in sys.argv[2:] else "default")
     except Exception as exc:
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         raise SystemExit(1) from None
@@ -980,7 +985,8 @@ if __name__ == "__main__":
     if r["llm"].get("llm"):
         _w = sum(c.get("wall_s") or 0 for g in r["llm"]["generation"] for c in g.get("calls") or [])
         _w += sum(j.get("wall_s") or 0 for j in r["llm"]["judge"])
-        print(f"model {r['llm']['llm']['model']} | ollama {r['llm']['llm']['version']} | "
+        print(f"model {r['llm']['llm']['model']} | {r['llm']['llm'].get('backend', 'ollama')} "
+              f"{r['llm']['llm']['version']} | "
               f"model wall time {_w:.0f} s")
     print(f"outcome {rec.outcome} | revision_count {rec.revision_count} | pages {r['pages']} | "
           f"site {r['site']}")

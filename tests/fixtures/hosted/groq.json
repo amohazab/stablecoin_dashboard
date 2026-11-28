@@ -1,0 +1,36 @@
+{
+ "id": "chatcmpl-d4f6e31e-5aa0-414f-a70d-39f09996b41f",
+ "object": "chat.completion",
+ "created": 1795821796,
+ "model": "openai/gpt-oss-120b",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "{\n  \"text\": \"The sky turned a brilliant shade of orange at dusk.\",\n  \"references_field_ids\": []\n}"
+   },
+   "logprobs": null,
+   "finish_reason": "stop"
+  }
+ ],
+ "usage": {
+  "queue_time": 0.313057868,
+  "prompt_tokens": 156,
+  "prompt_time": 0.006955547,
+  "completion_tokens": 77,
+  "completion_time": 0.160137187,
+  "total_tokens": 233,
+  "total_time": 0.167092734,
+  "completion_tokens_details": {
+   "reasoning_tokens": 38
+  }
+ },
+ "usage_breakdown": null,
+ "system_fingerprint": "fp_420c059a6a",
+ "x_groq": {
+  "id": "req_01m8fn3yq3enwsp6451cg3yfmq",
+  "seed": 0
+ },
+ "service_tier": "on_demand"
+}

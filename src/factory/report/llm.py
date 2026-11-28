@@ -462,6 +462,8 @@ class OllamaClient:
 
 def llm_header(client) -> dict:
     """The gate record's `llm` header (P-8.04 Q6); the manifest stays R3's."""
+    if hasattr(client, "header"):                     # Step 11: the hosted client's own header
+        return client.header()
     return {"backend": "ollama", "version": client.version, "model": MODEL,
             "digest": client.digest}
 
@@ -471,7 +473,8 @@ def _call(client, *, kind: str, system: str, user: str, output: type, phash: str
     """One `/api/chat` call, recorded on every path; see the module docstring for the
     fail-closed rules."""
     num_predict = NUM_PREDICT[kind]
-    meta = {"model": MODEL, "digest": client.digest, "ollama_version": client.version,
+    meta = {"model": client.route_model(kind) if hasattr(client, "route_model") else MODEL,
+            "digest": client.digest, "ollama_version": client.version,
             "think": False, "sampling": dict(SAMPLING), "num_ctx": NUM_CTX,
             "num_predict": num_predict, "prompt_hash": phash, "input_hash": sha(system, user),
             "done_reason": None}
@@ -493,6 +496,10 @@ def _call(client, *, kind: str, system: str, user: str, output: type, phash: str
         raise LLMError(f"ollama call failed: {type(exc).__name__}: {exc}"[:300],
                        [meta]) from exc
     meta["wall_s"] = round(time.perf_counter() - t0, 1)
+    if resp.get("provider"):                          # Step 11: the hosted path names its model
+        if resp.get("pruned"):
+            meta["pruned"] = resp["pruned"]
+        meta.update({"model": resp.get("model") or MODEL, "provider": resp["provider"]})
     meta.update({k: resp.get(k) for k in ("done_reason", "prompt_eval_count", "eval_count",
                                            "prompt_eval_duration", "eval_duration",
                                            "total_duration")})
@@ -1014,9 +1021,12 @@ def judge_calls(sections: dict[str, list[str]], slot_users: dict[str, str],
              if "flag_explanations" in slot_users else [])
     cf = {r["field_id"]: r for u in slot_users.values() for r in json.loads(u)["rows"]
           if r["field_id"].startswith("headline.cf.")}
-    out.append({"criterion": "LLM-05", "scope": "oracle+counterfactuals",
-                "page": page("oracle", "counterfactuals"),
-                "body": {"rows": list(cf.values()), "open_level1_flags": flags}})
+    # IMPLEMENTER DEFAULT (Step 11): LLM-05 reads explanations, so it runs only when a flag or
+    # counterfactual slot is declared (archetype #1 always declares both)
+    if {"flag_explanations", "counterfactual_explanations"} & set(slot_users):
+        out.append({"criterion": "LLM-05", "scope": "oracle+counterfactuals",
+                    "page": page("oracle", "counterfactuals"),
+                    "body": {"rows": list(cf.values()), "open_level1_flags": flags}})
     if "member2_opening" in filled:
         out.append({"criterion": "LLM-06", "scope": "member2_opening",
                     "page": page(slots["member2_opening"]["page_section"]),
@@ -1053,13 +1063,14 @@ def guard_verified(cid: str, out, rows: list[dict], displays: dict[str, list[str
 
 def judge(sections: dict[str, list[str]], slot_users: dict[str, str], prose: dict[str, str],
           displays: dict[str, list[str]], client, repo: pathlib.Path, rubric_text: str,
-          header: dict) -> tuple[JudgeEnvelope, dict]:
+          header: dict, archetype: str = "cdp") -> tuple[JudgeEnvelope, dict]:
     """A-22: every scoped call, then 2.1's envelope assembled by the harness - the header
     filled here, items and defects concatenated per criterion, A-23's discards applied; the
     caller computes `pass` / `overall_pass` after its own discards (`computed_pass`). A
     criterion whose call fails is recorded under `criterion_errors` (its row reads `error`);
-    every criterion failing is an `LLMError`."""
-    p = prompts(repo)
+    every criterion failing is an `LLMError`. `archetype` selects the slot table (Step 11:
+    archetype #2's slots are not archetype #1's)."""
+    p = prompts(repo, archetype)
     phash = prompt_hash(repo)
     crit_text = dict(zip(LLM_IDS, rubric_criteria(rubric_text).split("\n\n"), strict=True))
     items: dict[str, list] = {c: [] for c in LLM_IDS}
@@ -1088,10 +1099,14 @@ def judge(sections: dict[str, list[str]], slot_users: dict[str, str], prose: dic
                       "raw_defects": [d.model_dump() for d in out.defects]})
     if len(errors) == len(LLM_IDS):
         raise LLMError(next(iter(errors.values())), metas)
-    env = JudgeEnvelope(**header, judge_model=MODEL, overall_pass=False, criteria=[
+    jm = client.judge_model() if hasattr(client, "judge_model") else MODEL
+    used = sorted({m["model"] for m in metas if m.get("provider") and m.get("model")})
+    if used:                        # Step 11: the models that answered (LLM-03 differs)
+        jm = "+".join(used)
+    env = JudgeEnvelope(**header, judge_model=jm, overall_pass=False, criteria=[
         Criterion(id=cid, items=items[cid], defects=defects[cid], **{"pass": False})
         for cid in LLM_IDS])
-    return env, {"model": MODEL, "digest": client.digest, "ollama_version": client.version,
+    return env, {"model": jm, "digest": client.digest, "ollama_version": client.version,
                  "calls": metas, "criterion_errors": errors, "guard_verified": verified,
                  "wall_s": round(sum(m.get("wall_s") or 0 for m in metas), 1),
                  **_counters(metas)}

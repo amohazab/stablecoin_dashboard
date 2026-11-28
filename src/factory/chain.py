@@ -71,6 +71,14 @@ def _git(repo: pathlib.Path, *args: str) -> tuple[int, str]:
 
 
 def _server(url: str = "http://localhost:11434") -> str:
+    """The model backend's preflight (Step 11): `hosted` (default) needs its keys, with no
+    request made; `LLM_BACKEND=ollama` keeps the local server check."""
+    from factory.logs_pointer import env
+    repo = pathlib.Path(__file__).resolve().parents[2]
+    if (env(repo, "LLM_BACKEND") or "hosted") == "hosted":
+        from factory.report.hosted import HostedClient
+        HostedClient(repo)                 # raises LLMError when a key is missing
+        return "hosted"
     import requests
     return requests.get(f"{url}/api/version", timeout=10).json()["version"]
 
