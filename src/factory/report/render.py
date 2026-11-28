@@ -539,6 +539,10 @@ def provenance_form(text: str, w: dict) -> str:
     """Ruling 1 (P-10.10, A-30): an `[ANALYST-SUPPLIED <date>: <content>]` tag renders as
     its content followed by the page's analyst-supplied provenance form, "(analyst-supplied
     <date>)"; the content carries its own source. The marker never reaches the page."""
+    from factory.tags import AGENT_TAG
+    text = AGENT_TAG.sub(                      # A-58: the agent marker, content then its provenance
+        lambda m: f"{m['value']} " + w["rubric"]["agent_tag_date"].format(
+            date=m["date"], url=m["url"], asof=m["asof"]), text)
     return ANALYST_TAG.sub(
         lambda m: f"{m.group(2)} {w['rubric']['tag_date'].format(date=m.group(1))}", text)
 

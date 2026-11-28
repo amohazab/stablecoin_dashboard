@@ -52,6 +52,7 @@ scope_failure_tellor = "oracle failure/staleness: see the Tellor_fallback counte
 scope_sequencer = "sequencer/infra risk n/a — mainnet only."
 audit_status = "Audit status as of {date}."
 tag_date = "(analyst-supplied {date})"
+agent_tag_date = "(agent-supplied {date}; {url}; as of {asof})"
 slice_row = "protocol stabilizer debt"
 ceiling_row = "ceiling aggregate: the upper bound of the protocol stabilizer slice"
 net_position_line = "Net position of each stabilizer operation: pro-cyclical, non-credited; valued at par."

@@ -14,6 +14,9 @@ import hashlib
 import json
 import pathlib
 import re
+import types
+
+from factory.tags import AGENT_TAG, SUPPLIED
 
 
 def sheet_hash(sheet_path: pathlib.Path) -> str:
@@ -186,7 +189,7 @@ def _q(v: str) -> str:
     return json.dumps(v, ensure_ascii=False)
 
 
-_TAG = re.compile(r"\s*\[(?:VERIFIED|ANALYST-SUPPLIED|FIRST-RUN READ)[^\]]*\]")
+_TAG = re.compile(r"\s*\[(?:VERIFIED|ANALYST-SUPPLIED|AGENT-SUPPLIED|FIRST-RUN READ)[^\]]*\]")
 
 
 def parse_disclosures(sheet_path: pathlib.Path, token: str) -> list[dict[str, str]]:
@@ -203,13 +206,13 @@ def parse_disclosures(sheet_path: pathlib.Path, token: str) -> list[dict[str, st
         cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
         cad = re.search(r"`disclosure_cadence` = ([^;]+);", line)
         last = re.search(r"`last_disclosure_date` = ([^\[]+?)\s*\[", line)
-        src = re.search(r"\[ANALYST-SUPPLIED ([^\]]+)\]", line)
+        src = re.search(r"\[((?:ANALYST|AGENT)-SUPPLIED) ([^\]]+)\]", line)
         if not (cad and last and src):
             raise ValueError(f"{token}: malformed disclosure row: {line[:60]}")
         rows.append({"row_key": cells[0], "memo_row": cells[1],
                      "disclosure_cadence": cad.group(1).strip(),
                      "last_disclosure_date": last.group(1).strip(),
-                     "source": "ANALYST-SUPPLIED " + src.group(1).strip()})
+                     "source": f"{src.group(1)} " + src.group(2).strip()})
     return rows
 
 
@@ -282,8 +285,11 @@ def parse_node_notes(sheet_path: pathlib.Path, token: str) -> list[dict]:
         if not line.startswith("| "):
             continue
         m = re.search(r"\[ANALYST-SUPPLIED (\d{4}-\d{2}-\d{2}): ([^\]]*note only[^\]]*)\]", line)
-        if not m:
-            continue
+        if not m:                    # A-58: an agent tag's note is its value
+            a = next((x for x in AGENT_TAG.finditer(line) if "note only" in x["value"]), None)
+            if a is None:
+                continue
+            m = types.SimpleNamespace(group=lambda i, a=a: (a["date"], a["value"])[i - 1])
         key = line.strip().strip("|").split(" | ")[0].strip()
         tokens = [t.strip() for t in key.split("→")[0].split("/")]
         out.append({"row_key": key, "applies_to": [t[1:] if t.startswith("a") else t
@@ -302,7 +308,7 @@ def parse_audit_tag_dates(sheet_path: pathlib.Path, token: str) -> dict[str, str
     values enter `static_metadata` - the dates are page data, not bundle leaves."""
     out = {}
     for ln in _section(sheet_path, token):
-        m = re.match(r"^- `([a-z_\[\]]+)`.*?\[ANALYST-SUPPLIED (\d{4}-\d{2}-\d{2})", ln)
+        m = re.match(rf"^- `([a-z_\[\]]+)`.*?\[{SUPPLIED} (\d{{4}}-\d{{2}}-\d{{2}})", ln)
         if m and m.group(1) in AUDIT_TAG_KEYS:
             out[AUDIT_TAG_KEYS[m.group(1)]] = m.group(2)
     return out

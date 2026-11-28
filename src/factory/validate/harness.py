@@ -2616,8 +2616,8 @@ _ELEMENT_TAGS = {"p", "li", "tr", "td", "th", "span", "figcaption", "caption", "
                  "h1", "h2", "h3", "h4", "text", "title"}
 _VOID = {"br", "img", "meta", "link", "input", "hr", "wbr", "col", "source"}
 RUBRIC_LEAKS = ("{{", "}}", "{%", "[TODO", "TBD", "lorem", "XXX", "<placeholder",
-                "[FIRST-RUN READ", "[ANALYST-SUPPLIED", "[VERIFIED", "[RE-SCOPED", "[VERIFY]",
-                "[addr]", "[date]", "[freeze date]")
+                "[FIRST-RUN READ", "[ANALYST-SUPPLIED", "[AGENT-SUPPLIED", "[VERIFIED",
+                "[RE-SCOPED", "[VERIFY]", "[addr]", "[date]", "[freeze date]")
 RUBRIC_LEAK_PATTERNS = (r"\[[A-Z][A-Z -]+:", r"block N\b", r"\bN%")
 
 
@@ -3200,15 +3200,19 @@ def det_74(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str 
     els = _report_elements(page)
     section = _sheet_section(page["sheet_text"], token)
     problems = []
+    from factory.tags import SUPPLIED, agent_tag_problems  # A-58: the agent marker
+    bad_agent = agent_tag_problems(section)
+    if bad_agent:
+        raise Level3(f"DET-74: [AGENT-SUPPLIED] tag without full provenance at {bad_agent[:3]}")
     undated = []
     for key in ("bug_bounty", "audits[]", "last_material_change_audited"):
-        m = re.search(rf"^- `{re.escape(key)}`.*?\[ANALYST-SUPPLIED (\d{{4}}-\d{{2}}-\d{{2}})",
+        m = re.search(rf"^- `{re.escape(key)}`.*?\[{SUPPLIED} (\d{{4}}-\d{{2}}-\d{{2}})",
                       section, re.M)
         if m and not any(m.group(1) in e and ("audit" in e.lower() or "bounty" in e.lower())
                          for e in els):
             undated.append(f"{key} {m.group(1)}")
     for tag, (tok, frag, word) in DET74_CLASS_D_NOTE.items():
-        m = re.search(rf"\[ANALYST-SUPPLIED (\d{{4}}-\d{{2}}-\d{{2}}): {re.escape(frag)}",
+        m = re.search(rf"\[{SUPPLIED} (\d{{4}}-\d{{2}}-\d{{2}}): {re.escape(frag)}",
                       section)
         if tok == token and m and not any(word in e and m.group(1) in e for e in els):
             undated.append(f"{tag} {m.group(1)}")

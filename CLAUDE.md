@@ -29,7 +29,7 @@ The memo, intake sheets, rubric, and Phase B checklist are **closed, finalized j
 - If a verified fact contradicts a ruling's premise, **flag it** ("ruling X assumed Y; current state is Z — needs re-ruling") and stop; never re-rule it yourself.
 - Rejected alternatives recorded in the docs ("*Rejected:* …") are part of the ruling. Do not resurrect them.
 - Rubric changes go through its amendment log (§5); memo/sheet changes require refreshing the checksum stamp in the rubric header.
-- Marker conventions to preserve exactly when editing: `[VERIFIED <date>: …]` (fact + source), `[FIRST-RUN READ: …]` (live value the adapter reads per run — never hardcode it), `[ANALYST-SUPPLIED <date>: …]` (staleness-tracked manual input), `[RE-SCOPED TO INTAKE: …]`. Mechanism logic carries no marker.
+- Marker conventions to preserve exactly when editing: `[VERIFIED <date>: …]` (fact + source), `[FIRST-RUN READ: …]` (live value the adapter reads per run — never hardcode it), `[ANALYST-SUPPLIED <date>: …]` (staleness-tracked manual input), `[AGENT-SUPPLIED <date>: value; URL; as-of; sha256]` (the same, fetched by an agent from a public source; rubric A-58), `[RE-SCOPED TO INTAKE: …]`. Mechanism logic carries no marker.
 
 The core design principle: **judgment moves from runtime to design time.** Rulings are made once (memo per archetype, sheet per token) and code enforces them per run. No per-report judgment exists in production.
 

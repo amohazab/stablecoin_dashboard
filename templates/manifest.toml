@@ -29,8 +29,8 @@ percent_decimals = 2
 # ruled placeholders, and the internal-citation patterns P-7.01 R19 adds.
 [substitution_list]
 literals = ["{{", "}}", "{%", "[TODO", "TBD", "lorem", "XXX", "<placeholder",
-            "[FIRST-RUN READ", "[ANALYST-SUPPLIED", "[VERIFIED", "[RE-SCOPED", "[VERIFY]",
-            "[addr]", "[date]", "[freeze date]", "[slot:"]
+            "[FIRST-RUN READ", "[ANALYST-SUPPLIED", "[AGENT-SUPPLIED", "[VERIFIED", "[RE-SCOPED",
+            "[VERIFY]", "[addr]", "[date]", "[freeze date]", "[slot:"]
 patterns = ['\[[A-Z][A-Z -]+:', 'block N\b', '\bN%', 'P-\d+\.\d+']
 # Amin, 2026-09-14 (B-11b stop): the bare `#\d+` is dropped (it matched DET-73's own
 # "archetype #1"); the citation pattern and `}}` read index.html only - the appendix's

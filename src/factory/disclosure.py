@@ -45,7 +45,7 @@ def _utc_date(ts: int) -> str:
 
 
 def _tag_date(source: str) -> str:
-    m = re.match(r"ANALYST-SUPPLIED (\d{4}-\d{2}-\d{2})", source)
+    m = re.match(r"(?:ANALYST|AGENT)-SUPPLIED (\d{4}-\d{2}-\d{2})", source)
     if m is None:
         raise DisclosureStop(f"disclosure source carries no dated tag: {source[:60]}")
     return m.group(1)

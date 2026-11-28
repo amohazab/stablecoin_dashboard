@@ -10481,3 +10481,73 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Artifacts:** `.gitignore` (`out/research/`); `PROGRESS.md`. Untracked: the Inventory, the research report.
 - **Follow-ups spawned:** the R3 marker amendment (next round); the BOLD sheet round; the §8.1.4(d)
   instance for BOLD's CCR margin; GHO's USDC attestation date still waits on that amendment.
+
+## P-11.07 — The R3 marker: `[AGENT-SUPPLIED]` (A-58)
+
+- **Date:** 2026-11-28
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on a55b89966013ec532c61d27711cc9eaf262269ac1112709a679bf944d91c31e9
+- **Content:**
+  **P-11.06 APPENDED** at `ebe8194`, pushed: confirmed on `56194a4f…` (three review calls, 270,176 /
+  285,046 / 293,081 agent tokens), appended slice `4ea2ffb7…`, equal to the draft with the header
+  placeholder restored (`56194a4f…`, the draft file's own CRLF bytes); suite last 443; FLAG, 77 content lines.
+  **R3 (Amin, kickoff, log line 9):** values an agent fetches from a public source carry
+  `[AGENT-SUPPLIED <date>: value; source URL; as-of; sha256 of the fetched document]`, replacing
+  `[ANALYST-SUPPLIED …]`; existing analyst tags stand until their next refresh; the rubric amendment
+  names DET-74's class assignment and DET-79's leak check. P-11.03 and P-11.05 left it a rubric
+  amendment, then a reviewer decision under standing ruling 3.
+  **A-58** (rubric `ab3a79b4` → `afe343cc`, `rubic_v1.md` line 531): `<date>` is the fetch date; `as-of` is the
+  date the document states, or the literal `NOT-STATED` when it states none, and `NOT-STATED` dates nothing
+  (DET-74 compares the tag's date; a disclosure row's `last_disclosure_date` is the date the row states,
+  DET-76(e)); `sha256` is of the saved document's bytes. DET-74: an agent tag takes the class DET-74 lists
+  for its item (I, D, F, S; A-40 on archetype #2; never N); an item of a new token that DET-74 does not
+  list is classed at that token's per-token rubric round; a consumed sheet section holding a
+  `[AGENT-SUPPLIED` that is not a complete tag (value, `http(s)` URL, as-of, 64-hex sha256) is Level 3
+  "consumed value without provenance". DET-79: the literal `[AGENT-SUPPLIED` joins the fixed list and the
+  template's substitution list (the tag shape `\[[A-Z][A-Z -]+:` misses it: digits precede the colon); a
+  page renders a tag as its value with date, URL and as-of in the agent-supplied provenance form (A-52's
+  pattern). DET-76(e): an agent tag is a dated tag for the disclosure rows and T-29. The saved documents
+  are not committed (`out/research/` is gitignored, P-11.06).
+  **BUILT:** `src/factory/tags.py` (the one shape, `agent_tag_problems`); `mirror.py` (`_TAG`,
+  `parse_disclosures`, and the class-D readers `parse_node_notes` and `parse_audit_tag_dates` take both
+  markers); `disclosure._tag_date`; `render.provenance_form` with `[rubric] agent_tag_date` in
+  `wording.toml`; `harness.RUBRIC_LEAKS`, `det_74` (the Level-3 shape check and its two class-D readers);
+  `manifest.toml` literals; CLAUDE.md's marker list names the new marker. Tests:
+  `tests/test_agent_marker.py` (5). No `config/*_sheet.toml` or `out/` file changed, so stored outputs are
+  byte-identical; pages move at each token's next run through `template_hash`.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) **A-58 as it stands at line 531** — nearest precedent
+  A-52 (the provenance form, wording kept out of the rubric), A-40 (DET-74 classes per item), A-28 and A-57
+  (dated tags for T-29); the agent marker carries the analyst tag's date and source plus URL, as-of and the
+  document's sha256, so DET-74's classes, DET-79's fixed list and DET-76(e)'s reading of dated tags extend
+  to it without a new rule; an incomplete tag takes DET-74's existing Level 3; no figure, threshold or
+  printed row moves. (b) **`NOT-STATED` is a closed second form of `as-of` that dates nothing** — no exact
+  precedent (DET-74's `{value, source, date}`; DET-76(e) "missing = Level 3"); the shape check must be
+  mechanical, and the researcher's report uses it for repo files and docs pages (report items 1.1–1.8);
+  had a refetch date of an undated page stood in for a disclosure date, T-29 could never fire. (c) **A new
+  token's DET-74 items are classed at its per-token rubric round** — nearest precedent A-40 (P-10.04:
+  archetype-#2 items classed when USDe entered); §14 audit keys already fall to class D by field name
+  and bundle reads to class I by kind, so only the other items are open.
+  **IMPLEMENTER DEFAULTS (named):** the page wording `[rubric] agent_tag_date` "(agent-supplied {date};
+  {url}; as of {asof})"; agent fills keep `kind: analyst_supplied` in the bundle provenance with `source`
+  carrying the `AGENT-SUPPLIED` marker (DET-74's class-I reader and `disclosure_fields` apply unchanged, the
+  bundle schema does not move); `tags.py` as the one owner of the shape and its validator.
+  **AS-COUNTED.** Builder: the P-11.06 read-back asked "70 Content lines" after the draft measured 77 and
+  said `review_calls 2` for the third call; the P-11.06 draft file had CRLF line ends (the confirmed
+  sha256 is of those bytes) and the first append assertion, on LF-normalised bytes, stopped before
+  writing; this round's first read-back said the draft "is CRLF-free if written by the Write tool" (it had
+  CRLF); A-58's class clause was first built as the shape check only, the four class-D readers staying on
+  `[ANALYST-SUPPLIED`, with `tags.SUPPLIED` defined and unused; the first draft named the page wording
+  and `NOT-STATED` as implementer defaults though A-58 printed both as rubric literals; the TOKENS
+  window skipped 03:25:15–03:31:08Z and ended before the final calls; the state file kept
+  `phase_c_pending`. Design layer: none.
+  **PROOFS:** suite **448 passed** (443 + 5); ruff clean; rubric `afe343cc`. **TOKENS**
+  (`tools/session_tokens.py --since 2026-11-28T03:25:15Z --until 2026-11-28T03:43:21Z`): Opus 33 msgs,
+  output 51,450; Sonnet 39 msgs, output 34,560. Reviewer call 1 (this round): 132,906 agent tokens.
+- **Artifacts:** `docs/context/rubic_v1.md` (A-58) · `CLAUDE.md` · `src/factory/{tags,mirror,disclosure}.py` ·
+  `src/factory/report/render.py` · `src/factory/validate/harness.py` · `templates/{manifest,wording}.toml` ·
+  `tests/test_agent_marker.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** DET-74's class rows for BOLD go to the per-token rubric round (P-11.06 (g)); when
+  the BOLD sheet round lands the first class-D agent tag, the class-D date row's label ("<k> analyst-supplied
+  date", `table.py` line 465, `synthetic_table.py` line 347) names its kind; the BOLD sheet round; GHO's
+  USDC attestation date refreshed by the researcher as a value refresh (it moves the shared CDP sheet
+  hash: its own round).
