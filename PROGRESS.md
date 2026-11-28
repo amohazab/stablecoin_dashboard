@@ -11145,3 +11145,36 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   `out/logs/events_usde.jsonl` · `tests/test_usde_report.py`; `PROGRESS.md`.
 - **Follow-ups spawned:** a second refresh on 12-03 if the four October reports are out; the STAC source;
   the "newer" wording, Amin's.
+
+## P-11.17 — GHO's structural summary withheld on Amin's ruling
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 8c961c939cca749fd26e1ccb506a8a196fe42b4ccf2eb461cd2746dcf5fce6c6
+- **Content:**
+  **P-11.16 APPENDED** at `7922da6`, pushed: confirmed on `0ff73b5c…`, appended slice `71adab18…`, equal to
+  the draft with the header placeholder restored; suite last 463; review call 244,808 agent tokens.
+  **AMIN (verbatim):** "crvUSD sheet: confirmed. Signers: researcher checks Curve's own docs for the
+  Emergency DAO member list; mark disclosed / partial / undisclosed with the source it finds. Then apply,
+  update the code, re-run crvUSD before the GHO work. / GHO: withhold the structural summary until the
+  $331.6M is explained. / USDe: follow the sheet's rule — staleness from the newer of the monthly
+  attestation and the weekly PoR; correct the dates accordingly."
+  **WITHHELD** (P-11.02's form): `factory.report GHO --from-record 26514942 --withhold structural_summary`,
+  no model call: `published`, report `222a1f29` (the report hash does not cover prose), 89 pass, 6
+  not_evaluated, 1 fail (DET-80), `withheld` [structural_summary]; T-28 Level 1 (`GHO:30`); T-20 and T-02
+  open. The page shows A-61's notice, GHO's card "No written summary this run.", and methodology lists GHO
+  with the pages that leave a section out. The page's row "supply the tree covers" and the label "supply
+  backed by the traced collateral" stand until the GHO work.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) done before the crvUSD round, though Amin ordered crvUSD
+  "before the GHO work": signing crvUSD's rows re-stamps the CDP sheet GHO shares, after which DET-77 and
+  DET-74 stop any replay of GHO's record (the limit seen at C-BOLD-5) and the sentence would stay live until
+  a fresh GHO run; the withhold touches no `template_hash` file, so `crvUSD:31` still types by its sheet; the
+  GHO work itself (what the $331.6M covers, then labels) stays after crvUSD's re-run.
+  **PROOFS:** suite **463 passed**; ruff clean; under `out/site/` only GHO's page and record data, the home
+  and methodology pages and `site.json` change.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T18:26:29Z --until 2026-11-28T18:40:50Z`):
+  claude-opus-5-5: 5 msgs, input 12, output 6,285, cache write 241,566, cache read 923,849 ·
+  claude-sonnet-5-5: 20 msgs, input 42, output 34,227, cache write 97,289, cache read 12,226,001.
+- **Artifacts:** `out/evaluation/GHO/26514942.json` · `out/logs/events_gho.jsonl` ·
+  `out/site/{GHO,index.html,methodology.html,site.json}`; `PROGRESS.md`.
+- **Follow-ups spawned:** the crvUSD sheet round and re-run; then the GHO work; USDe's dates correction.

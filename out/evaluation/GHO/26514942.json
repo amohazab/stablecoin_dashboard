@@ -84,6 +84,7 @@
     "header.freeze_date"
    ],
    "rejected": [],
+   "replayed_from": 26514942,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -143,6 +144,7 @@
     "headline.m3.ratio"
    ],
    "rejected": [],
+   "replayed_from": 26514942,
    "sampling": {
     "seed": 0,
     "temperature": 0
@@ -161,24 +163,9 @@
   }
  ],
  "llm": {
-  "backend": "hosted",
+  "backend": "ollama",
   "digest": "sha256:53cffc453b371845",
-  "model": "qwen/qwen3.8-27b",
-  "routes": {
-   "judge": [
-    "groq:openai/gpt-oss-120b",
-    "gemini:gemini-3.5-flash",
-    "gemini:gemini-3.5-flash-lite"
-   ],
-   "judge_page": [
-    "gemini:gemini-3.5-flash-lite"
-   ],
-   "writer": [
-    "groq:qwen/qwen3.8-27b",
-    "gemini:gemini-3.5-flash",
-    "gemini:gemini-3.5-flash-lite"
-   ]
-  },
+  "model": "qwen3.5:9b",
   "version": "openai-compat"
  },
  "not_applicable": [
@@ -688,13 +675,13 @@
   {
    "entry_id": "DET-12-S3",
    "result": "pass",
-   "scope_condition": "2 trigger(s) on the flags line; log entries on the printed table",
+   "scope_condition": "3 trigger(s) on the flags line; log entries on the printed table",
    "stage": "S3"
   },
   {
    "entry_id": "DET-58",
    "result": "pass",
-   "scope_condition": "2 open Level-1 entr(ies) flagged",
+   "scope_condition": "3 open Level-1 entr(ies) flagged",
    "stage": "S3"
   },
   {
@@ -706,7 +693,7 @@
   {
    "entry_id": "DET-60",
    "result": "pass",
-   "scope_condition": "16 quarantine line(s); every fired trigger has one entry",
+   "scope_condition": "17 quarantine line(s); every fired trigger has one entry",
    "stage": "S3"
   },
   {
@@ -717,8 +704,8 @@
   },
   {
    "entry_id": "DET-80",
-   "result": "pass",
-   "scope_condition": "2 slots present and bounded",
+   "result": "fail",
+   "scope_condition": "DET-80: slot(s) absent or empty ['structural_summary']",
    "stage": "S3"
   },
   {
@@ -772,10 +759,12 @@
  ],
  "revision_cause": [],
  "revision_count": 0,
- "rubric_hash": "73149a0e",
+ "rubric_hash": "72fe01f8",
  "run_block": 26514942,
  "sheet_hash": "4d264d25",
- "slots_missing": [],
+ "slots_missing": [
+  "structural_summary"
+ ],
  "stress_hash": "a86431817beba4e3ed88b311bd114d938e8133d2fe57630e49fd224943887f94",
  "table_hash": "335d71a4bd7f3945b457eeadcdabd36121acdf296ea28119ca2054ac75b62531",
  "template_hash": "5cbe9f1262e54e396cba017cdc7f24db4daf1e853323ae06def5f736433b816e",
@@ -791,6 +780,11 @@
    "level": 1,
    "source_entry": "DET-32",
    "trigger": "T-02"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-80",
+   "trigger": "T-28"
   }
  ],
  "unregistered": [
@@ -817,6 +811,12 @@
   {
    "entry_id": "DET-64",
    "queue_item": "P-4.01 (GHO attribution cross-check: aggregate reads)"
+  }
+ ],
+ "withheld": [
+  {
+   "note": "withheld, judge withdrawn",
+   "slot": "structural_summary"
   }
  ]
 }

@@ -27,7 +27,7 @@
   "snapshot_stamp": "20261128T165158Z"
  },
  "branch": "master",
- "log_rows": 54,
+ "log_rows": 55,
  "repo_url": "https://github.com/amohazab/stablecoin_dashboard",
  "tokens": {
   "BOLD": {
@@ -159,14 +159,14 @@
    },
    "counts": "90 evaluated",
    "figures": "Supply $699.0M · Bad debt, headline scenario $9.8M · Exit liquidity, headline scenario $21.9M",
-   "finding": "The supply is backed by $331.6M of value of all backing collateral.",
+   "finding": "No written summary this run.",
    "outcome": "published",
-   "pill": "<span class=\"pill amber\">2 notice(s): freeze coverage below target and off-venue share 91.3%</span>",
+   "pill": "<span class=\"pill amber\">3 notice(s): freeze coverage below target, off-venue share 91.3% and gate failure</span>",
    "report_hash": "222a1f29c5991cadc83cd985e46502feb7e61e4ca6b834beac5020c6033ea217",
    "rewrites": {
     "index.html": {
-     "after": "3c47e6c10fd518b9d3c681216b74d14d8e84b733422ee659cd1240f2d88e1ad7",
-     "before": "bb64aaab1a8f55732a18deb26c64689fa493c2bb11a6749c97ad3f52e0a975ff",
+     "after": "169e05c7690e9392ef39e698692acd3fef91245fed2d86732f939db5cdb294f2",
+     "before": "78b2f933a974e03e7c03e87966db7e2565939c72043418f79ef4b4b66ad1cb88",
      "substitutions": [
       {
        "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-1-cdp.md\"",
