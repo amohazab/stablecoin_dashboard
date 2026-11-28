@@ -2765,11 +2765,29 @@ def det_17(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     return f"three bars in order; {len(t.truncated_nodes)} truncated reason(s)"
 
 
+def t29_overdue_cdp(b: Bundle) -> list[str]:
+    """A-57 (extends A-28 to archetype #1): the symbols of the bundle's `recurses` nodes whose
+    `last_disclosure_date` is older than 2x their `disclosure_cadence` at the run date
+    (P-10.07's named default, `synthetic_tree.cadence_days`: quarterly 92 d, monthly 30 d,
+    weekly 7 d; anything else, and a node with no date, is not assessed)."""
+    from factory.synthetic_tree import _days, cadence_days
+    out = []
+    for n in b.nodes:
+        if n.label != "recurses" or not n.last_disclosure_date or not n.disclosure_cadence:
+            continue
+        cad = cadence_days(n.disclosure_cadence)
+        if cad is not None and _days(b, str(n.last_disclosure_date)) > 2 * cad:
+            out.append(n.symbol)
+    return out
+
+
 def det_18(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
-    """The staleness pair, plus A-28's T-29 limb on an archetype-#2 tree: a `recurses`
-    node older than 2x its cadence fires T-29 at Level 1, named in the scope."""
+    """The staleness pair, plus A-28's T-29 limb: a `recurses` node older than 2x its cadence
+    fires T-29 at Level 1, named in the scope - on an archetype-#2 tree from its category
+    nodes (A-28), on an archetype-#1 bundle from its nodes (A-57)."""
     scope = _det_18_pair(b, t, r, page)
-    overdue = [x["category"] for x in ((t.synthetic or {}).get("t29") or []) if x["overdue"]]
+    overdue = ([x["category"] for x in ((t.synthetic or {}).get("t29") or []) if x["overdue"]]
+               if t.synthetic is not None else t29_overdue_cdp(b))
     if overdue:
         return f"T-29 (L1): disclosure overdue on {', '.join(overdue)}; {scope}"
     return scope

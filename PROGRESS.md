@@ -10316,3 +10316,81 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   **PROOFS:** suite **437 passed**.
 - **Artifacts:** `out/reports/step11-B5-comparison.md` (untracked); `PROGRESS.md`.
 - **Follow-ups spawned:** Phase C through `/round`, the archetype-#1 carry-forwards first.
+
+## P-11.05 — Standing rulings; the archetype-#1 carry-forwards: C-1, C-2 (A-57), C-3, C-4
+
+- **Date:** 2026-11-28
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 3879a9c8e46c8d3fb955354235bb09f8e362b1ddb1beafa5c681d42315ebde32
+- **Content:**
+  **P-11.03 / P-11.04 APPENDED** at `f4f17de`, pushed: confirmed on `6971ee08…` / `b9e6344e…` (gate 5,
+  A: "header 'Confirmed by: Amin'; from P-11.05 on, 'Confirmed by: Amin (standing /round ruling,
+  P-11.04); reviewed by design-reviewer on <sha256>'", log line 1864), appended slices `01d6408d…` /
+  `48347942…` (the drafts with that header, the only change); suite last 437.
+  **STANDING RULINGS (Amin, 2026-11-28; chat, log line 2145), applied to `design-reviewer.md` and
+  the `/round` skill (`2f6191e`):** (1) page wording that changes no figure, no table value and no
+  rubric literal is an implementer default, named in the entry, not a gate · (2) gates are only: a
+  new archetype memo or memo section, a threshold change, a Level-2/3 quarantine, the first
+  publication of a new token's page — this supersedes P-11.04's B4 list, which stands (P-3.09's
+  pattern) · (3) everything else — rubric amendments that extend an existing rule to another
+  archetype or token, signed-sheet value refreshes, decisions with no exact precedent — is decided by
+  `design-reviewer` (Opus), recorded here with its reasoning under "Reviewer decisions, overrulable by
+  Amin"; Builder work stays on Sonnet and non-mechanical points go to the reviewer, not to Amin.
+  **GATE 6 (Amin): 6a B, 6b A.**
+  **C-1** (`30bb9c9`; Q49, Q38 G9(a)): `sp_effective_cell` reads "Stability Pool balance less the
+  scenario's depositor-flight share"; `[token_labels.LUSD]` in `wording.toml` gives LUSD alone
+  `lp_flight_share` = "share of liquidity providers and Stability Pool depositors leaving"
+  (`llm.token_wording`, used by `render_token` and the slot inputs); crvUSD and GHO keep the shared
+  words. `[member2_symbol]` (address → "USDT", a display word; `labels.toml` owns the identity) feeds
+  the new row `exit.member2_target_symbol` (owner DET-50, `source_path`
+  `wording/member2_symbol/<address>`), carried into the slot inputs, so crvUSD's prose names USDT at
+  its next monthly run (Q38). Tests: `tests/test_c1_wording.py`; `test_b10` excludes only that row.
+  **C-3** (`3865969`; P-10.14's flag): GHO's depth-truncated sUSDe line carries a display note and a
+  relative link, "sUSDe wraps USDe, so the backing behind it is analyzed in USDe's own report: USDe
+  report" (`[truncated_link.<address>]`); the tree reason is untouched.
+  **C-4** (`a5d30d5`; P-3.24 R-2 decides it: "this row upgrades to the `recurses_truncated`
+  cross-reference treatment per the GHO pattern — a planned transition"): crvUSD's sUSDe
+  `[[paired_asset]]` row in `config/labels.toml` is `recurses_truncated`, `label_source` and `note`
+  rewritten, `date` 2026-11-28; the row is outside the frozen set, so no tree moves.
+  **C-2** (T-29 on archetype #1): rubric A-57 (`833a0be7` → `ab3a79b4`) extends A-28: an archetype-#1
+  `recurses` node older than 2× its `disclosure_cadence` (P-10.07's named default,
+  `synthetic_tree.cadence_days`: quarterly 92 d, monthly 30 d, weekly 7 d; continuous and other
+  wording not assessed) fires T-29, Level 1, owner DET-18; DET-76(e)'s class I and DET-74 unchanged.
+  `harness.t29_overdue_cdp`; no tree change; the printed trigger row unchanged. Latest bundles: GHO's
+  USDC and waEthUSDC (monthly, dated 2026-07-31, 88 d at 2026-10-27 against 60) fire; crvUSD and LUSD
+  do not. A-54–A-56 stay P-11.01's drafts; A-57 is the next free number. Pages change at each token's
+  next monthly run; stored artifacts are untouched.
+  **IMPLEMENTER DEFAULTS (named):** the sentence "Depeg scenario target: USDT (`0xdac17f…1ec7`)";
+  `exit.member2_target_symbol` present only when `[member2_symbol]` holds the target address; C-3's
+  note wording and relative link `../USDe/index.html`; C-4's `label_source` and `note` text (Amin:
+  "GHO's sUSDe/USDe link line and crvUSD's sUSDe note as implementer defaults", log line 2145). The two
+  reworded labels are Q49's and 6a B's words, not defaults.
+  **REVIEWER DECISIONS, overrulable by Amin:** **A-57 confirmed as it stands at `rubic_v1.md` line
+  530** — nearest precedent A-28, A-40 (T-16's "two conditions, one trigger"), P-10.13's follow-up; T-29
+  was limited to archetype #2 only because memo #2 brought in the cadences; archetype-#1 `recurses`
+  nodes already carry a sourced cadence and date (DET-76(e)); it adds a Level-1 notice, moves no
+  figure, bound or printed row; the 2× bound is A-28's, so this is not a threshold change; DET-74's
+  date is the tag's, DET-18's the disclosure's, so A-40's carve-out is rightly not extended. Edge
+  recorded, not tuned: the bound runs from the as-of date and Circle's monthly report appears about five
+  weeks later (`intake-sheets-cdp.md` line 213), so a current USDC fill can pass 60 d at GHO's day-2 run;
+  a firing on a current fill is a finding, and a bound change is a gate (b).
+  **AS-COUNTED.** Builder: C-1, C-3 and C-4 were committed before this review; Amin's "implement 6a/6b
+  in one commit" (log line 2145) covers C-1; C-3 and C-4 took separate commits against R5's one commit
+  per round, and the suite was not run last before each (last runs 437, 439); "gate 5 recorded" was
+  claimed before it was; a rehearsal rewrote tracked `out/report/<token>/` tables (restored); A-57 was
+  written into `docs/context/` before review and first said "A-28's named default"; the first reviewer
+  call ran the pre-`2f6191e` definition although P-11.03 REGISTRATION records that behaviour; a
+  read-back claimed the state file current when it was not, typed its TOKENS line, left gate 5's answer
+  unrecorded and kept the old attribution in a docstring; the P-8.06/P-8.07 tables were cited as an
+  address-keyed precedent (they map enum names). Design layer: Q49's premise (Inventory G).
+  **PROOFS:** suite **443 passed** (437 + 4 + 2); ruff clean. **TOKENS**
+  (`tools/session_tokens.py --since 2026-11-28T02:00:00Z --until 2026-11-28T03:06:57Z`):
+  Opus 102 msgs, output 118,648; Sonnet 181 msgs, output 222,873. Reviewer calls (agent tokens): C-1
+  44,182; C-carry 144,366 (stale definition), 154,513 (re-review); the BOLD researcher (Sonnet) 407,153.
+- **Artifacts:** `templates/{wording.toml,index.html.j2}` · `src/factory/report/{llm,render,table,__main__}.py` ·
+  `src/factory/validate/harness.py` · `config/labels.toml` · `docs/context/rubic_v1.md` (A-57) ·
+  `.claude/agents/design-reviewer.md` · `.claude/skills/round/SKILL.md` ·
+  `tests/{test_b10,test_c1_wording,test_t29_cdp}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** the R3 marker amendment (`[AGENT-SUPPLIED]`, DET-74/79), a reviewer decision under
+  standing ruling 3 replacing P-11.03's "a gate"; until then GHO's USDC date (2026-07-31) is refreshed
+  only by Amin's `[ANALYST-SUPPLIED]` fill; BOLD's Inventory round.
