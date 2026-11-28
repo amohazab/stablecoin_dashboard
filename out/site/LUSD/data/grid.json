@@ -7,11 +7,11 @@
    "m1": {
     "gap": "0E-27",
     "post": {
-     "ratio": "5.334302518513788318130283960",
+     "ratio": "3.579653860788872044731955720",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "5.334302518513788318130283960",
+     "ratio": "3.579653860788872044731955720",
      "share_below_100": "0"
     }
    },
@@ -20,7 +20,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 10240713349289502411475350,
+    "exit_depth": 8966125347521750914907805,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -28,7 +28,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 10240713349289502411475350,
+    "exit_depth_cell": 8966125347521750914907805,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -37,8 +37,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "5.334302518513788318130283960"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "3.579653860788872044731955720"
    },
    "member": "M1",
    "shock": "-0.20",
@@ -52,11 +52,11 @@
    "m1": {
     "gap": "0E-27",
     "post": {
-     "ratio": "5.334302518513788318130283960",
+     "ratio": "3.579653860788872044731955720",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "5.334302518513788318130283960",
+     "ratio": "3.579653860788872044731955720",
      "share_below_100": "0"
     }
    },
@@ -65,7 +65,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 6788346079096985131355367,
+    "exit_depth": 5518483749045655780191659,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -73,7 +73,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 6788346079096985131355367,
+    "exit_depth_cell": 5518483749045655780191659,
     "lp_flight_share": "0.30",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -82,8 +82,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 4520226921652321835497738,
-    "tcr_post": "5.334302518513788318130283960"
+    "sp_effective_cell": 4085042252933879470999159,
+    "tcr_post": "3.579653860788872044731955720"
    },
    "member": "M1",
    "shock": "-0.20",
@@ -97,11 +97,11 @@
    "m1": {
     "gap": "0E-27",
     "post": {
-     "ratio": "5.334302518513788318130283960",
+     "ratio": "3.579653860788872044731955720",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "5.334302518513788318130283960",
+     "ratio": "3.579653860788872044731955720",
      "share_below_100": "0"
     }
    },
@@ -110,7 +110,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 3335976995538742073917755,
+    "exit_depth": 2070841548105597611374025,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -118,7 +118,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 3335976995538742073917755,
+    "exit_depth_cell": 2070841548105597611374025,
     "lp_flight_share": "0.60",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -127,8 +127,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 2582986812372755334570136,
-    "tcr_post": "5.334302518513788318130283960"
+    "sp_effective_cell": 2334309858819359697713805,
+    "tcr_post": "3.579653860788872044731955720"
    },
    "member": "M1",
    "shock": "-0.20",
@@ -140,14 +140,14 @@
    "lp": "0",
    "lst": "0",
    "m1": {
-    "gap": "0.058266538756245315320905863",
+    "gap": "0.008451204324196417656055020",
     "post": {
-     "ratio": "4.392387335048698323801205284",
-     "share_below_100": "0"
+     "ratio": "2.916919966215154954000259634",
+     "share_below_100": "0.004305003582217201441668699957"
     },
     "pre": {
-     "ratio": "4.334120796292453008480299421",
-     "share_below_100": "0"
+     "ratio": "2.908468761890958536344204614",
+     "share_below_100": "0.004305003582217201441668699957"
     }
    },
    "m2": {
@@ -155,7 +155,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 10240713349289502411475350,
+    "exit_depth": 8966125347521750914907805,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -163,7 +163,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 10240713349289502411475350,
+    "exit_depth_cell": 8966125347521750914907805,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -172,8 +172,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "4.392387335048698323801205284"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "2.916919966215154954000259634"
    },
    "member": "M1",
    "shock": "-0.35",
@@ -185,14 +185,14 @@
    "lp": "0.30",
    "lst": "0",
    "m1": {
-    "gap": "0.058266538756245315320905863",
+    "gap": "0.008451204324196417656055020",
     "post": {
-     "ratio": "4.392387335048698323801205284",
-     "share_below_100": "0"
+     "ratio": "2.916919966215154954000259634",
+     "share_below_100": "0.004305003582217201441668699957"
     },
     "pre": {
-     "ratio": "4.334120796292453008480299421",
-     "share_below_100": "0"
+     "ratio": "2.908468761890958536344204614",
+     "share_below_100": "0.004305003582217201441668699957"
     }
    },
    "m2": {
@@ -200,7 +200,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 6788346079096985131355367,
+    "exit_depth": 5518483749045655780191659,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -208,7 +208,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 6788346079096985131355367,
+    "exit_depth_cell": 5518483749045655780191659,
     "lp_flight_share": "0.30",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -217,8 +217,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 4520226921652321835497738,
-    "tcr_post": "4.392387335048698323801205284"
+    "sp_effective_cell": 4085042252933879470999159,
+    "tcr_post": "2.916919966215154954000259634"
    },
    "member": "M1",
    "shock": "-0.35",
@@ -230,14 +230,14 @@
    "lp": "0.60",
    "lst": "0",
    "m1": {
-    "gap": "0.058266538756245315320905863",
+    "gap": "0.008451204324196417656055020",
     "post": {
-     "ratio": "4.392387335048698323801205284",
-     "share_below_100": "0"
+     "ratio": "2.916919966215154954000259634",
+     "share_below_100": "0.004305003582217201441668699957"
     },
     "pre": {
-     "ratio": "4.334120796292453008480299421",
-     "share_below_100": "0"
+     "ratio": "2.908468761890958536344204614",
+     "share_below_100": "0.004305003582217201441668699957"
     }
    },
    "m2": {
@@ -245,7 +245,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 3335976995538742073917755,
+    "exit_depth": 2070841548105597611374025,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -253,7 +253,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 3335976995538742073917755,
+    "exit_depth_cell": 2070841548105597611374025,
     "lp_flight_share": "0.60",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -262,8 +262,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 2582986812372755334570136,
-    "tcr_post": "4.392387335048698323801205284"
+    "sp_effective_cell": 2334309858819359697713805,
+    "tcr_post": "2.916919966215154954000259634"
    },
    "member": "M1",
    "shock": "-0.35",
@@ -275,14 +275,14 @@
    "lp": "0",
    "lst": "0",
    "m1": {
-    "gap": "0.045833838159451751018486285",
+    "gap": "0.265419848656174217062424947",
     "post": {
-     "ratio": "3.379772912230569449848801166",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.502703511649219245018878454",
+     "share_below_100": "0.1724998582137284409814039184"
     },
     "pre": {
-     "ratio": "3.333939074071117698830314881",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.237283662993045027956453507",
+     "share_below_100": "0.1724998582137284409814039184"
     }
    },
    "m2": {
@@ -290,7 +290,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 10240713349289502411475350,
+    "exit_depth": 8966125347521750914907805,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -298,7 +298,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 10240713349289502411475350,
+    "exit_depth_cell": 8966125347521750914907805,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -307,8 +307,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "3.379772912230569449848801166"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "2.502703511649219245018878454"
    },
    "member": "M1",
    "shock": "-0.50",
@@ -320,40 +320,40 @@
    "lp": "0.30",
    "lst": "0",
    "m1": {
-    "gap": "0.045833838159451751018486285",
+    "gap": "0.006500926403228013581578963",
     "post": {
-     "ratio": "3.379772912230569449848801166",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.243784589396273041538032470",
+     "share_below_100": "0.1724998582137284409814039184"
     },
     "pre": {
-     "ratio": "3.333939074071117698830314881",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.237283662993045027956453507",
+     "share_below_100": "0.1724998582137284409814039184"
     }
    },
    "m2": {
-    "bad_debt": 0,
-    "pct_supply": "0"
+    "bad_debt": 131850349871607205515454,
+    "pct_supply": "0.005057276669041565569367104063"
    },
    "m3": {
-    "exit_depth": 6788346079096985131355367,
-    "forced_sell_volume": 0,
-    "ratio": "0"
+    "exit_depth": 5518483749045655780191659,
+    "forced_sell_volume": 131850349871607205515454,
+    "ratio": "0.02389249581362070166320194420"
    },
    "m4": {
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 6788346079096985131355367,
+    "exit_depth_cell": 5518483749045655780191659,
     "lp_flight_share": "0.30",
     "recovery_mode_flag": false,
     "redemption_capacity": {
      "reason": "crash path excluded",
      "value": 0
     },
-    "redistributed_debt": 0,
-    "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 4520226921652321835497738,
-    "tcr_post": "3.379772912230569449848801166"
+    "redistributed_debt": 4385077558743029946091753,
+    "redistributed_positions_below_100": 131850349871607205515454,
+    "sp_effective_cell": 4085042252933879470999159,
+    "tcr_post": "2.243784589396273041538032470"
    },
    "member": "M1",
    "shock": "-0.50",
@@ -365,40 +365,40 @@
    "lp": "0.60",
    "lst": "0",
    "m1": {
-    "gap": "0.045833838159451751018486285",
+    "gap": "0.006500926403228013581578963",
     "post": {
-     "ratio": "3.379772912230569449848801166",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.243784589396273041538032470",
+     "share_below_100": "0.1724998582137284409814039184"
     },
     "pre": {
-     "ratio": "3.333939074071117698830314881",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.237283662993045027956453507",
+     "share_below_100": "0.1724998582137284409814039184"
     }
    },
    "m2": {
-    "bad_debt": 0,
-    "pct_supply": "0"
+    "bad_debt": 131850349871607205515454,
+    "pct_supply": "0.005057276669041565569367104063"
    },
    "m3": {
-    "exit_depth": 3335976995538742073917755,
-    "forced_sell_volume": 0,
-    "ratio": "0"
+    "exit_depth": 2070841548105597611374025,
+    "forced_sell_volume": 131850349871607205515454,
+    "ratio": "0.06366993650104407326900314773"
    },
    "m4": {
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 3335976995538742073917755,
+    "exit_depth_cell": 2070841548105597611374025,
     "lp_flight_share": "0.60",
     "recovery_mode_flag": false,
     "redemption_capacity": {
      "reason": "crash path excluded",
      "value": 0
     },
-    "redistributed_debt": 0,
-    "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 2582986812372755334570136,
-    "tcr_post": "3.379772912230569449848801166"
+    "redistributed_debt": 4385077558743029946091753,
+    "redistributed_positions_below_100": 131850349871607205515454,
+    "sp_effective_cell": 2334309858819359697713805,
+    "tcr_post": "2.243784589396273041538032470"
    },
    "member": "M1",
    "shock": "-0.50",
@@ -410,14 +410,14 @@
    "lp": "0",
    "lst": "0",
    "m1": {
-    "gap": "0.027500302895671050611075456",
+    "gap": "0.159615686346404327690765369",
     "post": {
-     "ratio": "2.027863747338341669908077618",
-     "share_below_100": "0.01774045078414017270549538461"
+     "ratio": "1.501985884142231344463550734",
+     "share_below_100": "0.1728940828588637935319521610"
     },
     "pre": {
-     "ratio": "2.000363444442670619297002162",
-     "share_below_100": "0.01774045078414017270549538461"
+     "ratio": "1.342370197795827016772785365",
+     "share_below_100": "0.1728940828588637935319521610"
     }
    },
    "m2": {
@@ -425,7 +425,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 10240713349289502411475350,
+    "exit_depth": 8966125347521750914907805,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -433,7 +433,7 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 10240713349289502411475350,
+    "exit_depth_cell": 8966125347521750914907805,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
@@ -442,8 +442,8 @@
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "2.027863747338341669908077618"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "1.501985884142231344463550734"
    },
    "member": "M1",
    "shock": "-0.70",
@@ -455,40 +455,40 @@
    "lp": "0.30",
    "lst": "0",
    "m1": {
-    "gap": "0.027500302895671050611075456",
+    "gap": "0.004141326180078472410413354",
     "post": {
-     "ratio": "2.027863747338341669908077618",
-     "share_below_100": "0.01774045078414017270549538461"
+     "ratio": "1.346511523975905489183198719",
+     "share_below_100": "0.1728940828588637935319521610"
     },
     "pre": {
-     "ratio": "2.000363444442670619297002162",
-     "share_below_100": "0.01774045078414017270549538461"
+     "ratio": "1.342370197795827016772785365",
+     "share_below_100": "0.1728940828588637935319521610"
     }
    },
    "m2": {
-    "bad_debt": 0,
-    "pct_supply": "0"
+    "bad_debt": 1833141233420176301748039,
+    "pct_supply": "0.07031230785402943515759357066"
    },
    "m3": {
-    "exit_depth": 6788346079096985131355367,
-    "forced_sell_volume": 0,
-    "ratio": "0"
+    "exit_depth": 5518483749045655780191659,
+    "forced_sell_volume": 1833141233420176301748039,
+    "ratio": "0.3321820479651122138662890733"
    },
    "m4": {
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 6788346079096985131355367,
+    "exit_depth_cell": 5518483749045655780191659,
     "lp_flight_share": "0.30",
-    "recovery_mode_flag": false,
+    "recovery_mode_flag": true,
     "redemption_capacity": {
      "reason": "crash path excluded",
      "value": 0
     },
-    "redistributed_debt": 0,
-    "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 4520226921652321835497738,
-    "tcr_post": "2.027863747338341669908077618"
+    "redistributed_debt": 4385077558743029946091753,
+    "redistributed_positions_below_100": 1833141233420176301748039,
+    "sp_effective_cell": 4085042252933879470999159,
+    "tcr_post": "1.346511523975905489183198719"
    },
    "member": "M1",
    "shock": "-0.70",
@@ -500,40 +500,40 @@
    "lp": "0.60",
    "lst": "0",
    "m1": {
-    "gap": "0.027500302895671050611075456",
+    "gap": "0.004141326180078472410413354",
     "post": {
-     "ratio": "2.027863747338341669908077618",
-     "share_below_100": "0.01774045078414017270549538461"
+     "ratio": "1.346511523975905489183198719",
+     "share_below_100": "0.1728940828588637935319521610"
     },
     "pre": {
-     "ratio": "2.000363444442670619297002162",
-     "share_below_100": "0.01774045078414017270549538461"
+     "ratio": "1.342370197795827016772785365",
+     "share_below_100": "0.1728940828588637935319521610"
     }
    },
    "m2": {
-    "bad_debt": 0,
-    "pct_supply": "0"
+    "bad_debt": 1833141233420176301748039,
+    "pct_supply": "0.07031230785402943515759357066"
    },
    "m3": {
-    "exit_depth": 3335976995538742073917755,
-    "forced_sell_volume": 0,
-    "ratio": "0"
+    "exit_depth": 2070841548105597611374025,
+    "forced_sell_volume": 1833141233420176301748039,
+    "ratio": "0.8852155951270780903569081517"
    },
    "m4": {
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 3335976995538742073917755,
+    "exit_depth_cell": 2070841548105597611374025,
     "lp_flight_share": "0.60",
-    "recovery_mode_flag": false,
+    "recovery_mode_flag": true,
     "redemption_capacity": {
      "reason": "crash path excluded",
      "value": 0
     },
-    "redistributed_debt": 0,
-    "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 2582986812372755334570136,
-    "tcr_post": "2.027863747338341669908077618"
+    "redistributed_debt": 4385077558743029946091753,
+    "redistributed_positions_below_100": 1833141233420176301748039,
+    "sp_effective_cell": 2334309858819359697713805,
+    "tcr_post": "1.346511523975905489183198719"
    },
    "member": "M1",
    "shock": "-0.70",
@@ -547,11 +547,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -560,7 +560,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 9930034839589251914165370,
+    "exit_depth": 8689149770084379163681367,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -568,17 +568,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 9930034839589251914165370,
+    "exit_depth_cell": 8689149770084379163681367,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -592,11 +592,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -605,7 +605,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 6580857146022092893685866,
+    "exit_depth": 5344765675160624751694692,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -613,17 +613,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 6580857146022092893685866,
+    "exit_depth_cell": 5344765675160624751694692,
     "lp_flight_share": "0.30",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -637,11 +637,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -650,7 +650,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 3231826939533963761706800,
+    "exit_depth": 2000442429097136783958600,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -658,17 +658,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 3231826939533963761706800,
+    "exit_depth_cell": 2000442429097136783958600,
     "lp_flight_share": "0.60",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -682,11 +682,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -695,7 +695,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 9515730941034214675211571,
+    "exit_depth": 8319822491753509994913848,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -703,17 +703,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 9515730941034214675211571,
+    "exit_depth_cell": 8319822491753509994913848,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -727,11 +727,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -740,7 +740,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 6304176221403957473044480,
+    "exit_depth": 5113130933117236444572398,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -748,17 +748,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 6304176221403957473044480,
+    "exit_depth_cell": 5113130933117236444572398,
     "lp_flight_share": "0.30",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -772,11 +772,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -785,7 +785,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 3092952743246275594230835,
+    "exit_depth": 1906574326408682532964909,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -793,17 +793,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 3092952743246275594230835,
+    "exit_depth_cell": 1906574326408682532964909,
     "lp_flight_share": "0.60",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -817,11 +817,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -830,7 +830,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 8997745439286891597767467,
+    "exit_depth": 7858120016434585078647105,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -838,17 +838,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 8997745439286891597767467,
+    "exit_depth_cell": 7858120016434585078647105,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -862,11 +862,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -875,7 +875,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 5958276709211934135439326,
+    "exit_depth": 4823569281028119279099427,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -883,17 +883,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 5958276709211934135439326,
+    "exit_depth_cell": 4823569281028119279099427,
     "lp_flight_share": "0.30",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -907,11 +907,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -920,7 +920,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 2919346548757532536446799,
+    "exit_depth": 1789233625256456653784004,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -928,17 +928,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 2919346548757532536446799,
+    "exit_depth_cell": 1789233625256456653784004,
     "lp_flight_share": "0.60",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2",
    "shock": null,
@@ -952,11 +952,11 @@
    "m1": {
     "gap": "0",
     "post": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     },
     "pre": {
-     "ratio": "6.667878148142235397663596679",
+     "ratio": "4.474567325986090055915623863",
      "share_below_100": "0"
     }
    },
@@ -965,7 +965,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 9515730941034214675211571,
+    "exit_depth": 8319822491753509994913848,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -973,17 +973,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 9515730941034214675211571,
+    "exit_depth_cell": 8319822491753509994913848,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "6.667878148142235397663596679"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "4.474567325986090055915623863"
    },
    "member": "M2_COMPOUND",
    "shock": null,
@@ -995,14 +995,14 @@
    "lp": "0",
    "lst": "0",
    "m1": {
-    "gap": "0.045833838159451751018486285",
+    "gap": "0.265419848656174217062424947",
     "post": {
-     "ratio": "3.379772912230569449848801166",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.502703511649219245018878454",
+     "share_below_100": "0.1724998582137284409814039184"
     },
     "pre": {
-     "ratio": "3.333939074071117698830314881",
-     "share_below_100": "0.01730438458391691034008523293"
+     "ratio": "2.237283662993045027956453507",
+     "share_below_100": "0.1724998582137284409814039184"
     }
    },
    "m2": {
@@ -1010,7 +1010,7 @@
     "pct_supply": "0"
    },
    "m3": {
-    "exit_depth": 9515730941034214675211571,
+    "exit_depth": 8319822491753509994913848,
     "forced_sell_volume": 0,
     "ratio": "0"
    },
@@ -1018,17 +1018,17 @@
     "counterfactual_ref": [
      "Tellor_fallback"
     ],
-    "exit_depth_cell": 9515730941034214675211571,
+    "exit_depth_cell": 8319822491753509994913848,
     "lp_flight_share": "0",
     "recovery_mode_flag": false,
     "redemption_capacity": {
-     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000178079985503567",
-     "value": 697001574439531917116044
+     "reason": "redeemable before baseRate + 0.005 > 0.02 at the decayed rate 0.000008354073146813",
+     "value": 781706792000151777953437
     },
     "redistributed_debt": 0,
     "redistributed_positions_below_100": 0,
-    "sp_effective_cell": 6457467030931888336425340,
-    "tcr_post": "3.379772912230569449848801166"
+    "sp_effective_cell": 5835774647048399244284513,
+    "tcr_post": "2.502703511649219245018878454"
    },
    "member": "JOINT",
    "shock": "-0.50",
