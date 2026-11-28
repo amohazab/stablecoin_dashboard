@@ -3824,13 +3824,11 @@ def det_80(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     block (no LLM text inside a template-rendered element). NAMED DEFAULT: a paragraph
     of 40+ characters counts; its first 60 characters are searched."""
     from factory.mirror import archetype
-    from factory.report.llm import declared_slots, slots_for_table
+    from factory.report.llm import declared_slots
     html = page["html"]["index"]
     blocks = dict(PROSE_BLOCK.findall(html))
     tok = b.header.token if b is not None else (page.get("table") or {}).get("token", "")
     want = declared_slots(page["manifest"], archetype(tok))                       # A-31
-    if page.get("table", {}).get("rows"):
-        want = slots_for_table(want, page["table"], archetype(tok))      # P-11.12
     empty = [x for x in want if not _page_text(blocks.get(x, "")).strip()]
     if empty:
         raise Level3(f"DET-80: slot(s) absent or empty {empty}")

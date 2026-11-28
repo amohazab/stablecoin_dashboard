@@ -6,8 +6,8 @@ behavioral_tier = "The behavioral tier — how the token trades: peg deviation, 
 structural_only = "This report is the structural tier only: what backs the token, how far that backing can be checked on-chain, and how it holds up under stress."
 reference_prices = "Independent market reference prices are not available from a pinned source in this pilot ({n} collaterals)."
 why_scenario = "The headline scenario is a 50% fall in the price of volatile collateral, with no extra discount on liquid-staking tokens and liquidity providers staying put: the one scenario the archetype memo names as the headline (memo §6.2.6)."
-headline_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply) and require selling {sold} into {exit} of exit liquidity."
-structural_zero_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply), structurally zero on this grid because {reason}, and require selling {sold} into {exit} of exit liquidity."
+headline_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply); {sold} of supply is no longer fully backed, which its holders would sell into {exit} of exit liquidity."
+structural_zero_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply), structurally zero on this grid because {reason}; {sold} of supply would be sold into {exit} of exit liquidity."
 oracle_lag = "Prices may lag the market by up to {x}: the largest update threshold among this token's price feeds ({feed})."
 oracle_lag_ema = "Prices follow exponential moving averages of pool prices, so they lag the market by design; the window per market is in the oracle table."
 check_this = "Every figure on this page comes from one data table built from on-chain reads at a single block. Reproduce any of them from the verify page."
@@ -132,7 +132,7 @@ recurses_truncated = "disclosure_dependent"
 
 [tree.bars]
 terminal = "Checkable on-chain"
-terminal_other_layer = "Checkable one layer down"
+terminal_other_layer = "Verifiable on another layer, not verified here"
 disclosure_dependent = "Depends on disclosures"
 
 [charts]
@@ -150,7 +150,7 @@ collapse_a = "Exit liquidity in the headline scenario"
 collapse_b = "Exit liquidity once the GSM freezer trips"
 
 [grid]
-legend = "Each cell: collateral that must be sold ÷ liquidity available to absorb it; “exit exhausted” = no liquidity left at that level of liquidity-provider flight."
+legend = "Each cell: forced sales (supply no longer fully backed) ÷ liquidity available to absorb them; “exit exhausted” = no liquidity left at that level of liquidity-provider flight."
 exhausted = "exit exhausted"
 reading = "At a 50% fall, {r50}; at a 70% fall, {r70}; and if 60% of liquidity providers leave at a 70% fall, {r70lp60}."
 reading_within = "forced sales use {ratio} of available exit liquidity"
@@ -161,8 +161,8 @@ swatches = [["s0", "0"], ["s1", "under 0.1%"], ["s2", "under 10%"], ["s3", "unde
 [labels]
 # B-13 ruling I: the three backing classes describe how backing can be checked; all three are backing.
 bar_terminal = "backing held in assets whose value can be checked directly on-chain"
-bar_terminal_other_layer = "backing held in wrapped assets whose value can be checked on-chain one layer down, through the wrapper"
-node_bar = "the backing class this collateral is counted in (terminal: checkable on-chain; terminal_other_layer: checkable one layer down, through the wrapper; disclosure_dependent: checked through published disclosures)"
+bar_terminal_other_layer = "backing verifiable on another layer, not verified here"
+node_bar = "the backing class this collateral is counted in (terminal: checkable on-chain; terminal_other_layer: verifiable on another layer, not verified here; disclosure_dependent: checked through published disclosures)"
 bar_disclosure_dependent = "backing whose value is checked through an issuer's or custodian's published disclosures"
 ema_lag_readings = "collateral coverage after the shock under instant vs lagged prices, per shock level"
 # Amin, P-8.06 review: the total is every DEX venue, not only the off-venue share
@@ -175,13 +175,19 @@ supply_card = "Supply"
 bad_debt_card = "Bad debt, headline scenario"
 exit_card = "Exit liquidity, headline scenario"
 backing_card = "Backing, as disclosed"
-m1_pre = "collateral coverage before the shock"
-m1_post = "collateral coverage after the shock"
+m1_pre = "collateral coverage at the shocked price before liquidations"
+m1_post = "collateral coverage at the shocked price after liquidations"
 m1_gap = "coverage restored by the liquidation mechanism"
 m2_bad_debt = "bad debt"
 value_counterfactual = "value"
 m2_pct_supply = "bad debt as a share of supply"
-m3_forced_sell_volume = "collateral that must be sold"
+m3_forced_sell_volume = "forced sales of supply that is no longer fully backed"
+# P-11.14: memo 6.2.7(1) share rows and offvenue.py (DET-32), shared
+m1_pre_share_below_100 = "share below full collateral at the shocked price, before liquidations"
+m1_post_share_below_100 = "share below full collateral at the shocked price, after liquidations"
+offvenue_curve_mainnet_liquidity = "DEX liquidity in all Curve pools on Ethereum mainnet that hold the token"
+offvenue_x = "share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet"
+offvenue_literal = "the report's printed off-venue sentence"
 m3_exit_depth = "exit liquidity"
 m3_ratio = "forced sales ÷ exit liquidity"
 # Previews ruling 5 (and, for the Member-2 headline rows, a named default of the Builder).
@@ -310,7 +316,7 @@ supply_ruled = "supply"
 SWAP_FREEZER_ROLE = "the swap-freezer role"
 tail_reserves = "the smaller reserves"
 Tellor_fallback = "the fallback to the Tellor oracle"
-terminal_other_layer = "checkable one layer down, through the wrapper"
+terminal_other_layer = "verifiable on another layer, not verified here"
 total_debt_base = "total debt"
 undefined_ratio = "a ratio with no finite value"
 utilization_post_cell = "utilisation after the shock"
@@ -340,12 +346,12 @@ default = "across the markets in scope"
 supply = "Every {token} in existence at block {block}: total supply plus any supply bridged by burning on another chain."
 bad_debt = "Shortfall left after liquidations in the headline scenario (−50% collateral crash, no LP flight), {scope}, at block {block}."
 exit = "{token} that could be sold into the frozen set of exit pools before its price falls 2%, in the headline scenario, at block {block}."
-finding = "The three figures that summarise this report, read at block {block}; the written summary arrives with the prose stage."
+finding = "The three figures that summarise this report, read at block {block}."
 backing = "The collateral behind {token}, {scope}, split by how far its value can be checked on-chain, at block {block}."
 break = "The headline stress scenario and the grid around it: collateral price falls of 20–70% with liquidity-provider flight of 0–60%, {scope}, at block {block}."
 rules = "Who holds each administrative power over the protocol's contracts and how long a change takes to take effect, read at block {block}."
 check = "Every figure is pinned to block {block}; the verify page lists the calls that reproduce them."
-grid = "Each cell divides the collateral liquidations must sell by the exit liquidity left in that scenario, {scope}, at block {block}; above 100% the sales cannot all be absorbed."
+grid = "Each cell divides forced sales (supply no longer fully backed) by the exit liquidity left in that scenario, {scope}, at block {block}; above 100% the sales cannot all be absorbed."
 
 # B-13 ruling H: one plain line per counterfactual id (the table's description rows).
 [counterfactual]
@@ -436,18 +442,16 @@ staleness = "not assessed in this pilot"
 section = "docs/context/archetype-memo-1-cdp.md"
 sheet = "docs/context/intake-sheets-cdp.md"
 
-# P-11.13: BOLD's words where the shared CDP sentences say liquidations sell collateral.
-[token_tips.BOLD]
-finding = "The three figures that summarise this report, read at block {block}."
-grid = "Each cell divides forced sales (supply no longer fully backed) by the exit liquidity left in that scenario, {scope}, at block {block}; above 100% the sales cannot all be absorbed."
-
-[token_assumption.BOLD]
 # intake-sheet-bold SS rows: "exempt — Stability Pool depositors receive collateral; no forced sale"
 sell_side_bound = "No sell-side bound applies: Stability Pool depositors receive the collateral, so liquidations force no collateral sale."
 
-[token_sentences.BOLD]
-headline_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply); {sold} of supply is no longer fully backed, which its holders would sell into {exit} of exit liquidity."
-structural_zero_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply), structurally zero on this grid because {reason}; {sold} of supply would be sold into {exit} of exit liquidity."
+# P-11.13/14: the intake sheets' exempt sell-side rows (LUSD SS-ETH; BOLD SS-WETH,
+# SS-wstETH, SS-rETH): "exempt - Stability Pool depositors receive collateral; no forced sale".
+[token_assumption.BOLD]
+sell_side_bound = "No sell-side bound applies: Stability Pool depositors receive the collateral, so liquidations force no collateral sale."
+
+[token_assumption.LUSD]
+sell_side_bound = "No sell-side bound applies: Stability Pool depositors receive the collateral, so liquidations force no collateral sale."
 
 # Gate 7 B (P-11.13): the admin table's evidence, printed once when every row shares it.
 [admin_evidence]
@@ -675,17 +679,8 @@ lp_flight_share = "share of liquidity providers and Stability Pool depositors le
 
 # P-11.12: BOLD's metric-4 words (display only; no figure, no table value, no rubric literal).
 [token_labels.BOLD]
-# memo 6.2.7(1): both readings are taken after the price shock
-m1_pre = "collateral coverage at the shocked price before liquidations"
-m1_post = "collateral coverage at the shocked price after liquidations"
 m1_pre_share_below_100 = "share of trove debt below full collateral before liquidations"
 m1_post_share_below_100 = "share of trove debt below full collateral after liquidations"
-# memo 6.2.7(3): forced-sell volume is unbacked supply that holders exit; BOLD sells no collateral
-m3_forced_sell_volume = "forced sales of supply that is no longer fully backed"
-# offvenue.py (DET-32): `curve` is every Curve mainnet pool holding the token
-offvenue_curve_mainnet_liquidity = "DEX liquidity in all Curve pools on Ethereum mainnet that hold the token"
-offvenue_x = "share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet"
-offvenue_literal = "the report's printed off-venue sentence"
 lp_flight_share = "share of liquidity providers and Stability Pool depositors leaving"
 sp_effective_cell = "the three branches' Stability Pool deposits less the scenario's depositor-flight share"
 redistributed_debt = "debt passed to a branch's surviving troves when its Stability Pool cannot absorb it; a reallocation, not an absorption"
@@ -697,10 +692,6 @@ branch_detail = "per branch"
 offset_debt = "debt the branch's pool absorbed"
 sp_effective = "pool deposits after depositor flight"
 troves_liquidated = "troves liquidated"
-
-# P-11.12: a token's own words for the stress grid.
-[token_grid.BOLD]
-legend = "Each cell: forced sales (supply no longer fully backed) ÷ liquidity available to absorb them; “exit exhausted” = no liquidity left at that level of liquidity-provider flight."
 
 # Step 11 (gate 6, 6b A; Q38 G9(a)): the display symbol of the Member-2 depeg target, by address
 # (template-owned display word; labels.toml's signed paired-asset rows own the identity). A target

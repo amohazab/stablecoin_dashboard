@@ -46,11 +46,32 @@ S3_IDS = {"DET-14cd", "DET-22-S3", "DET-29c", "DET-17", "DET-18", "DET-36", "DET
           "DET-80", "DET-85", "LLM-01", "LLM-02", "LLM-03", "LLM-04", "LLM-05", "LLM-06"}
 
 
+def render_recorded(tmp: pathlib.Path) -> pathlib.Path:
+    """P-11.14 (the P-8.04 Q8 (1) pattern, as test_render does): the recorded blocks' pages
+    rendered now from the current templates, in a copy of the repo."""
+    import shutil
+
+    from factory.report.__main__ import build
+    from tests.llm_fake import pin_to_recorded
+    for sub in ("out/bundles", "out/trees", "out/stress", "out/logs", "config", "docs/context",
+                "templates"):
+        shutil.copytree(REPO / sub, tmp / sub)
+    for code in ("src/factory/report/render.py", "src/factory/report/svg.py",
+                 "src/factory/report/llm.py", *(f"out/raw/{b}.json" for b in BLOCKS.values())):
+        (tmp / code).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / code, tmp / code)
+    root = pin_to_recorded(tmp)
+    for tok in BLOCKS:
+        build(root, tok)
+    return root
+
+
 @pytest.fixture(scope="module")
-def inputs():
+def inputs(tmp_path_factory):
     from factory.schema import StressReport
     from factory.stress import load_inputs
     out = {}
+    rendered = render_recorded(tmp_path_factory.mktemp("s3"))
     for tok, blk in BLOCKS.items():
         # P-11.08: load_inputs pairs the latest promoted bundle (replaced below by the recorded
         # one) with the current mirror; a sheet re-stamp before the next monthly run is expected
@@ -64,10 +85,10 @@ def inputs():
             (REPO / f"out/trees/{tok}/{blk}.json").read_text(encoding="utf-8"))
         s = StressReport.model_validate_json((REPO / f"out/stress/{tok}/{blk}.json")
                                              .read_text(encoding="utf-8"))
-        rep = REPO / f"out/report/{tok}/{blk}"
+        rep = rendered / f"out/report/{tok}/{blk}"
         doc = json.loads((rep / "table.json").read_text(encoding="utf-8"))
         grid = json.loads((rep / "grid.json").read_text(encoding="utf-8"))
-        stage = REPO / f"out/rehearsal/{tok}/{blk}"
+        stage = rendered / f"out/rehearsal/{tok}/{blk}"
         files = {k: stage / f"{k}.html" for k in ("index", "appendix", "verify")}
         mirror = json.loads(json.dumps(inp["cfg"].sheet, default=str))
         out[tok] = (inp["bundle"], inp["tree"], s, s3_page(REPO, doc, grid, mirror, files))
@@ -234,9 +255,10 @@ def test_det79_and_its_placeholder_case(inputs):
     assert "0 matches" in run(det_79, "LUSD", inputs, clean)
     with pytest.raises(Level3, match=r"\[freeze date\]"):
         run(det_79, "LUSD", inputs, fresh(clean, index="<p>frozen on [freeze date]</p>"))
-    # P-7.10: LUSD published; GHO's last live page keeps one empty slot's placeholder
+    # P-7.10's case: one empty slot's placeholder left on a page (written here, not read from a
+    # stale local page, since P-11.14 renders these pages fresh)
     with pytest.raises(Level3, match=r"index '\[slot:' x1"):
-        run(det_79, "GHO", inputs, fresh(inputs["GHO"][3]))
+        run(det_79, "LUSD", inputs, fresh(clean, index='<div class="slot">[slot: x]</div>'))
 
 
 def test_det79_citations_read_index_only(inputs):

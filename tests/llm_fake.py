@@ -54,6 +54,28 @@ def recorded_log(path: pathlib.Path) -> list:
         return eventlog.read(p)
 
 
+# A-62 narrowed archetype #1 to two slots; the recorded envelopes cover the seven declared
+# when they were recorded, and the loop they exercise is manifest-driven
+RECORDED_CDP_SLOTS = ("verifiability_narrative", "member1_opening", "member2_opening",
+                      "flag_explanations", "counterfactual_explanations",
+                      "admin_surface_narrative", "structural_summary")
+
+
+def recorded_slots(root: pathlib.Path) -> None:
+    """Rewrite a tmp copy's manifest to the seven archetype-#1 slots."""
+    p = root / "templates/manifest.toml"
+    if not p.exists():
+        return
+    lines = p.read_text(encoding="utf-8").splitlines()
+    start = lines.index("[[prose_slots]]")
+    end = next(i for i in range(start, len(lines)) if lines[i] == 'archetype = "synthetic"') - 2
+    assert [x for x in lines[start:end] if x.startswith("id = ")] == \
+        ['id = "flag_explanations"', 'id = "structural_summary"'], "the cdp slot block moved"
+    seven = [y for x in RECORDED_CDP_SLOTS for y in ("[[prose_slots]]", f'id = "{x}"')]
+    lines[start:end] = [*seven, ""]
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+
+
 def pin_to_recorded(root: pathlib.Path) -> pathlib.Path:
     """P-8.06: the recorded fixtures and assertions belong to each token's Claude-era block
     (P-7.10/P-7.11); a later local-model run (LUSD 26052560) is removed from the tmp copy so
@@ -73,6 +95,7 @@ def pin_to_recorded(root: pathlib.Path) -> pathlib.Path:
             if f.exists():
                 f.write_text(recorded_lines(f.read_text(encoding="utf-8")), encoding="utf-8",
                              newline="")
+    recorded_slots(root)
     return restamp(root)
 
 

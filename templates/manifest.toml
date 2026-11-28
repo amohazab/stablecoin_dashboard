@@ -38,20 +38,10 @@ patterns = ['\[[A-Z][A-Z -]+:', 'block N\b', '\bN%', 'P-\d+\.\d+']
 index_only = ['P-\d+\.\d+', '}}']
 
 # DET-80's prose slots, per archetype (A-31, Q46): a slot without `archetype` is
-# archetype #1's (default `cdp`); archetype #2 declares three (A-53: with the judge
-# withdrawn, a slot nobody has read is withheld; restoring the judge is Step 11's).
-[[prose_slots]]
-id = "verifiability_narrative"
-[[prose_slots]]
-id = "member1_opening"
-[[prose_slots]]
-id = "member2_opening"
+# archetype #1's (default `cdp`). With the judge withdrawn a slot nobody checks for meaning
+# is not declared: archetype #2 declares three (A-53), archetype #1 two (A-62, Amin).
 [[prose_slots]]
 id = "flag_explanations"
-[[prose_slots]]
-id = "counterfactual_explanations"
-[[prose_slots]]
-id = "admin_surface_narrative"
 [[prose_slots]]
 id = "structural_summary"
 

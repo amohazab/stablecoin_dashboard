@@ -10967,3 +10967,59 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** Amin registers BOLD's task; the labels round (shared labels, §4.6(ii) wording,
   archetype-#1 prose narrowing, LUSD's sell-side sentence, the "prose stage" tooltip, T-28's pill); USDe
   dates before 12-04; chain re-runs by `schtasks /run`; why the November tasks were refused.
+
+## P-11.14 — The labels round: shared CDP words, memo §4.6(ii)'s class wording; rubric A-62
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 287d9e56258fd2223f155c00b591286c7c46770052390125409c6e02cb1ccd01
+- **Content:**
+  **P-11.13 APPENDED** at `7bfcc96`, pushed: confirmed on `41655a11…`, appended slice `44156b32…`, equal to
+  the draft with the header placeholder restored; suite last 452; review calls 123,682 / 145,970 / 151,640
+  tokens. BOLD's live page returns 200 with report `dc72cc5d`; the home page links it.
+  **SHARED WORDS** (gate 7, `live: 1`; BOLD's overlays become everyone's): both coverage readings follow the
+  price shock (memo §6.2.7); forced sales are supply no longer fully backed (row labels, grid legend and
+  tooltip, headline sentences); `curve_mainnet_liquidity` is every Curve mainnet pool holding the token
+  (`offvenue.py`); the summary tooltip drops "arrives with the prose stage"; LUSD gets its sheet's exempt
+  sell-side sentence (crvUSD's and GHO's bounded sentence is true and stays). Share-below-100 rows get their
+  own labels.
+  **CLASS WORDING** (memo §4.6(ii)): "Verifiable on another layer, not verified here" in the bars, rows,
+  node-bar note and code words; the chart legend wraps at its comma inside one text element, which DET-14(c)
+  and DET-17 read as one label. One writer rule: never say that class was verified on-chain.
+  **A-62** (Amin's ruling; text pre-approved): archetype #1 declares `flag_explanations` and
+  `structural_summary`; a slot not declared is not printed (a replayed record keeps its texts);
+  `slots_for_table` removed; A-60 superseded. Rubric `73149a0e`. At their next render crvUSD, GHO and LUSD
+  lose five written sections each (fresh chain runs only, P-11.08's stamp) and BOLD, which declared six,
+  four; BOLD's record `dc72cc5d` keeps its shipped prose.
+  **NOTHING PUBLISHED:** `factory.site` leaves `out/` unchanged.
+  **BOLD NOT REPUBLISHED FROM ITS RECORD:** a dry regeneration of its summary fired T-23 Level 2 through
+  DET-87, "T-28 resolved by data_correction but bundle_hash did not change". `plan_quarantine` types every
+  Level-1 resolution `data_correction`, so a same-block republish whose open Level-1 stops firing (here
+  member2, no longer declared) fails; the same line appears in LUSD's replays at HEAD. Dry run, nothing
+  logged, restored; resolution typing is quarantine logic and is unchanged. BOLD takes the new words at its
+  next fresh run, where the bundle differs.
+  **TESTS:** the recorded fake-writer tests run their seven slots through a tmp copy's manifest; the S3
+  tests render their recorded pages fresh in a copy (the P-8.04 pattern; they read gitignored pages rendered
+  with the old words), so DET-79's placeholder case writes its own; USDe's slot pin 7 → 2;
+  `tests/test_a62.py` (2): two declared slots; a replayed seven-slot record prints two, lists none missing,
+  fires no T-28.
+  **IMPLEMENTER DEFAULTS (named):** the legend wraps labels over 34 characters; headings stay over the rows
+  where a section lost its prose; the share-row labels' words.
+  **AS-COUNTED.** Builder: the A-62 draft said earlier entries "no longer hold", took A-53's archetype-#2
+  failure wording and left out LLM-02/05; the first wording patch broke on two identical lines (restored from
+  HEAD); the first legend wrap used two text elements and failed DET-14(c) and DET-17; a heredoc broke a test
+  helper. Design layer: none.
+  **PROOFS:** suite **454 passed** (452 + 2); ruff clean; four mirrors identical; the four older records
+  replayed at HEAD and with this round in copies: table rows identical on all four (values, units, sources),
+  no figure on a page that HEAD's page lacked, only declared slots printed; old phrases remain only in
+  replayed summaries and in crvUSD's and GHO's true sell-side sentence.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T15:54:24Z --until 2026-11-28T16:14:04Z`):
+  claude-opus-5-5: 8 msgs, input 20, output 6,964, cache write 13,227, cache read 1,198,436 ·
+  claude-sonnet-5-5: 46 msgs, input 89, output 59,618, cache write 105,374, cache read 23,800,222.
+  This round's pre-approval call 159,412 agent tokens.
+- **Artifacts:** `docs/context/rubic_v1.md` (A-62) · `templates/{manifest.toml,wording.toml,prompts/slots.toml}`
+  · `src/factory/report/{__main__,llm,render,svg}.py` · `src/factory/validate/harness.py` ·
+  `tests/{llm_fake,test_a62,test_s3,test_usde_report}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** chain re-runs of crvUSD, GHO, LUSD by `schtasks /run`, next; USDe's dates round
+  before 12-04, then its run; BOLD's wording at its next run (its task is Amin's to register); Level-1
+  resolution typing against DET-87 on a same-block republish, its own round; T-28's pill words; the judge.

@@ -17,6 +17,7 @@ page_section = "finding"
 prefixes = ["supply.", "stabilizer.slice.", "tree.root.", "verif.bar.", "headline.m2.", "headline.m3.", "stress.structural_zero.", "exit.offvenue."]
 obligations = """- The first paragraph states the single structural fact a reader must know; when the structural-zero flag is set, that finding appears in the summary with its reason.
 - The backing classes describe how backing can be checked, not whether it exists; never describe a class as unbacked.
+- The second class can be verified only on another layer: never say that backing was verified or checked on-chain.
 - Never write "not backed", "unbacked" or "untraced" for the residual; say what it is.
 - When the unexplained part of the residual is mentioned, use the wording of "how to state the unexplained amount" with {abs} as the absolute unexplained amount.
 - Never call the residual unexplained; if you mention it, say what it is from the "what the residual is" row; the unexplained amount only in the wording of "how to state the unexplained amount".

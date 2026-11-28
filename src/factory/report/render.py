@@ -503,9 +503,15 @@ def render_token(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: dic
     n_refs = len([f for f in ids("refpoint.") if f.endswith(".literal")])
     prose = rec.get("prose") or {}
 
+    from factory.report.llm import declared_slots
+    declared = declared_slots(mf, "cdp")
+
     def slot(name: str) -> Markup:
         """B-13: a generated slot renders as its own `prose-slot` block, paragraph per
-        blank-line break (DET-80's boundary); an unfilled slot keeps its placeholder."""
+        blank-line break (DET-80's boundary); an unfilled slot keeps its placeholder.
+        A-62: a slot the archetype does not declare prints nothing."""
+        if name not in declared:
+            return Markup("")
         text = (prose.get(name) or "").strip()
         if not text and name in (rec.get("slots_missing") or []):        # A-25
             return Markup('<div class="slot-missing" data-slot="{}"><p>{}</p></div>').format(

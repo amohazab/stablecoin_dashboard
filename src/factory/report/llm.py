@@ -267,14 +267,6 @@ def token_wording(w: dict, token: str) -> dict:
     return {**w, **sentences} if sentences else w
 
 
-def slots_for_table(slots: list[str], doc: dict, archetype: str) -> list[str]:
-    """A-60 (DET-80): an archetype-#1 token whose table carries no counterfactual line
-    (BOLD: A-59 requires none) declares the other six slots."""
-    if archetype == "cdp" and not counterfactual_lines(doc):
-        return [x for x in slots if x != "counterfactual_explanations"]
-    return slots
-
-
 def declared_slots(mf: dict, archetype: str) -> list[str]:
     """A-31: the template's `prose_slots[]` declared for the token's archetype
     (`archetype`, default `cdp`)."""

@@ -367,7 +367,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         tomllib.loads((repo / "templates/wording.toml").read_text(encoding="utf-8")), token)
     mf = tomllib.loads((repo / "templates/manifest.toml").read_text(encoding="utf-8"))
     arch = archetype(token)
-    declared = llm.slots_for_table(llm.declared_slots(mf, arch), doc, arch)   # A-31
+    declared = llm.declared_slots(mf, arch)                       # A-31, A-62
     # P-10.10: an archetype's slot file names the wording tables its inputs read
     ov = tomllib.loads((repo / "templates/prompts/slots_synthetic.toml").read_text(
         encoding="utf-8")).get("wording_overlay") if arch == "synthetic" else None

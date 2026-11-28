@@ -33,6 +33,13 @@ def _text(x, y, s, anchor="start", size=13, fill=INK, weight="normal") -> str:
             f'fill="{fill}" font-weight="{weight}">{escape(s)}</text>')
 
 
+def _lines(x, y, lines: list[str], step: int, size=13, fill=INK, weight="normal") -> str:
+    spans = "".join(f'<tspan x="{_r(x)}" y="{_r(y + step * k)}">{escape(t)}</tspan>'
+                    for k, t in enumerate(lines))
+    return (f'<text font-size="{size}" text-anchor="start" fill="{fill}" '
+            f'font-weight="{weight}">{spans}</text>')
+
+
 def _rect(x, y, w, h, fill, rx=0, extra="") -> str:
     r = f' rx="{rx}"' if rx else ""
     return (f'<rect x="{_r(x)}" y="{_r(y)}" width="{_r(max(Decimal(str(w)), Decimal(0)))}" '
@@ -83,13 +90,23 @@ def tree_diagram(root_lines: list[str], side_note: str | None,
         x += seg
     ly = band_y + 60
     colw = Decimal(bw) / max(len(bars), 1)
-    for i, (label, _share, lab) in enumerate(bars):
+    # P-11.14: a legend label too long for its column wraps at its comma (NAMED DEFAULT: 34
+    # characters of 14px semi-bold fit a 320px column beside the swatch)
+    legends = [label.split(", ", 1) if len(label) > 34 and ", " in label else [label]
+               for label, _share, _lab in bars]
+    drop = 18 * (max((len(x) for x in legends), default=1) - 1)
+    for i, (_label, _share, lab) in enumerate(bars):
         cx = x0 + colw * i
         body.append(_rect(cx, ly - 12, 14, 14, CLASS_FILLS[i % 3], rx=3))
-        body.append(_text(cx + 22, ly, f"{label} — {lab}", size=14, weight="600"))
+        parts = legends[i]
+        if len(parts) == 1:
+            body.append(_text(cx + 22, ly, f"{parts[0]} — {lab}", size=14, weight="600"))
+        else:                        # one element, two lines: DET-14(c)/17 read it as one label
+            body.append(_lines(cx + 22, ly, [parts[0] + ",", f"{parts[1]} — {lab}"], 18,
+                               size=14, weight="600"))
         items = columns[i] if i < len(columns) else []
         for j, (sym, sl, pill) in enumerate(items[:per_column]):
-            by = ly + 16 + 38 * j
+            by = ly + 16 + drop + 38 * j
             body.append(_rect(cx, by, colw - 16, 30, "#f5f7fa", rx=6,
                               extra=f' stroke="{RULE}"'))
             body.append(_text(cx + 10, by + 20, sym, size=13, weight="600"))
@@ -101,9 +118,9 @@ def tree_diagram(root_lines: list[str], side_note: str | None,
                 body.append(_text(cx + colw - 66, by + 20, pill, anchor="middle", size=11,
                                   fill=MUTED))
         if len(items) > per_column:
-            body.append(_text(cx + 10, ly + 16 + 38 * per_column + 14,
+            body.append(_text(cx + 10, ly + 16 + drop + 38 * per_column + 14,
                               f"+{len(items) - per_column} more below", size=12, fill=MUTED))
-    h = ly + 16 + 38 * per_column + 34
+    h = ly + 16 + drop + 38 * per_column + 34
     body.append(_text(x0, h - 6, caption, size=13, fill=MUTED))
     return _svg(w, h, body, "verifiability tree")
 
