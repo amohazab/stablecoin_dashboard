@@ -187,6 +187,10 @@ class Config:
     # holders share `dao_governance` with different delays. Absent is not an
     # error here; the adapter stops on a holder that needs a row and has none.
     admin_delays: dict[str, dict] = field(default_factory=dict)
+    # crvUSD (2026-11-28): the owner proxy the sheet names as the factory admin, and the
+    # member identity of each multisig holder, both dated sheet rows
+    admin_proxy: dict | None = None
+    admin_signers: dict[str, dict] = field(default_factory=dict)
     # DET-52 (B-3a): `{address: {value, source, date}}` from the mirror's
     # `[[sell_side_capacity]]` rows, which the generator emits only for a sheet
     # row carrying all three cells. EMPTY until B-3b's signed edit lands Amin's
@@ -455,6 +459,18 @@ def load(config_dir: Path, token: str) -> Config:
                            "delay_seconds": int(d["delay_seconds"]),
                            "delay_bucket": d["delay_bucket"],
                            "source": d["source"], "date": _date(d["date"])}
+    proxies = list(roots_raw.get("admin_proxy", []))
+    if len(proxies) > 1:
+        raise ValueError("more than one admin_proxy row")
+    admin_proxy = ({"address": proxies[0]["address"].lower(), "source": proxies[0]["source"],
+                    "date": _date(proxies[0]["date"])} if proxies else None)
+    admin_signers = {}
+    for r in roots_raw.get("admin_signers", []):
+        a = r["holder_address"].lower()
+        if a in admin_signers:
+            raise ValueError(f"duplicate admin_signers holder_address: {a}")
+        admin_signers[a] = {"identity": r["identity"], "source": r["source"],
+                            "date": _date(r["date"])}
     sell_side = {}
     for r in sheet_raw.get("sell_side_capacity", []):
         a = r["address"].lower()
@@ -496,6 +512,7 @@ def load(config_dir: Path, token: str) -> Config:
                   bias_table=[dict(r, date=_date(sheet_raw["bias_table_date"]))
                               for r in sheet_raw.get("bias_table", [])],
                   facilitator_classes=fac_cls, admin_delays=admin_delays,
+                  admin_proxy=admin_proxy, admin_signers=admin_signers,
                   unlabeled_by_threshold=labels_raw.get("unlabeled_by_threshold"),
                   roots=roots, labels=labels, paired=paired, lend=lend, sheet=sheet_raw,
                   bridges=bridges, reference_feeds=refs, por_feeds=pors,

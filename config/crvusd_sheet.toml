@@ -1,10 +1,10 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheets-cdp.md, crvUSD section.
-# Derived from sheet version sha256_first8 = 4d264d25.
+# Derived from sheet version sha256_first8 = cf0afdd9.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "4d264d25"
+sheet_hash = "cf0afdd9"
 
 near_bound_threshold = 0.80
 counterparties = "n/a — archetype #1 holds no off-chain counterparties. WBTC custodian captured in §4 look-through."
@@ -63,7 +63,7 @@ last_material_change_audited = "2026-09-13"
 
 # node_note[] - DET-74 class D: node-table analyst notes, rendered on their rows (B-11d).
 
-# first_run_reads[] - 34 rows mirrored from the stamped sheet.
+# first_run_reads[] - 35 rows mirrored from the stamped sheet.
 # status stays "open" until a stamped sheet edit retires the prose tag (P-3.14).
 
 [[first_run_read]]
@@ -189,7 +189,7 @@ status = "open"
 tag_id = "FR-20"
 sheet_location = "crvUSD § Admin surface — `mint` A2"
 bundle_field_path = "`admin_surface[mint].holder`"
-read_spec = "`CF.admin()`"
+read_spec = "`CF.admin()` = the owner proxy `P` named in § Admin-power surface (any other address stops the run) → `P.dao()`"
 status = "open"
 
 [[first_run_read]]
@@ -210,21 +210,14 @@ status = "open"
 tag_id = "FR-23"
 sheet_location = "crvUSD § Admin surface — `set_ceiling` A2"
 bundle_field_path = "`admin_surface[set_ceiling].holder`"
-read_spec = "`CF.admin()`"
-status = "open"
-
-[[first_run_read]]
-tag_id = "FR-24"
-sheet_location = "crvUSD § Admin surface — `set_ceiling` A5"
-bundle_field_path = "`admin_surface[set_ceiling].veto`"
-read_spec = "`REG.emergency_admin()`"
+read_spec = "as FR-20: `CF.admin()` = `P` → `P.dao()`"
 status = "open"
 
 [[first_run_read]]
 tag_id = "FR-25"
 sheet_location = "crvUSD § Admin surface — `set_ceiling` A8"
 bundle_field_path = "`admin_surface[set_ceiling].reads`"
-read_spec = "provenance of the FR-23 / FR-24 reads"
+read_spec = "provenance of the FR-23 reads"
 status = "open"
 
 [[first_run_read]]
@@ -263,31 +256,17 @@ read_spec = "selector-absence scan → `none`"
 status = "open"
 
 [[first_run_read]]
-tag_id = "FR-31"
-sheet_location = "crvUSD § Admin surface — `set_oracle` A5"
-bundle_field_path = "`admin_surface[set_oracle].veto`"
-read_spec = "`REG.emergency_admin()`"
-status = "open"
-
-[[first_run_read]]
 tag_id = "FR-32"
 sheet_location = "crvUSD § Admin surface — `set_oracle` A8"
 bundle_field_path = "`admin_surface[set_oracle].reads`"
-read_spec = "provenance of the FR-31 read"
-status = "open"
-
-[[first_run_read]]
-tag_id = "FR-33"
-sheet_location = "crvUSD § Admin surface — `set_parameters` A5"
-bundle_field_path = "`admin_surface[set_parameters].veto`"
-read_spec = "`REG.emergency_admin()`"
+read_spec = "provenance of the FR-20 reads (`set_oracle`, DAO row)"
 status = "open"
 
 [[first_run_read]]
 tag_id = "FR-34"
 sheet_location = "crvUSD § Admin surface — `set_parameters` A8"
 bundle_field_path = "`admin_surface[set_parameters].reads`"
-read_spec = "provenance of the FR-33 read"
+read_spec = "provenance of the FR-20 reads (`set_parameters`, DAO row)"
 status = "open"
 
 [[first_run_read]]
@@ -302,6 +281,34 @@ tag_id = "FR-36"
 sheet_location = "crvUSD § Collateral nodes — tBTC row (tag added by this edit)"
 bundle_field_path = "`nodes[tBTC].label`, `nodes[tBTC].label_provenance`"
 read_spec = "tBTC `WalletRegistry` read; label ∈ {`terminal_other_layer`, `recurses`} per DET-76(c); unreachable ⇒ unlabeled-in-run → §8.2"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-37"
+sheet_location = "crvUSD § Admin surface — `set_ceiling` A2 (Emergency DAO row)"
+bundle_field_path = "`admin_surface[set_ceiling, emergency].holder`"
+read_spec = "`P.emergency_dao()`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-38"
+sheet_location = "crvUSD § Admin surface — `set_oracle` A2 (Emergency DAO row)"
+bundle_field_path = "`admin_surface[set_oracle, emergency].holder`"
+read_spec = "`P.emergency_dao()`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-39"
+sheet_location = "crvUSD § Admin surface — `set_parameters` A2 (Emergency DAO row)"
+bundle_field_path = "`admin_surface[set_parameters, emergency].holder`"
+read_spec = "`P.emergency_dao()`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-40"
+sheet_location = "crvUSD § Admin surface — `pause` A3"
+bundle_field_path = "`admin_surface[pause].signers`"
+read_spec = "`getThreshold()`, `getOwners()` on `REG.emergency_admin()` (= `P.emergency_dao()`)"
 status = "open"
 
 # bias_table[] - DET-53, 9 rows mirrored from the stamped sheet; the four mandatory rows are the memo-derived literals.

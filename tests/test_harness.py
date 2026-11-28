@@ -577,8 +577,13 @@ def test_crvusd_nine_admin_rows_take_their_a4_forms():
     root = pathlib.Path(__file__).resolve().parents[1]
     cfg = load(root / "config", "crvUSD")
     stored = json.loads((root / "out/bundles/crvUSD/25934920.json").read_text(encoding="utf-8"))
+    # the stored bundle predates the owner proxy (2026-10-29): its factory admin is the DAO
+    # ownership agent's old address, which the sheet no longer lists
+    now = {"0xb7400d2ea0f6dc1d7b153aa430b9e572f28afb79":
+           "0x40907540d8a6c65c637785e8f8b742ae6b0b9968"}
     forms = {}
     for r in stored["admin_surface"]:
+        r = {**r, "holder_address": now.get(r["holder_address"], r["holder_address"])}
         if r["holder_type"] == "none":
             row = AdminRow(power=r["power"], holder_address=None, holder_type="none",
                            delay_seconds=0, delay_bucket="none",

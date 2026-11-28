@@ -432,6 +432,12 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
                         ("upgradeability", "A6", "literal"), ("scope", "A7 scope", "list")):
             t.add(f"{rid}.{k}", f"{r['power']} {a}", f"{sel}/{k}",
                   u if r[k] is not None else "null", "admin surface", "DET-68")
+        for k, a, u in (("threshold", "A2 threshold", "count"),       # multisig holders
+                        ("count", "A3 signers", "count"),
+                        ("identity", "A3 member identity", "literal")):
+            if r.get("signers"):
+                t.add(f"{rid}.signers.{k}", f"{r['power']} {a}", f"{sel}/signers/{k}", u,
+                      "admin surface", "DET-68")
         prov = r["provenance"]
         t.add(f"{rid}.A8", f"{r['power']} A8 provenance", f"{sel}/provenance/kind", "literal",
               "admin surface", "DET-68")

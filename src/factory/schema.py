@@ -497,6 +497,15 @@ class RedemptionPath(BaseModel):
     r10_provenance: Provenance
 
 
+class Signers(BaseModel, extra="forbid"):
+    """DET-68 A2/A3 of a multisig holder: m-of-n read on-chain, member identity analyst- or
+    agent-supplied from public sources."""
+
+    threshold: int
+    count: int
+    identity: Literal["disclosed", "partial", "undisclosed"]
+
+
 class AdminRow(BaseModel):
     power: Literal["mint", "set_ceiling", "upgrade", "pause", "freeze_asset",
                    "blacklist_address", "set_oracle", "set_parameters", "seize"]
@@ -520,6 +529,16 @@ class AdminRow(BaseModel):
     reads: dict[str, Provenance] = {}
     live_model_input: bool = False
     consumed_by: list[str] = []
+    # A3, multisig holders (crvUSD, 2026-11-28); dropped from the output when None, so
+    # earlier bundles keep their bytes
+    signers: Signers | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_none_signers(self, handler):
+        d = handler(self)
+        if d.get("signers") is None:
+            d.pop("signers", None)
+        return d
 
 
 class OffvenueShare(BaseModel):
@@ -955,7 +974,7 @@ class TreeStaleness(BaseModel):
 class QualifierRow(BaseModel):
     power: str
     holder_type: str
-    signer_disclosure: str               # "n/a" - named default, no A3 field (F6)
+    signer_disclosure: str               # DET-70: the multisig's A3 identity, else "n/a"
     delay_bucket: str | None
     veto: Address | None
 

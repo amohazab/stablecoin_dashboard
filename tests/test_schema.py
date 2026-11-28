@@ -326,7 +326,7 @@ def test_the_mirrors_carry_m4_and_bias_and_retire_member2_target():
     from factory.config import load
     for token, n in (("crvUSD", 18), ("GHO", 9), ("LUSD", 9)):
         cfg = load(REPO / "config", token)
-        assert cfg.sheet["sheet_hash"] == "4d264d25"      # GHO USDC refresh stamp (P-11.08)
+        assert cfg.sheet["sheet_hash"] == "cf0afdd9"      # crvUSD owner-proxy stamp (2026-11-28)
         assert len(cfg.m4_fields) == n
         assert len(cfg.bias_table) == 9
         assert {str(r["date"]) for r in cfg.bias_table} == {"2026-09-14"}   # B-11d edit C
@@ -336,7 +336,7 @@ def test_the_mirrors_carry_m4_and_bias_and_retire_member2_target():
 def test_mirror_preserves_det75_identity():
     sheet = REPO / "docs/context/intake-sheets-cdp.md"
     assert count_first_run_tags(sheet, "crvUSD") == len(
-        parse_first_run_reads(sheet, "crvUSD")) == 34
+        parse_first_run_reads(sheet, "crvUSD")) == 35   # FR-24/31/33 retired, 37-40 added
     assert count_first_run_tags(sheet, "GHO") == len(
         parse_first_run_reads(sheet, "GHO")) == 46
     assert count_first_run_tags(sheet, "LUSD") == len(

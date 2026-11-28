@@ -59,6 +59,7 @@ from factory.schema import (
     PositionCompleteness,
     RedemptionPath,
     ResidualCause,
+    Signers,
     StabilizerBlock,
     StabilizerOperation,
     StaticMetadata,
@@ -77,8 +78,6 @@ BUNDLES = "out/bundles"
 CRVUSD = "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e"
 A1_POWERS = ("mint", "set_ceiling", "upgrade", "pause", "freeze_asset",
              "blacklist_address", "set_oracle", "set_parameters", "seize")
-# Rows whose stamped section-13 veto column names the Emergency DAO (FR-31).
-VETO_ROWS = ("set_ceiling", "set_oracle", "set_parameters")
 
 
 class AssemblyStop(Exception):
@@ -164,6 +163,93 @@ def _admin_delay(cfg: Config, holder: str) -> dict:
     return {"delay_seconds": row["delay_seconds"], "delay_bucket": row["delay_bucket"],
             "reads": {"delay_seconds": AnalystSupplied(source=row["source"],
                                                        date=row["date"])}}
+
+
+def owner_proxy_parties(rpc, cfg: Config, factory_admin: str, rb: int) -> dict:
+    """The factory admin must be the owner proxy the signed sheet names (DET-68 A4, fail-closed);
+    its `dao()` and `emergency_dao()` are the two holders. Any other admin stops the run."""
+    named = cfg.admin_proxy and cfg.admin_proxy["address"]
+    if factory_admin != named:
+        raise AssemblyStop(f"DET-68 A4: ControllerFactory.admin() {factory_admin} is not the "
+                           f"owner proxy the sheet names ({named})")
+    dao = rpc.read([Call(factory_admin, "dao()", ("address",))])[0].one().lower()
+    emergency = rpc.read([Call(factory_admin, "emergency_dao()", ("address",))])[0].one().lower()
+    return {"dao": dao, "emergency": emergency}
+
+
+def safe_signers(rpc, cfg: Config, holder: str, rb: int) -> tuple[Signers, dict]:
+    """A multisig holder's A3: m-of-n from the Safe, identity from its dated sheet row."""
+    threshold = rpc.read([Call(holder, "getThreshold()", ("uint256",))])[0].one()
+    owners = rpc.read([Call(holder, "getOwners()", ("address[]",))])[0].one()
+    row = cfg.admin_signers.get(holder)
+    if row is None:
+        raise AssemblyStop(f"DET-68 A3: multisig {holder} has no [[admin_signers]] row")
+    if not 0 < int(threshold) <= len(owners):
+        raise AssemblyStop(f"DET-68 A2: {holder} reads {threshold}-of-{len(owners)}")
+    return (Signers(threshold=int(threshold), count=len(owners), identity=row["identity"]),
+            {"signers_threshold": _cr(holder, "getThreshold()", rb),
+             "signers_owners": _cr(holder, "getOwners()", rb),
+             "signers_identity": AnalystSupplied(source=row["source"], date=row["date"])})
+
+
+def crvusd_admin_rows(rpc, cfg: Config, cf: str, reg: str, rb: int, *, immutable: bool,
+                      markets: list, oracle_rows: list, scans: dict) -> list:
+    """Sheet § Admin-power surface (2026-11-28): the DAO's route through the owner proxy
+    (the vote delay) and, beside it, the Emergency DAO's direct calls with no delay."""
+    cf_admin = rpc.read([Call(cf, "admin()", ("address",))])[0].one().lower()
+    parties = owner_proxy_parties(rpc, cfg, cf_admin, rb)
+    dao, emergency = parties["dao"], parties["emergency"]
+    reg_emergency = rpc.read([Call(reg, "emergency_admin()", ("address",))])[0].one().lower()
+    if reg_emergency != emergency:
+        raise AssemblyStop(f"DET-68: the regulator's emergency_admin {reg_emergency} is not "
+                           f"the proxy's emergency_dao {emergency} (sheet states one Safe)")
+    signers, signer_reads = safe_signers(rpc, cfg, emergency, rb)
+    switches = [o.feed_or_source for o in oracle_rows if o.use_chainlink is not None]
+
+    def dao_row(power: str) -> AdminRow:
+        delay = _admin_delay(cfg, dao)
+        live = power == "set_parameters"            # DET-69: alpha, beta move through it
+        return AdminRow(power=power, holder_address=dao, holder_type="dao_governance",
+                        scope=[cf, reg], live_model_input=live,
+                        consumed_by=["DET-45 alpha", "DET-45 beta"] if live else [],
+                        provenance=_cr(cf_admin, "dao()", rb),
+                        delay_seconds=delay["delay_seconds"], delay_bucket=delay["delay_bucket"],
+                        reads={**delay["reads"], "factory_admin": _cr(cf, "admin()", rb)})
+
+    def em_row(power: str, scope: list, provenance, *, live: bool = False,
+               consumed: tuple = ()) -> AdminRow:
+        delay = _admin_delay(cfg, emergency)
+        return AdminRow(power=power, holder_address=emergency, holder_type="multisig",
+                        scope=scope, live_model_input=live, consumed_by=list(consumed),
+                        provenance=provenance, signers=signers,
+                        delay_seconds=delay["delay_seconds"], delay_bucket=delay["delay_bucket"],
+                        reads={**delay["reads"], **signer_reads})
+
+    via_proxy = _cr(cf_admin, "emergency_dao()", rb)
+    rows = []
+    for p in A1_POWERS:
+        if p == "mint":
+            rows.append(dao_row(p))
+        elif p == "set_ceiling":
+            rows += [dao_row(p), em_row(p, [cf], via_proxy)]
+        elif p == "set_oracle":
+            rows += [dao_row(p), em_row(p, switches, via_proxy)]
+        elif p == "set_parameters":
+            rows += [dao_row(p), em_row(p, [m.address for m in markets], via_proxy)]
+        elif p == "pause":
+            rows.append(em_row(p, [reg], _cr(reg, "emergency_admin()", rb), live=True,
+                               consumed=("DET-45 is_killed",)))
+        else:
+            # R14 (P-5.01): no holder -> DET-68's replay `0 -> none`, never null.
+            rows.append(AdminRow(
+                power=p, holder_address=None, holder_type="none",
+                delay_seconds=0, delay_bucket="none",
+                upgradeability="immutable" if (p == "upgrade" and immutable) else None,
+                provenance=AbsenceRead(contract=cf, method="selector_absence_scan",
+                                       evidence={"freeze_asset": scans["FR-29"],
+                                                 "blacklist_address": scans["FR-30"]}.get(
+                                           p, "no matching selector"), block=rb)))
+    return rows
 
 
 def _getter_of(cfg: Config, factory: str) -> str:
@@ -551,12 +637,9 @@ def assemble(cfg: Config, rpc: RpcClient, repo: pathlib.Path, token: str,
             use_chainlink=bool(uc.one()) if uc.ok else None))
 
     # ---- admin surface ------------------------------------------------------
-    cf_admin = rpc.read([Call(cf, "admin()", ("address",))])[0].one().lower()
-    e_admin = rpc.read([Call(reg, "emergency_admin()", ("address",))])[0].one().lower()
     immutable = all(int.from_bytes(rpc._w3.eth.get_storage_at(
         rpc._w3.to_checksum_address(m.address), EIP1967_IMPL_SLOT,
         block_identifier=rb), "big") == 0 for m in markets)
-    admin = []
     # E9 (P-10.13): FR-29 / FR-30 / FR-18's scans; a selector found, or a dispatcher the
     # scan cannot read, contradicts the registered `none` and stops the run (fail-closed)
     from factory.reads import absence_scan
@@ -567,44 +650,8 @@ def assemble(cfg: Config, rpc: RpcClient, repo: pathlib.Path, token: str,
         if verdict != "absent":
             raise AssemblyStop(f"E9: {evidence} - the registry expects absence")
         scans[tag] = evidence
-    for p in A1_POWERS:
-        if p in ("mint", "set_ceiling", "set_oracle", "set_parameters"):
-            # FR-31 (P-3.38): the A5 veto is READ, not left empty. The rows that
-            # carry it are exactly those whose stamped section-13 veto column
-            # names the Emergency DAO. The read fetches the address; it does NOT
-            # settle the sheet's question-mark hedges - whether that address
-            # holds actual veto power over each function is a permission-level
-            # question, queued for a future intake edit.
-            veto = e_admin if p in VETO_ROWS else None
-            # DET-69 (R18): `set_parameters` IS a live model input — it is the
-            # power that moves the regulator's α and β, DET-45's two formula
-            # constants. The other three powers here move no modeled quantity.
-            live = p == "set_parameters"
-            admin.append(AdminRow(power=p, holder_address=cf_admin,
-                                  holder_type="dao_governance", scope=[cf, reg],
-                                  veto_address=veto,
-                                  live_model_input=live,
-                                  consumed_by=(["DET-45 alpha", "DET-45 beta"]
-                                               if live else []),
-                                  provenance=_cr(cf, "admin()", rb),
-                                  **_admin_delay(cfg, cf_admin)))
-        elif p == "pause":
-            admin.append(AdminRow(power=p, holder_address=e_admin,
-                                  holder_type="dao_governance", scope=[reg],
-                                  provenance=_cr(reg, "emergency_admin()", rb),
-                                  live_model_input=True,
-                                  consumed_by=["DET-45 is_killed"],
-                                  **_admin_delay(cfg, e_admin)))
-        else:
-            # R14 (P-5.01): no holder -> DET-68's replay `0 -> none`, never null.
-            admin.append(AdminRow(
-                power=p, holder_address=None, holder_type="none",
-                delay_seconds=0, delay_bucket="none",
-                upgradeability="immutable" if (p == "upgrade" and immutable) else None,
-                provenance=AbsenceRead(contract=cf, method="selector_absence_scan",
-                                       evidence={"freeze_asset": scans["FR-29"],
-                                                 "blacklist_address": scans["FR-30"]}.get(
-                                           p, "no matching selector"), block=rb)))
+    admin = crvusd_admin_rows(rpc, cfg, cf, reg, rb, immutable=immutable,
+                              markets=markets, oracle_rows=oracle_rows, scans=scans)
 
     # ---- per-run pool pass: EXTRACTED to `discovery.py` (P-4.11) ----------
     # The 85 lines that used to sit here now live with the module both adapters

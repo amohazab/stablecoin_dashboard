@@ -157,7 +157,9 @@ def fold_shares(b: Bundle) -> tuple[int, TreeShares]:
 def qualifier_of(b: Bundle) -> tuple[list[QualifierRow], str]:
     """DET-70: one row per qualifying (power, holder) with a holder, copied
     verbatim, in table order; the banner replays from those rows."""
-    rows = [QualifierRow(power=r.power, holder_type=r.holder_type, signer_disclosure="n/a",
+    rows = [QualifierRow(power=r.power, holder_type=r.holder_type,
+                         # DET-70: a multisig's A3 identity, else n/a
+                         signer_disclosure=r.signers.identity if r.signers else "n/a",
                          delay_bucket=r.delay_bucket, veto=r.veto_address)
             for r in b.admin_surface
             if r.power in QUALIFYING and r.holder_type != "none"]

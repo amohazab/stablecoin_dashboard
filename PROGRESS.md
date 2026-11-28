@@ -11178,3 +11178,69 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Artifacts:** `out/evaluation/GHO/26514942.json` · `out/logs/events_gho.jsonl` ·
   `out/site/{GHO,index.html,methodology.html,site.json}`; `PROGRESS.md`.
 - **Follow-ups spawned:** the crvUSD sheet round and re-run; then the GHO work; USDe's dates correction.
+
+## P-11.18 — crvUSD's owner-proxy rows applied; its re-run stops on DET-50 (gate 9)
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on b5a85c0a3da1177a943ca4b3708fddaeda01ddfec7a9c4d33101d80f22d45e47
+- **Content:**
+  **P-11.17 APPENDED** at `0ae7abc`, pushed: confirmed `8c961c93…`, slice `ddea01fb…`; suite last 463; the
+  live GHO page shows the notice; review call 250,964 agent tokens. Amin's words are verbatim in P-11.17.
+  **SIGNERS** (`step11-research-C-CRVUSD-SIGNERS.md` `4eea5ec2…`): **disclosed**. Curve's "Emergency DAO"
+  docs page says "5-of-9" and lists nine members by name or handle against nine signers. It prints none of
+  their addresses (saved file `80fc56e7…`: 9 table rows; its 2 addresses are not signers), so it does not
+  show which member holds which key; the page is undated. Names stay in gitignored `out/research/`.
+  **APPLIED** the confirmed draft (`0366681b…`) as signed, plus row D's identity with that marker: sheet
+  `4d264d25` → `cf0afdd9`, rubric header, three CDP mirrors, one `intake_trigger` each (set files
+  `9ebdd282` / `062b5a0c` / `8bebc8a0`); 35 read tags = 35 FR rows (FR-24/31/33 retired, FR-37…40 added).
+  Config: delay row for the DAO agent `0x40907540…`, the `0xb7400d2e…` row removed, the Emergency DAO row
+  restated, `[[admin_proxy]]` `0xeda020b0…`, `[[admin_signers]]`.
+  **CODE:** `run.crvusd_admin_rows`: the factory admin must be the named proxy, else halt; the DAOs come
+  from `dao()` / `emergency_dao()` and the regulator's emergency admin must equal the latter; 12 rows (two
+  each for set_ceiling, set_oracle, set_parameters). The Safe's threshold and owners are read each run into
+  `AdminRow.signers` (omitted when empty); the flat table carries it; DET-68 checks it; `qualifier_of`
+  replays the identity as DET-70's `signer_disclosure` (was a fixed "n/a"). 5 new tests; old pins updated.
+  **IMPLEMENTER DEFAULTS:** the `[[admin_proxy]]` / `[[admin_signers]]` row forms, `AdminRow.signers`
+  omitted when empty; the page prints "a multisig", not "5-of-9": a template edit before the re-run would
+  type `crvUSD:31`'s resolution by template instead of by sheet.
+  **BYTES:** committed bundles re-serialise the same under HEAD code and new code (13 identical, 25 drift
+  from earlier schema changes under both, 2 unreadable under both); GHO, LUSD and BOLD qualifier rows and
+  banners are equal.
+  **FINDING (bytes):** none of the latest promoted bundles (crvUSD 26284576, GHO 26514942, LUSD 26514982,
+  BOLD 26515002, USDe 26285908) is among the 25. All 25 are older (crvUSD ≤ 26093136, GHO ≤ 26100308,
+  LUSD ≤ 26107477) and differ by early schema fields (e.g. `supply.residual_*`, `gate_results`), so
+  P-11.10's replay statement holds. It predates this round: HEAD code drifts the same way.
+  **REHEARSAL** (throwaway copy, no `.env` copied, deleted after; evidence
+  `out/reports/step11-C-CRVUSD-rehearsal/`), block 26515676: S0/S1 26/26, no triggers; tree 14/14, banner
+  ending "set_oracle — multisig + none"; **stress 25/26, DET-50 fails.** With that one comparison skipped
+  in the copy only: stress 26/26, and the offline page prints both rows of each shared power; its 3 fails
+  and 6 judge errors come from running offline (DET-79's two empty slot marks, DET-80, DET-85; LLM-01…06).
+  **STOP:** DET-50 fixes the Member-2 target "at freeze", "not re-selected per run"; `det_50` re-selects on
+  each run's table and halts (Level 3; the rubric prints Level 2). PYUSD now holds 54.8% of crvUSD's exit
+  depth at 2%, USDT 17.7% (10-27: USDT 74.5%, PYUSD no candidate). The USDT side of its pool fell from
+  $14.21M to $1.35M; PYUSD's side was the larger at every sample from 11-14 on ($4.50M now). Headline exit
+  liquidity reads $4.9M against $17.0M on the live page. `schtasks` was **not** run: it would only record a
+  second halt. `det_50` is unchanged in this round.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) not a gate; written first as gate 9
+  (`step11-gate-9.md`, now headed with this decision). `det_50` contradicts its entry and memo §6.2.5: it
+  re-selects every run and halts at Level 3 where Level 2 is printed. Round C-DET50 makes each run check
+  only that the report's target equals the set file's, at Level 2; "largest at freeze" is verified in the
+  freeze round, as P-6.07 did. USDT stays until the quarterly refresh, its own round on its date (T-17,
+  Level 1, if late; a T-10 move of the set at Level 2 would be a gate). (b) DET-68's A3 is enforced for
+  crvUSD only in this round. GHO's one multisig row has had none since its adapter, and enforcing it now
+  would halt GHO's 12-02 run at Level 3; it is filled by a GHO sheet round before then, after which A3 is
+  enforced on every multisig row.
+  **AS-COUNTED, the Builder's:** gate 9 was written to Amin for a point outside the four gates; a
+  token-scoped exemption from DET-68 was called an implementer default.
+  **PROOFS:** suite **468 passed**; ruff clean.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T18:40:50Z --until 2026-11-28T19:05:15Z`):
+  claude-opus-5-5: 3 msgs, input 8, output 3,453, cache write 248,083, cache read 490,683 ·
+  claude-sonnet-5-5: 70 msgs, input 136, output 108,904, cache write 273,627, cache read 22,111,690;
+  researcher agent 127,461.
+- **Artifacts:** `docs/context/{intake-sheets-cdp.md,rubic_v1.md}` · `config/{discovery_roots,crvusd_sheet,
+  gho_sheet,lusd_sheet}.toml` · `src/factory/{run,config,schema,tree}.py` · `src/factory/report/table.py` ·
+  `src/factory/validate/harness.py` · `tests/` · `out/logs/events_{crvusd,gho,lusd}.jsonl`; `PROGRESS.md`.
+- **Follow-ups spawned:** C-DET50 (`det_50`: identity with the set file, Level 2), then crvUSD's re-run by
+  `schtasks /run`, before 12-01 01:00 local; GHO's A3 before 12-02; GHO's $331.6M work; USDe's dates;
+  crvUSD's quarterly set refresh; the admin table's m-of-n and identity; the 25 older bundles' drift.

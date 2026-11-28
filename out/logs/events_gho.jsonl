@@ -29,3 +29,4 @@
 {"bundle_hash":"9429f90739e9deb3fba6209a843311d55f6b25df25705dfaef22e017d3945bce","date":"2026-11-28","token":"GHO","type":"published"}
 {"date":"2026-11-28","level":1,"resolution_date":null,"resolution_type":null,"token":"GHO","trigger":"T-28","type":"quarantine"}
 {"bundle_hash":"9429f90739e9deb3fba6209a843311d55f6b25df25705dfaef22e017d3945bce","date":"2026-11-28","token":"GHO","type":"published"}
+{"date":"2026-11-28","set_file_hash":"062b5a0c","sheet_hash":"cf0afdd9","source":"C-CRVUSD-SHEET: crvUSD admin-power surface under the owner proxy, signed by Amin 2026-11-28; shared CDP sheet re-stamped; rubric header re-stamp","token":"GHO","type":"intake_trigger"}

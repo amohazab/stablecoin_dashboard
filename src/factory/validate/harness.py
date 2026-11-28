@@ -559,6 +559,12 @@ def det_68(b: Bundle, ctx) -> None:
     for r in b.admin_surface:
         if r.holder_type == "none" and isinstance(r.provenance, ContractRead):
             raise Level3(f"DET-68: none-holder row {r.power} needs absence provenance")
+        if r.signers is not None and (r.holder_type != "multisig"
+                                      or not 0 < r.signers.threshold <= r.signers.count):
+            raise Level3(f"DET-68: {r.power} signers on a {r.holder_type} holder, "
+                         f"{r.signers.threshold}-of-{r.signers.count}")
+        if (b.header.token == "crvUSD" and r.holder_type == "multisig" and r.signers is None):
+            raise Level3(f"DET-68: multisig holder of {r.power} without A3")
 
 
 def det_71(b: Bundle, ctx) -> None:
