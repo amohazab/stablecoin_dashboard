@@ -25,3 +25,5 @@
 {"date":"2026-10-27","set_file_hash":"062b5a0c","sheet_hash":"45614b2b","source":"P-10.14 — Q37 signed edit (P-10.13): GHO's sUSDe node row to the memo §4.1 analyzed-set link (sUSDe wraps USDe); rubric header re-stamp","token":"GHO","type":"intake_trigger"}
 {"bundle_hash":"a5823f7b7815fe8134daa614ceb85505c186fc1879a191cd8f367150e1817776","date":"2026-10-27","token":"GHO","type":"published"}
 {"date":"2026-11-28","set_file_hash":"062b5a0c","sheet_hash":"4d264d25","source":"P-11.08 — GHO USDC disclosure date refreshed (researcher, A-58 marker): last_disclosure_date 2026-07-31 -> 2026-10-30; shared CDP sheet re-stamped; rubric header re-stamp","token":"GHO","type":"intake_trigger"}
+{"date":"2026-10-01","level":1,"resolution_date":"2026-11-28","resolution_type":"data_correction","token":"GHO","trigger":"T-28","type":"quarantine"}
+{"bundle_hash":"9429f90739e9deb3fba6209a843311d55f6b25df25705dfaef22e017d3945bce","date":"2026-11-28","token":"GHO","type":"published"}
