@@ -27,7 +27,7 @@
 
 <section>
 <h2>Gates, and why their log is public</h2>
-<p class="prose">A gate is a check that must pass before a report is published. A minor finding publishes with a visible notice; a serious one withholds the report, except where a recorded ruling published a page regardless. The two cases on this site are stated under Open notices. Every time a gate fires, a public log records the date, the token, what kind of check fired, how serious it was, and how it was resolved. Anyone can say their work is checked; a log of checks stopping reports is the evidence. The log below holds 53 entries.</p>
+<p class="prose">A gate is a check that must pass before a report is published. A minor finding publishes with a visible notice; a serious one withholds the report, except where a recorded ruling published a page regardless. The two cases on this site are stated under Open notices. Every time a gate fires, a public log records the date, the token, what kind of check fired, how serious it was, and how it was resolved. Anyone can say their work is checked; a log of checks stopping reports is the evidence. The log below holds 54 entries.</p>
 <p class="prose">The written summaries on each page come from a local language model under a guard that only lets through figures printed in the data table; no second model reviews them. When a draft does not pass that guard, its section shows a notice in place of the summary and the page still publishes, so the figures stay current. The deterministic checks run on every page.</p>
 </section>
 
@@ -54,7 +54,7 @@
 
 <section>
 <h2>Open notices</h2>
-<p class="prose">GHO&#39;s, LUSD&#39;s and USDe&#39;s pages passed every check; crvUSD&#39;s and BOLD&#39;s pages each leave one or more written sections out, shown as a notice, and passed every other check.</p>
+<p class="prose">GHO&#39;s, LUSD&#39;s and USDe&#39;s pages passed every check; crvUSD&#39;s and BOLD&#39;s pages each leave one or more written sections out, shown as a notice, and passed every other check; crvUSD&#39;s latest run was quarantined; that page shows the last successful report under a notice.</p>
 </section>
 
 <section>
@@ -104,7 +104,7 @@
 <summary>Outcome per token</summary>
 <table class="striped">
 <tr><th>token</th><th>archetype</th><th>block</th><th>report</th><th class="num">checks passed</th><th>rubric rows</th><th>outcome</th><th>open log entries</th><th>gate record</th></tr>
-<tr><td><a href="crvUSD/index.html">crvUSD</a></td><td>collateralised debt position (archetype #1)</td><td>26284576</td><td><code title="0a14f96a037ff6b8842bd25b664871874b2bf80d19be702d6846c1072b1e2f21">0a14f96a</code></td><td class="num">89 of 90 evaluated, 6 not evaluated (judge withdrawn)</td><td>90 evaluated</td><td><code>published</code></td><td><code>crvUSD:17</code> T-28</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/crvUSD/26284576.json">committed record</a></td></tr>
+<tr><td><a href="crvUSD/index.html">crvUSD</a></td><td>collateralised debt position (archetype #1)</td><td>26284576</td><td><code title="0a14f96a037ff6b8842bd25b664871874b2bf80d19be702d6846c1072b1e2f21">0a14f96a</code></td><td class="num">89 of 90 evaluated, 6 not evaluated (judge withdrawn)</td><td>90 evaluated</td><td><code>published</code></td><td><code>crvUSD:17</code> T-28, <code>crvUSD:31</code> T-31</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/crvUSD/26284576.json">committed record</a></td></tr>
 <tr><td><a href="GHO/index.html">GHO</a></td><td>collateralised debt position (archetype #1)</td><td>26514942</td><td><code title="222a1f29c5991cadc83cd985e46502feb7e61e4ca6b834beac5020c6033ea217">222a1f29</code></td><td class="num">90 of 90 evaluated, 6 not evaluated (judge withdrawn)</td><td>90 evaluated</td><td><code>published</code></td><td><code>GHO:9</code> T-02, <code>GHO:10</code> T-20</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/GHO/26514942.json">committed record</a></td></tr>
 <tr><td><a href="LUSD/index.html">LUSD</a></td><td>collateralised debt position (archetype #1)</td><td>26514982</td><td><code title="4c7fd4299ed01ee0849528c7d50cd8165273c31da4df0d561102a71698aca979">4c7fd429</code></td><td class="num">90 of 90 evaluated, 6 not evaluated (judge withdrawn)</td><td>90 evaluated</td><td><code>published</code></td><td>none</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/LUSD/26514982.json">committed record</a></td></tr>
 <tr><td><a href="USDe/index.html">USDe</a></td><td>synthetic dollar (archetype #2)</td><td>26285908</td><td><code title="7b2604e7a3caa45043ec97d853db66aead99bee0361e3eb41353daa7703f185d">7b2604e7</code></td><td class="num">62 of 62 evaluated, 6 not evaluated (judge withdrawn)</td><td>62 evaluated, 29 not applicable (archetype #2), 1 new</td><td><code>published</code></td><td><code>USDe:4</code> T-07</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/USDe/26285908.json">committed record</a></td></tr>
@@ -122,7 +122,7 @@
 </details>
 
 <details>
-<summary>The public log (53 rows)</summary>
+<summary>The public log (54 rows)</summary>
 <table class="striped">
 <tr><th>entry</th><th>date</th><th>token</th><th>category</th><th>trigger</th><th class="num">level</th><th>resolution type</th><th>resolution date</th><th>status</th></tr>
 <tr class="log-row"><td><code>crvUSD:10</code></td><td>2026-09-14</td><td>crvUSD</td><td>gate failure</td><td>T-28</td><td class="num">2</td><td>—</td><td>—</td><td>resolved by crvUSD:23</td></tr>
@@ -140,6 +140,7 @@
 <tr class="log-row"><td><code>crvUSD:22</code></td><td>2026-09-30</td><td>crvUSD</td><td>gate failure</td><td>T-28</td><td class="num">2</td><td>template change</td><td>2026-09-30</td><td>resolution of crvUSD:16</td></tr>
 <tr class="log-row"><td><code>crvUSD:23</code></td><td>2026-09-14</td><td>crvUSD</td><td>gate failure</td><td>T-28</td><td class="num">2</td><td>template change</td><td>2026-09-30</td><td>resolution of crvUSD:10</td></tr>
 <tr class="log-row"><td><code>crvUSD:24</code></td><td>2026-09-14</td><td>crvUSD</td><td>harness error</td><td>T-25</td><td class="num">2</td><td>template change</td><td>2026-09-30</td><td>resolution of crvUSD:11</td></tr>
+<tr class="log-row"><td><code>crvUSD:31</code></td><td>2026-11-28</td><td>crvUSD</td><td>run halted</td><td>T-31</td><td class="num">3</td><td>—</td><td>—</td><td>open</td></tr>
 <tr class="log-row"><td><code>GHO:9</code></td><td>2026-09-14</td><td>GHO</td><td>off-venue share &gt; 25%</td><td>T-02</td><td class="num">1</td><td>—</td><td>—</td><td>open</td></tr>
 <tr class="log-row"><td><code>GHO:10</code></td><td>2026-09-14</td><td>GHO</td><td>freeze coverage below target</td><td>T-20</td><td class="num">1</td><td>—</td><td>—</td><td>open</td></tr>
 <tr class="log-row"><td><code>GHO:11</code></td><td>2026-09-14</td><td>GHO</td><td>gate failure</td><td>T-28</td><td class="num">2</td><td>—</td><td>—</td><td>resolved by GHO:18</td></tr>
@@ -180,7 +181,7 @@
 <tr class="log-row"><td><code>BOLD:6</code></td><td>2026-11-28</td><td>BOLD</td><td>gate failure</td><td>T-28</td><td class="num">1</td><td>—</td><td>—</td><td>open</td></tr>
 
 </table>
-<p class="meta">53 rows, one per quarantine line in the token logs.</p>
+<p class="meta">54 rows, one per quarantine line in the token logs.</p>
 </details>
 
 <nav class="links">

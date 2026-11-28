@@ -1,0 +1,19 @@
+{
+ "bundle_hash": "855421531bbd7b8a4ac44f31db123c2a9a878096bd872a4a662745b49eb04224",
+ "date": "2026-11-28",
+ "frozen_set_hash": "9ebdd282",
+ "pipeline_version": "0.1.0",
+ "reason": "AssemblyStop: DET-68 A4: admin holder 0xeda020b067872717901916a3b8c724c21f6080d1 has no [[admin_delay]] row; an off-chain-governed holder's delay is never null (P-5.01 R13)",
+ "rubric_hash": "73149a0e",
+ "run_stamp": "20261128T161854Z",
+ "sheet_hash": "4d264d25",
+ "stage": "run",
+ "template_hash": "5cbe9f1262e54e396cba017cdc7f24db4daf1e853323ae06def5f736433b816e",
+ "token": "crvUSD",
+ "triggers": [
+  [
+   "T-31",
+   3
+  ]
+ ]
+}

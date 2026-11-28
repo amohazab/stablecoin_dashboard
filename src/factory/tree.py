@@ -393,10 +393,22 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("usage: python -m factory.tree <TOKEN>  (crvUSD | GHO | LUSD)")
         sys.exit(2)
-    _path, _ok, _t = main(_repo, sys.argv[1])
+    try:
+        _path, _ok, _t = main(_repo, sys.argv[1])
+    except Exception as exc:                                  # a raised stop
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        from factory import halt  # A-63: a refusal is logged
+        _fired = halt.refusal(exc)
+        if _fired is not None:
+            print(halt.line("tree", f"{type(exc).__name__}: {exc}", _fired), flush=True)
+        raise SystemExit(1) from None
     print(f"token {_t.token} | run_block {_t.run_block} | tree {_t.tree_hash[:8]} | "
           f"checks {sum(r.result == 'pass' for r in _t.checks)}/{len(_t.checks)} | "
           f"{'promoted' if _ok else 'REHEARSAL'} | {_path}")
     print(json.dumps({"bars": [(x.name, str(x.share)) for x in _t.bars],
                       "banner": _t.banner}, ensure_ascii=False))
+    if not _ok:                                               # A-63: failed S2 checks refuse
+        from factory import halt
+        print(halt.line("tree", "tree checks failed: " + ", ".join(
+            r.entry_id for r in _t.checks if r.result != "pass"), []), flush=True)
     sys.exit(0 if _ok else 1)

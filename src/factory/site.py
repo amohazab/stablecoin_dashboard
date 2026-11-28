@@ -195,6 +195,54 @@ def _html_escape(s: str) -> str:
     return str(Markup.escape(s))
 
 
+# A-63 (P-11.15): DET-59 on a kept page. The banner is the report templates' own element
+# and wording literals, set after the page header in a marked block; at DET-59's four runs
+# the body is withdrawn and its bytes kept beside the halt records (never served)
+QUARANTINE = re.compile(r"<!-- quarantine:begin -->\n.*?<!-- quarantine:end -->\n", re.S)
+WITHDRAWN = "<!-- quarantine:withdrawn -->"
+KEPT_BODY = "halt/withdrawn-index.html"
+BANNER_LINE = '{% if log.banner %}<div class="banner quarantine">'
+REVIEW_ELEMENT = '<p class="banner quarantine">{{ log.banner.review }}</p>'
+
+
+def kept_page(repo: pathlib.Path, token: str, page: str) -> str:
+    """The last published page, with any quarantine block taken off again."""
+    m = QUARANTINE.search(page)
+    if m is None:
+        return page
+    if WITHDRAWN in m[0]:
+        return (repo / "out/evaluation" / token / KEPT_BODY).read_bytes().decode("utf-8")
+    return QUARANTINE.sub("", page, count=1)
+
+
+def quarantine_banner(repo: pathlib.Path, token: str, w: dict) -> dict | None:
+    """DET-59's banner for the token's open Level-2/3 entries, or None."""
+    from factory.report.__main__ import log_view
+    entries = eventlog.read(repo / "out/logs" / f"events_{token.lower()}.jsonl")
+    return log_view(entries, token, read_trigger_table(repo), w)["banner"]
+
+
+def quarantined_page(repo: pathlib.Path, arch: str, page: str, banner: dict) -> str:
+    tpl = repo / "templates"
+    name = "index_synthetic.html.j2" if arch == "synthetic" else "index.html.j2"
+    source = (tpl / name).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    lines = [x for x in source.split("\n") if x.startswith(BANNER_LINE)]
+    if len(lines) != 1 or REVIEW_ELEMENT not in source:
+        raise SiteStop(f"{name}: DET-59's banner elements are not where A-63 reads them")
+    env = environment(tpl)
+    show = lambda text: env.from_string(text).render(log={"banner": banner})  # noqa: E731
+    anchor = "</header>\n"
+    if page.count(anchor) != 1 or page.count("</main>") != 1:
+        raise SiteStop("quarantine banner: the page header or body end is not found once")
+    start = page.index(anchor) + len(anchor)
+    if not banner.get("review"):
+        block = f"<!-- quarantine:begin -->\n{show(lines[0])}\n<!-- quarantine:end -->\n"
+        return page[:start] + block + page[start:]
+    block = (f"<!-- quarantine:begin -->\n{WITHDRAWN}\n{show(lines[0])}\n"
+             f"{show(REVIEW_ELEMENT)}\n<!-- quarantine:end -->\n")
+    return page[:start] + block + page[page.index("</main>"):]
+
+
 def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: dt.date,
                notice: str | None = None) -> dict:
     site = repo / "out/site" / token
@@ -207,7 +255,7 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
     rec = _load(repo / "out/evaluation" / token / f"{blk}.json")          # D12
     rows = {r["field_id"]: r for r in table["rows"]}
     fmt = Formatter(mf["display_rule"], mf["compact"], int(rows["tree.root.value_scale"]["value"]))
-    page = (site / "index.html").read_text(encoding="utf-8")
+    page = kept_page(repo, token, (site / "index.html").read_text(encoding="utf-8"))
 
     # D5: the rendered structural_summary equals the record's highest-pass text
     m = SLOT.search(page)
@@ -288,7 +336,11 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
     last = eventlog.last_published(
         eventlog.read(repo / "out/logs" / f"events_{token.lower()}.jsonl"), token)
     last_ok = w["banner"]["last"].format(date=last.date if last else w["banner"]["none"])
+    banner = quarantine_banner(repo, token, w)                             # A-63
+    served = after if banner is None else quarantined_page(repo, arch, after, banner)
     return {
+        "quarantine": None if banner is None else ("review" if banner.get("review") else "banner"),
+        "kept_body": after if banner and banner.get("review") else None,
         "last_ok": last_ok, "archetype": w["site"]["archetype"][arch],
         "counts": counts_line(token, rec), "not_applicable": rec.get("not_applicable", []),
         "token": token, "run_block": blk, "report_hash": man["report_hash"],
@@ -300,7 +352,7 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
         "passed": sum(1 for x in rec["results"] if x["result"] == "pass"),
         "total": len(rec["results"]), "unregistered": rec["unregistered"],
         "checks": checks_line(rec["results"]),
-        "index_after": after, "block": block, "behavioral": beh_rec,
+        "index_after": served, "block": block, "behavioral": beh_rec,
         "rewrite": {"before": _sha(original.encode("utf-8")), "after": _sha(after.encode("utf-8")),
                     "substitutions": [{"old": o, "new": n} for o, n in subs]},
     }
@@ -392,6 +444,17 @@ def notices_sentence(cards: list[dict]) -> str:
         many = len(withheld) > 1
         parts.append(f"{_possessive(withheld)} page{'s each leave' if many else ' leaves'} one or "
                      "more written sections out, shown as a notice, and passed every other check")
+    held = [c["token"] for c in cards if c.get("quarantine") == "banner"]
+    review = [c["token"] for c in cards if c.get("quarantine") == "review"]
+    if held:
+        many = len(held) > 1
+        parts.append(f"{_possessive(held)} latest run{'s were' if many else ' was'} quarantined; "
+                     f"{'those pages show' if many else 'that page shows'} the last successful "
+                     "report under a notice")
+    if review:
+        many = len(review) > 1
+        parts.append(f"{_possessive(review)} page{'s are' if many else ' is'} under review, with "
+                     f"the report{'s' if many else ''} withdrawn")
     if other:
         many = len(other) > 1
         parts.append(f"{_possessive(other)} page{'s were' if many else ' was'} published with a "
@@ -485,6 +548,8 @@ def plan(repo: pathlib.Path, as_of: dt.date | None = None) -> dict[str, bytes]:
            "site.json": _json(record).encode("utf-8")}
     for c in cards:
         out[f"{c['token']}/index.html"] = c["index_after"].encode("utf-8")
+        if c["kept_body"] is not None:                    # A-63: outside out/site
+            out[f"../evaluation/{c['token']}/{KEPT_BODY}"] = c["kept_body"].encode("utf-8")
     return out
 
 
@@ -494,6 +559,7 @@ def build(repo: pathlib.Path, as_of: dt.date | None = None) -> dict[str, bytes]:
     for rel, data in out.items():
         p = site / rel
         if not p.exists() or p.read_bytes() != data:
+            p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(data)
     return out
 

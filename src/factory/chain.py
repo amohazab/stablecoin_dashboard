@@ -37,6 +37,8 @@ import subprocess
 import sys
 from collections.abc import Callable
 
+from factory import halt
+
 TOKENS = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD")  # one monthly task each (Q36; P-11.13)
 STALE_LOCK_S = 12 * 3600
 # any `NAME_KEY=value` or `NAME_URL=value` assignment with a value (the export scan's rule,
@@ -261,6 +263,15 @@ def chain(repo: pathlib.Path, mode: str, token: str | None, dry_run: bool = Fals
                 if st and not st.get("ok"):
                     reason = st.get("reason")
                     log.append(f"behavioral not refreshed: {reason}")
+            if rc != 0 and is_token_stage:                     # A-63: log a refusal
+                info = halt.parse(out)
+                if info is not None:
+                    try:
+                        lines = halt.record(repo, token, info, stamp)
+                        log.append(f"halt logged: {[(e.trigger, e.level) for e in lines]}")
+                    except Exception as exc:                   # the tail still runs
+                        log.append(f"FAIL: halt not logged: {type(exc).__name__}: {exc}"[:300])
+                        failed.append("halt")
             if rc != 0:
                 failed.append(name)
                 alerts.append((token if is_token_stage else "all", name, f"exit {rc}",

@@ -1360,10 +1360,18 @@ if __name__ == "__main__":
         _path, _ok, _r = main(_repo, sys.argv[1], _allow)
     except Exception as exc:                                  # a raised stop
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        from factory import halt  # A-63: a refusal is logged
+        _fired = halt.refusal(exc)
+        if _fired is not None:
+            print(halt.line("stress", f"{type(exc).__name__}: {exc}", _fired), flush=True)
         raise SystemExit(1) from None
     print(f"token {_r.header.token} | run_block {_r.header.run_block} | "
           f"stress {_r.header.stress_hash[:8]} | cells {len(_r.cells)} | "
           f"checks {sum(x.result == 'pass' for x in _r.checks)}/{len(_r.checks)} | "
           f"stale_sheet {str(_r.header.stale_sheet).lower()} | "
           f"{'promoted' if _ok else 'REHEARSAL'} | {_path}")
+    if not _ok and not _allow:                                # A-63: failed S2 checks refuse
+        from factory import halt
+        print(halt.line("stress", "stress checks failed: " + ", ".join(
+            x.entry_id for x in _r.checks if x.result != "pass"), []), flush=True)
     sys.exit(0 if _ok else 1)

@@ -162,6 +162,13 @@ def run_hashes(repo: pathlib.Path, token: str) -> dict[int, dict]:
         out[int(rec_path.stem)] = {
             **{k: rec.get(k) for k in HASH_FIELDS}, "frozen_set_hash": head.get("frozen_set_hash"),
             "date": _dt.datetime.fromtimestamp(head["block_timestamp"], _dt.UTC).date().isoformat()}
+    # A-63: a halted run is a fire run too; keyed by its run stamp, above any block number,
+    # so on its date it is the run `_fire_run` resolves to
+    for rec_path in sorted((repo / "out/evaluation" / token / "halt").glob("*.json")):
+        rec = json.loads(rec_path.read_text(encoding="utf-8"))
+        out[int(re.sub(r"\D", "", rec["run_stamp"]))] = {
+            **{k: rec.get(k) for k in HASH_FIELDS},
+            "frozen_set_hash": rec.get("frozen_set_hash"), "date": rec["date"]}
     return out
 
 
@@ -192,6 +199,7 @@ def plan_resolutions(entries: list, token: str, date: str, hashes: dict[int, dic
     return lines
 
 
+HALT_KEY_FLOOR = 10 ** 13      # A-63: a halt's key is its run stamp (YYYYMMDDHHMMSS)
 REVIEW_RUNS = 4      # DET-59: "Under review" at this many consecutive quarantined runs
 
 
@@ -226,7 +234,7 @@ def a26_settlement(repo: pathlib.Path, entries: list, token: str, date: str,
     lines = []
     for _eid, e in eventlog.open_entries(entries, token):
         fire_blk = _fire_run(hashes, e.date) if e.level in (2, 3) else None
-        if fire_blk is None:
+        if fire_blk is None or fire_blk >= HALT_KEY_FLOOR:      # A-26 excludes no halt
             continue
         rec = json.loads((repo / "out/evaluation" / token / f"{fire_blk}.json")
                          .read_text(encoding="utf-8"))

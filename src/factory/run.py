@@ -886,6 +886,10 @@ if __name__ == "__main__":
         _r = execute(_repo, _rpc_url(_repo), _token)
     except Exception as exc:                                  # a raised stop
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        from factory import halt  # A-63: a refusal is logged
+        _fired = halt.refusal(exc)
+        if _fired is not None:
+            print(halt.line("run", f"{type(exc).__name__}: {exc}", _fired), flush=True)
         raise SystemExit(1) from None
     _o = _r["outcome"]
     print(f"token {_token} | run_block {_r['bundle'].header.run_block} | "

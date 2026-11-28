@@ -11023,3 +11023,69 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** chain re-runs of crvUSD, GHO, LUSD by `schtasks /run`, next; USDe's dates round
   before 12-04, then its run; BOLD's wording at its next run (its task is Amin's to register); Level-1
   resolution typing against DET-87 on a same-block republish, its own round; T-28's pill words; the judge.
+
+## P-11.15 — A halted run now logs its trigger and the kept page says so; rubric A-63; the re-runs
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 089a47014221c2c3464f859019105ad0ca3053b19cf7618044cbddf9cbdc20bb
+- **Content:**
+  **P-11.14 APPENDED** at `a120238`, pushed: confirmed on `287d9e56…`, appended slice `e3869967…`, equal to
+  the draft with the header placeholder restored; suite last 454; review calls 159,412 / 178,529 tokens.
+  **RE-RUNS** by `schtasks /run`, one at a time, AC power and a clean tree each. crvUSD 16:18:54Z stopped:
+  DET-68 A4, admin holder `0xeda020b0…` has no `[[admin_delay]]` row (committed tail `faaf1db`); Amin's
+  gate 8, verbatim: "gate 8: A, no delay. Run GHO, then LUSD, then BOLD (task now registered), one at a
+  time via schtasks /run. Draft crvUSD's sheet change with the Emergency DAO's direct calls shown as
+  no-delay powers beside the DAO's 1–7 day route; show me the draft whole before applying; crvUSD re-runs
+  after I sign. / Fix (reviewer decides, not a gate): a run halted at S0 must log a quarantine line so the
+  page shows the stale-run notice. / Then the USDe date refresh, before 12-04." GHO `222a1f29` (26514942,
+  90/0), LUSD `4c7fd429` (26514982, 90/0), BOLD `d97d8de5` (26515002, 89/1: `flag_explanations` withheld).
+  **crvUSD'S ADMIN:** verified `ControllerFactory.admin()` `0xb7400d2e…` (bundle 26284576); live
+  `0xeda020b0…` (block 26514894), since block 26300155 (10-29): `LendingOwnerProxy` (Sourcify exact), the
+  same DAO and Emergency DAO. Sheet draft, not applied: `out/reports/step11-crvusd-sheet-draft.md`.
+  **ON LIVE PAGES, OPEN FOR AMIN:** GHO's summary says "The supply is backed by $331.6M". Rows (26514942):
+  `supply.total_supply` $699.0M; `tree.root.backing_value` $331.6M; `tree.root.backed_supply` $699.0M,
+  labelled "supply backed by the traced collateral" (the page row reads "supply the tree covers");
+  `supply.off_mainnet` $150.0M, "not traced by this tree"; `tree.root.perimeter`: the backing branches are
+  "the Aave collateral attributed per §11.1 and the GSM boxed assets". No row says what the $331.6M leaves
+  out of the other $549.0M. BOLD's withheld notice text: the writer quoted "0.80" from the near-limit row
+  label P-11.12 added.
+  **A-63** (pre-approved text; Amin's gate 8 fix): T-31 "run halted", Level 3, table 31 rows. The three
+  pre-report stages print a `HALT` line on a refusal (the halting check's own rows, else T-31); the chain
+  records it: the log line(s) and `out/evaluation/<T>/halt/<stamp>.json` with DET-87's hashes; resolution
+  reads halt records, A-26 skips them; the site build sets DET-59's template banner on the kept page in a
+  marked block and, at four runs, the "Under review" line with the body withdrawn. Rubric `8c2acd3b`.
+  **crvUSD BACKFILL** (A-63, reviewer ruling 9): from the 16:18:54Z log, hashes from an export of
+  `faaf1db` (sheet `4d264d25`): `crvUSD:31`, T-31 L3, open; its page now reads "Current run: quarantined —
+  run halted"; methodology gains the row and a sentence; nothing else under `out/` changes.
+  **FOUND ON A REAL RUN:** the first wiring passed its tests and logged nothing: `python -m factory.run`
+  holds its own copy of `AssemblyStop`, and the match was by identity; now by class name, pinned; a manual
+  crvUSD run prints the `HALT` line (nothing logged).
+  **OPEN (memo §8.1.1):** a shared-source failure still logs nothing; outside A-63.
+  **TESTS:** `tests/test_halt.py` (9); T-29's CDP tests pinned to GHO 26285165 (the 26514942 run uses
+  P-11.08's refreshed USDC date, so its nodes are no longer overdue); the §3 row-count pin 30 → 31.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) tree and stress refusals are covered, not only S0
+  (nearest gate 8, memo §8.1.2; one code path); (b) a halting check's own row logs first, T-31 only where
+  none (§6 item 6, T-16's form); (c) memo §8.1.1's shared-source clause is left out (P-3.03 (4)).
+  **IMPLEMENTER DEFAULTS (named):** halt-record field names; the backfill command; the block delimiters;
+  the withdrawn body kept beside the halt records, appendix and verify pages kept; the quarantine sentence.
+  **AS-COUNTED.** Builder: the A-63 draft let T-31 own halts that have rows, said transport failures log
+  nothing, kept the body at four runs, and put halt files where gate records are globbed; the first halt
+  wiring logged nothing on the real path; the T-29 tests read the latest bundle (C-2); this draft's first
+  GHO line, and a report to Amin in chat, said the GSM mint sits outside the traced backing, which GHO's
+  perimeter row contradicts. Design layer: C-LABELS call 1 told P-11.14 that BOLD loses five sections; it
+  loses four.
+  **PROOFS:** suite **463 passed**; ruff clean.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T16:14:04Z --until 2026-11-28T17:17:54Z`):
+  claude-opus-5-5: 11 msgs, input 26, output 17,974, cache write 366,260, cache read 1,548,169 ·
+  claude-sonnet-5-5: 94 msgs, input 191, output 139,036, cache write 238,783, cache read 63,791,567.
+  This round's pre-approval call 197,938 agent tokens.
+- **Artifacts:** `docs/context/rubic_v1.md` (A-63, §3 T-31) · `src/factory/{halt,chain,run,tree,stress,site}.py`
+  · `src/factory/report/__main__.py` · `src/factory/validate/harness.py` · `tests/{test_halt,test_t29_cdp,
+  test_b12}.py` · `out/logs/events_crvusd.jsonl` · `out/evaluation/crvUSD/halt/` ·
+  `out/site/{crvUSD/index,methodology}.html`, `site.json`; `PROGRESS.md`.
+- **Follow-ups spawned:** crvUSD sheet signature, then its re-run; Amin's ruling on GHO's summary; what
+  GHO's $331.6M covers, then the writer's labels (`origination_sum`, the near-limit "0.80") before GHO's
+  12-02 run; `crvUSD:31` resolves at crvUSD's re-run by the first differing hash in `EVIDENCE_ORDER`
+  (template before sheet; a template-covered change landing first types it `template_change`); USDe's
+  dates and run; memo §8.1.1's shared-source rows.

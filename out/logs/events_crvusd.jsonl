@@ -28,3 +28,4 @@
 {"date":"2026-10-27","set_file_hash":"9ebdd282","sheet_hash":"45614b2b","source":"P-10.14 — Q37 signed edit (P-10.13): GHO's sUSDe node row to the memo §4.1 analyzed-set link (sUSDe wraps USDe); rubric header re-stamp","token":"crvUSD","type":"intake_trigger"}
 {"bundle_hash":"855421531bbd7b8a4ac44f31db123c2a9a878096bd872a4a662745b49eb04224","date":"2026-10-27","token":"crvUSD","type":"published"}
 {"date":"2026-11-28","set_file_hash":"9ebdd282","sheet_hash":"4d264d25","source":"P-11.08 — GHO USDC disclosure date refreshed (researcher, A-58 marker): last_disclosure_date 2026-07-31 -> 2026-10-30; shared CDP sheet re-stamped; rubric header re-stamp","token":"crvUSD","type":"intake_trigger"}
+{"date":"2026-11-28","level":3,"resolution_date":null,"resolution_type":null,"token":"crvUSD","trigger":"T-31","type":"quarantine"}

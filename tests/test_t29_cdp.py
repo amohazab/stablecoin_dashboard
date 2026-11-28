@@ -18,14 +18,21 @@ def latest(token: str) -> Bundle:
     return Bundle.model_validate_json(files[-1].read_text(encoding="utf-8"))
 
 
+def gho_recorded() -> Bundle:
+    """The GHO block C-2 was written against, before P-11.08 refreshed the USDC date (a later
+    run is not overdue, as it should not be)."""
+    return Bundle.model_validate_json(
+        (REPO / "out/bundles/GHO/26285165.json").read_text(encoding="utf-8"))
+
+
 def test_gho_fires_on_its_two_monthly_usdc_nodes_and_the_others_do_not():
-    assert sorted(harness.t29_overdue_cdp(latest("GHO"))) == ["USDC", "waEthUSDC"]
+    assert sorted(harness.t29_overdue_cdp(gho_recorded())) == ["USDC", "waEthUSDC"]
     assert harness.t29_overdue_cdp(latest("crvUSD")) == []      # continuous PoR feeds
     assert harness.t29_overdue_cdp(latest("LUSD")) == []        # no recurses node
 
 
 def test_a_quarterly_node_at_119_days_is_not_overdue_and_det18_names_the_trigger(monkeypatch):
-    b = latest("GHO")
+    b = gho_recorded()
     usdt = next(n for n in b.nodes if n.symbol == "USDT")
     assert "quarterly" in usdt.disclosure_cadence and usdt.symbol not in harness.t29_overdue_cdp(b)
     monkeypatch.setattr(harness, "_det_18_pair", lambda *a: "pair ok")
