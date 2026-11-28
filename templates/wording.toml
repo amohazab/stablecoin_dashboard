@@ -15,7 +15,7 @@ specialists = "Detail for specialists"
 flag = "Notice: {name} (entry {id}, first fired {date})"
 behavioral_pending = "behavioral tier: pending"
 # A-25 (P-8.10): a prose slot whose draft failed the guard after its re-ask; no figure in it
-slot_missing = "No written summary for this section this run: the local model's draft did not pass the figure guard."
+slot_missing = "No written summary for this section this run."
 
 [pills]
 fresh_days = 30
@@ -435,6 +435,24 @@ staleness = "not assessed in this pilot"
 [memo]
 section = "docs/context/archetype-memo-1-cdp.md"
 sheet = "docs/context/intake-sheets-cdp.md"
+
+# P-11.13: BOLD's words where the shared CDP sentences say liquidations sell collateral.
+[token_tips.BOLD]
+finding = "The three figures that summarise this report, read at block {block}."
+grid = "Each cell divides forced sales (supply no longer fully backed) by the exit liquidity left in that scenario, {scope}, at block {block}; above 100% the sales cannot all be absorbed."
+
+[token_assumption.BOLD]
+# intake-sheet-bold SS rows: "exempt — Stability Pool depositors receive collateral; no forced sale"
+sell_side_bound = "No sell-side bound applies: Stability Pool depositors receive the collateral, so liquidations force no collateral sale."
+
+[token_sentences.BOLD]
+headline_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply); {sold} of supply is no longer fully backed, which its holders would sell into {exit} of exit liquidity."
+structural_zero_sentence = "In that scenario liquidations leave {bad_debt} of bad debt ({pct} of supply), structurally zero on this grid because {reason}; {sold} of supply would be sold into {exit} of exit liquidity."
+
+# Gate 7 B (P-11.13): the admin table's evidence, printed once when every row shares it.
+[admin_evidence]
+cell = "reads listed below the table"
+shared = "Every row above rests on the same reads:"
 
 # P-11.12: a token whose intake sheet is its own file (the page's sheet link).
 [memo_sheet]

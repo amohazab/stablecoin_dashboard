@@ -56,7 +56,7 @@ from factory import behavioral, eventlog
 from factory.report.render import Formatter, environment, structural_zero
 from factory.rubric import read_trigger_table
 
-TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe")
+TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD")   # BOLD: gate 7, P-11.13
 PAGE_SET = ("index.html", "appendix.html", "verify.html", "data")
 CARD_ROWS = (("supply_card", "supply.supply_ruled"), ("bad_debt_card", "headline.m2.bad_debt"),
              ("exit_card", "headline.m3.exit_depth"))
@@ -234,8 +234,7 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
     # D5's addition: the three stat-card figures, compact, from the cards' own rows
     from factory.mirror import archetype
     arch = archetype(token)
-    if arch == "synthetic":
-        pairs = rewrites(w, arch, token)
+    pairs = rewrites(w, arch, token)        # each token links its own sheet (P-11.13)
     sz_flag, _ = structural_zero(rows)
     figures = []
     for key, fid in CARD_ROWS_SYNTHETIC if arch == "synthetic" else CARD_ROWS:
@@ -296,6 +295,7 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
         "read": fmt(ts["value"], ts["unit"], ts["denominator"]),
         "finding": finding, "figures": " · ".join(figures),
         "pill": Markup(spans[-1]), "outcome": rec["outcome"],
+        "failed": sorted(x["entry_id"] for x in rec["results"] if x["result"] == "fail"),
         "ruling": (rec.get("publication") or {}).get("ruling"),
         "passed": sum(1 for x in rec["results"] if x["result"] == "pass"),
         "total": len(rec["results"]), "unregistered": rec["unregistered"],
@@ -369,7 +369,13 @@ def notices_sentence(cards: list[dict]) -> str:
     """The open-notices sentence from the records' outcomes (§3.3), never a token list;
     the ruling id is the committed record's `publication.ruling`."""
     ruled = [c for c in cards if c["outcome"] == "published_without_banner_by_ruling"]
-    clean = [c["token"] for c in cards if c["outcome"] == "published"]
+    published = [c for c in cards if c["outcome"] == "published"]
+    clean = [c["token"] for c in published if not c["failed"]]
+    # P-11.13: a published page can carry a failed Level-1 check (A-25's withheld section);
+    # such a page did not pass every check
+    withheld = [c["token"] for c in published if c["failed"] == ["DET-80"]]
+    other = [c["token"] for c in published
+             if c["failed"] and c["failed"] != ["DET-80"]]
     parts = []
     if ruled:
         many = len(ruled) > 1
@@ -382,6 +388,14 @@ def notices_sentence(cards: list[dict]) -> str:
     if clean:
         many = len(clean) > 1
         parts.append(f"{_possessive(clean)} page{'s' if many else ''} passed every check")
+    if withheld:
+        many = len(withheld) > 1
+        parts.append(f"{_possessive(withheld)} page{'s each leave' if many else ' leaves'} one or "
+                     "more written sections out, shown as a notice, and passed every other check")
+    if other:
+        many = len(other) > 1
+        parts.append(f"{_possessive(other)} page{'s were' if many else ' was'} published with a "
+                     "notice for a check that did not pass")
     return "; ".join(parts) + "."
 
 

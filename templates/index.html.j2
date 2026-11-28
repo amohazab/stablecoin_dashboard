@@ -207,9 +207,11 @@
 <tr><td>{{ w.powers[f.split('.')[1]] }}</td><td><code>{{ v(p ~ '.holder_address') }}</code></td><td>{{ w.holders[raw(f)] if raw(f) != 'none' else 'none' }}</td>
 <td>{{ v(p ~ '.delay_bucket') }}</td><td>{{ v(p ~ '.veto_address') }}</td><td>{{ v(p ~ '.upgradeability') }}</td>
 <td>{% for a in raw(p ~ '.scope') %}<code>{{ a | fmt('address') }}</code> {% endfor %}</td>
-<td>{{ v(p ~ '.A8') | replace('_', ' ') }}{% if (p ~ '.A8.function') in rows %}: {{ v(p ~ '.A8.function') }}{% endif %}{% for e in ids(p ~ '.reads.') %}<br>{{ e.split('.reads.')[1].split(':')[0] | replace('_', ' ') }} {{ e.split(':')[1] | fmt('address') }} ({{ v(e) | replace('_', ' ') }}){% endfor %}</td></tr>
+<td>{{ v(p ~ '.A8') | replace('_', ' ') }}{% if (p ~ '.A8.function') in rows %}: {{ v(p ~ '.A8.function') }}{% endif %}{% if admin_shared %} ({{ w.admin_evidence.cell }}){% else %}{% for e in ids(p ~ '.reads.') %}<br>{{ e.split('.reads.')[1].split(':')[0] | replace('_', ' ') }} {{ e.split(':')[1] | fmt('address') }} ({{ v(e) | replace('_', ' ') }}){% endfor %}{% endif %}</td></tr>
 {% endfor %}</table>
-</details>
+{% if admin_shared %}<p class="meta">{{ w.admin_evidence.shared }}</p>
+<ul class="plain">{% for e in admin_shared %}<li>{{ e.split('.reads.')[1].split(':')[0] | replace('_', ' ') }} {{ e.split(':')[1] | fmt('address') }} ({{ v(e) | replace('_', ' ') }})</li>{% endfor %}</ul>
+{% endif %}</details>
 
 <details id="oracle"><summary>{{ w.summaries.oracle }}</summary>
 {{ flags('oracle') }}

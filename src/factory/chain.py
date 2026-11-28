@@ -37,7 +37,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 
-TOKENS = ("crvUSD", "GHO", "LUSD", "USDe")        # USDe: the fourth monthly task (Q36, P-10.11)
+TOKENS = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD")  # one monthly task each (Q36; P-11.13)
 STALE_LOCK_S = 12 * 3600
 # any `NAME_KEY=value` or `NAME_URL=value` assignment with a value (the export scan's rule,
 # widened); the values themselves are compared for the three keys the pipeline reads

@@ -153,180 +153,6 @@
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 1181,
-     "eval_duration": null,
-     "input_hash": "8ed9fad1e6843cfa7d545d34577ebbc2696469a24ed922b562cf8e155691d263",
-     "model": "qwen/qwen3.8-27b",
-     "num_ctx": 32768,
-     "num_predict": 2000,
-     "ollama_version": "openai-compat",
-     "prompt_eval_count": 2722,
-     "prompt_eval_duration": null,
-     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
-     "provider": "groq",
-     "rejected": {
-      "guard_violations": {
-       "numbers_not_printed": [
-        "25%"
-       ]
-      },
-      "printed_by": {
-       "14.5M": [
-        "exit.offvenue.curve_mainnet_liquidity"
-       ],
-       "21.3M": [
-        "exit.offvenue.dex_liquidity_total_discovered"
-       ],
-       "31.9%": [
-        "exit.offvenue.literal",
-        "exit.offvenue.x"
-       ]
-      },
-      "references_field_ids": [
-       "exit.offvenue.dex_liquidity_total_discovered",
-       "exit.offvenue.curve_mainnet_liquidity",
-       "exit.offvenue.x",
-       "exit.offvenue.literal",
-       "exit.offvenue.date"
-      ],
-      "text": "The off-venue share of 31.9% of all discovered DEX liquidity sits outside the modelled venues, which exceeds the 25% threshold that triggers this notice. The total DEX liquidity discovered for BOLD is $21.3M, of which $14.5M is in Curve pools on Ethereum mainnet. The exit-liquidity figures in this report cover only the modelled venues; the remaining liquidity in other DEX venues is not included in those figures."
-     },
-     "sampling": {
-      "seed": 0,
-      "temperature": 0
-     },
-     "think": false,
-     "total_duration": 6016000000,
-     "wall_s": 91.0
-    },
-    {
-     "digest": "sha256:53cffc453b371845",
-     "done_reason": "stop",
-     "eval_count": 1199,
-     "eval_duration": null,
-     "input_hash": "939a432db02d5b0eabfa74cd7f75ff359861441932e22f6575db3f3c06102efd",
-     "model": "qwen/qwen3.8-27b",
-     "num_ctx": 32768,
-     "num_predict": 2000,
-     "ollama_version": "openai-compat",
-     "prompt_eval_count": 2801,
-     "prompt_eval_duration": null,
-     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
-     "provider": "groq",
-     "sampling": {
-      "seed": 0,
-      "temperature": 0
-     },
-     "think": false,
-     "total_duration": 2827999999,
-     "wall_s": 157.6
-    },
-    {
-     "digest": "sha256:53cffc453b371845",
-     "done_reason": "stop",
-     "eval_count": 1187,
-     "eval_duration": null,
-     "input_hash": "69cf3321e0352caabf0dedcfd362a101774be56dd35173062bb63aefefaabb78",
-     "model": "qwen/qwen3.8-27b",
-     "num_ctx": 32768,
-     "num_predict": 2000,
-     "ollama_version": "openai-compat",
-     "prompt_eval_count": 2492,
-     "prompt_eval_duration": null,
-     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
-     "provider": "groq",
-     "sampling": {
-      "seed": 0,
-      "temperature": 0
-     },
-     "think": false,
-     "total_duration": 6141000000,
-     "wall_s": 124.0
-    }
-   ],
-   "digest": "sha256:53cffc453b371845",
-   "eval_count": 3567,
-   "model": "qwen3.5:9b",
-   "num_ctx": 32768,
-   "num_predict": 2000,
-   "ollama_version": "openai-compat",
-   "parts": [
-    {
-     "part": {
-      "flag": "BOLD:4",
-      "index": 0,
-      "of": 2
-     },
-     "reasks": 1,
-     "text": "The off-venue notice fired because the share of discovered DEX liquidity sitting outside the modelled venues reached 31.9%, above the level that triggers a notice. Total discovered DEX liquidity for BOLD is $21.3M as of 2026-11-28, of which $14.5M sits in Curve pools on Ethereum mainnet. The remaining 31.9% of discovered DEX liquidity lies outside modeled venues. The exit-liquidity figures in this report cover only the modelled venues; they do not include liquidity held in other DEX pools."
-    },
-    {
-     "part": {
-      "flag": "BOLD:5",
-      "index": 1,
-      "of": 2
-     },
-     "reasks": 0,
-     "text": "The mechanism near bound notice fired on 2026-11-28 for the WETH branch. The WETH branch collateral ratio is 1.44, while the WETH branch safety line (CCR) is 1.50. The ratio of the safety line to the collateral ratio is 1.04, and the current state is already below the line. In practical terms, the WETH branch is operating below its safety threshold, and the distance between the two figures is what the notice is drawing attention to."
-    }
-   ],
-   "pass": 1,
-   "prompt_eval_count": 8015,
-   "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
-   "reasks": 1,
-   "references_field_ids": [
-    "exit.offvenue.dex_liquidity_total_discovered",
-    "exit.offvenue.curve_mainnet_liquidity",
-    "exit.offvenue.x",
-    "exit.offvenue.date",
-    "near_bound.ccr_WETH.tcr",
-    "near_bound.ccr_WETH.bound",
-    "near_bound.ccr_WETH.u",
-    "near_bound.ccr_WETH.state"
-   ],
-   "rejected": [
-    {
-     "guard_violations": {
-      "numbers_not_printed": [
-       "25%"
-      ]
-     },
-     "printed_by": {
-      "14.5M": [
-       "exit.offvenue.curve_mainnet_liquidity"
-      ],
-      "21.3M": [
-       "exit.offvenue.dex_liquidity_total_discovered"
-      ],
-      "31.9%": [
-       "exit.offvenue.literal",
-       "exit.offvenue.x"
-      ]
-     },
-     "references_field_ids": [
-      "exit.offvenue.dex_liquidity_total_discovered",
-      "exit.offvenue.curve_mainnet_liquidity",
-      "exit.offvenue.x",
-      "exit.offvenue.literal",
-      "exit.offvenue.date"
-     ],
-     "text": "The off-venue share of 31.9% of all discovered DEX liquidity sits outside the modelled venues, which exceeds the 25% threshold that triggers this notice. The total DEX liquidity discovered for BOLD is $21.3M, of which $14.5M is in Curve pools on Ethereum mainnet. The exit-liquidity figures in this report cover only the modelled venues; the remaining liquidity in other DEX venues is not included in those figures."
-    }
-   ],
-   "replayed_from": 26512810,
-   "sampling": {
-    "seed": 0,
-    "temperature": 0
-   },
-   "slot": "flag_explanations",
-   "text": "The off-venue notice fired because the share of discovered DEX liquidity sitting outside the modelled venues reached 31.9%, above the level that triggers a notice. Total discovered DEX liquidity for BOLD is $21.3M as of 2026-11-28, of which $14.5M sits in Curve pools on Ethereum mainnet. The remaining 31.9% of discovered DEX liquidity lies outside modeled venues. The exit-liquidity figures in this report cover only the modelled venues; they do not include liquidity held in other DEX pools.\n\nThe mechanism near bound notice fired on 2026-11-28 for the WETH branch. The WETH branch collateral ratio is 1.44, while the WETH branch safety line (CCR) is 1.50. The ratio of the safety line to the collateral ratio is 1.04, and the current state is already below the line. In practical terms, the WETH branch is operating below its safety threshold, and the distance between the two figures is what the notice is drawing attention to.",
-   "think": false
-  },
-  {
-   "calls": [
-    {
-     "digest": "sha256:53cffc453b371845",
-     "done_reason": "stop",
      "eval_count": 1283,
      "eval_duration": null,
      "input_hash": "e25552418749910a92025effbb045930a248be0405e4881296f8f92b3f331494",
@@ -458,16 +284,16 @@
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 698,
+     "eval_count": 947,
      "eval_duration": null,
-     "input_hash": "03b0fbe330c1ad325538731ab49992a0b21dd126a41146e43eacd4a508a40ea5",
+     "input_hash": "5d28b1eda78584322ccd17ccd6c1cf007fe793c8337df3c407c62aeee4b66e86",
      "model": "gemini-3.5-flash-lite",
      "num_ctx": 32768,
      "num_predict": 2000,
      "ollama_version": "openai-compat",
-     "prompt_eval_count": 8992,
+     "prompt_eval_count": 9025,
      "prompt_eval_duration": null,
-     "prompt_hash": "a2614104bb19f25c274ebe6208156974b5f616ab7ab1d90b7ed6571526742336",
+     "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
      "provider": "gemini",
      "rejected": {
       "guard_violations": {
@@ -480,13 +306,8 @@
        }
       },
       "printed_by": {
-       "0": [
-        "headline.m4.branch_detail.rETH.redistributed_debt",
-        "headline.m4.branch_detail.rETH.redistributed_positions_below_100",
-        "headline.m4.branch_detail.wstETH.redistributed_debt",
-        "headline.m4.branch_detail.wstETH.redistributed_positions_below_100",
-        "headline.m4.lp_flight_share",
-        "headline.m4.redemption_capacity.value"
+       "0.83": [
+        "headline.m4.branch_detail.WETH.tcr_post"
        ],
        "1.11": [
         "headline.m1.pre.ratio"
@@ -497,9 +318,18 @@
         "headline.m4.branch_detail.WETH.redistributed_positions_below_100",
         "headline.m4.redistributed_positions_below_100"
        ],
+       "1.33": [
+        "headline.m4.branch_detail.rETH.tcr_post"
+       ],
        "1.37": [
         "headline.m1.post.ratio",
         "headline.m4.tcr_post"
+       ],
+       "1.6M": [
+        "headline.m4.branch_detail.rETH.sp_effective"
+       ],
+       "1.85": [
+        "headline.m4.branch_detail.wstETH.tcr_post"
        ],
        "13.9%": [
         "headline.m3.ratio"
@@ -516,6 +346,9 @@
        "5.2M": [
         "headline.m4.branch_detail.WETH.redistributed_debt",
         "headline.m4.redistributed_debt"
+       ],
+       "6.1M": [
+        "headline.m4.branch_detail.wstETH.sp_effective"
        ],
        "7.0M": [
         "headline.m4.branch_detail.WETH.offset_debt",
@@ -534,68 +367,74 @@
        "headline.m3.forced_sell_volume",
        "headline.m3.exit_depth",
        "headline.m3.ratio",
-       "headline.m4.branch_detail.WETH.troves_liquidated",
        "headline.m4.branch_detail.WETH.offset_debt",
        "headline.m4.branch_detail.WETH.redistributed_debt",
        "headline.m4.branch_detail.WETH.safety_mode_flag",
        "headline.m4.branch_detail.WETH.shutdown_flag",
-       "headline.m4.branch_detail.rETH.troves_liquidated",
+       "headline.m4.branch_detail.WETH.sp_effective",
+       "headline.m4.branch_detail.WETH.tcr_post",
+       "headline.m4.branch_detail.WETH.troves_liquidated",
        "headline.m4.branch_detail.rETH.offset_debt",
        "headline.m4.branch_detail.rETH.redistributed_debt",
        "headline.m4.branch_detail.rETH.safety_mode_flag",
        "headline.m4.branch_detail.rETH.shutdown_flag",
-       "headline.m4.branch_detail.wstETH.troves_liquidated",
+       "headline.m4.branch_detail.rETH.sp_effective",
+       "headline.m4.branch_detail.rETH.tcr_post",
+       "headline.m4.branch_detail.rETH.troves_liquidated",
        "headline.m4.branch_detail.wstETH.offset_debt",
        "headline.m4.branch_detail.wstETH.redistributed_debt",
        "headline.m4.branch_detail.wstETH.safety_mode_flag",
-       "headline.m4.branch_detail.wstETH.shutdown_flag"
+       "headline.m4.branch_detail.wstETH.shutdown_flag",
+       "headline.m4.branch_detail.wstETH.sp_effective",
+       "headline.m4.branch_detail.wstETH.tcr_post",
+       "headline.m4.branch_detail.wstETH.troves_liquidated"
       ],
-      "text": "When a collateral price crash happens, each branch's own Stability Pool offsets the debt, and any remainder is redistributed within the branch. Redemptions play no part in a price crash. The collateral coverage at the shocked price before liquidations is 1.11, and after liquidations it is 1.37. The bad debt is $1.1M, which is 4.2% of the supply. Forced sales of supply that is no longer fully backed stand at $1.1M against $7.9M of exit liquidity, giving a ratio of forced sales ÷ exit liquidity of 13.9%. In the WETH branch, 58 troves were liquidated, its pool absorbed $7.0M of debt, $5.2M of debt was passed to surviving troves, and it ends below its safety line and below its shutdown line. In the rETH branch, 4 troves were liquidated, its pool absorbed $146.5k of debt, $0 of debt was passed to surviving troves, and it ends below its safety line but not below its shutdown line. In the wstETH branch, 36 troves were liquidated, its pool absorbed $3.3M of debt, $0 of debt was passed to surviving troves, and it ends neither below its safety line nor below its shutdown line."
+      "text": "When a collateral price crash occurs, each branch of this protocol relies on its own Stability Pool offset, followed by redistribution within the branch to handle liquidations, while redemptions play no part in a price crash. At the shocked price, collateral coverage before liquidations is 1.11, and collateral coverage after liquidations is 1.37. Bad debt is $1.1M, which represents 4.2% of supply. Forced sales of supply that is no longer fully backed amount to $1.1M, while exit liquidity is $7.9M, resulting in forced sales divided by exit liquidity of 13.9%. For the WETH branch, 58 troves were liquidated, its pool absorbed $7.0M of debt, $5.2M of debt was passed to surviving troves, pool deposits after depositor flight are $7.0M, and it ends with its system collateral ratio after the shock at 0.83, its post-shock collateral ratio below its safety line where it restricts borrowing as yes, and below its shutdown line as yes. For the rETH branch, 4 troves were liquidated, its pool absorbed $146.5k of debt, 0 debt was passed to surviving troves, pool deposits after depositor flight are $1.6M, and it ends with its system collateral ratio after the shock at 1.33, its post-shock collateral ratio below its safety line where it restricts borrowing as yes, and below its shutdown line as no. For the wstETH branch, 36 troves were liquidated, its pool absorbed $3.3M of debt, 0 debt was passed to surviving troves, pool deposits after depositor flight are $6.1M, and it ends with its system collateral ratio after the shock at 1.85, its post-shock collateral ratio below its safety line where it restricts borrowing as no, and below its shutdown line as no."
      },
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 2047000000,
-     "wall_s": 2.4
+     "total_duration": 2452999999,
+     "wall_s": 2.9
     },
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 685,
+     "eval_count": 1030,
      "eval_duration": null,
-     "input_hash": "ff7d44f08fa99d46193e0723698f3268e2a25e753d12dba68ccc69b24ac4a546",
+     "input_hash": "b2f7d079e11fdfbbdf2268615845cb665865d69b232cf3c861fad1c908051700",
      "model": "gemini-3.5-flash-lite",
      "num_ctx": 32768,
      "num_predict": 2000,
      "ollama_version": "openai-compat",
-     "prompt_eval_count": 9441,
+     "prompt_eval_count": 9476,
      "prompt_eval_duration": null,
-     "prompt_hash": "a2614104bb19f25c274ebe6208156974b5f616ab7ab1d90b7ed6571526742336",
+     "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
      "provider": "gemini",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 2390999999,
-     "wall_s": 2.4
+     "total_duration": 2500000000,
+     "wall_s": 2.5
     }
    ],
    "digest": "sha256:53cffc453b371845",
    "done_reason": "stop",
-   "eval_count": 1383,
+   "eval_count": 1977,
    "eval_duration": null,
-   "input_hash": "ff7d44f08fa99d46193e0723698f3268e2a25e753d12dba68ccc69b24ac4a546",
+   "input_hash": "b2f7d079e11fdfbbdf2268615845cb665865d69b232cf3c861fad1c908051700",
    "model": "gemini-3.5-flash-lite",
    "num_ctx": 32768,
    "num_predict": 2000,
    "ollama_version": "openai-compat",
    "pass": 1,
-   "prompt_eval_count": 18433,
+   "prompt_eval_count": 18501,
    "prompt_eval_duration": null,
-   "prompt_hash": "a2614104bb19f25c274ebe6208156974b5f616ab7ab1d90b7ed6571526742336",
+   "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
    "provider": "gemini",
    "reasks": 1,
    "references_added": [],
@@ -607,21 +446,28 @@
     "headline.m3.forced_sell_volume",
     "headline.m3.exit_depth",
     "headline.m3.ratio",
-    "headline.m4.branch_detail.WETH.troves_liquidated",
     "headline.m4.branch_detail.WETH.offset_debt",
     "headline.m4.branch_detail.WETH.redistributed_debt",
+    "headline.m4.branch_detail.WETH.redistributed_positions_below_100",
     "headline.m4.branch_detail.WETH.safety_mode_flag",
     "headline.m4.branch_detail.WETH.shutdown_flag",
-    "headline.m4.branch_detail.rETH.troves_liquidated",
+    "headline.m4.branch_detail.WETH.sp_effective",
+    "headline.m4.branch_detail.WETH.tcr_post",
+    "headline.m4.branch_detail.WETH.troves_liquidated",
     "headline.m4.branch_detail.rETH.offset_debt",
     "headline.m4.branch_detail.rETH.redistributed_debt",
+    "headline.m4.branch_detail.rETH.redistributed_positions_below_100",
     "headline.m4.branch_detail.rETH.safety_mode_flag",
     "headline.m4.branch_detail.rETH.shutdown_flag",
-    "headline.m4.branch_detail.wstETH.troves_liquidated",
+    "headline.m4.branch_detail.rETH.tcr_post",
+    "headline.m4.branch_detail.rETH.troves_liquidated",
     "headline.m4.branch_detail.wstETH.offset_debt",
     "headline.m4.branch_detail.wstETH.redistributed_debt",
+    "headline.m4.branch_detail.wstETH.redistributed_positions_below_100",
     "headline.m4.branch_detail.wstETH.safety_mode_flag",
-    "headline.m4.branch_detail.wstETH.shutdown_flag"
+    "headline.m4.branch_detail.wstETH.shutdown_flag",
+    "headline.m4.branch_detail.wstETH.tcr_post",
+    "headline.m4.branch_detail.wstETH.troves_liquidated"
    ],
    "rejected": [
     {
@@ -635,13 +481,8 @@
       }
      },
      "printed_by": {
-      "0": [
-       "headline.m4.branch_detail.rETH.redistributed_debt",
-       "headline.m4.branch_detail.rETH.redistributed_positions_below_100",
-       "headline.m4.branch_detail.wstETH.redistributed_debt",
-       "headline.m4.branch_detail.wstETH.redistributed_positions_below_100",
-       "headline.m4.lp_flight_share",
-       "headline.m4.redemption_capacity.value"
+      "0.83": [
+       "headline.m4.branch_detail.WETH.tcr_post"
       ],
       "1.11": [
        "headline.m1.pre.ratio"
@@ -652,9 +493,18 @@
        "headline.m4.branch_detail.WETH.redistributed_positions_below_100",
        "headline.m4.redistributed_positions_below_100"
       ],
+      "1.33": [
+       "headline.m4.branch_detail.rETH.tcr_post"
+      ],
       "1.37": [
        "headline.m1.post.ratio",
        "headline.m4.tcr_post"
+      ],
+      "1.6M": [
+       "headline.m4.branch_detail.rETH.sp_effective"
+      ],
+      "1.85": [
+       "headline.m4.branch_detail.wstETH.tcr_post"
       ],
       "13.9%": [
        "headline.m3.ratio"
@@ -671,6 +521,9 @@
       "5.2M": [
        "headline.m4.branch_detail.WETH.redistributed_debt",
        "headline.m4.redistributed_debt"
+      ],
+      "6.1M": [
+       "headline.m4.branch_detail.wstETH.sp_effective"
       ],
       "7.0M": [
        "headline.m4.branch_detail.WETH.offset_debt",
@@ -689,23 +542,29 @@
       "headline.m3.forced_sell_volume",
       "headline.m3.exit_depth",
       "headline.m3.ratio",
-      "headline.m4.branch_detail.WETH.troves_liquidated",
       "headline.m4.branch_detail.WETH.offset_debt",
       "headline.m4.branch_detail.WETH.redistributed_debt",
       "headline.m4.branch_detail.WETH.safety_mode_flag",
       "headline.m4.branch_detail.WETH.shutdown_flag",
-      "headline.m4.branch_detail.rETH.troves_liquidated",
+      "headline.m4.branch_detail.WETH.sp_effective",
+      "headline.m4.branch_detail.WETH.tcr_post",
+      "headline.m4.branch_detail.WETH.troves_liquidated",
       "headline.m4.branch_detail.rETH.offset_debt",
       "headline.m4.branch_detail.rETH.redistributed_debt",
       "headline.m4.branch_detail.rETH.safety_mode_flag",
       "headline.m4.branch_detail.rETH.shutdown_flag",
-      "headline.m4.branch_detail.wstETH.troves_liquidated",
+      "headline.m4.branch_detail.rETH.sp_effective",
+      "headline.m4.branch_detail.rETH.tcr_post",
+      "headline.m4.branch_detail.rETH.troves_liquidated",
       "headline.m4.branch_detail.wstETH.offset_debt",
       "headline.m4.branch_detail.wstETH.redistributed_debt",
       "headline.m4.branch_detail.wstETH.safety_mode_flag",
-      "headline.m4.branch_detail.wstETH.shutdown_flag"
+      "headline.m4.branch_detail.wstETH.shutdown_flag",
+      "headline.m4.branch_detail.wstETH.sp_effective",
+      "headline.m4.branch_detail.wstETH.tcr_post",
+      "headline.m4.branch_detail.wstETH.troves_liquidated"
      ],
-     "text": "When a collateral price crash happens, each branch's own Stability Pool offsets the debt, and any remainder is redistributed within the branch. Redemptions play no part in a price crash. The collateral coverage at the shocked price before liquidations is 1.11, and after liquidations it is 1.37. The bad debt is $1.1M, which is 4.2% of the supply. Forced sales of supply that is no longer fully backed stand at $1.1M against $7.9M of exit liquidity, giving a ratio of forced sales ÷ exit liquidity of 13.9%. In the WETH branch, 58 troves were liquidated, its pool absorbed $7.0M of debt, $5.2M of debt was passed to surviving troves, and it ends below its safety line and below its shutdown line. In the rETH branch, 4 troves were liquidated, its pool absorbed $146.5k of debt, $0 of debt was passed to surviving troves, and it ends below its safety line but not below its shutdown line. In the wstETH branch, 36 troves were liquidated, its pool absorbed $3.3M of debt, $0 of debt was passed to surviving troves, and it ends neither below its safety line nor below its shutdown line."
+     "text": "When a collateral price crash occurs, each branch of this protocol relies on its own Stability Pool offset, followed by redistribution within the branch to handle liquidations, while redemptions play no part in a price crash. At the shocked price, collateral coverage before liquidations is 1.11, and collateral coverage after liquidations is 1.37. Bad debt is $1.1M, which represents 4.2% of supply. Forced sales of supply that is no longer fully backed amount to $1.1M, while exit liquidity is $7.9M, resulting in forced sales divided by exit liquidity of 13.9%. For the WETH branch, 58 troves were liquidated, its pool absorbed $7.0M of debt, $5.2M of debt was passed to surviving troves, pool deposits after depositor flight are $7.0M, and it ends with its system collateral ratio after the shock at 0.83, its post-shock collateral ratio below its safety line where it restricts borrowing as yes, and below its shutdown line as yes. For the rETH branch, 4 troves were liquidated, its pool absorbed $146.5k of debt, 0 debt was passed to surviving troves, pool deposits after depositor flight are $1.6M, and it ends with its system collateral ratio after the shock at 1.33, its post-shock collateral ratio below its safety line where it restricts borrowing as yes, and below its shutdown line as no. For the wstETH branch, 36 troves were liquidated, its pool absorbed $3.3M of debt, 0 debt was passed to surviving troves, pool deposits after depositor flight are $6.1M, and it ends with its system collateral ratio after the shock at 1.85, its post-shock collateral ratio below its safety line where it restricts borrowing as no, and below its shutdown line as no."
     }
    ],
    "replayed_from": 26512810,
@@ -714,10 +573,254 @@
     "temperature": 0
    },
    "slot": "member1_opening",
-   "text": "When a collateral price crash happens, BOLD relies on each branch's own Stability Pool offset, followed by redistribution within the branch, while redemptions play no part in a price crash. Collateral coverage starts at 1.11 before liquidations and rises to 1.37 after liquidations. The system incurs bad debt of $1.1M, which represents 4.2% of the supply.\n\nForced sales against exit liquidity reach $1.1M, compared to exit liquidity of $7.9M, resulting in a ratio of forced sales to exit liquidity of 13.9%. Across the branches, the WETH branch sees 58 troves liquidated, with its pool absorbing $7.0M, passing $5.2M to other troves, and ending below its safety line (CCR) and below its shutdown line (SCR). The rETH branch has 4 troves liquidated, its pool absorbing $146.5k with no redistributed debt, and ends below its safety line (CCR) but not below its shutdown line (SCR). The wstETH branch liquidates 36 troves, with its pool absorbing $3.3M and no redistributed debt, while remaining above its safety line (CCR) and shutdown line (SCR).",
+   "text": "A collateral price crash fits this token's liquidation mechanism through each branch's own Stability Pool offset, then redistribution within the branch. Redemptions play no part in a price crash.\n\nAt the shocked price, collateral coverage is 1.11 before liquidations and 1.37 after liquidations. Bad debt stands at $1.1M, representing 4.2% of supply. Forced sales of supply that is no longer fully backed reach $1.1M against exit liquidity of $7.9M, which gives a ratio for forced sales ÷ exit liquidity of 13.9%.\n\nFor the WETH branch, 58 troves were liquidated. Its pool absorbed $7.0M in debt, while $5.2M was passed to surviving troves, leaving $1.1M in redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD. The WETH branch ends with its system collateral ratio after the shock at 0.83, and its post-shock collateral ratio is below its safety line (CCR), where it restricts borrowing, and below its shutdown line (SCR). For the rETH branch, 4 troves were liquidated. Its pool absorbed $146.5k, with 0 passed to surviving troves and 0 in redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD. The rETH branch ends with its system collateral ratio after the shock at 1.33, and its post-shock collateral ratio is below its safety line (CCR), where it restricts borrowing, but not below its shutdown line (SCR). For the wstETH branch, 36 troves were liquidated. Its pool absorbed $3.3M, with 0 passed to surviving troves and 0 in redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD. The wstETH branch ends with its system collateral ratio after the shock at 1.85, and its post-shock collateral ratio is not below its safety line (CCR), where it restricts borrowing, and not below its shutdown line (SCR).",
    "think": false,
-   "total_duration": 2390999999,
-   "wall_s": 2.4
+   "total_duration": 2500000000,
+   "wall_s": 2.5
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1182,
+     "eval_duration": null,
+     "input_hash": "c54fedcf2e55105283963513405f09a36d109a21ba99a098f9e70a5d3f52de4f",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2744,
+     "prompt_eval_duration": null,
+     "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
+     "provider": "groq",
+     "rejected": {
+      "guard_violations": {
+       "numbers_not_printed": [
+        "25%"
+       ]
+      },
+      "printed_by": {
+       "14.5M": [
+        "exit.offvenue.curve_mainnet_liquidity"
+       ],
+       "21.3M": [
+        "exit.offvenue.dex_liquidity_total_discovered"
+       ],
+       "31.9%": [
+        "exit.offvenue.literal",
+        "exit.offvenue.x"
+       ]
+      },
+      "references_field_ids": [
+       "exit.offvenue.dex_liquidity_total_discovered",
+       "exit.offvenue.curve_mainnet_liquidity",
+       "exit.offvenue.x",
+       "exit.offvenue.date"
+      ],
+      "text": "The exit-liquidity figures for BOLD cover only the modelled venues. As of 2026-11-28, all discovered DEX liquidity for the token totals $21.3M, of which $14.5M sits in Curve pools on Ethereum mainnet. That leaves 31.9% of discovered DEX liquidity outside the modelled venues, which exceeds the 25% threshold that triggers this finding. The exit figures therefore do not include liquidity available on other decentralised exchanges."
+     },
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 8359000000,
+     "wall_s": 8.4
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1215,
+     "eval_duration": null,
+     "input_hash": "a963adeb215cfe138a410dfb5ddf8bde49e24a719a756efb49f103c56f482115",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2823,
+     "prompt_eval_duration": null,
+     "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 5342999999,
+     "wall_s": 57.5
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 169,
+     "eval_duration": null,
+     "input_hash": "f12127ced758cb8254efbbf7f8b9d1aa5f20c1ee4e41e64fc919efa0a699283f",
+     "model": "gemini-3.5-flash-lite",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2572,
+     "prompt_eval_duration": null,
+     "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
+     "provider": "gemini",
+     "rejected": {
+      "guard_violations": {
+       "numbers_not_printed": [
+        "0.80"
+       ]
+      },
+      "printed_by": {
+       "1.04": [
+        "near_bound.ccr_WETH.u"
+       ],
+       "1.44": [
+        "near_bound.ccr_WETH.tcr"
+       ],
+       "1.50": [
+        "near_bound.ccr_WETH.bound"
+       ]
+      },
+      "references_field_ids": [
+       "near_bound.ccr_WETH.tcr",
+       "near_bound.ccr_WETH.bound",
+       "near_bound.ccr_WETH.u",
+       "near_bound.ccr_WETH.state"
+      ],
+      "text": "The WETH branch collateral ratio is 1.44, the WETH branch safety line (CCR) is 1.50, and the WETH branch safety line (CCR) divided by its collateral ratio; the near-limit notice fires at 0.80 or more is 1.04. The WETH branch collateral ratio against its safety line (CCR) now is already below the line."
+     },
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 1000000000,
+     "wall_s": 166.6
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1158,
+     "eval_duration": null,
+     "input_hash": "6891e210b9f8d6226a07a14ff555435f4525958ac91dddd57a878295485ea9ac",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2585,
+     "prompt_eval_duration": null,
+     "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 5781000000,
+     "wall_s": 65.2
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 3724,
+   "model": "qwen3.5:9b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "parts": [
+    {
+     "part": {
+      "flag": "BOLD:4",
+      "index": 0,
+      "of": 2
+     },
+     "reasks": 1,
+     "text": "The off-venue notice for BOLD fired on 2026-11-28 because the share of discovered DEX liquidity sitting outside the modelled venues exceeded the threshold set for this check. Total DEX liquidity discovered for the token across every venue is $21.3M, while DEX liquidity in all Curve pools on Ethereum mainnet that hold the token is $14.5M. The share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet is 31.9%. The exit-liquidity figures in this report cover only the modelled venues; they leave out the liquidity that sits in other DEX pools not included in the model."
+    },
+    {
+     "part": {
+      "flag": "BOLD:5",
+      "index": 1,
+      "of": 2
+     },
+     "reasks": 1,
+     "text": "The \"mechanism near bound\" notice fired on 2026-11-28. The WETH branch collateral ratio is 1.44, and the WETH branch safety line (CCR) is 1.50. The WETH branch safety line (CCR) divided by its collateral ratio is 1.04, and the current state is already below the line."
+    }
+   ],
+   "pass": 1,
+   "prompt_eval_count": 10724,
+   "prompt_hash": "6bd1fe8f96fb35d5d4384186decbcfcef8160bce135b14d1612823ffdfe44078",
+   "reasks": 2,
+   "references_field_ids": [
+    "exit.offvenue.dex_liquidity_total_discovered",
+    "exit.offvenue.curve_mainnet_liquidity",
+    "exit.offvenue.x",
+    "exit.offvenue.date",
+    "near_bound.ccr_WETH.tcr",
+    "near_bound.ccr_WETH.bound",
+    "near_bound.ccr_WETH.u",
+    "near_bound.ccr_WETH.state"
+   ],
+   "rejected": [
+    {
+     "guard_violations": {
+      "numbers_not_printed": [
+       "25%"
+      ]
+     },
+     "printed_by": {
+      "14.5M": [
+       "exit.offvenue.curve_mainnet_liquidity"
+      ],
+      "21.3M": [
+       "exit.offvenue.dex_liquidity_total_discovered"
+      ],
+      "31.9%": [
+       "exit.offvenue.literal",
+       "exit.offvenue.x"
+      ]
+     },
+     "references_field_ids": [
+      "exit.offvenue.dex_liquidity_total_discovered",
+      "exit.offvenue.curve_mainnet_liquidity",
+      "exit.offvenue.x",
+      "exit.offvenue.date"
+     ],
+     "text": "The exit-liquidity figures for BOLD cover only the modelled venues. As of 2026-11-28, all discovered DEX liquidity for the token totals $21.3M, of which $14.5M sits in Curve pools on Ethereum mainnet. That leaves 31.9% of discovered DEX liquidity outside the modelled venues, which exceeds the 25% threshold that triggers this finding. The exit figures therefore do not include liquidity available on other decentralised exchanges."
+    },
+    {
+     "guard_violations": {
+      "numbers_not_printed": [
+       "0.80"
+      ]
+     },
+     "printed_by": {
+      "1.04": [
+       "near_bound.ccr_WETH.u"
+      ],
+      "1.44": [
+       "near_bound.ccr_WETH.tcr"
+      ],
+      "1.50": [
+       "near_bound.ccr_WETH.bound"
+      ]
+     },
+     "references_field_ids": [
+      "near_bound.ccr_WETH.tcr",
+      "near_bound.ccr_WETH.bound",
+      "near_bound.ccr_WETH.u",
+      "near_bound.ccr_WETH.state"
+     ],
+     "text": "The WETH branch collateral ratio is 1.44, the WETH branch safety line (CCR) is 1.50, and the WETH branch safety line (CCR) divided by its collateral ratio; the near-limit notice fires at 0.80 or more is 1.04. The WETH branch collateral ratio against its safety line (CCR) now is already below the line."
+    }
+   ],
+   "replayed_from": 26512810,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "flag_explanations",
+   "text": "The off-venue notice for BOLD fired on 2026-11-28 because the share of discovered DEX liquidity sitting outside the modelled venues exceeded the threshold set for this check. Total DEX liquidity discovered for the token across every venue is $21.3M, while DEX liquidity in all Curve pools on Ethereum mainnet that hold the token is $14.5M. The share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet is 31.9%. The exit-liquidity figures in this report cover only the modelled venues; they leave out the liquidity that sits in other DEX pools not included in the model.\n\nThe \"mechanism near bound\" notice fired on 2026-11-28. The WETH branch collateral ratio is 1.44, and the WETH branch safety line (CCR) is 1.50. The WETH branch safety line (CCR) divided by its collateral ratio is 1.04, and the current state is already below the line.",
+   "think": false
   }
  ],
  "judge": [
@@ -738,11 +841,11 @@
    "reason": "archetype #1"
   }
  ],
- "outcome": "held_first_publication",
+ "outcome": "published",
  "pass2_skipped": null,
  "pipeline_version": "0.1.0",
  "publication": null,
- "report_hash": "bb4d9c940c331c8de4bb4c6a2cb3c4c58efe7d74a3cade292d0dda9a444badd2",
+ "report_hash": "dc72cc5d829869e24c26f9582cf304efc9aa88b7fa1ebed5ab7c83a4b9bc5c35",
  "results": [
   {
    "entry_id": "DET-02",
@@ -1239,13 +1342,13 @@
   {
    "entry_id": "DET-12-S3",
    "result": "pass",
-   "scope_condition": "2 trigger(s) on the flags line; log entries on the printed table",
+   "scope_condition": "3 trigger(s) on the flags line; log entries on the printed table",
    "stage": "S3"
   },
   {
    "entry_id": "DET-58",
    "result": "pass",
-   "scope_condition": "2 open Level-1 entr(ies) flagged",
+   "scope_condition": "3 open Level-1 entr(ies) flagged",
    "stage": "S3"
   },
   {
@@ -1257,7 +1360,7 @@
   {
    "entry_id": "DET-60",
    "result": "pass",
-   "scope_condition": "2 quarantine line(s); every fired trigger has one entry",
+   "scope_condition": "3 quarantine line(s); every fired trigger has one entry",
    "stage": "S3"
   },
   {
@@ -1268,8 +1371,8 @@
   },
   {
    "entry_id": "DET-80",
-   "result": "pass",
-   "scope_condition": "6 slots present and bounded",
+   "result": "fail",
+   "scope_condition": "DET-80: slot(s) absent or empty ['member2_opening']",
    "stage": "S3"
   },
   {
@@ -1323,13 +1426,15 @@
  ],
  "revision_cause": [],
  "revision_count": 0,
- "rubric_hash": "0446171d",
+ "rubric_hash": "486cb495",
  "run_block": 26512810,
  "sheet_hash": "19d8adb9",
- "slots_missing": [],
+ "slots_missing": [
+  "member2_opening"
+ ],
  "stress_hash": "d01137282199943510405211034a9a73a0ad0f147bb10cd14fa3a0cf88d245a7",
  "table_hash": "5ac74be28317e2ebb09531745c5dd835dea2bcb931c9f5b27e37b560833888a9",
- "template_hash": "70ae413ea5786b3f610e5c139f6fae5f9d15aeb17dbbaa67b836a904e59839da",
+ "template_hash": "8e309f16d9a100c8c3991a743b45622334057581b4702a9ce112a965d7ab0a2b",
  "token": "BOLD",
  "tree_hash": "28aa5c542f2d46aab85fc67897b61a437b95de39d9157b39fc83c90e3979849a",
  "triggers": [
@@ -1342,6 +1447,11 @@
    "level": 1,
    "source_entry": "DET-32",
    "trigger": "T-02"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-80",
+   "trigger": "T-28"
   }
  ],
  "unregistered": [
@@ -1368,6 +1478,12 @@
   {
    "entry_id": "DET-64",
    "queue_item": "P-4.01 (GHO attribution cross-check: aggregate reads)"
+  }
+ ],
+ "withheld": [
+  {
+   "note": "withheld, judge withdrawn",
+   "slot": "member2_opening"
   }
  ]
 }

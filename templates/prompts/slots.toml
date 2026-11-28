@@ -48,6 +48,7 @@ obligations = """- Open with why a collateral price crash fits this token's liqu
 - Where the rows show exit-exhausted cells, explain what they mean for this token.
 - The exit-liquidity ratio is forced sales ÷ exit liquidity, never bad debt ÷ exit liquidity.
 - Say what a value means for the token; never say that a value is "printed" or "recorded as" something.
+- Coverage figures are taken at the shocked price: write "at the shocked price" with them, and never write that coverage "starts" at a figure.
 - Give a scenario's price-fall or liquidity-flight percentage only where a row prints that figure; otherwise name the scenario without one (the headline scenario, a deeper fall, more liquidity leaving).
 - Two to four paragraphs."""
 
@@ -72,6 +73,7 @@ owners_from_flags = true
 obligations = """- For every entry in `open_level1_flags`, explain what fired (using its literal), what the underlying rows show, and what a reader should take from it. Mention each entry id once.
 - If there are no open flags, write one short paragraph saying no notices are open for this token this run.
 - On an off-venue notice, say which liquidity the exit figures leave out; never say how much more could be sold there.
+- State each figure once in a notice's paragraph, even where the notice's literal sentence repeats it.
 - One short paragraph per open flag."""
 
 [slot.counterfactual_explanations]

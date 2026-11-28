@@ -191,6 +191,21 @@ def admin_rows(rows: dict) -> list[dict]:
     return out
 
 
+def shared_admin_reads(rows: dict) -> list[str]:
+    """Gate 7 B (Amin, P-11.13): when every admin row rests on the same evidence reads, one
+    row's read ids, to be printed once below the table; else none."""
+    lists: dict[str, list] = {}
+    for f, r in rows.items():
+        if f.startswith("admin.") and ".reads." in f:
+            prefix, key = f.split(".reads.", 1)
+            lists.setdefault(prefix, []).append((key, str(r["value"])))
+    powers = [a["prefix"] for a in admin_rows(rows)]
+    if len(powers) < 2 or set(lists) != set(powers) or \
+            len({tuple(sorted(v)) for v in lists.values()}) != 1:
+        return []
+    return [f for f in rows if f.startswith(powers[0] + ".reads.")]
+
+
 def governance_sentence(rows: dict, w: dict) -> str:
     """DET-70's banner in words (R-B11.6): the qualifying held powers grouped by
     (holder, delay)."""
@@ -484,6 +499,7 @@ def render_token(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: dic
         return m4_tables(cell["m4"], lambda x, key=None: (
             fmt(x, "count" if key in COUNT_LEAVES else infer_unit(x)), ""), w)
 
+    admin_shared = shared_admin_reads(rows)
     n_refs = len([f for f in ids("refpoint.") if f.endswith(".literal")])
     prose = rec.get("prose") or {}
 
@@ -509,7 +525,7 @@ def render_token(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: dic
                pills=pills(rows, rec, tnames, w, v), governance=governance_sentence(rows, w),
                power_sentences=power_sentences(rows, w), tip=tip,
                headline_m4=headline_m4, cell_m4=cell_m4, n_refs=n_refs,
-               slot=slot)
+               admin_shared=admin_shared, slot=slot)
     (out / "data").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(tpl / "style.css", out.parent / "style.css")
     files = {}

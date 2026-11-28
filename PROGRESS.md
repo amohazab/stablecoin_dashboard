@@ -10894,3 +10894,76 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** BOLD's publication after Amin's read, then its monthly task; the live-page labels
   round (recommended before 12-01); the second class's wording against memo §4.6(ii); a check, or a restored
   judge, for what a sentence says of a number; the hosted route's model in the record header and joined slots.
+
+## P-11.13 — BOLD published on gate 7 (B); rubric A-61
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 41655a110c5c4644756ee065c079de608ca945a7d5460128e45c103b3337d1b4
+- **Content:**
+  **P-11.12 APPENDED** at `13fd522`, pushed: confirmed on `fc1d7249…`, appended slice `904b8d46…`, equal to
+  the draft with the header placeholder restored; suite last 452; review calls 107,917 / 118,450 tokens.
+  **GATE 7 (Amin, verbatim):** "gate 7: B — withhold member2_opening (it states headline forced sales of $0
+  and headline exit liquidity of $7.3M; the page's figures are $1.1M and $7.9M); fix notice BOLD:4's
+  duplicated 31.9%; member1's "starts at 1.11" gains "at the shocked price"; in the admin table print the
+  owner evidence list once below the table, not in every row (wording, implementer default). Then publish,
+  and print the schtasks command. / live: 1. Include in the labels round: "Checkable one layer down" →
+  "verifiable on another layer, not verified here" (memo §4.6(ii)) on all five pages. / Run the chain
+  re-runs with `schtasks /run` on the registered tasks, one at a time, not as background shells. / USDe
+  disclosure-date refresh: yes, own round, before 12-04. / Archetype #1 prose narrowed like A-53: keep
+  structural_summary and flag_explanations, drop the member openings and other narratives until a judge
+  exists; same labels round, before the re-runs."
+  **PUBLISHED:** BOLD at block 26512810, report `dc72cc5d`, `published`, 89 pass / 6 not_evaluated / 1 fail
+  (DET-80: member2 withheld, T-28 L1); T-02 and T-07 L1; no model call in the publishing run.
+  **GATE-B FIXES:** two template rules, `flag_explanations` and `member1_opening` regenerated (prompt hash
+  `6bd1fe8f`, the final set): 31.9% once in the notice; "at the shocked price". A third rule (no repeated
+  label clauses) was reverted: its run pasted labels and wrote "4.2% of the bad debt as a share of supply",
+  and passed every check. The shipped `flag_explanations` and `member1_opening` texts are the only
+  generation under `6bd1fe8f`; the reverted rule's run belongs to a prompt set no longer in the repo.
+  Admin evidence prints once when every row rests on the same reads (BOLD, LUSD).
+  **A-61** (pre-approved): the A-25 notice reads "No written summary for this section this run."; the old
+  cause clause ("the local model's draft…") was false for BOLD. Rubric `486cb495`.
+  **ALSO FIXED FOR PUBLICATION:** the site build gave only USDe its own sheet link; methodology said every
+  `published` page "passed every check", false on the live site for crvUSD, GHO and LUSD (DET-80, withheld
+  sections), and now says so; BOLD overlays for two tooltips, the sell-side assumption and the headline
+  sentence, which said liquidations sell collateral. LUSD's live sell-side sentence is false the same way.
+  **BEHAVIORAL:** BOLD added to `behavioral.ROOTS`; one `factory.behavioral` run, 11 requests, stamp
+  `20261128T153926Z`, all five (without BOLD's the methodology page would call the tier not covered). Outside
+  that block the four older token pages are unchanged.
+  **SCHEDULE:** `chain.TOKENS` and `docs/scheduler.md` gain BOLD, day 5. Task XML `out/reports/task_bold.xml`
+  (gitignored: account SID), crvUSD's with day 5 and argument `BOLD`; Amin runs the `schtasks /create`.
+  **FINDING:** crvUSD's, GHO's and USDe's November monthly tasks wrote no log and show last result
+  `0x800710E0` (refused); the tasks carry `DisallowStartIfOnBatteries`; cause not established; unchanged.
+  `out/reports/task_bold.xml`, exported from crvUSD's task, carries the same setting true, so BOLD's task
+  has the condition the November refusals are suspected of.
+  **REVIEWER DECISIONS, overrulable by Amin:** A-61 (nearest A-25, P-11.02's flag, P-10.10 r7): the notice
+  names no cause for any token; `slots_missing` and `withheld` keep it. LUSD, crvUSD, GHO and USDe pages
+  carrying the notice change wording at their next render. T-28's pill still reads "gate failure" for a
+  withheld section: labels round.
+  **IMPLEMENTER DEFAULTS (named):** BOLD last in card order; the shared-evidence rule and its two phrases;
+  BOLD's four overlay sentences; the withheld-section sentence on methodology; behavioral at publication.
+  **AS-COUNTED.** Builder: member2 calls its Member-2 scenario "the headline scenario"; read and passed it,
+  Amin caught it; the A-61 draft named a field `llm.withheld` that does not exist; a first local publish
+  stopped at the site build and a second preceded the overlay fix, both discarded uncommitted (log and record
+  restored); four tests failed once on the fifth token (one a code fault: the overlay copied wording it did
+  not change); the first TOKENS line did not name its tool, and the comparison had not been re-run after
+  the last code change when this was first sent. Design layer: C-BOLD-5's review passed member2's
+  sentence; its review call 1 said none of six prompt hashes was final, and `a2614104` was (P-11.12
+  confirmed as it stood).
+  **PROOFS:** suite **452 passed**; ruff clean; four mirrors identical; four older records replayed and a
+  four-card site built at HEAD and with this round, in copies: after masking fingerprints the differences
+  are A-61's notice (crvUSD, GHO) and the evidence list (LUSD); site pages identical there. The methodology
+  sentence is not exercised in the copies (CDP replays end `blocked_S3`); read on the real build.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T13:24:44Z --until 2026-11-28T15:54:24Z`):
+  claude-opus-5-5: 45 msgs, input 96, output 45,239, cache write 481,961, cache read 3,497,556 ·
+  claude-sonnet-5-5: 88 msgs, input 172, output 120,765, cache write 505,228, cache read 31,119,820
+  (the window holds C-BOLD-5's two review calls). This round's review calls: pre-approval 123,682,
+  call 2 145,970 agent tokens.
+- **Artifacts:** `out/site/BOLD/` · `out/site/{index,methodology}.html`, `site.json`, four token indexes ·
+  `out/{evaluation,report}/BOLD/` · `out/logs/events_bold.jsonl` · `out/behavioral/` ·
+  `docs/context/rubic_v1.md` (A-61) · `docs/scheduler.md` · `src/factory/{site,chain,behavioral}.py` ·
+  `src/factory/report/{llm,render}.py` · `templates/{index.html.j2,wording.toml,prompts/slots.toml}` ·
+  `tests/{test_b13,test_behavioral}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** Amin registers BOLD's task; the labels round (shared labels, §4.6(ii) wording,
+  archetype-#1 prose narrowing, LUSD's sell-side sentence, the "prose stage" tooltip, T-28's pill); USDe
+  dates before 12-04; chain re-runs by `schtasks /run`; why the November tasks were refused.

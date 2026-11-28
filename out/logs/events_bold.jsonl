@@ -3,3 +3,5 @@
 {"date":"2026-11-28","set_file_hash":"4c6e8d16","sheet_hash":"19d8adb9","source":"P-11.12 - BOLD sheet counterparty line takes DET-73's WBTC-note form (reviewer pre-approval); rubric header re-stamp","token":"BOLD","type":"intake_trigger"}
 {"date":"2026-11-28","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-02","type":"quarantine"}
 {"date":"2026-11-28","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-07","type":"quarantine"}
+{"date":"2026-11-28","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-28","type":"quarantine"}
+{"bundle_hash":"87cbe3e68bd7c6a1b2f1647b86dc22b0231fbb03b6f1ddf9d6c7316b4fab629e","date":"2026-11-28","token":"BOLD","type":"published"}

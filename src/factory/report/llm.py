@@ -256,12 +256,15 @@ def prompts(repo: pathlib.Path, archetype: str = "cdp") -> dict[str, Any]:
 def token_wording(w: dict, token: str) -> dict:
     """Step 11 (gate 6, 6a B): `[token_labels.<token>]` overlays the shared `[labels]` words
     for that token only (LUSD's `lp_flight_share` names the Stability Pool depositors);
-    P-11.12: `[token_grid.<token>]` does the same for `[grid]`."""
-    for table, over in (("labels", "token_labels"), ("grid", "token_grid")):
+    P-11.12/13: `[token_grid|token_tips|token_assumption.<token>]` do the same for their
+    tables, and `[token_sentences.<token>]` for top-level sentences."""
+    for table, over in (("labels", "token_labels"), ("grid", "token_grid"),
+                        ("tips", "token_tips"), ("assumption", "token_assumption")):
         extra = w.get(over, {}).get(token)
         if extra:
             w = {**w, table: {**w[table], **extra}}
-    return w
+    sentences = w.get("token_sentences", {}).get(token)
+    return {**w, **sentences} if sentences else w
 
 
 def slots_for_table(slots: list[str], doc: dict, archetype: str) -> list[str]:

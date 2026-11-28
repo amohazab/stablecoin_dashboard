@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLD: structural risk report</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="page">
+  <h1>BOLD</h1>
+  <p class="lede">An automated structural risk report on BOLD: every number below is read from Ethereum at block 26512810 and can be reproduced (see the verify page).</p>
+  <div class="meta">
+    read 2026-11-28 09:24 UTC · block 26512810 ·
+    report <code title="dc72cc5d829869e24c26f9582cf304efc9aa88b7fa1ebed5ab7c83a4b9bc5c35">dc72cc5d</code> · intake sheet <code>19d8adb9</code>
+  </div>
+  <nav class="links meta">
+    <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
+  </nav>
+</header>
+
+
+
+
+
+<div class="pills">
+<span class="pill green">No collateral depends on off-chain disclosures</span><span class="pill green">Rules cannot be changed: immutable contracts</span><span class="pill amber">3 notice(s): mechanism near bound, off-venue share 31.9% and gate failure</span>
+</div>
+
+<section class="finding" id="finding">
+<h2>The finding <span class="tip" tabindex="0" role="button" aria-label="The three figures that summarise this report, read at block 26512810.">?<span class="tip-text" role="tooltip">The three figures that summarise this report, read at block 26512810.</span></span></h2>
+<p class="flag" data-section="—" data-entry="BOLD:6">Notice: gate failure (entry BOLD:6, first fired 2026-11-28)</p>
+
+<div class="prose-slot" data-slot="structural_summary"><p>BOLD is backed by $57.9M of collateral held across three branches: WETH, wstETH, and rETH. Of that backing, 30.7% is in assets whose value can be checked directly on-chain, and 69.3% is in wrapped assets whose value can be checked one layer down through the wrapper. The residual, which is supply minus recorded trove debt, is $0 because BOLD is minted only as trove debt, with interest included once it is recorded.</p><p>Under the headline stress scenario, bad debt is $1.1M, equal to 4.2% of supply. The forced sales volume is $1.1M against exit liquidity of $7.9M, giving a ratio of 13.9%.</p></div>
+<div class="cards">
+  <div class="card"><div class="card-label">Supply <span class="tip" tabindex="0" role="button" aria-label="Every BOLD in existence at block 26512810: total supply plus any supply bridged by burning on another chain.">?<span class="tip-text" role="tooltip">Every BOLD in existence at block 26512810: total supply plus any supply bridged by burning on another chain.</span></span></div><div class="card-value" title="supply.supply_ruled">$26.1M</div></div>
+  <div class="card"><div class="card-label">Bad debt, headline scenario <span class="tip" tabindex="0" role="button" aria-label="Shortfall left after liquidations in the headline scenario (−50% collateral crash, no LP flight), across BOLD&#39;s three branches, at block 26512810.">?<span class="tip-text" role="tooltip">Shortfall left after liquidations in the headline scenario (−50% collateral crash, no LP flight), across BOLD&#39;s three branches, at block 26512810.</span></span></div>
+    <div class="card-value" title="headline.m2.bad_debt">$1.1M</div><div class="card-note" title="headline.m2.pct_supply">4.23% of supply</div>
+  </div>
+  <div class="card"><div class="card-label">Exit liquidity, headline scenario <span class="tip" tabindex="0" role="button" aria-label="BOLD that could be sold into the frozen set of exit pools before its price falls 2%, in the headline scenario, at block 26512810.">?<span class="tip-text" role="tooltip">BOLD that could be sold into the frozen set of exit pools before its price falls 2%, in the headline scenario, at block 26512810.</span></span></div><div class="card-value" title="headline.m3.exit_depth">$7.9M</div></div>
+</div>
+</section>
+
+<section id="backing">
+<h2>Where the backing sits <span class="tip" tabindex="0" role="button" aria-label="The collateral behind BOLD, across BOLD&#39;s three branches, split by how far its value can be checked on-chain, at block 26512810.">?<span class="tip-text" role="tooltip">The collateral behind BOLD, across BOLD&#39;s three branches, split by how far its value can be checked on-chain, at block 26512810.</span></span></h2>
+
+<figure class="wide tree"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 438" width="100%" role="img" aria-label="verifiability tree" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>verifiability tree</title><rect x="290" y="10" width="420" height="60" fill="#ffffff" rx="10" stroke="#1f5fa8" stroke-width="1.5"/><text x="500" y="34" font-size="16" text-anchor="middle" fill="#1b2430" font-weight="600">Supply $26.1M</text><text x="500" y="54" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">originated $26.1M · residual $0</text><line x1="500" y1="70" x2="500" y2="100" stroke="#6b7886"/><rect x="20" y="100" width="295.1" height="36" fill="#1f5fa8"/><rect x="315.1" y="100" width="664.9" height="36" fill="#5f9ad6"/><rect x="980" y="100" width="0" height="36" fill="#c7a35a"/><rect x="20" y="148" width="14" height="14" fill="#1f5fa8" rx="3"/><text x="42" y="160" font-size="14" text-anchor="start" fill="#1b2430" font-weight="600">Checkable on-chain — 30.7%</text><rect x="20" y="176" width="304" height="30" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="30" y="196" font-size="13" text-anchor="start" fill="#1b2430" font-weight="600">WETH</text><text x="314" y="196" font-size="13" text-anchor="end" fill="#1b2430" font-weight="normal">30.7%</text><rect x="340" y="148" width="14" height="14" fill="#5f9ad6" rx="3"/><text x="362" y="160" font-size="14" text-anchor="start" fill="#1b2430" font-weight="600">Checkable one layer down — 69.3%</text><rect x="340" y="176" width="304" height="30" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="350" y="196" font-size="13" text-anchor="start" fill="#1b2430" font-weight="600">wstETH</text><text x="634" y="196" font-size="13" text-anchor="end" fill="#1b2430" font-weight="normal">51.2%</text><rect x="340" y="214" width="304" height="30" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="350" y="234" font-size="13" text-anchor="start" fill="#1b2430" font-weight="600">rETH</text><text x="634" y="234" font-size="13" text-anchor="end" fill="#1b2430" font-weight="normal">18.1%</text><rect x="660" y="148" width="14" height="14" fill="#c7a35a" rx="3"/><text x="682" y="160" font-size="14" text-anchor="start" fill="#1b2430" font-weight="600">Depends on disclosures — 0</text><text x="20" y="432" font-size="13" text-anchor="start" fill="#6b7886" font-weight="normal">Where the backing sits and how far it can be checked on-chain; shares are of the value of all backing collateral.</text></svg></figure>
+<p class="prose">No one can change the rules: the contracts are immutable.</p>
+<div class="prose-slot" data-slot="verifiability_narrative"><p>BOLD&#39;s total backing of $57.9M falls into two verifiable classes. The terminal class, where value is checkable directly on-chain, holds 30.7% of backing; the largest collateral in this class is WETH, which accounts for 30.7% of total backing. The wrapper class, checkable one layer down through the wrapper, holds 69.3%; the largest collateral here is wstETH at 51.2%, with rETH at 18.1%. No portion of backing depends on an issuer&#39;s or custodian&#39;s published disclosures.</p><p>Because no backing is disclosure-dependent, there is no staleness risk from outdated reports. The depth-truncated share is 0, meaning no collateral is cut off from the trace.</p><p>The governance banner states that no admin power can alter backing and the system is immutable. No one holds the ability to change which assets count as backing, and no delay or vote applies because no such power exists.</p></div>
+</section>
+
+<section id="break">
+<h2>What could break it <span class="tip" tabindex="0" role="button" aria-label="The headline stress scenario and the grid around it: collateral price falls of 20–70% with liquidity-provider flight of 0–60%, across BOLD&#39;s three branches, at block 26512810.">?<span class="tip-text" role="tooltip">The headline stress scenario and the grid around it: collateral price falls of 20–70% with liquidity-provider flight of 0–60%, across BOLD&#39;s three branches, at block 26512810.</span></span></h2>
+<p class="flag" data-section="exit liquidity" data-entry="BOLD:4">Notice: off-venue share &gt; 25% (entry BOLD:4, first fired 2026-11-28)</p>
+
+<p class="prose">The headline scenario is a 50% fall in the price of volatile collateral, with no extra discount on liquid-staking tokens and liquidity providers staying put: the one scenario the archetype memo names as the headline (memo §6.2.6).</p>
+
+<p class="prose">In that scenario liquidations leave $1.1M of bad debt (4.23% of supply); $1.1M of supply is no longer fully backed, which its holders would sell into $7.9M of exit liquidity.</p>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="100%" role="img" aria-label="Bad debt as the collateral price falls" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Bad debt as the collateral price falls</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Bad debt as the collateral price falls</text><line x1="90" y1="256" x2="960" y2="256" stroke="#6b7886"/><line x1="90" y1="56" x2="90" y2="256" stroke="#6b7886"/><line x1="85" y1="256" x2="960" y2="256" stroke="#d9dee4"/><text x="82" y="260" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">$0</text><line x1="85" y1="56" x2="960" y2="56" stroke="#d9dee4"/><text x="82" y="60" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">$3.4M</text><text x="90" y="44" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">bad debt ($)</text><circle cx="110" cy="256" r="5" fill="#1f5fa8"/><text x="110" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-20.0%</text><text x="110" y="244" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$0</text><circle cx="386.7" cy="242.6" r="5" fill="#1f5fa8"/><text x="386.7" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-35.0%</text><text x="386.7" y="230.6" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$229.4k</text><circle cx="663.3" cy="191.4" r="5" fill="#1f5fa8"/><text x="663.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-50.0%</text><text x="663.3" y="179.4" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$1.1M</text><circle cx="940" cy="56" r="5" fill="#1f5fa8"/><text x="940" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-70.0%</text><text x="940" y="44" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$3.4M</text><polyline points="110,256 386.7,242.6 663.3,191.4 940,56" fill="none" stroke="#1f5fa8" stroke-width="2.5"/><text x="525" y="310" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">fall in volatile collateral prices</text></svg></figure>
+
+<table class="grid wide">
+<tr><th>price fall</th><th>no LP flight</th><th>30% LP flight</th><th>60% LP flight</th></tr>
+<tr><th>-20.0%</th><td class="s0" title="panel.M1-s20-d0-lp0.m3.ratio">0</td><td class="s0" title="panel.M1-s20-d0-lp30.m3.ratio">0</td><td class="s0" title="panel.M1-s20-d0-lp60.m3.ratio">0</td></tr><tr><th>-35.0%</th><td class="s2" title="panel.M1-s35-d0-lp0.m3.ratio">2.9%</td><td class="s3" title="panel.M1-s35-d0-lp30.m3.ratio">13.9%</td><td class="s4" title="panel.M1-s35-d0-lp60.m3.ratio">111.2%</td></tr><tr><th>-50.0%</th><td class="s3" title="panel.M1-s50-d0-lp0.m3.ratio">13.9%</td><td class="s3" title="panel.M1-s50-d0-lp30.m3.ratio">44.1%</td><td class="s4" title="panel.M1-s50-d0-lp60.m3.ratio">308.2%</td></tr><tr><th>-70.0%</th><td class="s3" title="panel.M1-s70-d0-lp0.m3.ratio">43.1%</td><td class="s4" title="panel.M1-s70-d0-lp30.m3.ratio">116.6%</td><td class="s4" title="panel.M1-s70-d0-lp60.m3.ratio">800.8%</td></tr>
+</table>
+<p class="legend">Each cell: forced sales (supply no longer fully backed) ÷ liquidity available to absorb them; “exit exhausted” = no liquidity left at that level of liquidity-provider flight. <span class="tip" tabindex="0" role="button" aria-label="Each cell divides forced sales (supply no longer fully backed) by the exit liquidity left in that scenario, across BOLD&#39;s three branches, at block 26512810; above 100% the sales cannot all be absorbed.">?<span class="tip-text" role="tooltip">Each cell divides forced sales (supply no longer fully backed) by the exit liquidity left in that scenario, across BOLD&#39;s three branches, at block 26512810; above 100% the sales cannot all be absorbed.</span></span><br>
+<span class="swatch s0"></span>0&ensp;<span class="swatch s1"></span>under 0.1%&ensp;<span class="swatch s2"></span>under 10%&ensp;<span class="swatch s3"></span>under 100%&ensp;<span class="swatch s4"></span>100% or more&ensp;<span class="swatch exhausted"></span>exit exhausted</p>
+<p class="prose">At a 50% fall, forced sales use 13.93% of available exit liquidity; at a 70% fall, forced sales use 43.11% of available exit liquidity; and if 60% of liquidity providers leave at a 70% fall, forced sales need more than all available exit liquidity (800.77%).</p>
+
+<p class="prose">Prices may lag the market by up to 2.00%: the largest update threshold among this token&#39;s price feeds (rETH).</p>
+</section>
+
+<section id="rules">
+<h2>Who can change the rules <span class="tip" tabindex="0" role="button" aria-label="Who holds each administrative power over the protocol&#39;s contracts and how long a change takes to take effect, read at block 26512810.">?<span class="tip-text" role="tooltip">Who holds each administrative power over the protocol&#39;s contracts and how long a change takes to take effect, read at block 26512810.</span></span></h2>
+<ul class="plain"><li>No one holds any admin power: every contract is immutable and ownership was renounced.</li></ul>
+</section>
+
+<section id="source-conflicts">
+<h2>Where the issuer&#39;s documents and the deployed code disagree</h2>
+<p class="prose">The model follows the verified deployed code. Each difference is printed here with both sources.</p>
+<ul class="plain">
+<li><p class="prose">The issuer&#39;s documents say: After shutdown &#34;the only actions allowed are&#34; closing a loan, claiming surplus collateral and shutdown redemptions. <a href="https://docs.liquity.org/v2-faq/borrowing-and-liquidations.md">https://docs.liquity.org/v2-faq/borrowing-and-liquidations.md</a></p>
+<p class="prose">The deployed code says: Liquidations and Stability Pool deposits and withdrawals carry no shutdown guard (deployed TroveManager, StabilityPool and BorrowerOperations, identical on all three branches). <a href="https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources">https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources</a></p>
+<p class="meta">This report follows the deployed source.</p></li>
+<li><p class="prose">The issuer&#39;s documents say: When the Stability Pool is empty a liquidator may choose a &#34;just-in-time liquidation&#34; paying 105% of the debt&#39;s value. <a href="https://docs.liquity.org/v2-faq/borrowing-and-liquidations.md">https://docs.liquity.org/v2-faq/borrowing-and-liquidations.md</a></p>
+<p class="prose">The deployed code says: The deployed contracts hold no just-in-time liquidation function and no 105% figure: the remainder after the Stability Pool offset is redistributed. <a href="https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources">https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources</a></p>
+<p class="meta">This report follows the deployed source.</p></li>
+<li><p class="prose">The issuer&#39;s documents say: An urgent redemption pays &#34;$1.01 worth&#34; of collateral per BOLD (repository README, function list; the same README&#39;s shutdown section says $1.02). <a href="https://raw.githubusercontent.com/liquity/bold/main/README.md">https://raw.githubusercontent.com/liquity/bold/main/README.md</a></p>
+<p class="prose">The deployed code says: URGENT_REDEMPTION_BONUS = 2e16 (2%) in the deployed TroveManager&#39;s constants. <a href="https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources">https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources</a></p>
+<p class="meta">This report follows the deployed source.</p></li></ul>
+</section>
+
+<!-- behavioral:begin -->
+<section class="behavioral" id="behavioral">
+<h2>How it trades <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s view of how this token trades, fetched at the time shown under the chart; not read at this report&#x27;s block and not verified by this pipeline.">?<span class="tip-text" role="tooltip">Webacy&#x27;s view of how this token trades, fetched at the time shown under the chart; not read at this report&#x27;s block and not verified by this pipeline.</span></span></h2>
+<div class="cards">
+  <div class="card"><div class="card-label">Peg price <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s latest price for the token, against its $1 peg.">?<span class="tip-text" role="tooltip">Webacy&#x27;s latest price for the token, against its $1 peg.</span></span></div><div class="card-value">1.0040</div></div>
+  <div class="card"><div class="card-label">Deviation from peg <span class="tip" tabindex="0" role="button" aria-label="How far that price sits from the peg, in basis points (100 bp = 1%).">?<span class="tip-text" role="tooltip">How far that price sits from the peg, in basis points (100 bp = 1%).</span></span></div><div class="card-value">+40.4 bp</div></div>
+  <div class="card"><div class="card-label">Webacy depeg score <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s 0–100 depeg risk score; higher is riskier. Its tiers: ok 0–24, watch 25–49, warning 50–69, critical 70–100.">?<span class="tip-text" role="tooltip">Webacy&#x27;s 0–100 depeg risk score; higher is riskier. Its tiers: ok 0–24, watch 25–49, warning 50–69, critical 70–100.</span></span></div><div class="card-value">8 of 100</div><div class="card-note">tier ok</div></div>
+  <div class="card"><div class="card-label">DEX liquidity <span class="tip" tabindex="0" role="button" aria-label="Liquidity Webacy counts for the token across decentralised-exchange pools, with its depth tier.">?<span class="tip-text" role="tooltip">Liquidity Webacy counts for the token across decentralised-exchange pools, with its depth tier.</span></span></div><div class="card-value">$22.5M</div><div class="card-note">depth deep</div></div>
+  <div class="card"><div class="card-label">Supply change, 7 days <span class="tip" tabindex="0" role="button" aria-label="Net tokens minted less burned over seven days, per Webacy.">?<span class="tip-text" role="tooltip">Net tokens minted less burned over seven days, per Webacy.</span></span></div><div class="card-value">not reported by Webacy</div></div>
+  <div class="card"><div class="card-label">Top-10 holder share <span class="tip" tabindex="0" role="button" aria-label="Share of supply held by the ten largest organic holders, with exchanges, bridges, pools and protocol contracts excluded, with Webacy&#x27;s risk band.">?<span class="tip-text" role="tooltip">Share of supply held by the ten largest organic holders, with exchanges, bridges, pools and protocol contracts excluded, with Webacy&#x27;s risk band.</span></span></div><div class="card-value">6.3%</div><div class="card-note">risk band low</div></div>
+</div>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="100%" role="img" aria-label="Peg deviation over seven days, in basis points" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Peg deviation over seven days, in basis points</title><text x="80" y="24" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">+41.5 bp</text><text x="80" y="156.8" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">0</text><text x="80" y="194" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">−11.6 bp</text><line x1="90" y1="152.8" x2="960" y2="152.8" stroke="#6b7886" stroke-dasharray="6 4"/><line x1="90" y1="20" x2="90" y2="190" stroke="#d9dee4"/><polyline points="90,180.3 91.8,181.8 93.4,178.8 95.2,179 96.9,178.1 98.7,178.2 100.4,179.1 102.1,177.3 103.9,174.1 105.6,176.8 107.3,177 109,177.8 110.8,181.4 112.5,180.4 114.2,172.2 116,180.7 117.7,190 119.4,179.8 121.2,182.6 122.9,182 124.6,180.8 126.4,182.7 128.1,182 129.9,160.8 131.5,160.4 133.3,167.6 135,176.7 136.7,164.3 138.5,165.3 140.2,179.8 142,162.6 143.7,162.5 145.4,164.8 147.2,174.1 148.9,181.3 150.6,178.4 152.4,179.2 154.1,172 155.8,169.2 157.6,183 159.3,184 161,179.4 162.7,179.9 164.5,171.1 166.2,163.3 168,158 169.7,151.4 171.4,150.7 173.2,150.7 174.9,148.3 176.6,147.7 178.3,147.8 180.1,147.6 181.8,147.9 183.5,147.9 185.3,144.7 187,145.7 188.7,153.1 190.5,153.1 192.2,152.6 193.9,150.2 195.7,150.2 197.4,148.2 199.2,149.2 200.9,149.2 202.6,149.1 204.4,148.4 206.1,148 207.8,147.9 209.6,147.3 211.3,147.3 213.1,147 214.8,148 216.5,148 218.2,148 220,148.8 221.7,132.8 223.4,144.5 225.1,147 226.9,147 228.6,149.5 230.3,152.5 232.1,152.5 233.8,151.4 235.5,150.8 237.3,150.8 239,151.2 240.7,148.9 242.5,148.9 244.2,150.9 245.9,154 247.7,154.8 249.4,156 251.1,154.1 252.9,150.3 254.6,149.8 256.3,148.5 258.1,147.9 259.8,146.7 261.6,149.9 263.3,150.2 265,153.3 266.7,155.6 268.5,154.3 270.2,169.6 271.9,170.8 273.7,163.3 275.4,156.3 277.2,145 278.9,145 280.6,143.5 282.3,143.5 284.1,146.2 285.8,146.8 287.6,147.4 289.3,147.4 291,145.2 292.7,145.2 294.5,139.6 296.2,150.3 297.9,148.6 299.7,147.8 301.4,144.7 303.1,144.7 304.9,149.1 306.7,147.8 308.3,155.2 310.1,154 311.8,149.1 313.6,145.7 315.3,145.7 317,127.4 318.7,126.7 320.4,126.7 322.2,145 323.9,147.9 325.7,147.9 327.4,146.3 329.1,145.8 330.9,118.4 332.6,118.6 334.3,126.7 336.1,142.4 337.8,127.5 339.5,143.5 341.3,132.7 343,119 344.7,123.5 346.5,123.5 348.2,125.1 349.9,120.7 351.7,128.8 353.4,120.2 355.1,127.8 356.9,127.8 358.7,124.5 360.4,124 362.1,140 363.8,145.5 365.5,159.2 367.3,158.8 369,163.6 370.7,143.4 372.5,125.9 374.2,145.3 375.9,150.6 377.6,150.6 379.4,150.8 381.1,149.5 382.9,149.5 384.6,152.7 386.3,151.4 388,157.3 389.8,156.6 391.5,145.4 393.3,145.5 395,145.1 396.7,145.1 398.5,154 400.2,148.5 401.9,148 403.7,132 405.4,146 407.2,152.9 408.9,152.9 410.5,131.6 412.3,126.8 414.1,142.8 415.8,149.8 417.5,128.9 419.3,144.9 421,128 422.7,126.4 424.4,142.4 427.9,145.6 429.6,145.6 431.4,152.2 433.1,153.4 434.8,153.6 436.6,155.2 438.4,154 440.1,154 441.8,150.7 443.5,150.4 445.3,130.7 447,144.4 448.8,148.8 450.4,148.8 452.2,151.1 453.9,144.8 455.6,128.8 457.4,128.8 459.1,125.1 460.9,145.1 462.6,129 464.3,146.8 466,146.8 467.8,155 469.5,154.9 471.3,156.9 473,152.2 474.7,152.2 476.5,152.2 478.2,153.5 479.9,153.3 481.7,156.4 483.4,151.2 485.1,151.2 486.8,151.2 488.6,152.4 490.3,154 492,153.7 493.8,153.7 495.5,152.4 497.2,152.4 499,150.5 500.7,153.9 502.5,155.7 504.2,154 505.9,154.3 507.7,158.3 509.4,155.2 511.1,158.7 512.8,157.7 514.5,155.1 516.3,155.1 518,154.1 519.8,154 521.5,153.3 523.2,151.9 524.9,146.3 526.7,153.5 528.4,153.1 530.2,147 531.8,147 533.6,152.5 535.3,148.6 537.1,153.3 538.8,154 540.5,153.8 542.3,150.5 544,151.8 545.7,151.2 547.5,151.2 549.2,151.7 551,152.2 552.7,151.4 554.4,155.8 556.1,157.5 557.9,149.6 559.6,149.6 561.3,149.3 563.1,149.3 564.8,151.3 566.5,153.1 568.3,150.2 570,150.2 571.8,152.5 573.5,150.2 575.3,149.9 577,150.7 578.7,150.6 580.4,153.7 582.1,155.2 583.9,151.3 585.6,155.1 587.4,148.8 589.1,145.5 590.8,148.9 592.5,158.4 594.3,149.6 596,133.6 597.7,127.2 599.5,123.8 601.2,123.8 603,120.3 604.8,124.1 606.4,124.1 608.2,124 609.9,124.7 611.7,124.7 613.3,122.3 615.1,110 616.8,110 618.5,123.1 620.3,118.9 622,118.9 623.7,123.6 625.5,145.8 627.2,129.8 628.9,127.2 630.7,123.8 632.4,123.8 634.2,127.8 635.9,130.3 637.6,129.3 639.3,118.3 641.1,123.4 642.9,123.4 644.6,112.9 646.3,123.7 648,123.7 649.8,148.1 651.5,123.7 653.2,123.7 655,127.3 656.7,127.5 658.4,143.5 660.1,144.5 661.9,128.5 663.5,143 665.3,147.2 667.1,126.6 668.8,130.7 670.5,127 672.3,127 674,120.5 675.8,115.3 677.4,89.4 679.2,89.5 681,97.7 682.6,90.2 684.4,106.5 686.1,114.3 687.8,117.4 689.6,117.4 691.4,113.5 693.1,116 694.8,116 696.5,114.7 698.2,114.7 700,114.8 701.7,92.7 703.5,95.7 705.2,111.7 706.9,120.2 708.6,121.9 710.4,94.3 712.2,97.2 713.9,87.8 715.6,87.8 717.3,86.8 719,90.7 720.8,90.7 722.5,92.2 724.3,89.5 726,89.5 727.7,89 729.5,89.5 731.2,89.5 732.9,86.9 734.6,89.2 736.4,89.6 738.1,86.4 739.9,83.2 741.5,83.2 743.3,83.7 745,67.7 746.8,77.5 748.5,64.7 750.2,63.7 752.1,63.7 753.7,61 755.4,61 757.2,66.4 758.9,80.4 760.6,81.3 762.4,57.6 764.1,57.7 765.8,57.2 767.6,57.2 769.3,58.1 771,59 772.8,56.3 774.5,63.7 776.2,64.5 778,59.1 779.7,62.9 781.4,63 783.2,62.2 784.9,57.9 786.6,59.5 788.4,58.3 790.1,57.9 791.8,60.2 793.6,60.2 795.3,59.2 797,62.8 798.8,62.8 800.5,57.9 802.3,32.1 804,52.5 805.7,56.6 807.4,56.6 809.2,56.3 810.9,57.8 812.6,25.9 814.4,56.3 816.1,54.4 817.8,58 819.6,58 821.3,58.2 823,56.7 824.7,56.7 826.5,56.3 828.2,50 829.9,50 831.7,50.3 833.4,50.3 835.1,58.6 836.9,50.3 838.6,49.1 840.4,49.1 842.1,49.5 843.8,49.9 845.5,33.9 847.3,30.1 849,50.7 850.8,51.4 852.5,55.6 854.2,53.3 856,53.3 857.7,50.6 859.4,53.5 861.2,53.5 862.9,53.1 864.7,53.2 866.4,52.1 868.1,54.7 869.8,55 871.6,55.5 873.3,25.1 875,25.3 876.8,25.3 878.5,26.9 880.2,28.4 882,26.7 883.7,26.8 885.4,27.3 887.1,27.3 888.9,27.6 890.6,26.6 892.3,26.6 894.1,28 895.8,51.7 897.5,51.7 899.3,51.9 901,48.8 902.8,48.8 904.5,50.4 906.2,49.7 907.9,33.7 909.7,31.3 911.4,30.5 913.1,46.5 914.9,46.4 916.6,49.7 918.3,34.8 920.1,32.8 921.8,32.8 923.5,24.3 925.3,24.1 927,35.1 928.7,27.7 930.5,27.2 932.2,23.7 934,24.1 935.7,20 937.5,28.7 939.1,28.7 940.9,26.7 942.7,23.8 944.3,23.8 946.1,23.2 947.8,22.4 949.5,31.8 951.3,28.8 953.1,24.5 954.7,24.5 956.5,27.4 958.2,23.5 960,23.5" fill="none" stroke="#1f5fa8" stroke-width="2"/><text x="90" y="214" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">11-21 15:55</text><text x="960" y="214" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">11-28 15:15</text></svg><figcaption>7-day max |deviation|: 41.5 bp</figcaption></figure>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<figure style="flex:1 1 420px;min-width:0;margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" width="100%" role="img" aria-label="Liquidity by Ethereum DEX pool" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Liquidity by Ethereum DEX pool</title><path d="M130,20 A110,110 0 0 1 156.7,236.7 L146,194 A66,66 0 0 0 130,64 Z" fill="#1f5fa8" stroke="#ffffff" stroke-width="1.5"/><path d="M156.7,236.7 A110,110 0 0 1 21.5,111.9 L64.9,119.2 A66,66 0 0 0 146,194 Z" fill="#1e6b34" stroke="#ffffff" stroke-width="1.5"/><path d="M21.5,111.9 A110,110 0 0 1 50.8,53.6 L82.5,84.2 A66,66 0 0 0 64.9,119.2 Z" fill="#8a5a00" stroke="#ffffff" stroke-width="1.5"/><path d="M50.8,53.6 A110,110 0 0 1 90.4,27.4 L106.2,68.4 A66,66 0 0 0 82.5,84.2 Z" fill="#9b2c22" stroke="#ffffff" stroke-width="1.5"/><path d="M90.4,27.4 A110,110 0 0 1 108.6,22.1 L117.2,65.3 A66,66 0 0 0 106.2,68.4 Z" fill="#1b2430" stroke="#ffffff" stroke-width="1.5"/><path d="M108.6,22.1 A110,110 0 0 1 130,20 L130,64 A66,66 0 0 0 117.2,65.3 Z" fill="#5d6b79" stroke="#ffffff" stroke-width="1.5"/><rect x="262" y="29" width="12" height="12" fill="#1f5fa8" rx="2"/><text x="282" y="40" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">BOLD/USDC 0xefc6…4b3e</text><text x="282" y="55" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$7.3M · 46.1%</text><rect x="262" y="63" width="12" height="12" fill="#1e6b34" rx="2"/><text x="282" y="74" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">BOLD/USDC 0x5d0e…f893</text><text x="282" y="89" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$5.0M · 31.5%</text><rect x="262" y="97" width="12" height="12" fill="#8a5a00" rx="2"/><text x="282" y="108" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">BOLD/LUSD</text><text x="282" y="123" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$1.5M · 9.6%</text><rect x="262" y="131" width="12" height="12" fill="#9b2c22" rx="2"/><text x="282" y="142" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">BOLD/USDC 0x1e4d…740e</text><text x="282" y="157" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$1.1M · 6.9%</text><rect x="262" y="165" width="12" height="12" fill="#1b2430" rx="2"/><text x="282" y="176" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">BOLD/ETH</text><text x="282" y="191" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$434.0k · 2.7%</text><rect x="262" y="199" width="12" height="12" fill="#5d6b79" rx="2"/><text x="282" y="210" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">other listed pools</text><text x="282" y="225" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$491.5k · 3.1%</text></svg><figcaption>Share of liquidity among the 8 Ethereum pools Webacy lists, $15.8M</figcaption></figure>
+</div>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 110" width="100%" role="img" aria-label="Share of supply by holder group" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Share of supply by holder group</title><rect x="20" y="16" width="60.8" height="34" fill="#1f5fa8"/><rect x="80.8" y="16" width="10.6" height="34" fill="#8a5a00"/><rect x="91.3" y="16" width="888.7" height="34" fill="#5d6b79"/><rect x="20" y="74" width="12" height="12" fill="#1f5fa8" rx="2"/><text x="38" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">top 10: 6.3%</text><rect x="340" y="74" width="12" height="12" fill="#8a5a00" rx="2"/><text x="358" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">holders 11–30: 1.1%</text><rect x="660" y="74" width="12" height="12" fill="#5d6b79" rx="2"/><text x="678" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">all others: 92.6%</text></svg><figcaption>Share of supply held, 1,369 holders</figcaption></figure>
+<details class="markets"><summary>DEX pools, top 10 by liquidity</summary>
+<table class="striped"><tr><th class="num">#</th><th>DEX</th><th>pair</th><th class="num">liquidity</th><th class="num">24h volume</th><th>pool</th></tr>
+<tr><td class="num">1</td><td>Curve</td><td>BOLD/USDC</td><td class="num">$7.3M</td><td class="num">$44.0k</td><td><code title="0xefc6516323fbd28e80b85a497b65a86243a54b3e">0xefc6…4b3e</code></td></tr>
+<tr><td class="num">2</td><td>Uniswap v4</td><td>BOLD/USDC</td><td class="num">$5.0M</td><td class="num">$300.4k</td><td><code title="0x5d0ed52610c76d7bf729130ce7ddc0488b2f4bd0a0db1f12adbe6a32deaff893">0x5d0e…f893</code></td></tr>
+<tr><td class="num">3</td><td>Curve</td><td>BOLD/LUSD</td><td class="num">$1.5M</td><td class="num">$23.5k</td><td><code title="0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b">0x7ed1…f12b</code></td></tr>
+<tr><td class="num">4</td><td>Uniswap v3</td><td>BOLD/USDC</td><td class="num">$1.1M</td><td class="num">$8.6k</td><td><code title="0x1e4dbb639ebbf725fd243a6190df5440ee38740e">0x1e4d…740e</code></td></tr>
+<tr><td class="num">5</td><td>Uniswap v4</td><td>BOLD/ETH</td><td class="num">$434.0k</td><td class="num">$28.2k</td><td><code title="0x695a5fbc047543cd09e00cbfe239becc9bfbffd41f6ac4b6f1a36caf4829d75e">0x695a…d75e</code></td></tr>
+<tr><td class="num">6</td><td>aero-slipstream-ethereum</td><td>BOLD/USDC</td><td class="num">$281.8k</td><td class="num">$333.6k</td><td><code title="0x82ccbb91c69e75037bb972f28cc01e704e325362">0x82cc…5362</code></td></tr>
+<tr><td class="num">7</td><td>Uniswap v4</td><td>BOLD/USDC</td><td class="num">$146.0k</td><td class="num">$0</td><td><code title="0x025793319b41fb1fb7505ed01271d82b28b07f6c4291eca8139a9e766b34d2ac">0x0257…d2ac</code></td></tr>
+<tr><td class="num">8</td><td>Curve</td><td>BOLD/avUSD</td><td class="num">$63.6k</td><td class="num">$3.7k</td><td><code title="0xc3b723b0dae2df9668f876236a1922f72bcb438d">0xc3b7…438d</code></td></tr>
+</table></details>
+<p class="meta attribution">Behavioral data: Webacy, fetched 2026-11-28 15:40 UTC. Fetched, not computed or verified by this pipeline.</p>
+</section>
+<!-- behavioral:end -->
+<section id="check">
+<h2>How to check this <span class="tip" tabindex="0" role="button" aria-label="Every figure is pinned to block 26512810; the verify page lists the calls that reproduce them.">?<span class="tip-text" role="tooltip">Every figure is pinned to block 26512810; the verify page lists the calls that reproduce them.</span></span></h2>
+<p class="prose">Every figure on this page comes from one data table built from on-chain reads at a single block. Reproduce any of them from the verify page. <a href="verify.html">Verify page</a> · report fingerprint <code title="dc72cc5d829869e24c26f9582cf304efc9aa88b7fa1ebed5ab7c83a4b9bc5c35">dc72cc5d829869e2</code></p>
+<p class="prose">The behavioral tier — how the token trades — is shown under "How it trades", from Webacy's data fetched at a timestamp rather than read at this report's block. This report is the structural tier only: what backs the token, how far that backing can be checked on-chain, and how it holds up under stress.</p>
+</section>
+
+
+<h2 class="specialists">Detail for specialists</h2>
+
+<details id="tree-nodes"><summary>Collateral nodes whose backing depends on disclosures or stops at a truncation</summary>
+
+<p class="meta">no disclosure-dependent nodes</p>
+
+</details>
+
+<details id="supply"><summary>Supply, what was originated, and the residual with its named causes</summary>
+<table class="striped">
+<tr><th>figure</th><th class="num">value</th></tr>
+<tr><td>supply</td><td class="num" title="supply.supply_ruled">26,082,249.57</td></tr>
+<tr><td>originated supply</td><td class="num" title="supply.origination_sum">26,082,249.57</td></tr>
+<tr><td>supply the tree covers</td><td class="num" title="tree.root.backed_supply">26,082,249.57</td></tr>
+<tr><td>residual (supply − originated)</td><td class="num" title="supply.residual">0</td></tr>
+
+<tr><td>unexplained after named causes</td><td class="num" title="supply.residual_unexplained">0</td></tr>
+<tr><td>stabilizer debt ÷ supply</td><td class="num" title="supply.stabilizer_over_supply">0</td></tr>
+<tr><td>protocol stabilizer debt</td><td class="num" title="stabilizer.slice.debt">0 (0 of supply)</td></tr>
+<tr><td>ceiling aggregate: the upper bound of the protocol stabilizer slice</td><td class="num" title="stabilizer.slice.ceiling_aggregate">0 (0 of supply)</td></tr>
+
+</table>
+
+
+
+
+</details>
+
+<details id="headline"><summary>Every figure in the headline scenario</summary>
+<p class="flag" data-section="mechanism state" data-entry="BOLD:5">Notice: mechanism near bound (entry BOLD:5, first fired 2026-11-28)</p>
+
+<table class="striped">
+<tr><th>metric</th><th class="num">value</th></tr>
+
+<tr><td title="headline.m1.pre.ratio">collateral coverage at the shocked price before liquidations</td><td class="num">1.1096</td></tr>
+
+<tr><td title="headline.m1.post.ratio">collateral coverage at the shocked price after liquidations</td><td class="num">1.3728</td></tr>
+
+<tr><td title="headline.m1.gap">coverage restored by the liquidation mechanism</td><td class="num">0.2632</td></tr>
+
+<tr><td title="headline.m2.bad_debt">bad debt</td><td class="num">1,103,659.50</td></tr>
+
+<tr><td title="headline.m2.pct_supply">bad debt as a share of supply</td><td class="num">4.2%</td></tr>
+
+<tr><td title="headline.m3.forced_sell_volume">forced sales of supply that is no longer fully backed</td><td class="num">1,103,659.50</td></tr>
+
+<tr><td title="headline.m3.exit_depth">exit liquidity</td><td class="num">7,922,677.26</td></tr>
+
+<tr><td title="headline.m3.ratio">forced sales ÷ exit liquidity</td><td class="num">13.9%</td></tr>
+
+</table>
+<h3>Mechanism state in the headline scenario</h3>
+
+<table class="striped"><tr><th>quantity</th><th class="num">value</th></tr>
+<tr><td title="headline.m4.exit_depth_cell">exit liquidity in this scenario</td><td class="num">7,922,677.26</td></tr><tr><td title="headline.m4.lp_flight_share">share of liquidity providers and Stability Pool depositors leaving</td><td class="num">0</td></tr><tr><td title="headline.m4.redistributed_debt">debt passed to a branch&#39;s surviving troves when its Stability Pool cannot absorb it; a reallocation, not an absorption</td><td class="num">5,219,755.35</td></tr><tr><td title="headline.m4.redistributed_positions_below_100">redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD</td><td class="num">1,103,659.50</td></tr><tr><td title="headline.m4.safety_mode_flag">whether any branch&#39;s post-shock collateral ratio is below its safety line (CCR), where it restricts borrowing</td><td class="num">yes</td></tr><tr><td title="headline.m4.shutdown_flag">whether any branch&#39;s post-shock collateral ratio is below its shutdown line (SCR)</td><td class="num">yes</td></tr><tr><td title="headline.m4.sp_effective_cell">the three branches&#39; Stability Pool deposits less the scenario&#39;s depositor-flight share</td><td class="num">14,670,655.32</td></tr><tr><td title="headline.m4.tcr_post">system collateral ratio after the shock</td><td class="num">1.3728</td></tr>
+</table>
+
+
+<h4>per branch</h4>
+<table class="striped"><tr><th>field</th><th class="num">absorbed by the pool</th><th class="num">redistributed</th><th class="num">bad debt</th><th class="num">below safety line</th><th class="num">below shutdown line</th><th class="num">pool after flight</th><th class="num">collateral ratio after</th><th class="num">troves liquidated</th></tr>
+<tr><td><code title="WETH">WETH</code></td><td class="num" title="headline.m4.branch_detail.WETH.offset_debt">7,001,445.01</td><td class="num" title="headline.m4.branch_detail.WETH.redistributed_debt">5,219,755.35</td><td class="num" title="headline.m4.branch_detail.WETH.redistributed_positions_below_100">1,103,659.50</td><td class="num" title="headline.m4.branch_detail.WETH.safety_mode_flag">yes</td><td class="num" title="headline.m4.branch_detail.WETH.shutdown_flag">yes</td><td class="num" title="headline.m4.branch_detail.WETH.sp_effective">7,001,446.01</td><td class="num" title="headline.m4.branch_detail.WETH.tcr_post">0.8333</td><td class="num" title="headline.m4.branch_detail.WETH.troves_liquidated">58</td></tr><tr><td><code title="rETH">rETH</code></td><td class="num" title="headline.m4.branch_detail.rETH.offset_debt">146,471.45</td><td class="num" title="headline.m4.branch_detail.rETH.redistributed_debt">0</td><td class="num" title="headline.m4.branch_detail.rETH.redistributed_positions_below_100">0</td><td class="num" title="headline.m4.branch_detail.rETH.safety_mode_flag">yes</td><td class="num" title="headline.m4.branch_detail.rETH.shutdown_flag">no</td><td class="num" title="headline.m4.branch_detail.rETH.sp_effective">1,607,067.93</td><td class="num" title="headline.m4.branch_detail.rETH.tcr_post">1.3316</td><td class="num" title="headline.m4.branch_detail.rETH.troves_liquidated">4</td></tr><tr><td><code title="wstETH">wstETH</code></td><td class="num" title="headline.m4.branch_detail.wstETH.offset_debt">3,315,506.08</td><td class="num" title="headline.m4.branch_detail.wstETH.redistributed_debt">0</td><td class="num" title="headline.m4.branch_detail.wstETH.redistributed_positions_below_100">0</td><td class="num" title="headline.m4.branch_detail.wstETH.safety_mode_flag">no</td><td class="num" title="headline.m4.branch_detail.wstETH.shutdown_flag">no</td><td class="num" title="headline.m4.branch_detail.wstETH.sp_effective">6,062,141.38</td><td class="num" title="headline.m4.branch_detail.wstETH.tcr_post">1.8451</td><td class="num" title="headline.m4.branch_detail.wstETH.troves_liquidated">36</td></tr>
+</table>
+
+<h4>Redemption capacity</h4>
+<table class="striped"><tr><th>field</th><th class="num">BOLD that can be redeemed against troves before the redemption fee reaches its ceiling, or the reason none is counted</th></tr>
+<tr><td><code title="reason">reason</code></td><td class="num" title="headline.m4.redemption_capacity.reason">crash path excluded</td></tr><tr><td><code title="value">value</code></td><td class="num" title="headline.m4.redemption_capacity.value">0</td></tr>
+</table>
+
+</details>
+
+
+
+<details id="exit-liquidity"><summary>Exit liquidity at four price-impact levels</summary>
+
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Exit liquidity by how much price impact sellers accept" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Exit liquidity by how much price impact sellers accept</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Exit liquidity by how much price impact sellers accept</text><line x1="90" y1="256" x2="960" y2="256" stroke="#6b7886"/><line x1="90" y1="56" x2="90" y2="256" stroke="#6b7886"/><line x1="85" y1="256" x2="960" y2="256" stroke="#d9dee4"/><text x="82" y="260" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">$0</text><line x1="85" y1="56" x2="960" y2="56" stroke="#d9dee4"/><text x="82" y="60" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">$8.8M</text><text x="90" y="44" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">exit liquidity ($)</text><rect x="144.4" y="121.1" width="108.8" height="134.9" fill="#1f5fa8"/><text x="198.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.5%</text><text x="198.8" y="113.1" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$5.9M</text><rect x="361.9" y="95.6" width="108.8" height="160.4" fill="#1f5fa8"/><text x="416.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">1.0%</text><text x="416.3" y="87.6" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$7.0M</text><rect x="579.4" y="75.4" width="108.8" height="180.6" fill="#1f5fa8"/><text x="633.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">2.0%</text><text x="633.8" y="67.4" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$7.9M</text><rect x="796.9" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="851.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">5.0%</text><text x="851.3" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">$8.8M</text><text x="525" y="300" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">price impact sellers accept</text><rect x="90" y="316" width="12" height="12" fill="#1f5fa8"/><text x="108" y="326" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">pool liquidity</text></svg><figcaption>Exit liquidity available if sellers accept up to 0.5%, 1%, 2% or 5% price impact; the report&#39;s headline uses 2%.</figcaption></figure>
+<p class="meta">Depeg scenario target: USDC (<code>0xa0b869…eb48</code>) · <a href="appendix.html">every scenario in the appendix</a></p>
+<p class="meta">Headline exit liquidity 7,922,677.26; LP capital assumed sticky.</p>
+<p class="meta">LP-flight grid 0% / 30% / 60%: assumed scenario modifier, not data-derived.</p>
+
+<p class="meta">Modeling rule: single-sided withdrawal of the paired asset.</p>
+<p class="meta">modeled pools: the largest pools covering 90% of the frozen set, which itself covered 95% of discovered on-Curve liquidity at freeze time (2026-11-28). K-subset share of the frozen set: 100.0%</p>
+<div class="prose-slot" data-slot="member1_opening"><p>A collateral price crash fits this token&#39;s liquidation mechanism through each branch&#39;s own Stability Pool offset, then redistribution within the branch. Redemptions play no part in a price crash.</p><p>At the shocked price, collateral coverage is 1.11 before liquidations and 1.37 after liquidations. Bad debt stands at $1.1M, representing 4.2% of supply. Forced sales of supply that is no longer fully backed reach $1.1M against exit liquidity of $7.9M, which gives a ratio for forced sales ÷ exit liquidity of 13.9%.</p><p>For the WETH branch, 58 troves were liquidated. Its pool absorbed $7.0M in debt, while $5.2M was passed to surviving troves, leaving $1.1M in redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD. The WETH branch ends with its system collateral ratio after the shock at 0.83, and its post-shock collateral ratio is below its safety line (CCR), where it restricts borrowing, and below its shutdown line (SCR). For the rETH branch, 4 troves were liquidated. Its pool absorbed $146.5k, with 0 passed to surviving troves and 0 in redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD. The rETH branch ends with its system collateral ratio after the shock at 1.33, and its post-shock collateral ratio is below its safety line (CCR), where it restricts borrowing, but not below its shutdown line (SCR). For the wstETH branch, 36 troves were liquidated. Its pool absorbed $3.3M, with 0 passed to surviving troves and 0 in redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD. The wstETH branch ends with its system collateral ratio after the shock at 1.85, and its post-shock collateral ratio is not below its safety line (CCR), where it restricts borrowing, and not below its shutdown line (SCR).</p></div>
+<div class="slot-missing" data-slot="member2_opening"><p>No written summary for this section this run.</p></div>
+</details>
+
+<details id="assumptions"><summary>The modelling assumptions and the data behind each</summary>
+<table class="striped"><tr><th>assumption</th><th>what it means</th><th>data</th><th>source</th></tr>
+
+<tr><td><code>stock_only</code></td>
+<td>Capacity is measured as a stock at the run block; how each mechanism&#39;s stock-only reading errs is the bias table below.</td>
+<td><span title="bias.0.direction">bias: Collateral-sell-side bound: see appendix</span><br><span title="bias.0.mechanism">bias mechanism: see appendix</span><br><span title="bias.0.tokens">bias tokens: crvUSD, GHO</span><br><span title="bias.0.reason">bias reason: see appendix</span><br>… 28 more in table.json</td>
+<td>memo §7.1</td></tr>
+
+<tr><td><code>observation</code></td>
+<td>Prices are taken as observed instantly at the run block; the oracle table lists each feed&#39;s update condition.</td>
+<td><span title="oracle.0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2.0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a.deviation_bps">deviation: 0.50%</span><br><span title="oracle.0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0.0xa2895d6a3bf110561dfe4b71ca539d84e1928b22.deviation_bps">deviation: 1.00%</span><br><span title="oracle.0xae78736cd615f374d3085123a210448e74fc6393.0xb2b2abeb5c357a234363ff5d180912d319e3e19e.deviation_bps">deviation: 2.00%</span></td>
+<td>memo §7.2</td></tr>
+
+<tr><td><code>lp_sticky</code></td>
+<td>Liquidity providers are assumed to stay in their pools unless a scenario applies the liquidity-flight modifier.</td>
+<td><span title="exit.lp_flight_literal">LP-flight assumption line: see appendix</span></td>
+<td>memo §6.1.4</td></tr>
+
+<tr><td><code>lp_grid</code></td>
+<td>Liquidity-provider flight is an assumed modifier of 0%, 30% and 60%, not a measured behaviour.</td>
+<td><span title="exit.lp_flight_literal">LP-flight assumption line: see appendix</span></td>
+<td>memo §6.1.4</td></tr>
+
+<tr><td><code>sell_side_bound</code></td>
+<td>No sell-side bound applies: Stability Pool depositors receive the collateral, so liquidations force no collateral sale.</td>
+<td><span title="node.0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2.sell_side">sell-side bound: WETH: exempt — Stability Pool depositors receive collateral; no forced sale</span><br><span title="node.0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0.sell_side">sell-side bound: wstETH: exempt — Stability Pool depositors receive collateral; no forced sale</span><br><span title="node.0xae78736cd615f374d3085123a210448e74fc6393.sell_side">sell-side bound: rETH: exempt — Stability Pool depositors receive collateral; no forced sale</span></td>
+<td>memo §6.3</td></tr>
+
+<tr><td><code>par_numeraire</code></td>
+<td>paired assets counted at 1.00 for depth</td>
+<td>—</td>
+<td>memo §6.1.3</td></tr>
+
+<tr><td><code>shock_grid_fixed</code></td>
+<td>The shock grid is fixed by the archetype memo, not tuned per token.</td>
+<td>—</td>
+<td>memo §6.2.1</td></tr>
+
+<tr><td><code>member2_target</code></td>
+<td>The depeg scenario targets the paired stablecoin named in the frozen pool set.</td>
+<td><span title="exit.member2_target">Member-2 target: 0xa0b869…eb48</span></td>
+<td>memo §6.2.5</td></tr>
+
+<tr><td><code>freeze_reference</code></td>
+<td>Exit venues are the pool set frozen on the freeze date shown.</td>
+<td><span title="header.freeze_date">freeze date: 2026-11-28</span></td>
+<td>memo §5.7</td></tr>
+
+<tr><td><code>absorption</code></td>
+<td>An additional modelling disclosure carried by the stress model; its full text is in the appendix.</td>
+<td><span title="assumption.absorption">assumption: absorption: see appendix</span></td>
+<td>—</td></tr>
+
+<tr><td><code>bad_debt_definition</code></td>
+<td>An additional modelling disclosure carried by the stress model; its full text is in the appendix.</td>
+<td><span title="assumption.bad_debt_definition">assumption: bad debt definition: see appendix</span></td>
+<td>—</td></tr>
+
+<tr><td><code>engagement_thresholds</code></td>
+<td>An additional modelling disclosure carried by the stress model; its full text is in the appendix.</td>
+<td><span title="assumption.engagement_thresholds">assumption: engagement thresholds: see appendix</span></td>
+<td>—</td></tr>
+
+<tr><td><code>oracle_assumption</code></td>
+<td>An additional modelling disclosure carried by the stress model; its full text is in the appendix.</td>
+<td><span title="assumption.oracle_assumption">assumption: oracle assumption: see appendix</span></td>
+<td>—</td></tr>
+
+<tr><td><code>structural_insulation</code></td>
+<td>A depeg of the paired stablecoin forces no collateral sales for this token by construction, so the ratio is zero; the exposure runs through exit venues and is shown as recomputed depth curves.</td>
+<td><span title="assumption.structural_insulation">assumption: structural insulation: see appendix</span></td>
+<td>—</td></tr>
+
+</table>
+</details>
+
+<details id="bias"><summary>How a stock-only reading errs, mechanism by mechanism</summary>
+<h3>stock-only capacity — direction of error per mechanism</h3>
+<table class="striped"><tr><th>mechanism</th><th>tokens</th><th>direction</th><th>reason</th></tr>
+
+<tr><td>Collateral-sell-side bound</td><td>crvUSD, GHO</td><td>overstates</td><td>full bound treated as immediately absorbable</td></tr>
+
+<tr><td>GSM cap headroom (H2.i)</td><td>GHO</td><td>overstates</td><td>full cap headroom treated as instantly mintable</td></tr>
+
+<tr><td>Liquidator recycling (H5)</td><td>GHO</td><td>understates</td><td>no multi-round capital recycling</td></tr>
+
+<tr><td>Stability Pool refills (H3)</td><td>LUSD, BOLD</td><td>understates</td><td>no SP deposits between liquidation waves</td></tr>
+
+<tr><td>H4 redemption capacity</td><td>BOLD</td><td>overstates</td><td>full schedule capacity treated as immediately available; base-rate decay (6h half-life) omitted</td></tr>
+
+<tr><td>Urgent redemption on a shut-down branch</td><td>BOLD</td><td>understates</td><td>not counted in H4 capacity</td></tr>
+
+<tr><td>Pool exit depth — no LP inflow</td><td>all</td><td>understates</td><td>no LP inflow modeled</td></tr>
+
+<tr><td>Pool exit depth — LP sticky at flight-0</td><td>all</td><td>overstates</td><td>static composition; spread disclosed by the LP-flight grid</td></tr>
+</table>
+</details>
+
+<details id="admin"><summary>The admin-power table, row by row</summary>
+<div class="prose-slot" data-slot="admin_surface_narrative"><p>The protocol operates with complete immutability across its administrative functions, as no admin power can alter backing. No entity holds the power to mint tokens, adjust debt ceilings, perform contract upgrades, pause functionality, freeze assets, blacklist addresses, configure oracle settings, modify risk parameters, or seize assets.</p><p>Because these control powers are unassigned and immutable, there are no execution delays or veto mechanisms attached to administrative changes.</p></div>
+<table class="striped"><tr><th>power</th><th>holder</th><th>type</th><th>delay</th><th>veto</th><th>upgradeable</th><th>scope</th><th>evidence</th></tr>
+
+<tr><td>minting</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>debt ceilings</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>contract upgrades</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>pausing</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>freezing assets</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>blacklisting addresses</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>oracle settings</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>risk parameters</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+
+<tr><td>seizing assets</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>immutable</td>
+<td></td>
+<td>absence read (reads listed below the table)</td></tr>
+</table>
+<p class="meta">Every row above rests on the same reads:</p>
+<ul class="plain"><li>owner 0x14d8d8…f386 (absence read)</li><li>owner 0x1a0fc0…8013 (absence read)</li><li>owner 0x20f7c9…7526 (contract read)</li><li>owner 0x34f1e9…7b2b (absence read)</li><li>owner 0x36e6cb…a235 (absence read)</li><li>owner 0x372abd…bc65 (absence read)</li><li>owner 0x45c81d…ad41 (absence read)</li><li>owner 0x531a8f…19a0 (absence read)</li><li>owner 0x5721cb…f9bf (absence read)</li><li>owner 0x5cc5ce…cd6b (absence read)</li><li>owner 0x610604…8789 (contract read)</li><li>owner 0x6440f1…b01d (contract read)</li><li>owner 0x7ae430…0873 (absence read)</li><li>owner 0x7b9ab3…f921 (absence read)</li><li>owner 0x7bcb64…cf5a (absence read)</li><li>owner 0x807def…eee1 (contract read)</li><li>owner 0x84eb85…86f1 (absence read)</li><li>owner 0x857aec…1b04 (absence read)</li><li>owner 0x8c44fb…db1f (absence read)</li><li>owner 0x8d733f…ac54 (contract read)</li><li>owner 0x9074d7…532f (absence read)</li><li>owner 0x9502b7…e56b (absence read)</li><li>owner 0xa25269…63f4 (absence read)</li><li>owner 0xa2895d…8b22 (absence read)</li><li>owner 0xa741a3…5da3 (absence read)</li><li>owner 0xb2b2ab…e19e (absence read)</li><li>owner 0xba4a2b…92bf (absence read)</li><li>owner 0xcc5f81…c24f (absence read)</li><li>owner 0xd442e4…8695 (absence read)</li><li>owner 0xd45582…b1a0 (absence read)</li><li>owner 0xd796e1…22a1 (absence read)</li><li>owner 0xe7aa2b…314e (absence read)</li><li>owner 0xe8119f…7329 (absence read)</li><li>owner 0xeb5a8c…6afe (absence read)</li><li>owner 0xedbe25…e2bf (absence read)</li><li>owner 0xf94998…6684 (absence read)</li></ul>
+</details>
+
+<details id="oracle"><summary>Price feeds: type, update threshold and heartbeat</summary>
+
+<table class="striped"><tr><th>collateral</th><th>market or reserve</th><th>update rule</th><th class="num">threshold</th><th class="num">window / heartbeat</th><th>staleness</th></tr>
+
+<tr><td>WETH</td><td><code>0x7bcb64…cf5a</code></td><td>deviation heartbeat</td>
+<td class="num">0.50%</td>
+<td class="num">1 hour</td>
+<td>not assessed in this pilot</td></tr>
+
+<tr><td>wstETH</td><td><code>0xa2895d…8b22</code></td><td>deviation heartbeat</td>
+<td class="num">1.00%</td>
+<td class="num">1 hour</td>
+<td>not assessed in this pilot</td></tr>
+
+<tr><td>rETH</td><td><code>0xb2b2ab…e19e</code></td><td>deviation heartbeat</td>
+<td class="num">2.00%</td>
+<td class="num">1 day</td>
+<td>not assessed in this pilot</td></tr>
+</table>
+<p class="meta">Independent market reference prices are not available from a pinned source in this pilot (3 collaterals).</p>
+<p class="meta">instant observation — weaker for rETH: deviation 2.00%; shock cells at ≥ 20% still trigger immediately; residual error ≤ 2.00%</p>
+
+<p class="meta">oracle manipulation out of scope — feed control reported under the admin-power surface (the oracle settings rows of the admin-power table). oracle failure/staleness out of scope. sequencer/infra risk n/a — mainnet only.</p>
+<div class="prose-slot" data-slot="flag_explanations"><p>The off-venue notice for BOLD fired on 2026-11-28 because the share of discovered DEX liquidity sitting outside the modelled venues exceeded the threshold set for this check. Total DEX liquidity discovered for the token across every venue is $21.3M, while DEX liquidity in all Curve pools on Ethereum mainnet that hold the token is $14.5M. The share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet is 31.9%. The exit-liquidity figures in this report cover only the modelled venues; they leave out the liquidity that sits in other DEX pools not included in the model.</p><p>The &#34;mechanism near bound&#34; notice fired on 2026-11-28. The WETH branch collateral ratio is 1.44, and the WETH branch safety line (CCR) is 1.50. The WETH branch safety line (CCR) divided by its collateral ratio is 1.04, and the current state is already below the line.</p></div>
+</details>
+
+<details id="audits"><summary>Audits, bug bounty and counterparties</summary>
+<ul class="plain"><li>ChainSecurity 2025-05: Code Assessment of the Bold smart contracts, several audits between Aug 2024 and May 2025</li><li>Dedaub 2024-08: Core Protocol Audit Report I</li><li>Dedaub 2024-11: Core Protocol Audit Report II</li><li>Certora 2024-12: Formal Verification</li><li>Coinspect 2024-12: Bold Core Smart Contract Audit</li><li>Coinspect 2025-01: Bold Governance Audit</li><li>ChainSecurity 2025-01: Governance Smart Contract Audit</li><li>Dedaub 2024-08: Governance Audit 1</li><li>Dedaub 2024-11: Governance Audit 2</li><li>Dedaub 2025-01: Governance Audit 3</li><li>Recon 2024-10: Liquity Security Review</li><li>Dedaub 2025-05: Cantina fixes review</li><li>Cantina 2025-04: Competition, March-April 2025</li><li>Coinspect 2025-10: Redemption Helper</li></ul>
+<p class="meta">Audit list (agent-supplied 2026-11-28)</p>
+<p class="meta">Bug bounty: Cantina, max 125,000 BOLD (agent-supplied 2026-11-28). Last material change audited: yes. Audit status as of 2026-11-28. Counterparties: n/a — archetype #1 holds no off-chain counterparties; no WBTC custodian exposure — no WBTC node in the BOLD tree.</p>
+</details>
+
+<details id="agent-sources"><summary>Sheet values an agent read from public documents</summary>
+<p class="meta">Each value below was fetched from the linked public document on the date shown; the intake sheet records the document&#39;s hash.</p>
+<ul class="plain">
+<li><p class="meta">boldToken 0x6440f144b7e50d6a8439336510312d2f54beb01d (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json">https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json</a></p></li>
+<li><p class="meta">WETH addressesRegistry 0x20f7c9ad66983f6523a0881d0f82406541417526 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json">https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json</a></p></li>
+<li><p class="meta">wstETH addressesRegistry 0x8d733f7ea7c23cbea7c613b6ebd845d46d3aac54 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json">https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json</a></p></li>
+<li><p class="meta">rETH addressesRegistry 0x6106046f031a22713697e04c08b330ddaf3e8789 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json">https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json</a></p></li>
+<li><p class="meta">tokenPoolType lockRelease, tokenPoolAddress 0xf05a207442f14E446b0e32b12D2043bfc68Cb1C9 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://docs.chain.link/ccip/directory/mainnet/token/BOLD">https://docs.chain.link/ccip/directory/mainnet/token/BOLD</a></p></li>
+<li><p class="meta">BOLD Swell 0x1a17b22d762c8cf2ca0f07e2b3c32e7481bb0d8c (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://docs.liquity.org/v2-documentation/technical-docs-and-audits.md">https://docs.liquity.org/v2-documentation/technical-docs-and-audits.md</a></p></li>
+<li><p class="meta">MIN_ANNUAL_INTEREST_RATE 0.5%, MAX_ANNUAL_INTEREST_RATE 250%, MAX_ANNUAL_BATCH_MANAGEMENT_FEE 10% (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://raw.githubusercontent.com/liquity/bold/main/contracts/src/Dependencies/Constants.sol">https://raw.githubusercontent.com/liquity/bold/main/contracts/src/Dependencies/Constants.sol</a></p></li>
+<li><p class="meta">curveUsdcBoldPool 0xefc6516323fbd28e80b85a497b65a86243a54b3e, curveLusdBoldPool 0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://docs.liquity.org/v2-documentation/technical-docs-and-audits.md">https://docs.liquity.org/v2-documentation/technical-docs-and-audits.md</a></p></li>
+<li><p class="meta">REDEMPTION_FEE_FLOOR 0.5%, REDEMPTION_BETA 1, REDEMPTION_MINUTE_DECAY_FACTOR 998076443575628800 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://raw.githubusercontent.com/liquity/bold/main/contracts/src/Dependencies/Constants.sol">https://raw.githubusercontent.com/liquity/bold/main/contracts/src/Dependencies/Constants.sol</a></p></li>
+<li><p class="meta">threshold 0.5, heartbeat 3600 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://reference-data-directory.vercel.app/feeds-mainnet.json">https://reference-data-directory.vercel.app/feeds-mainnet.json</a></p></li>
+<li><p class="meta">threshold 1, heartbeat 3600 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://reference-data-directory.vercel.app/feeds-mainnet.json">https://reference-data-directory.vercel.app/feeds-mainnet.json</a></p></li>
+<li><p class="meta">threshold 2, heartbeat 86400 (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://reference-data-directory.vercel.app/feeds-mainnet.json">https://reference-data-directory.vercel.app/feeds-mainnet.json</a></p></li>
+<li><p class="meta">no rETH / USD or Calculated rETH feed in the Chainlink feed directory (agent-supplied 2026-11-28; as of: no date stated by the document) <a href="https://reference-data-directory.vercel.app/feeds-mainnet.json">https://reference-data-directory.vercel.app/feeds-mainnet.json</a></p></li></ul>
+</details>
+
+<nav class="links">
+  <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-1-cdp.md">archetype memo</a>
+  <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/intake-sheet-bold.md">intake sheet</a>
+  <a href="verify.html">verify</a>
+  <a href="appendix.html">appendix</a>
+  <a href="data/table.json">table.json</a>
+  <a href="data/grid.json">grid.json</a>
+  <a href="data/evaluation-26512810.json">gate record</a>
+</nav>
+
+
+</main>
+</body>
+</html>
