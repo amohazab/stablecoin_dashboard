@@ -1,0 +1,300 @@
+# DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
+# Source of truth: docs/context/intake-sheet-bold.md, BOLD section.
+# Derived from sheet version sha256_first8 = bee4691c.
+# DET-77's sheet_hash check binds this mirror to that source; drift is caught
+# mechanically, never trusted away. Regenerated, never hand-patched.
+schema_version = 1
+sheet_hash = "bee4691c"
+
+near_bound_threshold = 0.80
+counterparties = "n/a — archetype #1 holds no off-chain counterparties; no custodial-wrapped node is in the BOLD tree."
+attribution_method = "direct"
+# member2_target - not mirrored: DET-50's owner is the set file (R-B3.6, P-7.01 R8).
+
+# m4_fields[] - DET-38's exact per-cell m4 key set, 10 keys, mirrored from the stamped sheet.
+m4_fields = ["sp_effective_cell", "redistributed_debt", "redistributed_positions_below_100", "tcr_post", "safety_mode_flag", "shutdown_flag", "redemption_capacity", "exit_depth_cell", "lp_flight_share", "branch_detail"]
+# bias_table[] date - the P-6.07 signed edit's; the sheet table has no date column (P-7.01 R8).
+bias_table_date = 2026-09-14
+
+# disclosure[] - DET-76(e), 0 node-table rows; owner: the sheet (C-8).
+
+# oracle_feed[] - DET-54/55, 3 signed rows (P-7.01 R21).
+
+[[oracle_feed]]
+node_address = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+symbol = "WETH (BOLD)"
+feed = "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419"
+type = "deviation_heartbeat"
+heartbeat_form = "documented"
+source = "[AGENT-SUPPLIED 2026-11-28: threshold 0.5, heartbeat 3600; https://reference-data-directory.vercel.app/feeds-mainnet.json; as-of NOT-STATED; sha256 00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c]"
+date = "2026-11-28"
+deviation_bps = 50
+heartbeat_s = 3600
+
+[[oracle_feed]]
+node_address = "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+symbol = "wstETH (BOLD)"
+feed = "0xcfe54b5cd566ab89272946f602d76ea879cab4a8"
+type = "deviation_heartbeat"
+heartbeat_form = "documented"
+source = "[AGENT-SUPPLIED 2026-11-28: threshold 1, heartbeat 3600; https://reference-data-directory.vercel.app/feeds-mainnet.json; as-of NOT-STATED; sha256 00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c]"
+date = "2026-11-28"
+deviation_bps = 100
+heartbeat_s = 3600
+
+[[oracle_feed]]
+node_address = "0xae78736cd615f374d3085123a210448e74fc6393"
+symbol = "rETH (BOLD)"
+feed = "0x536218f9e9eb48863970252233c8f271f554c2d0"
+type = "deviation_heartbeat"
+heartbeat_form = "documented"
+source = "[AGENT-SUPPLIED 2026-11-28: threshold 2, heartbeat 86400; https://reference-data-directory.vercel.app/feeds-mainnet.json; as-of NOT-STATED; sha256 00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c]"
+date = "2026-11-28"
+deviation_bps = 200
+heartbeat_s = 86400
+
+# audit_status - DET-73's structured block, values as signed (P-7.04).
+[audit_status]
+last_material_change_audited = "yes"
+staleness_date = "2026-11-28"
+bug_bounty = { platform = "Cantina", max = "125,000 BOLD" }
+audits = [
+  { firm = "ChainSecurity", date = "2025-05", scope = "Code Assessment of the Bold smart contracts, several audits between Aug 2024 and May 2025" },
+  { firm = "Dedaub", date = "2024-08", scope = "Core Protocol Audit Report I" },
+  { firm = "Dedaub", date = "2024-11", scope = "Core Protocol Audit Report II" },
+  { firm = "Certora", date = "2024-12", scope = "Formal Verification" },
+  { firm = "Coinspect", date = "2024-12", scope = "Bold Core Smart Contract Audit" },
+  { firm = "Coinspect", date = "2025-01", scope = "Bold Governance Audit" },
+  { firm = "ChainSecurity", date = "2025-01", scope = "Governance Smart Contract Audit" },
+  { firm = "Dedaub", date = "2024-08", scope = "Governance Audit 1" },
+  { firm = "Dedaub", date = "2024-11", scope = "Governance Audit 2" },
+  { firm = "Dedaub", date = "2025-01", scope = "Governance Audit 3" },
+  { firm = "Recon", date = "2024-10", scope = "Liquity Security Review" },
+  { firm = "Dedaub", date = "2025-05", scope = "Cantina fixes review" },
+  { firm = "Cantina", date = "2025-04", scope = "Competition, March-April 2025" },
+  { firm = "Coinspect", date = "2025-10", scope = "Redemption Helper" },
+]
+
+# audit_tag_date - DET-74 class D: each §14 line's ANALYST-SUPPLIED date (B-11c′).
+[audit_tag_date]
+audits = "2026-11-28"
+bug_bounty = "2026-11-28"
+
+# node_note[] - DET-74 class D: node-table analyst notes, rendered on their rows (B-11d).
+# source_conflict[] - P-11.08's standing rule, printed on the page (DET-73).
+[[source_conflict]]
+id = "C1"
+docs = "After shutdown \"the only actions allowed are\" closing a loan, claiming surplus collateral and shutdown redemptions."
+docs_url = "https://docs.liquity.org/v2-faq/borrowing-and-liquidations.md"
+docs_sha256 = "b1fc7424994f1f99479c33a5a77d1a75c4ce240b1006a6bbd2de7258308c63b9"
+source = "Liquidations and Stability Pool deposits and withdrawals carry no shutdown guard (deployed TroveManager, StabilityPool and BorrowerOperations, identical on all three branches)."
+source_url = "https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources"
+source_sha256 = "bd9e3ff8a9250c849af13b645a4a1cf9f7042a7818b7c2740985e18acd4bb6fd"
+follows = "the deployed source"
+
+[[source_conflict]]
+id = "C2"
+docs = "When the Stability Pool is empty a liquidator may choose a \"just-in-time liquidation\" paying 105% of the debt's value."
+docs_url = "https://docs.liquity.org/v2-faq/borrowing-and-liquidations.md"
+docs_sha256 = "b1fc7424994f1f99479c33a5a77d1a75c4ce240b1006a6bbd2de7258308c63b9"
+source = "The deployed contracts hold no just-in-time liquidation function and no 105% figure: the remainder after the Stability Pool offset is redistributed."
+source_url = "https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources"
+source_sha256 = "bd9e3ff8a9250c849af13b645a4a1cf9f7042a7818b7c2740985e18acd4bb6fd"
+follows = "the deployed source"
+
+[[source_conflict]]
+id = "C3"
+docs = "An urgent redemption pays \"$1.01 worth\" of collateral per BOLD (repository README, function list; the same README's shutdown section says $1.02)."
+docs_url = "https://raw.githubusercontent.com/liquity/bold/main/README.md"
+docs_sha256 = "3b44bc0d870b5a1d4172c77586917a1f9ef2de9b022e567cd59b9a5cc623e864"
+source = "`URGENT_REDEMPTION_BONUS = 2e16` (2%) in the deployed TroveManager's constants."
+source_url = "https://sourcify.dev/server/v2/contract/1/0x7bcb64b2c9206a5b699ed43363f6f98d4776cf5a?fields=sources"
+source_sha256 = "bd9e3ff8a9250c849af13b645a4a1cf9f7042a7818b7c2740985e18acd4bb6fd"
+follows = "the deployed source"
+
+
+# first_run_reads[] - 15 rows mirrored from the stamped sheet.
+# status stays "open" until a stamped sheet edit retires the prose tag (P-3.14).
+
+[[first_run_read]]
+tag_id = "FR-B01"
+sheet_location = "BOLD § Contracts to read"
+bundle_field_path = "`markets[].address` plus `config/bold_roots.toml`"
+read_spec = "the closure of steps 1–4; `totalCollaterals()`, `getToken(i)`, `getTroveManager(i)`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B02"
+sheet_location = "BOLD § Debt reads"
+bundle_field_path = "`markets[]` debt and position fields"
+read_spec = "`getTroveIdsCount`, `getTroveFromTroveIdsArray`, `getLatestTroveData`, `Troves`, `getLatestBatchData`; `AP.aggRecordedDebt()`, `AP.getBoldDebt()`, `DP.getBoldDebt()`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B03"
+sheet_location = "BOLD § Bridged supply"
+bundle_field_path = "`supply.bridges[]`"
+read_spec = "`BOLD.balanceOf(pool)` per signed bridge row; `bridge_type` from the signed row"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B04"
+sheet_location = "BOLD § Collateral nodes"
+bundle_field_path = "`nodes[]`"
+read_spec = "`AP.getCollBalance()` + `DP.getCollBalance()` per branch"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B05"
+sheet_location = "BOLD § Token-specific mechanisms — interest router"
+bundle_field_path = "`branches[].interest_router`"
+read_spec = "`AP.interestRouter()`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B06"
+sheet_location = "BOLD § Token-specific mechanisms — parameters"
+bundle_field_path = "`branches[]` parameters"
+read_spec = "`BO.{CCR, MCR, SCR, BCR}()`; AddressesRegistry liquidation penalties"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B07"
+sheet_location = "BOLD § Token-specific mechanisms — shutdown state"
+bundle_field_path = "`branches[].shutdown_time`"
+read_spec = "`TM.shutdownTime()`, `BO.hasBeenShutDown()`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B08"
+sheet_location = "BOLD § Pool set"
+bundle_field_path = "`pools[]`, `frozen_set`"
+read_spec = "pool discovery as for LUSD (memo §5)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B09"
+sheet_location = "BOLD § Pool set — off-venue"
+bundle_field_path = "`offvenue_share`"
+read_spec = "DET-32 over the disclosed Ethereum DEX venue set"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B10"
+sheet_location = "BOLD § Stress hooks — parameters"
+bundle_field_path = "`branches[]` parameters and Stability Pool deposits"
+read_spec = "`SP.getTotalBoldDeposits()`; the FR-B06 reads"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B11"
+sheet_location = "BOLD § Stress hooks — H4"
+bundle_field_path = "`redemption_rate`"
+read_spec = "`REG.baseRate()`, `REG.getRedemptionRateWithDecay()`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B12"
+sheet_location = "BOLD § Collateral-sell-side — Member 2 target"
+bundle_field_path = "`frozen_set`"
+read_spec = "the frozen set's `member2_target`"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B13"
+sheet_location = "BOLD § Oracle sources"
+bundle_field_path = "`oracle_rows[]`"
+read_spec = "`PF.fetchPrice()` simulation, `PF.lastGoodPrice()`, `PF.priceSource()`, the oracle structs, each aggregator's `latestRoundData()`, the canonical rate"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B14"
+sheet_location = "BOLD § Admin surface"
+bundle_field_path = "`admin_surface[]`"
+read_spec = "`owner()` or selector absence, EIP-1967 slots and the setter-selector scan over the contract set"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-B15"
+sheet_location = "BOLD § Audit status"
+bundle_field_path = "`static_metadata.last_material_change_audited`"
+read_spec = "FR-B14's zero slots and absent owners"
+status = "open"
+
+# bias_table[] - DET-53, 8 rows mirrored from the stamped sheet; the four mandatory rows are the memo-derived literals.
+
+[[bias_table]]
+mechanism = "Collateral-sell-side bound"
+tokens = ["crvUSD", "GHO"]
+direction = "overstates"
+reason = "full bound treated as immediately absorbable"
+mandatory = true
+
+[[bias_table]]
+mechanism = "GSM cap headroom (H2.i)"
+tokens = ["GHO"]
+direction = "overstates"
+reason = "full cap headroom treated as instantly mintable"
+mandatory = true
+
+[[bias_table]]
+mechanism = "Liquidator recycling (H5)"
+tokens = ["GHO"]
+direction = "understates"
+reason = "no multi-round capital recycling"
+mandatory = true
+
+[[bias_table]]
+mechanism = "Stability Pool refills (H3)"
+tokens = ["LUSD", "BOLD"]
+direction = "understates"
+reason = "no SP deposits between liquidation waves"
+mandatory = true
+
+[[bias_table]]
+mechanism = "H4 redemption capacity"
+tokens = ["BOLD"]
+direction = "overstates"
+reason = "full schedule capacity treated as immediately available; base-rate decay (6h half-life) omitted"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Urgent redemption on a shut-down branch"
+tokens = ["BOLD"]
+direction = "understates"
+reason = "not counted in H4 capacity"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Pool exit depth — no LP inflow"
+tokens = ["all"]
+direction = "understates"
+reason = "no LP inflow modeled"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Pool exit depth — LP sticky at flight-0"
+tokens = ["all"]
+direction = "overstates"
+reason = "static composition; spread disclosed by the LP-flight grid"
+mandatory = false
+
+# sell_side_capacity - DET-52, per volatile node, signed at P-6.07.
+
+[[sell_side_capacity]]
+address = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+value = "exempt — Stability Pool depositors receive collateral; no forced sale"
+source = "memo §6.3 sell-side bound; DET-52"
+date = 2026-11-28
+
+[[sell_side_capacity]]
+address = "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+value = "exempt — Stability Pool depositors receive collateral; no forced sale"
+source = "memo §6.3 sell-side bound; DET-52"
+date = 2026-11-28
+
+[[sell_side_capacity]]
+address = "0xae78736cd615f374d3085123a210448e74fc6393"
+value = "exempt — Stability Pool depositors receive collateral; no forced sale"
+source = "memo §6.3 sell-side bound; DET-52"
+date = 2026-11-28

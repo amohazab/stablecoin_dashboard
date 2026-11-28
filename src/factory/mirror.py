@@ -88,7 +88,7 @@ def parse_sell_side(sheet_path: pathlib.Path, token: str) -> list[dict[str, str]
 # reads; a token not listed is archetype #1. The sheet file each token's section
 # lives in (Q28: one sheet file per archetype-#2 token).
 ARCHETYPE = {"USDe": "synthetic"}
-SHEET_FILE = {"USDe": "intake-sheet-usde.md"}
+SHEET_FILE = {"USDe": "intake-sheet-usde.md", "BOLD": "intake-sheet-bold.md"}
 
 
 def archetype(token: str) -> str:
@@ -232,6 +232,44 @@ def parse_disclosure_inheritance(sheet_path: pathlib.Path, token: str) -> list[d
     return out
 
 
+CONFLICT_HEADING = "**Source conflicts, printed on the page"
+
+
+def parse_source_conflicts(sheet_path: pathlib.Path, token: str) -> list[dict]:
+    """P-11.08's standing rule (source over docs; A-59, DET-73): the sheet's conflict
+    table, one row per conflict - `| ID | docs say [tag] | source says [tag] | follows |` -
+    as `{id, docs, docs_url, docs_sha256, source, source_url, source_sha256, follows}`.
+    Each side's text is the cell without its agent tag; the tag gives URL and hash.
+    Empty for a sheet section without the heading, so other mirrors do not move."""
+    lines = _section(sheet_path, token)
+    start = next((i for i, ln in enumerate(lines) if ln.startswith(CONFLICT_HEADING)), None)
+    if start is None:
+        return []
+    rows = []
+    for ln in lines[start + 1:]:
+        if not ln.startswith("|"):
+            if rows:
+                break
+            continue
+        if re.fullmatch(r"\|[-| ]+\|", ln.strip()):          # the separator row
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split(" | ")]
+        if cells[0] == "ID":
+            continue
+        if len(cells) != 4:
+            raise ValueError(f"{token}: malformed source-conflict row {ln[:60]}")
+        row = {"id": cells[0]}
+        for key, cell in (("docs", cells[1]), ("source", cells[2])):
+            tags = list(AGENT_TAG.finditer(cell))
+            if len(tags) != 1:
+                raise ValueError(f"{token}: conflict {cells[0]} {key} side needs one agent tag")
+            row[key] = (cell[:tags[0].start()] + cell[tags[0].end():]).strip()
+            row[f"{key}_url"], row[f"{key}_sha256"] = tags[0]["url"], tags[0]["sha"]
+        row["follows"] = cells[3]
+        rows.append(row)
+    return rows
+
+
 def parse_counterparties(sheet_path: pathlib.Path, token: str) -> str:
     """DET-73's counterparty line, verbatim from the sheet (B-9; the mirror
     carried a hardcoded ASCII literal until then)."""
@@ -358,8 +396,9 @@ def parse_oracle_feeds(sheet_path: pathlib.Path, token: str) -> list[dict]:
 # P-4.15 because `generate(sheet, "LUSD")` cannot render without it.
 # USDe (P-10.02, NAMED IMPLEMENTER DEFAULT): `direct` - each disclosure category is
 # one node at its disclosed amount (Q8), nothing to apportion.
+# BOLD (P-11.09): `direct` - each branch's collateral attributes to its own node.
 ATTRIBUTION_METHOD = {"crvUSD": "direct", "GHO": "per_position", "LUSD": "direct",
-                      "USDe": "direct"}
+                      "USDe": "direct", "BOLD": "direct"}
 
 
 def generate(sheet_path: pathlib.Path, token: str) -> str:
@@ -435,6 +474,11 @@ def generate(sheet_path: pathlib.Path, token: str) -> str:
         out += ["[[node_note]]", f"row_key = {_q(n['row_key'])}",
                 "applies_to = [" + ", ".join(_q(a) for a in n["applies_to"]) + "]",
                 f"date = {_q(n['date'])}", f"note = {_q(n['note'])}", ""]
+    conflicts = parse_source_conflicts(sheet_path, token)
+    if conflicts:                                   # only a sheet that has them (BOLD)
+        out += ["# source_conflict[] - P-11.08's standing rule, printed on the page (DET-73)."]
+        for c in conflicts:
+            out += ["[[source_conflict]]", *[f"{k} = {_q(v)}" for k, v in c.items()], ""]
     out += [
         "",
         f"# first_run_reads[] - {len(rows)} rows mirrored from the stamped sheet.",

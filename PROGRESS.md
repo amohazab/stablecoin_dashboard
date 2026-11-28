@@ -10605,3 +10605,87 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   `tests/{test_b10,test_b12,test_s3,test_discovery,test_schema}.py`; `PROGRESS.md`.
 - **Follow-ups spawned:** the BOLD sheet round; USDe's USDC, USDtb and RLUSD date refresh, its own round
   (reviewer decision (c)).
+
+## P-11.06-A1 — AMEND P-11.06 — BOLD's discovery roots; the JIT-liquidation clause superseded
+
+- **Date:** 2026-11-28
+- **Type:** AMEND
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 21e31c15e554b322a9ae1dd6af181f8bcae1154cdc734e0009065e997d328b2d
+- **Content:**
+  P-11.06 stands unedited; two of its clauses are changed here.
+  **(i) Ruling 2, the root set** (Amin: "the AddressesRegistry re-ruling via the reviewer", session d91c98b9
+  log line 32). Ruling 2 said every other branch contract is reached by forward getter or reverse closure
+  from the one anchor. First-contact reads (`out/reports/step11-bold-first-contact.md`, block 26511121)
+  found no forward getter for `PriceFeed`, `GasPool`, `CollSurplusPool` or each `AddressesRegistry`.
+  Re-ruled: the BoldToken anchor plus one dated `AddressesRegistry` root per branch, matched by
+  `troveManager()` and closed by ten further getters against the forward chain; `PriceFeed`, `GasPool`,
+  `CollSurplusPool` come from it (`CollSurplusPool` also closed in reverse). The reads at block 26512409
+  (`out/reports/step11-bold-first-contact-2.md`) close all three roots. The rest of ruling 2 is unchanged.
+  **(ii) Decision (a), "JIT liquidation excluded by §7.1 (bias: understates)"** is superseded under Amin's
+  P-11.08 standing rule (source over docs): the verified deployed contracts hold no just-in-time liquidation
+  function and no 105% figure (the BOLD sheet's conflict C2), so there is nothing to exclude and no bias row.
+- **Artifacts:** `PROGRESS.md`. The code and sheet land with P-11.09.
+- **Follow-ups spawned:** none.
+
+## P-11.09 — BOLD: the intake sheet and the rubric's BOLD instances (A-59)
+
+- **Date:** 2026-11-28
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 15cec9a9a662e3b05a5600d4eef10b18569371dcaab6478acab70100bd103403
+- **Content:**
+  **P-11.08 APPENDED** at `1f0d1ec`, pushed: confirmed on `380155c3…`, appended slice `09ed0174…` (CRLF),
+  equal to the draft with the header placeholder restored; suite last 448; three review calls (55,680 /
+  61,973 / 66,128 agent tokens).
+  P-11.06-A1 (appended before this entry) records the root re-ruling and C2's supersession.
+  **SHEET** `docs/context/intake-sheet-bold.md` signed (LF hash `bee4691c`), memo #1 instantiated per branch:
+  nodes WETH `terminal`, wstETH and rETH `terminal_other_layer`; `supply_ruled` = `totalSupply()` (BoldToken
+  has no external minter, so burn-and-mint supply is zero; CCIP LockRelease `0xf05a2074…` is the one signed
+  bridge row, `lock_and_mint`); H3 per branch, one shock grid, 47 cells; H4 on the registry's fee schedule;
+  two `direct_on_chain` redemption paths; nine admin powers `none`; the issuer docs page's 14 audit and
+  review entries; 15 FIRST-RUN READ tags = 15 rows; market-level completeness (DET-82) pairs Σ trove gross
+  debt with `ActivePool.getBoldDebt()` + `DefaultPool.getBoldDebt()`.
+  **SOURCE CONFLICTS (P-11.08):** C1 (post-shutdown actions), C2 (no JIT liquidation, no 105%), C3 (urgent
+  redemption bonus 2%, not $1.01) are sheet rows citing both sides; checked against Sourcify exact_match
+  records of TroveManager, StabilityPool and BorrowerOperations, identical on all three branches (files
+  `out/research/BOLD/*-sourcify-*`).
+  **FINDING:** at block 26512409 the WETH branch's collateral at the protocol price over its debt was 144.4%
+  against a 150% CCR (Safety restrictions active); wstETH 304.3%, rETH 263.7%. DET-61's `ccr_WETH` instance
+  will fire T-07 (Level 1) on the first run: printed, not tuned. DefaultPool debt was 0 at both pinned
+  blocks, so DET-15(b)'s DefaultPool term is not yet tested on chain.
+  **A-59** (rubric `53356713` → `9081e0a9`, header adds the sheet's checksum): BOLD's per-token instances.
+  **CODE:** `mirror.py`: `SHEET_FILE` and `ATTRIBUTION_METHOD` rows for BOLD; `parse_source_conflicts` →
+  `[[source_conflict]]`. `config/bold_sheet.toml` generated; the crvUSD, GHO, LUSD and USDe mirrors
+  regenerate byte-identical.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) the sheet signed with: one bridge row; Swell's docs listing
+  disclosed with no row (a mainnet bridge can only lock, so the type is resolved and T-19 does not apply; no
+  address, so no amount); a composite branch's feed row carries its widest-deviation market feed; urgent
+  redemption's R4 `face_value` with the 2% bonus in words; `audits[]` = the issuer docs page's audit and
+  review entries as listed (crvUSD's practice), the economic-modelling entry left out; urgent redemption not
+  counted in H4 capacity (bias row, understates; P-11.06 (a)'s open point). (b) DET-61 per branch for CCR and
+  SCR at 0.80: LUSD's `recovery_mode` form, no threshold change. (c) A-59, DET-82 pairing gross `entireDebt`
+  with `getBoldDebt()` (ActivePool.sol: `aggRecordedDebt` carries interest minted for troves not yet touched),
+  DET-74 classing every BOLD agent tag. (d) DET-73's source-conflict limb, not a new entry. (e) P-11.07's
+  class-D label follow-up moves to the page round; (f) the disclosure rows' bundle `source` keeps P-11.07's
+  bracket-free form (no page prints it).
+  **IMPLEMENTER DEFAULTS (named):** the BOLD m4 named defaults in the sheet; `parse_source_conflicts`'
+  field names.
+  **AS-COUNTED.** Builder: P-11.06's first-contact report left CollSurplusPool out of the unreachable
+  contracts; the first sheet draft quoted the marker's template in its preamble (read as an incomplete tag);
+  the sheet and A-59 paired Σ trove principal with `aggRecordedDebt`; A-59's DET-74 clause left five agent
+  tags without a class; the mirror stripped the brackets from feed tags instead of routing them through
+  `provenance_form`, and the draft called that A-58's form; one saved document was cited under two URLs; the
+  root re-ruling and C2's supersession were drafted inside this entry instead of an AMEND; the audit list
+  was cut by a criterion that did not match the contract set. Design layer: P-11.06 ruling 2's one-anchor
+  premise; P-11.06 ruling 9 called DET-61's LUSD instance a "10 pp form" (it is `CCR / TCR ≥ 0.80`).
+  **PROOFS:** suite **448 passed**; ruff clean; no stored bundle, tree, stress or report file
+  changed.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T08:15:39Z --until 2026-11-28T08:41:45Z`): Opus 43
+  msgs, output 56,391; Sonnet 67 msgs, output 112,654. Reviewer call 1 (this round): 119,819 agent tokens.
+  Reviewer call 2: 132,805 agent tokens.
+- **Artifacts:** `docs/context/{intake-sheet-bold,rubic_v1}.md` · `config/bold_sheet.toml` ·
+  `src/factory/mirror.py`; `PROGRESS.md`. Untracked: `out/reports/step11-bold-first-contact{,-2}.md`,
+  `step11-research-bold-sheet-2.md`.
+- **Follow-ups spawned:** BOLD's config, adapter and rehearsal run; the page round routes the feed table's
+  source cell through `render.provenance_form` (A-58; CDP sources carry no tag, so their pages stay
+  byte-identical); DET-73's source-conflict limb and DET-74's BOLD class rows in the harness; P-11.07's
+  class-D label (decision (e)).
