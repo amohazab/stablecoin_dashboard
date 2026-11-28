@@ -385,6 +385,24 @@ def det_61(b: Bundle, ctx) -> tuple[str, int] | None:
     return None
 
 
+def near_bound_figures(b: Bundle, thr: Decimal = Decimal("0.80")) -> dict:
+    """The branches' DET-61 instances at or above the bound, as `{name: {tcr, bound, u}}`
+    strings - the page's rows for what fired T-07 (P-11.12; USDe's P-10.10 form)."""
+    if b.branched is None:
+        return {}
+    out = {}
+    for name, u in near_bound_ratios(b):
+        if u >= thr:
+            kind, sym = name.split("_", 1)
+            br = next(x for x in b.branched.branches if x.symbol == sym)
+            bound = Decimal(br.ccr if kind == "ccr" else br.scr) / 10 ** 18
+            out[name] = {"tcr": str(br.tcr), "bound": str(bound), "u": str(u),
+                         # u >= 1: the branch is already past the line, not merely near it
+                         "state": ("already below the line" if u >= 1
+                                   else "still above the line")}
+    return out
+
+
 def near_bound_ratios(b: Bundle) -> list[tuple[str, Decimal]]:
     """DET-61's lower-bound instances, u = bound / TCR: LUSD `recovery_mode`
     (1.50 / TCR) and, A-59, BOLD's `ccr_<collateral>` and `scr_<collateral>` per branch
@@ -2627,6 +2645,8 @@ def det_84(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
                                      "bundle_hash": b.header.bundle_hash}},
                "tree": _json.loads(serialise_tree(t)), "stress": _json.loads(serialise_stress(r)),
                "mirror": page["mirror"], "wording": page.get("wording", {})}
+    if b.branched is not None:           # P-11.12: BOLD's DET-61 figures, replayed
+        sources["gate"] = {"DET-61": near_bound_figures(b)}
     if b.synthetic is not None:          # P-10.10: DET-90's figures, replayed by their owner
         sources["gate"] = _json.loads(_json.dumps(
             {"DET-90": det90_figures(b, {"label_rows": page["label_rows"]}),
@@ -3248,7 +3268,23 @@ def det_73(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
         raise Level3("DET-73: counterparties literal or WBTC note absent from the sheet row")
     if cp not in _report_text(page):
         raise Level3("DET-73: counterparties literal not printed")
-    return f"{len(firms)} audits; bounty; lmc {lmc}; staleness_date {sd}"
+    notes = _conflict_notes(page)
+    return (f"{len(firms)} audits; bounty; lmc {lmc}; staleness_date {sd}"
+            + (f"; {notes} source-conflict notes with both citations" if notes else ""))
+
+
+def _conflict_notes(page: dict) -> int:
+    """A-59's DET-73 limb (P-11.08's standing rule): every source-conflict row of the
+    sheet is printed with both texts and both citations. Backticks are the sheet's
+    markdown and are not printed."""
+    shown = " ".join(_report_text(page).split())
+    rows = page["mirror"].get("source_conflict", [])
+    for c in rows:
+        for k in ("docs", "docs_url", "source", "source_url"):
+            want = " ".join(c[k].replace("`", "").split())
+            if want not in shown:
+                raise Level3(f"DET-73: source conflict {c['id']} {k} not printed")
+    return len(rows)
 
 
 # DET-74's eighteen tags carry no M/S numbering in the documents; NAMED DEFAULT
@@ -3322,6 +3358,9 @@ def det_74(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str 
             undated.append(f"{tag} {m.group(1)}")
     if undated:
         problems.append(f"class D tag date(s) not printed {undated}")
+    for a in page["mirror"].get("agent_source", []):     # A-59: BOLD's class-D agent tags
+        if not any(a["date"] in e and a["url"] in e for e in els):
+            undated.append(f"{a['id']} {a['date']}")
     consumed = [tag for tag, (doc, tok, frag) in DET74_CLASS_S.items()
                 if doc == "sheet" and tok == token and frag in section]
     if consumed:
@@ -3785,11 +3824,13 @@ def det_80(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     block (no LLM text inside a template-rendered element). NAMED DEFAULT: a paragraph
     of 40+ characters counts; its first 60 characters are searched."""
     from factory.mirror import archetype
-    from factory.report.llm import declared_slots
+    from factory.report.llm import declared_slots, slots_for_table
     html = page["html"]["index"]
     blocks = dict(PROSE_BLOCK.findall(html))
     tok = b.header.token if b is not None else (page.get("table") or {}).get("token", "")
     want = declared_slots(page["manifest"], archetype(tok))                       # A-31
+    if page.get("table", {}).get("rows"):
+        want = slots_for_table(want, page["table"], archetype(tok))      # P-11.12
     empty = [x for x in want if not _page_text(blocks.get(x, "")).strip()]
     if empty:
         raise Level3(f"DET-80: slot(s) absent or empty {empty}")

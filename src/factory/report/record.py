@@ -96,7 +96,9 @@ class GateRecord(BaseModel):
     slots_missing: list[str] = []
     revision_count: Literal[0, 1] = 0
     revision_cause: list[str] = []
-    outcome: Literal["published", "quarantined", "template_defect", "judge_instability",
+    # P-11.12: `held_first_publication` - a token not yet on the site (gate (d))
+    outcome: Literal["published", "held_first_publication", "quarantined", "template_defect",
+                     "judge_instability",
                      "harness_error", "blocked_S3", "rehearsal",
                      "published_without_banner_by_ruling"] | None = None
     # Amin, 2026-09-14 (P-7.11): a page published from its last live run's rehearsal set with

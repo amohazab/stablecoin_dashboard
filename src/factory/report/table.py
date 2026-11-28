@@ -52,6 +52,10 @@ M4_OWNER = {
 }
 
 
+# P-11.12: integer leaves of a metric-4 map that count things, not token base units
+COUNT_LEAVES = frozenset({"troves_liquidated"})
+
+
 def _unit_of(v: Any) -> str:
     if v is None:
         return "null"
@@ -93,6 +97,9 @@ class TableBuilder:
              denominator: str | None = None) -> None:
         """One row per scalar under a nested map (the m4 map, keeper dicts)."""
         node = resolve(self.sources, path)
+        if not isinstance(node, dict) and path.rsplit("/", 1)[-1] in COUNT_LEAVES:
+            self.add(prefix, label, path, "count", section, owner_of(prefix), denominator)
+            return
         if isinstance(node, dict):
             for k in sorted(node):
                 self.walk(f"{prefix}.{k}", f"{label} · {k}", f"{path}/{k}", section,
@@ -102,12 +109,12 @@ class TableBuilder:
 
 
 def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
-               wording: dict | None = None) -> list[dict]:
+               wording: dict | None = None, gate: dict | None = None) -> list[dict]:
     """The row set, token-shaped by what the artifacts carry. `wording` (templates/
     wording.toml, inside template_hash) is the source of the template-owned description
     rows (B-13 ruling H); a row's `source_path` there reads `wording/...`."""
     t = TableBuilder({"bundle": bundle, "tree": tree, "stress": stress, "mirror": mirror,
-                      "wording": wording or {}})
+                      "wording": wording or {}, "gate": gate or {}})
 
     # ---- header (DET-83/87, R3) --------------------------------------------------------
     for k, u, own in (("token", "literal", "DET-83"), ("run_block", "block", "DET-83"),
@@ -462,8 +469,33 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
             t.add(f"note.{i}.{k}", f"node note {k}", f"mirror/node_note/{i}/{k}", u, "audit",
                   "DET-74")
     for k in sorted(mirror.get("audit_tag_date", {})):
-        t.add(f"audit.tag_date.{k}", f"{k} analyst-supplied date",
+        who = "agent-supplied" if k in mirror.get("audit_tag_agent", {}) else "analyst-supplied"
+        t.add(f"audit.tag_date.{k}", f"{k} {who} date",
               f"mirror/audit_tag_date/{k}", "date", "audit", "DET-74")
+    for k in sorted(mirror.get("audit_tag_agent", {})):        # P-11.12, A-59
+        t.add(f"audit.tag_agent.{k}", f"{k} agent-supplied tag date",
+              f"mirror/audit_tag_agent/{k}", "date", "audit", "DET-74")
+    for name in sorted((gate or {}).get("DET-61", {})):                # P-11.12: BOLD
+        side = "safety line (CCR)" if name.startswith("ccr_") else "shutdown line (SCR)"
+        branch = name.split("_", 1)[1]
+        for k, u, lab in (
+                ("tcr", "ratio", f"{branch} branch collateral ratio"),
+                ("bound", "ratio", f"{branch} branch {side}"),
+                ("u", "ratio", f"{branch} branch {side} divided by its collateral ratio; "
+                               "the near-limit notice fires at 0.80 or more"),
+                ("state", "literal",
+                 f"{branch} branch collateral ratio against its {side} now")):
+            t.add(f"near_bound.{name}.{k}", lab, f"gate/DET-61/{name}/{k}", u,
+                  "mechanism state", "DET-61")
+    for a in mirror.get("agent_source", []):                    # DET-74 class D, BOLD
+        for k, u in (("value", "literal"), ("url", "literal"), ("asof", "literal"),
+                     ("date", "date")):
+            t.add(f"agent_source.{a['id']}.{k}", f"agent-supplied value {k}",
+                  f"mirror/agent_source/[id={a['id']}]/{k}", u, "audit", "DET-74")
+    for c in mirror.get("source_conflict", []):                 # P-11.08, DET-73
+        for k in ("docs", "docs_url", "source", "source_url", "follows"):
+            t.add(f"conflict.{c['id']}.{k}", f"source conflict {k}",
+                  f"mirror/source_conflict/[id={c['id']}]/{k}", "literal", "audit", "DET-73")
 
     # ---- DET-73's audit line -----------------------------------------------------------
     sm = bundle["static_metadata"]

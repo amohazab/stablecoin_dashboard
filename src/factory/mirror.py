@@ -233,6 +233,39 @@ def parse_disclosure_inheritance(sheet_path: pathlib.Path, token: str) -> list[d
 
 
 CONFLICT_HEADING = "**Source conflicts, printed on the page"
+# A-59 DET-74 (BOLD): every class-D agent tag not already printed by the audit line or the
+# conflict notes is listed on the page with its date and source.
+AGENT_SOURCE_TOKENS = frozenset({"BOLD"})
+
+
+def parse_agent_sources(sheet_path: pathlib.Path, token: str) -> list[dict]:
+    """`{id, value, url, asof, date, sha256}` per distinct agent tag of the section, the
+    audit lines and the conflict rows excepted; empty for a token not listed above, so
+    its mirror does not move."""
+    if token not in AGENT_SOURCE_TOKENS:
+        return []
+    out, seen = [], set()
+    for line in _section(sheet_path, token):
+        if line.startswith("- `") or re.match(r"^\| C\d+ \|", line):
+            continue
+        for m in AGENT_TAG.finditer(line):
+            key = (m["value"], m["url"])
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"id": f"S{len(out) + 1:02d}", "value": m["value"], "url": m["url"],
+                        "asof": m["asof"], "date": m["date"], "sha256": m["sha"]})
+    return out
+
+
+def parse_audit_tag_agents(sheet_path: pathlib.Path, token: str) -> dict[str, str]:
+    """The section 14 audit lines whose tag is an agent's (A-58), `{field: date}`."""
+    out = {}
+    for ln in _section(sheet_path, token):
+        m = re.match(r"^- `([a-z_\[\]]+)`.*?\[AGENT-SUPPLIED (\d{4}-\d{2}-\d{2})", ln)
+        if m and m.group(1) in AUDIT_TAG_KEYS:
+            out[AUDIT_TAG_KEYS[m.group(1)]] = m.group(2)
+    return out
 
 
 def parse_source_conflicts(sheet_path: pathlib.Path, token: str) -> list[dict]:
@@ -474,6 +507,12 @@ def generate(sheet_path: pathlib.Path, token: str) -> str:
         out += ["[[node_note]]", f"row_key = {_q(n['row_key'])}",
                 "applies_to = [" + ", ".join(_q(a) for a in n["applies_to"]) + "]",
                 f"date = {_q(n['date'])}", f"note = {_q(n['note'])}", ""]
+    agents = parse_audit_tag_agents(sheet_path, token) if token in AGENT_SOURCE_TOKENS else {}
+    if agents:
+        out += ["", "# audit_tag_agent - the audit lines an agent supplied (A-58, A-59).",
+                "[audit_tag_agent]", *[f"{k} = {_q(v)}" for k, v in agents.items()], ""]
+    for a in parse_agent_sources(sheet_path, token):
+        out += ["[[agent_source]]", *[f"{k} = {_q(v)}" for k, v in a.items()], ""]
     conflicts = parse_source_conflicts(sheet_path, token)
     if conflicts:                                   # only a sheet that has them (BOLD)
         out += ["# source_conflict[] - P-11.08's standing rule, printed on the page (DET-73)."]

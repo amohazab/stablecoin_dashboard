@@ -307,7 +307,7 @@ def replayed_prose(rec: dict) -> dict[str, str]:
 def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
           preview: bool = False, judge_withdrawn: str | None = "default",
           replay: dict | None = None, regenerate: tuple[str, ...] = (),
-          withhold: tuple[str, ...] = ()) -> dict:
+          withhold: tuple[str, ...] = (), dry: bool = False) -> dict:
     """`client` = None is a REHEARSAL (Amin, 2026-09-14): no generation, no judgment, the
     slots stay placeholders; pages stay in `out/rehearsal/`, the record's outcome is
     "rehearsal" and it is written beside them, not to `out/evaluation/`; nothing is
@@ -344,7 +344,10 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         rows = synthetic_table.build_rows(bundle_j, tree_j, stress_j, mirror_j, template_j,
                                           gate)
     else:
-        rows = table.build_rows(bundle_j, tree_j, stress_j, mirror_j, template_j)
+        from factory.validate.harness import near_bound_figures
+        gate = near_bound_figures(b)             # P-11.12: BOLD's firing DET-61 instances
+        rows = table.build_rows(bundle_j, tree_j, stress_j, mirror_j, template_j,
+                                {"DET-61": gate} if gate else None)
     doc = {"token": token, "run_block": b.header.run_block, "rows": rows,
            "assumptions": assumptions.build(token, rows)}
     grid = table.build_grid(stress_j)
@@ -364,7 +367,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         tomllib.loads((repo / "templates/wording.toml").read_text(encoding="utf-8")), token)
     mf = tomllib.loads((repo / "templates/manifest.toml").read_text(encoding="utf-8"))
     arch = archetype(token)
-    declared = llm.declared_slots(mf, arch)                       # A-31 (P-10.10)
+    declared = llm.slots_for_table(llm.declared_slots(mf, arch), doc, arch)   # A-31
     # P-10.10: an archetype's slot file names the wording tables its inputs read
     ov = tomllib.loads((repo / "templates/prompts/slots_synthetic.toml").read_text(
         encoding="utf-8")).get("wording_overlay") if arch == "synthetic" else None
@@ -388,7 +391,9 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
     current = {**parts, "rubric_hash": _stamp(rubric), "frozen_set_hash": b.header.frozen_set_hash}
     persisted_evidence = read_evidence(repo, token)
     log0 = entries                      # the log on disk; `entries` adds A-26's settlement
-    settled = [] if client is None else a26_settlement(repo, entries, token, date, hashes,
+    # P-11.12: `dry` writes prose with a client and has a rehearsal's side effects: no
+    # log line, no evaluation record, nothing under out/site/
+    settled = [] if client is None or dry else a26_settlement(repo, entries, token, date, hashes,
                                                        current, withdrawn)
     entries = [*log0, *settled]
     llm_rec: dict = {"judge": [], "generation": [], "revision_count": 0, "revision_cause": []}
@@ -400,7 +405,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
     gate: list = []
     llm_outcome = None
 
-    rehearsal = client is None
+    rehearsal = client is None or dry
 
     def gates(results, instability: bool) -> list[dict]:
         found = gate_triggers(results, instability)
@@ -765,6 +770,11 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         outcome = "blocked_S3"
     else:
         outcome = "quarantined" if heavy else "published"
+    from factory.site import TOKEN_ORDER
+    if outcome == "published" and token not in TOKEN_ORDER:
+        # gate (d): a new token's first page is published only after Amin reads it - it is
+        # listed in `site.TOKEN_ORDER` at that approval, and nothing reaches out/site/
+        outcome = "held_first_publication"
     rec = record.build(parts, man, s01, t.checks, s.checks, [*report_checks, *s3], rubric,
                        gate_triggers=tuple([*gate, *(x for x in fired_checks
                                                      if x["source_entry"] == "test")]),
@@ -779,7 +789,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
     if rehearsal:
         planned, evidence = [], []
         stage.mkdir(parents=True, exist_ok=True)
-        (stage / f"evaluation-rehearsal-{blk}.json").write_text(
+        (stage / f"evaluation-{'dry' if dry else 'rehearsal'}-{blk}.json").write_text(
             _json(rec.model_dump(mode="json")), encoding="utf-8", newline="")
     else:
         ev.mkdir(parents=True, exist_ok=True)
@@ -915,20 +925,28 @@ if __name__ == "__main__":
               f"{_p['prior_outcome']} | removed {_p['removed']} | {_p['site']}")
         sys.exit(0)
     if len(sys.argv) < 2:
-        print("usage: python -m factory.report <TOKEN> [--llm [--preview]]  (crvUSD | GHO | LUSD)")
+        print("usage: python -m factory.report <TOKEN> [--llm [--preview] [--dry]]")
         sys.exit(2)
+    _record_file, _dry = None, False
+    if "--record-file" in sys.argv:          # P-11.12: replay a dry run's record
+        _k = sys.argv.index("--record-file")
+        _record_file = pathlib.Path(sys.argv[_k + 1])
+        del sys.argv[_k:_k + 2]
+    if "--dry" in sys.argv and ("--regenerate" in sys.argv or "--from-record" in sys.argv):
+        _dry = True
+        sys.argv.remove("--dry")
     if len(sys.argv) in (5, 7) and sys.argv[2] == "--regenerate":
-        # P-10.10 r4: at the latest record's block, regenerate the named slots with the local
-        # model; every other slot replays its guard-passed text from that record
-        from factory.report.llm import OllamaClient
+        # P-10.10 r4: at the latest record's block, regenerate the named slots with the
+        # writer (hosted, Step 11); every other slot replays its guard-passed text
+        from factory.report.hosted import client_for
         _tok, _slots = sys.argv[1], tuple(sys.argv[3].split(","))
         _blk = int(sys.argv[4])
-        _rec = json.loads((_repo / "out/evaluation" / _tok / f"{_blk}.json")
+        _rec = json.loads((_record_file or _repo / "out/evaluation" / _tok / f"{_blk}.json")
                           .read_text(encoding="utf-8"))
         _held = tuple(sys.argv[6].split(",")) if len(sys.argv) == 7 and \
             sys.argv[5] == "--withhold" else ()
-        r = build(_repo, _tok, client=OllamaClient(), replay=_rec, regenerate=_slots,
-                  withhold=_held)
+        r = build(_repo, _tok, client=client_for(_repo), replay=_rec, regenerate=_slots,
+                  withhold=_held, dry=_dry)
         _rr = r["record"]
         print(f"regenerate {_tok}@{_blk} {list(_slots)} withhold {list(_held)} | "
               f"outcome {_rr.outcome} | report "
@@ -939,7 +957,7 @@ if __name__ == "__main__":
         # P-8.10: republish at a record's block from its guard-passed slot texts, the missing
         # slots as the A-25 notice; no model call
         _tok, _blk = sys.argv[1], int(sys.argv[3])
-        _rec = json.loads((_repo / "out/evaluation" / _tok / f"{_blk}.json")
+        _rec = json.loads((_record_file or _repo / "out/evaluation" / _tok / f"{_blk}.json")
                           .read_text(encoding="utf-8"))
         from factory.tree import latest_bundle
         _latest = latest_bundle(_repo, _tok).header.run_block
@@ -950,7 +968,8 @@ if __name__ == "__main__":
         # P-11.02: `--withhold <slots>` leaves them as the A-25 notice, no model call
         _held = (tuple(sys.argv[5].split(","))
                  if len(sys.argv) == 6 and sys.argv[4] == "--withhold" else ())
-        r = build(_repo, _tok, client=ReplayClient(_rec), replay=_rec, withhold=_held)
+        r = build(_repo, _tok, client=ReplayClient(_rec), replay=_rec, withhold=_held,
+                  dry=_dry)
         _rr = r["record"]
         print(f"from-record {_tok}@{_blk} | outcome {_rr.outcome} | report "
               f"{_rr.report_hash[:8]} | slots reused "
@@ -969,7 +988,8 @@ if __name__ == "__main__":
         _preview = "--preview" in sys.argv[2:]   # generation only, needs --llm (seventh run)
         # A-24 still stands until its amendment is signed: `--judge` runs the judge (R2)
         r = build(_repo, sys.argv[1], client=_client, preview=_preview,
-                  judge_withdrawn=None if "--judge" in sys.argv[2:] else "default")
+                  judge_withdrawn=None if "--judge" in sys.argv[2:] else "default",
+                  dry="--dry" in sys.argv[2:])
     except Exception as exc:
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         raise SystemExit(1) from None

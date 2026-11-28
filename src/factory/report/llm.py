@@ -255,9 +255,21 @@ def prompts(repo: pathlib.Path, archetype: str = "cdp") -> dict[str, Any]:
 
 def token_wording(w: dict, token: str) -> dict:
     """Step 11 (gate 6, 6a B): `[token_labels.<token>]` overlays the shared `[labels]` words
-    for that token only (LUSD's `lp_flight_share` names the Stability Pool depositors)."""
-    extra = w.get("token_labels", {}).get(token)
-    return {**w, "labels": {**w["labels"], **extra}} if extra else w
+    for that token only (LUSD's `lp_flight_share` names the Stability Pool depositors);
+    P-11.12: `[token_grid.<token>]` does the same for `[grid]`."""
+    for table, over in (("labels", "token_labels"), ("grid", "token_grid")):
+        extra = w.get(over, {}).get(token)
+        if extra:
+            w = {**w, table: {**w[table], **extra}}
+    return w
+
+
+def slots_for_table(slots: list[str], doc: dict, archetype: str) -> list[str]:
+    """A-60 (DET-80): an archetype-#1 token whose table carries no counterfactual line
+    (BOLD: A-59 requires none) declares the other six slots."""
+    if archetype == "cdp" and not counterfactual_lines(doc):
+        return [x for x in slots if x != "counterfactual_explanations"]
+    return slots
 
 
 def declared_slots(mf: dict, archetype: str) -> list[str]:
@@ -618,6 +630,10 @@ def slot_input(slot: str, spec: dict, doc: dict, displays: dict, flags: list[dic
     chosen = [r for r in doc["rows"]
               if any(r["field_id"].startswith(p) for p in spec["prefixes"])
               or r.get("owner_entry") in spec.get("owners", [])]
+    # P-11.12: a slot may drop named rows from one token's input (BOLD's per-contract
+    # owner() evidence); the page and the table keep them, other tokens' inputs do not move
+    drop = spec.get("exclude_for", {}).get(doc.get("token"), [])
+    chosen = [r for r in chosen if not any(re.search(p, r["field_id"]) for p in drop)]
     if part and "line" in part:           # P-8.07: one counterfactual line's rows only
         chosen = [r for r in chosen if not r["field_id"].startswith("headline.cf.")
                   or r["field_id"].startswith(f"headline.cf.{part['line']}.")]

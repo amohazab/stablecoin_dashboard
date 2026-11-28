@@ -10821,3 +10821,76 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   `src/factory/validate/harness.py` · `tests/{test_bold_cells,test_disclosure_snapshot}.py`; `PROGRESS.md`.
 - **Follow-ups spawned:** BOLD's report and page, to gate (d); `m1.post.share_below_100` in LUSD's builder
   against memo §6.2.7 m1 (and the same field in GHO's and crvUSD's), its own round.
+
+## P-11.12 — BOLD: the page, built and held for Amin's read (gate d); rubric A-60
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on fc1d7249b2dfb55ae6bc1282f887fa0df25e5bbb808b7a20372aef6f2be0726e
+- **Content:**
+  **P-11.11 APPENDED** at `638e14c`, pushed: confirmed on `ed3181a5…`, appended slice `33e7e59c…`, equal to
+  the draft with the header placeholder restored; suite last 452; review calls 120,514 / 128,512 tokens.
+  **SECOND PROMOTED RUN**, block 26512810, run because the sheet re-stamp (below) stops a fold of 26512710
+  at `assert_sheet_coherent`; it supersedes 26512710, whose files stay unedited: bundle `87cbe3e6` (S0/S1
+  26/26, T-07 Level 1), tree `28aa5c54` (14/14), stress `d0113728` (47 cells, 26/26). R17 sheets owed to
+  Amin at gate (d): `out/spotcheck/BOLD/{26512810,tree-26512810,stress-26512810}.md`. Headline (−50%): bad
+  debt 1,103,659.50 BOLD (4.23% of supply), ratio 0.139, TCR 110.95% → 137.27%; worst cell (−70%, 10%, 60%):
+  7,616,437.08 (29.2%), ratio 8.9.
+  **HELD PAGE:** report `bb4d9c94` (90 pass, 6 not_evaluated, 0 fail), `held_first_publication`; T-02 L1
+  (31.9% off-venue) and T-07 L1 (WETH TCR 144.1% below CCR 150%) logged; nothing in `out/site/`.
+  **BUILT:** a would-be `published` CDP token outside `site.TOKEN_ORDER` is held; `--dry` / `--record-file`
+  (nothing logged); `--regenerate` on the hosted writer; six slots without a counterfactual line (A-60);
+  per-token `exclude_for` (admin owner() evidence rows, 24k → 3.4k tokens; Member-1 grid rows); DET-73
+  conflict and DET-74 agent-source limbs and page blocks (P-11.08's rule printed); DET-61 near-limit rows
+  with state; count columns; BOLD sheet link.
+  **SHEET** (pre-approved, decision a): line 158 takes DET-73's WBTC-note form; sheet `bee4691c` →
+  `19d8adb9`, mirror regenerated, one intake_trigger. **RUBRIC:** header re-stamp and A-60, → `0446171d`.
+  **WORDING:** BOLD overlays only (`[token_labels.BOLD]`, `[token_grid.BOLD]`): both coverage readings follow
+  the price shock and forced sales are unbacked supply (memo §6.2.7); `curve_mainnet_liquidity` is every
+  Curve mainnet pool holding the token (`offvenue.py`). Shared tables gain keys only (USDC symbol; pin updated).
+  **PROSE** (hosted route): 1 preview, 3 full dry runs, 9 section regenerations, each after a template change;
+  replayed into the held run with no model call (`qwen/qwen3.8-27b` 4, `gemini-3.5-flash`,
+  `gemini-3.5-flash-lite`). Prompt hashes: `8ba64c26`, `8838e690` ×3, `c18ddb81`, and `a2614104` (Member-1,
+  the final prompt set); the record's `template_hash` covers `templates/` and three report modules and names
+  no slot's prompt. BOLD's first scheduled run regenerates every slot under the final set.
+  **FALSE OR MISLEADING PROSE THE CHECKS PASSED** (found by reading, fixed in templates): modelled Curve
+  liquidity called off-venue; "limited room" for a branch already below CCR; "lack of any functional holders
+  was confirmed absent" (the reverse); a −70%, 30%-flight figure as "with more liquidity leaving". The checks
+  test that a number is in the table, not what is said of it; the judge is withdrawn (P-8.05).
+  **LIVE PAGES, FOUND, NOT CHANGED** (crvUSD 26284576, GHO 26285165, LUSD 26330244): (1) false off-venue
+  prose: GHO calls its Curve liquidity ($2.4M) off-venue; crvUSD and LUSD call the all-venue total ($291.8M,
+  $13.6M) off-venue. (2) "coverage before the shock" is the reading after the shock, before liquidations
+  (0.98, 1.20, 3.33). (3) "collateral that must be sold" labels memo §6.2.7's forced-sell volume. Open for
+  Amin at gate (d); monthly runs 12-01 to 12-03. Also open: memo §4.6(ii)'s second-class words differ from
+  every page's "checkable one layer down, through the wrapper"; BOLD keeps the shared words.
+  **FINDING, NOT FIXED:** the held record's `llm` block and `flag_explanations`' top-level `model` read
+  `ollama` / `qwen3.5:9b`; every call was Groq `qwen/qwen3.8-27b` (constants at `llm.py` header and join).
+  **CLOSED:** P-11.09's feed-cell follow-up: the cell is not printed; DET-74's block shows it in A-58's form.
+  **IMPLEMENTER DEFAULTS (named):** the BOLD, conflict and agent-source page words; "no date stated by the
+  document"; dry and rehearsal record file names; the held outcome's name; the `exclude_for` patterns.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) line 158 edited before this entry's signature: LUSD's line
+  (sheets-cdp 516), DET-73, A-30, P-11.08's signed-edit form; not a gate; nothing published. (b) **A-60**:
+  nearest A-53 and A-59's DET-55; under A-31's seven BOLD would print a gate-failure notice for a section it
+  cannot have; an amendment, not a gate (P-11.05 (2), (3)); CDP tokens keep seven. (c) the record's model
+  fields are left, as P-11.02's recorded flag was (P-3.03 (3)).
+  **AS-COUNTED.** Builder: the P-11.09 line lacked the WBTC note; the slot list was narrowed in code under
+  "(DET-80)" with no amendment; the second promoted run was absent from the first read-back and draft; two
+  patches reworded tables all tokens share, caught by `git diff` before any commit; a `--help` argument ran
+  a rehearsal over dry run 1's prose record; "last regeneration" was said, then one more run; the first suite
+  run failed 2 (symbol pin; m4 formatter signature). Design layer: P-11.09's review signed line 158 without
+  the literal.
+  **PROOFS:** suite **452 passed** after A-60; ruff clean; four mirrors
+  identical; four published records replayed and the site built at HEAD and with this round, in copies: 0
+  differences with template, report and rubric fingerprints masked (CDP replays fold pre-P-11.08 bundles
+  with the stale-sheet allowance and end `blocked_S3` on both sides).
+  **TOKENS:** P-11.11's remainder 09:12:54Z–09:19:41Z with its two review calls: Opus 30 msgs, output
+  31,334; Sonnet 15 msgs, output 22,401. This round 09:19:41Z–13:24:44Z: Opus 5, output 4,609; Sonnet 117,
+  output 150,355 (the rest carries forward). Pre-approval call 138,793; review call 1: 107,917.
+- **Artifacts:** `out/{bundles,trees,stress,evaluation}/BOLD/26512810.json` · `out/report/BOLD/26512810/` ·
+  `out/logs/events_bold.jsonl` · `docs/context/{intake-sheet-bold,rubic_v1}.md` · `config/bold_sheet.toml` ·
+  `src/factory/{mirror,site}.py` · `src/factory/report/{__main__,llm,record,render,table}.py` ·
+  `src/factory/validate/harness.py` · `templates/{index.html.j2,wording.toml,prompts/slots.toml}` ·
+  `tests/test_c1_wording.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** BOLD's publication after Amin's read, then its monthly task; the live-page labels
+  round (recommended before 12-01); the second class's wording against memo §4.6(ii); a check, or a restored
+  judge, for what a sentence says of a number; the hosted route's model in the record header and joined slots.

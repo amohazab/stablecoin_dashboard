@@ -1,2 +1,5 @@
 {"date":"2026-11-28","freeze_block":26512619,"set_file_hash":"4c6e8d16","set_file_path":"config/frozen_set_bold.json","source":"P-11.10 - first freeze, tools/freeze_pools.py, M = 0.009547","token":"BOLD","type":"freeze"}
 {"date":"2026-11-28","set_file_hash":"4c6e8d16","sheet_hash":"bee4691c","source":"P-11.09 - BOLD intake sheet signed (reviewer, standing ruling); first freeze 4c6e8d16 at block 26512619","token":"BOLD","type":"intake_trigger"}
+{"date":"2026-11-28","set_file_hash":"4c6e8d16","sheet_hash":"19d8adb9","source":"P-11.12 - BOLD sheet counterparty line takes DET-73's WBTC-note form (reviewer pre-approval); rubric header re-stamp","token":"BOLD","type":"intake_trigger"}
+{"date":"2026-11-28","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-02","type":"quarantine"}
+{"date":"2026-11-28","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-07","type":"quarantine"}

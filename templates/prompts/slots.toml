@@ -38,12 +38,17 @@ obligations = """- Explain the three classes of backing (checkable on-chain, che
 paragraphs = [2, 4]
 page_section = "exit-liquidity"
 prefixes = ["headline.m1.", "headline.m2.", "headline.m3.", "headline.m4.", "panel.", "mech.", "stress.structural_zero.", "bias.", "assumption."]
-obligations = """- Open with why a collateral price crash fits this token's liquidation mechanism, naming the mechanism this token actually has (for crvUSD: LLAMMA soft liquidation and PegKeepers; for GHO: Aave liquidations and the GSMs; for LUSD: the Stability Pool and redemptions), before stating any result.
+# P-11.12: the grid on the page prints every other cell; BOLD has no exit-exhausted one
+exclude_for = { BOLD = ['^panel\.'] }
+obligations = """- Open with why a collateral price crash fits this token's liquidation mechanism, naming the mechanism this token actually has (for crvUSD: LLAMMA soft liquidation and PegKeepers; for GHO: Aave liquidations and the GSMs; for LUSD: the Stability Pool and redemptions; for BOLD: each branch's own Stability Pool offset, then redistribution within the branch - redemptions play no part in a price crash), before stating any result.
 - Only then give the headline results: collateral coverage before and after, bad debt, and forced sales against exit liquidity.
 - Explain each mechanism-state figure given, using only what its label says it measures; if no effective/naive pair is given, do not invent one; when the structural-zero flag is unset, state the bad-debt amount and never mention a flag.
+- Where the rows give per-branch figures, say for each branch how many troves were liquidated, what its pool absorbed, what was passed to other troves, and whether it ends below its safety line or its shutdown line.
 - When the structural-zero flag is set, state the zero finding in the reason row's own terms (structurally zero, and why); no paraphrase such as 'near zero' or 'reprices the book'.
 - Where the rows show exit-exhausted cells, explain what they mean for this token.
 - The exit-liquidity ratio is forced sales ÷ exit liquidity, never bad debt ÷ exit liquidity.
+- Say what a value means for the token; never say that a value is "printed" or "recorded as" something.
+- Give a scenario's price-fall or liquidity-flight percentage only where a row prints that figure; otherwise name the scenario without one (the headline scenario, a deeper fall, more liquidity leaving).
 - Two to four paragraphs."""
 
 [slot.member2_opening]
@@ -52,6 +57,7 @@ paragraphs = [2, 3]
 page_section = "exit-liquidity"
 prefixes = ["exit.member2_target", "m2.headline.", "m2.target.", "m2.curve.", "exit.gsm.", "mech.h2_routing.", "exit.curve.", "assumption.structural_insulation", "headline.m4.paired_units_held", "headline.m4.effective", "headline.m4.burn_capacity", "headline.m4.withdraw_allowed", "headline.m4.pool_tilt_post_cell"]
 obligations = """- Open with why a depeg of the paired stablecoin fits this token's mechanism, naming that mechanism, before stating any result.
+- The paired stablecoin sits in the exit pools. It is not the token's backing unless a row shows a share of backing in it; never say the token is backed by it.
 - Where the rows show the token is structurally insulated (a zero forced-sale ratio by construction), frame the zero as exposure through exit venues: point to the recomputed exit-liquidity curves and the mechanism-state quantities, and never say or imply that nothing happens, there is no impact, or the token is unaffected.
 - When not structurally insulated, state the Member-2 headline result: forced sales, exit liquidity, ratio.
 - Two to three paragraphs."""
@@ -65,6 +71,7 @@ prefixes = []
 owners_from_flags = true
 obligations = """- For every entry in `open_level1_flags`, explain what fired (using its literal), what the underlying rows show, and what a reader should take from it. Mention each entry id once.
 - If there are no open flags, write one short paragraph saying no notices are open for this token this run.
+- On an off-venue notice, say which liquidity the exit figures leave out; never say how much more could be sold there.
 - One short paragraph per open flag."""
 
 [slot.counterfactual_explanations]
@@ -83,6 +90,11 @@ cap = false                     # P-8.07: exempt from the entity cap
 paragraphs = [2, 3]
 page_section = "admin"
 prefixes = ["admin.", "verif.banner"]
+# P-11.12: BOLD's 36 contracts carry one owner() evidence row each under all nine powers
+# (about 24k tokens); the narrative reads holders, delays and vetoes, not the evidence list
+exclude_for = { BOLD = ['\.reads\.owner:'] }
 obligations = """- Explain who holds each power that can change backing or minting, how quickly a change takes effect, and whether anyone can veto it, from the rows.
 - Never claim that no one can alter backing if any row shows a holder of minting, upgrade, oracle or seizure powers.
+- Write each power in ordinary words inside a sentence ("no one holds the power to mint"); never paste a label in its "power: who holds it" form.
+- Say that a power has no holder once and directly; never stack negations such as a lack or an absence being "confirmed absent".
 - Two to three paragraphs."""

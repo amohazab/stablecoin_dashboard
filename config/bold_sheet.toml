@@ -1,13 +1,13 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheet-bold.md, BOLD section.
-# Derived from sheet version sha256_first8 = bee4691c.
+# Derived from sheet version sha256_first8 = 19d8adb9.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "bee4691c"
+sheet_hash = "19d8adb9"
 
 near_bound_threshold = 0.80
-counterparties = "n/a — archetype #1 holds no off-chain counterparties; no custodial-wrapped node is in the BOLD tree."
+counterparties = "n/a — archetype #1 holds no off-chain counterparties; no WBTC custodian exposure — no WBTC node in the BOLD tree."
 attribution_method = "direct"
 # member2_target - not mirrored: DET-50's owner is the set file (R-B3.6, P-7.01 R8).
 
@@ -81,6 +81,116 @@ audits = "2026-11-28"
 bug_bounty = "2026-11-28"
 
 # node_note[] - DET-74 class D: node-table analyst notes, rendered on their rows (B-11d).
+
+# audit_tag_agent - the audit lines an agent supplied (A-58, A-59).
+[audit_tag_agent]
+audits = "2026-11-28"
+bug_bounty = "2026-11-28"
+
+[[agent_source]]
+id = "S01"
+value = "boldToken 0x6440f144b7e50d6a8439336510312d2f54beb01d"
+url = "https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+
+[[agent_source]]
+id = "S02"
+value = "WETH addressesRegistry 0x20f7c9ad66983f6523a0881d0f82406541417526"
+url = "https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+
+[[agent_source]]
+id = "S03"
+value = "wstETH addressesRegistry 0x8d733f7ea7c23cbea7c613b6ebd845d46d3aac54"
+url = "https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+
+[[agent_source]]
+id = "S04"
+value = "rETH addressesRegistry 0x6106046f031a22713697e04c08b330ddaf3e8789"
+url = "https://raw.githubusercontent.com/liquity/bold/main/contracts/addresses/1.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+
+[[agent_source]]
+id = "S05"
+value = "tokenPoolType lockRelease, tokenPoolAddress 0xf05a207442f14E446b0e32b12D2043bfc68Cb1C9"
+url = "https://docs.chain.link/ccip/directory/mainnet/token/BOLD"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "144f8a7ca6fef51a5f92f59a88134b31c2bf6b82f2542b345ba84e25349ce076"
+
+[[agent_source]]
+id = "S06"
+value = "BOLD Swell 0x1a17b22d762c8cf2ca0f07e2b3c32e7481bb0d8c"
+url = "https://docs.liquity.org/v2-documentation/technical-docs-and-audits.md"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "5dd9e9757f8a74a09317479c2a84e6687b4b111029caabb0372acd389b8c6df9"
+
+[[agent_source]]
+id = "S07"
+value = "MIN_ANNUAL_INTEREST_RATE 0.5%, MAX_ANNUAL_INTEREST_RATE 250%, MAX_ANNUAL_BATCH_MANAGEMENT_FEE 10%"
+url = "https://raw.githubusercontent.com/liquity/bold/main/contracts/src/Dependencies/Constants.sol"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "7c83831f63c06866ab9f5bdecb4197beb24b516879676a7145e87849584aeba3"
+
+[[agent_source]]
+id = "S08"
+value = "curveUsdcBoldPool 0xefc6516323fbd28e80b85a497b65a86243a54b3e, curveLusdBoldPool 0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b"
+url = "https://docs.liquity.org/v2-documentation/technical-docs-and-audits.md"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "5dd9e9757f8a74a09317479c2a84e6687b4b111029caabb0372acd389b8c6df9"
+
+[[agent_source]]
+id = "S09"
+value = "REDEMPTION_FEE_FLOOR 0.5%, REDEMPTION_BETA 1, REDEMPTION_MINUTE_DECAY_FACTOR 998076443575628800"
+url = "https://raw.githubusercontent.com/liquity/bold/main/contracts/src/Dependencies/Constants.sol"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "7c83831f63c06866ab9f5bdecb4197beb24b516879676a7145e87849584aeba3"
+
+[[agent_source]]
+id = "S10"
+value = "threshold 0.5, heartbeat 3600"
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+
+[[agent_source]]
+id = "S11"
+value = "threshold 1, heartbeat 3600"
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+
+[[agent_source]]
+id = "S12"
+value = "threshold 2, heartbeat 86400"
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+
+[[agent_source]]
+id = "S13"
+value = "no rETH / USD or Calculated rETH feed in the Chainlink feed directory"
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+
 # source_conflict[] - P-11.08's standing rule, printed on the page (DET-73).
 [[source_conflict]]
 id = "C1"

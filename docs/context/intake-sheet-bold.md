@@ -155,7 +155,7 @@ Reference feeds (DET-55 gap column): WETH `no_reference_feed` (the protocol orac
 - `last_material_change_audited` = yes: the deployment is immutable; the Cantina-fixes review dated 2025-05-13 precedes the 2025-05-19 launch [FIRST-RUN READ: immutability evidence]
 - `staleness_date` = 2026-11-28. Never scored.
 
-**Counterparty enumeration (memo §14):** n/a — archetype #1 holds no off-chain counterparties; no custodial-wrapped node is in the BOLD tree.
+**Counterparty enumeration (memo §14):** n/a — archetype #1 holds no off-chain counterparties; no WBTC custodian exposure — no WBTC node in the BOLD tree.
 
 **`first_run_reads[]` (DET-75)** — every FIRST-RUN READ tag in this section, resolved to a concrete read; all reads at `run_block`. Shorthand: **REG** = CollateralRegistry; **TM / AP / DP / SP / BO / PF / CSP** per branch from the closure above.
 

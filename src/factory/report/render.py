@@ -34,6 +34,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup, escape
 
 from factory.report import svg
+from factory.report.table import COUNT_LEAVES
 
 E18 = Decimal(10) ** 18
 NUMERIC = {"base_units", "value_scale_units", "token_units", "usd_whole", "ratio", "bps",
@@ -306,7 +307,10 @@ def m4_tables(nested: dict, leaf, w: dict) -> dict:
         for kk in keys:
             name = (f"{kk[:8]}…{kk[-4:]}" if ADDR_KEY.match(kk) else kk.replace("_", " "))
             if sub:
-                cells = [leaf(val[kk][c]) if c in val[kk] else ("—", "") for c in sub]
+                # P-11.12: a count column also hands the formatter its sub-key
+                cells = [("—", "") if c not in val[kk] else
+                         leaf(val[kk][c], c) if c in COUNT_LEAVES else leaf(val[kk][c])
+                         for c in sub]
             else:
                 cells = [leaf(val[kk])]
             rows.append((name, kk, cells))
@@ -474,10 +478,11 @@ def render_token(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: dic
     # autoescape keyed on the real extensions: the templates end `.j2`, and B-11a's
     # `select_autoescape(["html"])` left escaping OFF (as-counted, B-11a′).
     headline_m4 = m4_tables(rows_nested(rows, "headline.m4."),
-                            lambda fid: (v(fid), fid), w)
+                            lambda fid, key=None: (v(fid), fid), w)
 
     def cell_m4(cell: dict) -> dict:
-        return m4_tables(cell["m4"], lambda x: (fmt(x, infer_unit(x)), ""), w)
+        return m4_tables(cell["m4"], lambda x, key=None: (
+            fmt(x, "count" if key in COUNT_LEAVES else infer_unit(x)), ""), w)
 
     n_refs = len([f for f in ids("refpoint.") if f.endswith(".literal")])
     prose = rec.get("prose") or {}

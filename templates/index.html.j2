@@ -74,7 +74,16 @@
 <ul class="plain">{% for s in power_sentences %}<li>{{ s }}</li>{% endfor %}</ul>
 </section>
 
-<section id="check">
+{% if ids('conflict.') %}<section id="source-conflicts">
+<h2>{{ w.conflicts.heading }}</h2>
+<p class="prose">{{ w.conflicts.intro }}</p>
+<ul class="plain">{% for f in ids('conflict.') if f.endswith('.docs') %}{% set p = f[:-5] %}
+<li><p class="prose">{{ w.conflicts.docs_say }} {{ v(f).replace('`', '') }} <a href="{{ raw(p ~ '.docs_url') }}">{{ v(p ~ '.docs_url') }}</a></p>
+<p class="prose">{{ w.conflicts.code_says }} {{ v(p ~ '.source').replace('`', '') }} <a href="{{ raw(p ~ '.source_url') }}">{{ v(p ~ '.source_url') }}</a></p>
+<p class="meta">{{ w.conflicts.follows }} {{ v(p ~ '.follows') }}.</p></li>{% endfor %}</ul>
+</section>
+
+{% endif %}<section id="check">
 <h2>How to check this {{ tip('check') }}</h2>
 <p class="prose">{{ w.check_this }} <a href="verify.html">Verify page</a> · report fingerprint <code title="{{ man.report_hash }}">{{ man.report_hash[:16] }}</code></p>
 <p class="prose">{{ w.behavioral_tier }} {{ w.structural_only }}</p>
@@ -222,13 +231,19 @@
 
 <details id="audits"><summary>{{ w.summaries.audits }}</summary>
 <ul class="plain">{% for f in ids('audit.') if f.endswith('.firm') %}<li>{{ v(f) }} {{ v(f[:-5] ~ '.date') }}: {{ v(f[:-5] ~ '.scope') }}</li>{% endfor %}</ul>
-{% if 'audit.tag_date.audits' in rows %}<p class="meta">Audit list {{ w.rubric.tag_date.format(date=v('audit.tag_date.audits')) }}</p>{% endif %}
-<p class="meta">Bug bounty: {{ v('audit.bug_bounty.platform') }}, max {{ v('audit.bug_bounty.max') }}{% if 'audit.tag_date.bug_bounty' in rows %} {{ w.rubric.tag_date.format(date=v('audit.tag_date.bug_bounty')) }}{% endif %}. Last material change audited: {{ v('audit.last_material_change_audited') }}{% if 'audit.tag_date.last_material_change_audited' in rows %} {{ w.rubric.tag_date.format(date=v('audit.tag_date.last_material_change_audited')) }}{% endif %}. {{ w.rubric.audit_status.format(date=v('audit.staleness_date')) }} Counterparties: {{ v('audit.counterparties') }}</p>
+{% if 'audit.tag_date.audits' in rows %}<p class="meta">Audit list {{ (w.rubric.tag_date_agent if 'audit.tag_agent.audits' in rows else w.rubric.tag_date).format(date=v('audit.tag_date.audits')) }}</p>{% endif %}
+<p class="meta">Bug bounty: {{ v('audit.bug_bounty.platform') }}, max {{ v('audit.bug_bounty.max') }}{% if 'audit.tag_date.bug_bounty' in rows %} {{ (w.rubric.tag_date_agent if 'audit.tag_agent.bug_bounty' in rows else w.rubric.tag_date).format(date=v('audit.tag_date.bug_bounty')) }}{% endif %}. Last material change audited: {{ v('audit.last_material_change_audited') }}{% if 'audit.tag_date.last_material_change_audited' in rows %} {{ (w.rubric.tag_date_agent if 'audit.tag_agent.last_material_change_audited' in rows else w.rubric.tag_date).format(date=v('audit.tag_date.last_material_change_audited')) }}{% endif %}. {{ w.rubric.audit_status.format(date=v('audit.staleness_date')) }} Counterparties: {{ v('audit.counterparties') }}</p>
 </details>
-
+{% if ids('agent_source.') %}
+<details id="agent-sources"><summary>{{ w.agent_sources.summary }}</summary>
+<p class="meta">{{ w.agent_sources.intro }}</p>
+<ul class="plain">{% for f in ids('agent_source.') if f.endswith('.value') %}{% set p = f[:-6] %}
+<li><p class="meta">{{ v(f).replace('`', '') }} (agent-supplied {{ v(p ~ '.date') }}; as of: {{ v(p ~ '.asof').replace('NOT-STATED', w.agent_sources.not_stated) }}) <a href="{{ raw(p ~ '.url') }}">{{ v(p ~ '.url') }}</a></p></li>{% endfor %}</ul>
+</details>
+{% endif %}
 <nav class="links">
   <a href="{{ w.repo.url }}/blob/{{ w.repo.branch }}/{{ w.memo.section }}">archetype memo</a>
-  <a href="{{ w.repo.url }}/blob/{{ w.repo.branch }}/{{ w.memo.sheet }}">intake sheet</a>
+  <a href="{{ w.repo.url }}/blob/{{ w.repo.branch }}/{{ w.memo_sheet.get(doc.token, w.memo.sheet) }}">intake sheet</a>
   <a href="verify.html">verify</a>
   <a href="appendix.html">appendix</a>
   <a href="data/table.json">table.json</a>

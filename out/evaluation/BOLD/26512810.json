@@ -1,0 +1,1373 @@
+{
+ "bundle_hash": "87cbe3e68bd7c6a1b2f1647b86dc22b0231fbb03b6f1ddf9d6c7316b4fab629e",
+ "generation": [
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1531,
+     "eval_duration": null,
+     "input_hash": "b65698e86624f274b8213f0c04cab23f48d10e0baccb84411087eec8bfcd8b2e",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 5447,
+     "prompt_eval_duration": null,
+     "prompt_hash": "8ba64c265eb62a923d1754e4c33316592400e0837b4d041586b08e68f844140e",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 7437000000,
+     "wall_s": 106.6
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 1531,
+   "eval_duration": null,
+   "input_hash": "b65698e86624f274b8213f0c04cab23f48d10e0baccb84411087eec8bfcd8b2e",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 5447,
+   "prompt_eval_duration": null,
+   "prompt_hash": "8ba64c265eb62a923d1754e4c33316592400e0837b4d041586b08e68f844140e",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [
+    "exit.curve.s0.005.s",
+    "exit.curve.s0.01.s",
+    "exit.curve.s0.02.s",
+    "exit.curve.s0.05.s"
+   ],
+   "references_field_ids": [
+    "assumption.structural_insulation",
+    "exit.member2_target_symbol",
+    "m2.headline.m3.forced_sell_volume",
+    "m2.headline.m3.exit_depth",
+    "m2.headline.m3.ratio",
+    "m2.target.t0.93",
+    "m2.curve.t0.93.s0.005",
+    "m2.curve.t0.93.s0.01",
+    "m2.curve.t0.93.s0.02",
+    "m2.curve.t0.93.s0.05",
+    "exit.curve.s0.005.total",
+    "exit.curve.s0.01.total",
+    "exit.curve.s0.02.total",
+    "exit.curve.s0.05.total",
+    "exit.curve.s0.005.gsm_contribution",
+    "exit.curve.s0.01.gsm_contribution",
+    "exit.curve.s0.02.gsm_contribution",
+    "exit.curve.s0.05.gsm_contribution",
+    "exit.curve.s0.005.s",
+    "exit.curve.s0.01.s",
+    "exit.curve.s0.02.s",
+    "exit.curve.s0.05.s"
+   ],
+   "rejected": [],
+   "replayed_from": 26512810,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "member2_opening",
+   "text": "BOLD's exit mechanism routes holders through pools that hold USDC, so a depeg in USDC directly changes the dollar value of the liquidity available at those exit venues. The token is structurally insulated from forced sales by construction: the forced-sale volume in the headline scenario is $0 and the ratio of forced sales to exit liquidity is 0. This does not mean the depeg has no effect on the exit path; it means the exposure is confined to the depth of the exit pools themselves.\n\nAt the middle depeg target of 0.93, the recomputed exit-liquidity curve shows $5.4M at a 0.5% price impact, $6.5M at 1.0%, $7.3M at 2.0%, and $8.1M at 5.0%. The base curve, with no depeg, reads $5.9M, $7.0M, $7.9M, and $8.8M at the same impact levels. The stability-module contribution is $0 at every level in both curves, so all exit depth comes from the pool itself. The headline exit liquidity of $7.3M sits at the 2.0% impact point on the depegged curve, below the $7.9M available at that same point without a depeg.",
+   "think": false,
+   "total_duration": 7437000000,
+   "wall_s": 106.6
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1426,
+     "eval_duration": null,
+     "input_hash": "ea6c83e0f7d8b5d7a4b8fde327ab5ebc050f2989b7bb41fd51f13f5548779dc3",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 4491,
+     "prompt_eval_duration": null,
+     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 5750000000,
+     "wall_s": 15.9
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 1426,
+   "eval_duration": null,
+   "input_hash": "ea6c83e0f7d8b5d7a4b8fde327ab5ebc050f2989b7bb41fd51f13f5548779dc3",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 4491,
+   "prompt_eval_duration": null,
+   "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [
+    "verif.bar.terminal",
+    "verif.bar.terminal_other_layer",
+    "verif.bar.disclosure_dependent",
+    "tree.node.0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2.share",
+    "tree.node.0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0.share",
+    "tree.node.0xae78736cd615f374d3085123a210448e74fc6393.share",
+    "tree.root.backing_value",
+    "verif.staleness.status",
+    "verif.truncated_share",
+    "verif.banner"
+   ],
+   "rejected": [],
+   "replayed_from": 26512810,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "verifiability_narrative",
+   "text": "BOLD's total backing of $57.9M falls into two verifiable classes. The terminal class, where value is checkable directly on-chain, holds 30.7% of backing; the largest collateral in this class is WETH, which accounts for 30.7% of total backing. The wrapper class, checkable one layer down through the wrapper, holds 69.3%; the largest collateral here is wstETH at 51.2%, with rETH at 18.1%. No portion of backing depends on an issuer's or custodian's published disclosures.\n\nBecause no backing is disclosure-dependent, there is no staleness risk from outdated reports. The depth-truncated share is 0, meaning no collateral is cut off from the trace.\n\nThe governance banner states that no admin power can alter backing and the system is immutable. No one holds the ability to change which assets count as backing, and no delay or vote applies because no such power exists.",
+   "think": false,
+   "total_duration": 5750000000,
+   "wall_s": 15.9
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1181,
+     "eval_duration": null,
+     "input_hash": "8ed9fad1e6843cfa7d545d34577ebbc2696469a24ed922b562cf8e155691d263",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2722,
+     "prompt_eval_duration": null,
+     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+     "provider": "groq",
+     "rejected": {
+      "guard_violations": {
+       "numbers_not_printed": [
+        "25%"
+       ]
+      },
+      "printed_by": {
+       "14.5M": [
+        "exit.offvenue.curve_mainnet_liquidity"
+       ],
+       "21.3M": [
+        "exit.offvenue.dex_liquidity_total_discovered"
+       ],
+       "31.9%": [
+        "exit.offvenue.literal",
+        "exit.offvenue.x"
+       ]
+      },
+      "references_field_ids": [
+       "exit.offvenue.dex_liquidity_total_discovered",
+       "exit.offvenue.curve_mainnet_liquidity",
+       "exit.offvenue.x",
+       "exit.offvenue.literal",
+       "exit.offvenue.date"
+      ],
+      "text": "The off-venue share of 31.9% of all discovered DEX liquidity sits outside the modelled venues, which exceeds the 25% threshold that triggers this notice. The total DEX liquidity discovered for BOLD is $21.3M, of which $14.5M is in Curve pools on Ethereum mainnet. The exit-liquidity figures in this report cover only the modelled venues; the remaining liquidity in other DEX venues is not included in those figures."
+     },
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 6016000000,
+     "wall_s": 91.0
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1199,
+     "eval_duration": null,
+     "input_hash": "939a432db02d5b0eabfa74cd7f75ff359861441932e22f6575db3f3c06102efd",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2801,
+     "prompt_eval_duration": null,
+     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 2827999999,
+     "wall_s": 157.6
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1187,
+     "eval_duration": null,
+     "input_hash": "69cf3321e0352caabf0dedcfd362a101774be56dd35173062bb63aefefaabb78",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2492,
+     "prompt_eval_duration": null,
+     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 6141000000,
+     "wall_s": 124.0
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 3567,
+   "model": "qwen3.5:9b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "parts": [
+    {
+     "part": {
+      "flag": "BOLD:4",
+      "index": 0,
+      "of": 2
+     },
+     "reasks": 1,
+     "text": "The off-venue notice fired because the share of discovered DEX liquidity sitting outside the modelled venues reached 31.9%, above the level that triggers a notice. Total discovered DEX liquidity for BOLD is $21.3M as of 2026-11-28, of which $14.5M sits in Curve pools on Ethereum mainnet. The remaining 31.9% of discovered DEX liquidity lies outside modeled venues. The exit-liquidity figures in this report cover only the modelled venues; they do not include liquidity held in other DEX pools."
+    },
+    {
+     "part": {
+      "flag": "BOLD:5",
+      "index": 1,
+      "of": 2
+     },
+     "reasks": 0,
+     "text": "The mechanism near bound notice fired on 2026-11-28 for the WETH branch. The WETH branch collateral ratio is 1.44, while the WETH branch safety line (CCR) is 1.50. The ratio of the safety line to the collateral ratio is 1.04, and the current state is already below the line. In practical terms, the WETH branch is operating below its safety threshold, and the distance between the two figures is what the notice is drawing attention to."
+    }
+   ],
+   "pass": 1,
+   "prompt_eval_count": 8015,
+   "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+   "reasks": 1,
+   "references_field_ids": [
+    "exit.offvenue.dex_liquidity_total_discovered",
+    "exit.offvenue.curve_mainnet_liquidity",
+    "exit.offvenue.x",
+    "exit.offvenue.date",
+    "near_bound.ccr_WETH.tcr",
+    "near_bound.ccr_WETH.bound",
+    "near_bound.ccr_WETH.u",
+    "near_bound.ccr_WETH.state"
+   ],
+   "rejected": [
+    {
+     "guard_violations": {
+      "numbers_not_printed": [
+       "25%"
+      ]
+     },
+     "printed_by": {
+      "14.5M": [
+       "exit.offvenue.curve_mainnet_liquidity"
+      ],
+      "21.3M": [
+       "exit.offvenue.dex_liquidity_total_discovered"
+      ],
+      "31.9%": [
+       "exit.offvenue.literal",
+       "exit.offvenue.x"
+      ]
+     },
+     "references_field_ids": [
+      "exit.offvenue.dex_liquidity_total_discovered",
+      "exit.offvenue.curve_mainnet_liquidity",
+      "exit.offvenue.x",
+      "exit.offvenue.literal",
+      "exit.offvenue.date"
+     ],
+     "text": "The off-venue share of 31.9% of all discovered DEX liquidity sits outside the modelled venues, which exceeds the 25% threshold that triggers this notice. The total DEX liquidity discovered for BOLD is $21.3M, of which $14.5M is in Curve pools on Ethereum mainnet. The exit-liquidity figures in this report cover only the modelled venues; the remaining liquidity in other DEX venues is not included in those figures."
+    }
+   ],
+   "replayed_from": 26512810,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "flag_explanations",
+   "text": "The off-venue notice fired because the share of discovered DEX liquidity sitting outside the modelled venues reached 31.9%, above the level that triggers a notice. Total discovered DEX liquidity for BOLD is $21.3M as of 2026-11-28, of which $14.5M sits in Curve pools on Ethereum mainnet. The remaining 31.9% of discovered DEX liquidity lies outside modeled venues. The exit-liquidity figures in this report cover only the modelled venues; they do not include liquidity held in other DEX pools.\n\nThe mechanism near bound notice fired on 2026-11-28 for the WETH branch. The WETH branch collateral ratio is 1.44, while the WETH branch safety line (CCR) is 1.50. The ratio of the safety line to the collateral ratio is 1.04, and the current state is already below the line. In practical terms, the WETH branch is operating below its safety threshold, and the distance between the two figures is what the notice is drawing attention to.",
+   "think": false
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1283,
+     "eval_duration": null,
+     "input_hash": "e25552418749910a92025effbb045930a248be0405e4881296f8f92b3f331494",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 4541,
+     "prompt_eval_duration": null,
+     "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 3063000000,
+     "wall_s": 77.5
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 1283,
+   "eval_duration": null,
+   "input_hash": "e25552418749910a92025effbb045930a248be0405e4881296f8f92b3f331494",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 4541,
+   "prompt_eval_duration": null,
+   "prompt_hash": "8838e690d0bcca76943f28f957315228e1f394ec8cc2b92ca680721b3cd97e08",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [
+    "tree.root.backing_value",
+    "tree.root.perimeter",
+    "verif.bar.terminal",
+    "verif.bar.terminal_other_layer",
+    "supply.residual",
+    "supply.residual.description",
+    "headline.m2.bad_debt",
+    "headline.m2.pct_supply",
+    "headline.m3.forced_sell_volume",
+    "headline.m3.exit_depth",
+    "headline.m3.ratio"
+   ],
+   "rejected": [],
+   "replayed_from": 26512810,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "structural_summary",
+   "text": "BOLD is backed by $57.9M of collateral held across three branches: WETH, wstETH, and rETH. Of that backing, 30.7% is in assets whose value can be checked directly on-chain, and 69.3% is in wrapped assets whose value can be checked one layer down through the wrapper. The residual, which is supply minus recorded trove debt, is $0 because BOLD is minted only as trove debt, with interest included once it is recorded.\n\nUnder the headline stress scenario, bad debt is $1.1M, equal to 4.2% of supply. The forced sales volume is $1.1M against exit liquidity of $7.9M, giving a ratio of 13.9%.",
+   "think": false,
+   "total_duration": 3063000000,
+   "wall_s": 77.5
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 243,
+     "eval_duration": null,
+     "input_hash": "1c1cd4e97769bdfa01a32ded39a9d429611900a8c7d98175430eb8c5b4e0a799",
+     "model": "gemini-3.5-flash",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 6125,
+     "prompt_eval_duration": null,
+     "prompt_hash": "c18ddb815e99cfd8d8b3374976a35f265c6d0c63ac255e757864cc5b421c765a",
+     "provider": "gemini",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 3062000000,
+     "wall_s": 3.1
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 243,
+   "eval_duration": null,
+   "input_hash": "1c1cd4e97769bdfa01a32ded39a9d429611900a8c7d98175430eb8c5b4e0a799",
+   "model": "gemini-3.5-flash",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 6125,
+   "prompt_eval_duration": null,
+   "prompt_hash": "c18ddb815e99cfd8d8b3374976a35f265c6d0c63ac255e757864cc5b421c765a",
+   "provider": "gemini",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [
+    "verif.banner",
+    "admin.mint.None.holder_type",
+    "admin.set_ceiling.None.holder_type",
+    "admin.upgrade.None.holder_type",
+    "admin.pause.None.holder_type",
+    "admin.freeze_asset.None.holder_type",
+    "admin.blacklist_address.None.holder_type",
+    "admin.set_oracle.None.holder_type",
+    "admin.set_parameters.None.holder_type",
+    "admin.seize.None.holder_type"
+   ],
+   "rejected": [],
+   "replayed_from": 26512810,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "admin_surface_narrative",
+   "text": "The protocol operates with complete immutability across its administrative functions, as no admin power can alter backing. No entity holds the power to mint tokens, adjust debt ceilings, perform contract upgrades, pause functionality, freeze assets, blacklist addresses, configure oracle settings, modify risk parameters, or seize assets.\n\nBecause these control powers are unassigned and immutable, there are no execution delays or veto mechanisms attached to administrative changes.",
+   "think": false,
+   "total_duration": 3062000000,
+   "wall_s": 3.1
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 698,
+     "eval_duration": null,
+     "input_hash": "03b0fbe330c1ad325538731ab49992a0b21dd126a41146e43eacd4a508a40ea5",
+     "model": "gemini-3.5-flash-lite",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 8992,
+     "prompt_eval_duration": null,
+     "prompt_hash": "a2614104bb19f25c274ebe6208156974b5f616ab7ab1d90b7ed6571526742336",
+     "provider": "gemini",
+     "rejected": {
+      "guard_violations": {
+       "paragraph_count": {
+        "have": 1,
+        "want": [
+         2,
+         4
+        ]
+       }
+      },
+      "printed_by": {
+       "0": [
+        "headline.m4.branch_detail.rETH.redistributed_debt",
+        "headline.m4.branch_detail.rETH.redistributed_positions_below_100",
+        "headline.m4.branch_detail.wstETH.redistributed_debt",
+        "headline.m4.branch_detail.wstETH.redistributed_positions_below_100",
+        "headline.m4.lp_flight_share",
+        "headline.m4.redemption_capacity.value"
+       ],
+       "1.11": [
+        "headline.m1.pre.ratio"
+       ],
+       "1.1M": [
+        "headline.m2.bad_debt",
+        "headline.m3.forced_sell_volume",
+        "headline.m4.branch_detail.WETH.redistributed_positions_below_100",
+        "headline.m4.redistributed_positions_below_100"
+       ],
+       "1.37": [
+        "headline.m1.post.ratio",
+        "headline.m4.tcr_post"
+       ],
+       "13.9%": [
+        "headline.m3.ratio"
+       ],
+       "146.5k": [
+        "headline.m4.branch_detail.rETH.offset_debt"
+       ],
+       "3.3M": [
+        "headline.m4.branch_detail.wstETH.offset_debt"
+       ],
+       "4.2%": [
+        "headline.m2.pct_supply"
+       ],
+       "5.2M": [
+        "headline.m4.branch_detail.WETH.redistributed_debt",
+        "headline.m4.redistributed_debt"
+       ],
+       "7.0M": [
+        "headline.m4.branch_detail.WETH.offset_debt",
+        "headline.m4.branch_detail.WETH.sp_effective"
+       ],
+       "7.9M": [
+        "headline.m3.exit_depth",
+        "headline.m4.exit_depth_cell"
+       ]
+      },
+      "references_field_ids": [
+       "headline.m1.pre.ratio",
+       "headline.m1.post.ratio",
+       "headline.m2.bad_debt",
+       "headline.m2.pct_supply",
+       "headline.m3.forced_sell_volume",
+       "headline.m3.exit_depth",
+       "headline.m3.ratio",
+       "headline.m4.branch_detail.WETH.troves_liquidated",
+       "headline.m4.branch_detail.WETH.offset_debt",
+       "headline.m4.branch_detail.WETH.redistributed_debt",
+       "headline.m4.branch_detail.WETH.safety_mode_flag",
+       "headline.m4.branch_detail.WETH.shutdown_flag",
+       "headline.m4.branch_detail.rETH.troves_liquidated",
+       "headline.m4.branch_detail.rETH.offset_debt",
+       "headline.m4.branch_detail.rETH.redistributed_debt",
+       "headline.m4.branch_detail.rETH.safety_mode_flag",
+       "headline.m4.branch_detail.rETH.shutdown_flag",
+       "headline.m4.branch_detail.wstETH.troves_liquidated",
+       "headline.m4.branch_detail.wstETH.offset_debt",
+       "headline.m4.branch_detail.wstETH.redistributed_debt",
+       "headline.m4.branch_detail.wstETH.safety_mode_flag",
+       "headline.m4.branch_detail.wstETH.shutdown_flag"
+      ],
+      "text": "When a collateral price crash happens, each branch's own Stability Pool offsets the debt, and any remainder is redistributed within the branch. Redemptions play no part in a price crash. The collateral coverage at the shocked price before liquidations is 1.11, and after liquidations it is 1.37. The bad debt is $1.1M, which is 4.2% of the supply. Forced sales of supply that is no longer fully backed stand at $1.1M against $7.9M of exit liquidity, giving a ratio of forced sales ÷ exit liquidity of 13.9%. In the WETH branch, 58 troves were liquidated, its pool absorbed $7.0M of debt, $5.2M of debt was passed to surviving troves, and it ends below its safety line and below its shutdown line. In the rETH branch, 4 troves were liquidated, its pool absorbed $146.5k of debt, $0 of debt was passed to surviving troves, and it ends below its safety line but not below its shutdown line. In the wstETH branch, 36 troves were liquidated, its pool absorbed $3.3M of debt, $0 of debt was passed to surviving troves, and it ends neither below its safety line nor below its shutdown line."
+     },
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 2047000000,
+     "wall_s": 2.4
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 685,
+     "eval_duration": null,
+     "input_hash": "ff7d44f08fa99d46193e0723698f3268e2a25e753d12dba68ccc69b24ac4a546",
+     "model": "gemini-3.5-flash-lite",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 9441,
+     "prompt_eval_duration": null,
+     "prompt_hash": "a2614104bb19f25c274ebe6208156974b5f616ab7ab1d90b7ed6571526742336",
+     "provider": "gemini",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 2390999999,
+     "wall_s": 2.4
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 1383,
+   "eval_duration": null,
+   "input_hash": "ff7d44f08fa99d46193e0723698f3268e2a25e753d12dba68ccc69b24ac4a546",
+   "model": "gemini-3.5-flash-lite",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 18433,
+   "prompt_eval_duration": null,
+   "prompt_hash": "a2614104bb19f25c274ebe6208156974b5f616ab7ab1d90b7ed6571526742336",
+   "provider": "gemini",
+   "reasks": 1,
+   "references_added": [],
+   "references_field_ids": [
+    "headline.m1.pre.ratio",
+    "headline.m1.post.ratio",
+    "headline.m2.bad_debt",
+    "headline.m2.pct_supply",
+    "headline.m3.forced_sell_volume",
+    "headline.m3.exit_depth",
+    "headline.m3.ratio",
+    "headline.m4.branch_detail.WETH.troves_liquidated",
+    "headline.m4.branch_detail.WETH.offset_debt",
+    "headline.m4.branch_detail.WETH.redistributed_debt",
+    "headline.m4.branch_detail.WETH.safety_mode_flag",
+    "headline.m4.branch_detail.WETH.shutdown_flag",
+    "headline.m4.branch_detail.rETH.troves_liquidated",
+    "headline.m4.branch_detail.rETH.offset_debt",
+    "headline.m4.branch_detail.rETH.redistributed_debt",
+    "headline.m4.branch_detail.rETH.safety_mode_flag",
+    "headline.m4.branch_detail.rETH.shutdown_flag",
+    "headline.m4.branch_detail.wstETH.troves_liquidated",
+    "headline.m4.branch_detail.wstETH.offset_debt",
+    "headline.m4.branch_detail.wstETH.redistributed_debt",
+    "headline.m4.branch_detail.wstETH.safety_mode_flag",
+    "headline.m4.branch_detail.wstETH.shutdown_flag"
+   ],
+   "rejected": [
+    {
+     "guard_violations": {
+      "paragraph_count": {
+       "have": 1,
+       "want": [
+        2,
+        4
+       ]
+      }
+     },
+     "printed_by": {
+      "0": [
+       "headline.m4.branch_detail.rETH.redistributed_debt",
+       "headline.m4.branch_detail.rETH.redistributed_positions_below_100",
+       "headline.m4.branch_detail.wstETH.redistributed_debt",
+       "headline.m4.branch_detail.wstETH.redistributed_positions_below_100",
+       "headline.m4.lp_flight_share",
+       "headline.m4.redemption_capacity.value"
+      ],
+      "1.11": [
+       "headline.m1.pre.ratio"
+      ],
+      "1.1M": [
+       "headline.m2.bad_debt",
+       "headline.m3.forced_sell_volume",
+       "headline.m4.branch_detail.WETH.redistributed_positions_below_100",
+       "headline.m4.redistributed_positions_below_100"
+      ],
+      "1.37": [
+       "headline.m1.post.ratio",
+       "headline.m4.tcr_post"
+      ],
+      "13.9%": [
+       "headline.m3.ratio"
+      ],
+      "146.5k": [
+       "headline.m4.branch_detail.rETH.offset_debt"
+      ],
+      "3.3M": [
+       "headline.m4.branch_detail.wstETH.offset_debt"
+      ],
+      "4.2%": [
+       "headline.m2.pct_supply"
+      ],
+      "5.2M": [
+       "headline.m4.branch_detail.WETH.redistributed_debt",
+       "headline.m4.redistributed_debt"
+      ],
+      "7.0M": [
+       "headline.m4.branch_detail.WETH.offset_debt",
+       "headline.m4.branch_detail.WETH.sp_effective"
+      ],
+      "7.9M": [
+       "headline.m3.exit_depth",
+       "headline.m4.exit_depth_cell"
+      ]
+     },
+     "references_field_ids": [
+      "headline.m1.pre.ratio",
+      "headline.m1.post.ratio",
+      "headline.m2.bad_debt",
+      "headline.m2.pct_supply",
+      "headline.m3.forced_sell_volume",
+      "headline.m3.exit_depth",
+      "headline.m3.ratio",
+      "headline.m4.branch_detail.WETH.troves_liquidated",
+      "headline.m4.branch_detail.WETH.offset_debt",
+      "headline.m4.branch_detail.WETH.redistributed_debt",
+      "headline.m4.branch_detail.WETH.safety_mode_flag",
+      "headline.m4.branch_detail.WETH.shutdown_flag",
+      "headline.m4.branch_detail.rETH.troves_liquidated",
+      "headline.m4.branch_detail.rETH.offset_debt",
+      "headline.m4.branch_detail.rETH.redistributed_debt",
+      "headline.m4.branch_detail.rETH.safety_mode_flag",
+      "headline.m4.branch_detail.rETH.shutdown_flag",
+      "headline.m4.branch_detail.wstETH.troves_liquidated",
+      "headline.m4.branch_detail.wstETH.offset_debt",
+      "headline.m4.branch_detail.wstETH.redistributed_debt",
+      "headline.m4.branch_detail.wstETH.safety_mode_flag",
+      "headline.m4.branch_detail.wstETH.shutdown_flag"
+     ],
+     "text": "When a collateral price crash happens, each branch's own Stability Pool offsets the debt, and any remainder is redistributed within the branch. Redemptions play no part in a price crash. The collateral coverage at the shocked price before liquidations is 1.11, and after liquidations it is 1.37. The bad debt is $1.1M, which is 4.2% of the supply. Forced sales of supply that is no longer fully backed stand at $1.1M against $7.9M of exit liquidity, giving a ratio of forced sales ÷ exit liquidity of 13.9%. In the WETH branch, 58 troves were liquidated, its pool absorbed $7.0M of debt, $5.2M of debt was passed to surviving troves, and it ends below its safety line and below its shutdown line. In the rETH branch, 4 troves were liquidated, its pool absorbed $146.5k of debt, $0 of debt was passed to surviving troves, and it ends below its safety line but not below its shutdown line. In the wstETH branch, 36 troves were liquidated, its pool absorbed $3.3M of debt, $0 of debt was passed to surviving troves, and it ends neither below its safety line nor below its shutdown line."
+    }
+   ],
+   "replayed_from": 26512810,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "member1_opening",
+   "text": "When a collateral price crash happens, BOLD relies on each branch's own Stability Pool offset, followed by redistribution within the branch, while redemptions play no part in a price crash. Collateral coverage starts at 1.11 before liquidations and rises to 1.37 after liquidations. The system incurs bad debt of $1.1M, which represents 4.2% of the supply.\n\nForced sales against exit liquidity reach $1.1M, compared to exit liquidity of $7.9M, resulting in a ratio of forced sales to exit liquidity of 13.9%. Across the branches, the WETH branch sees 58 troves liquidated, with its pool absorbing $7.0M, passing $5.2M to other troves, and ending below its safety line (CCR) and below its shutdown line (SCR). The rETH branch has 4 troves liquidated, its pool absorbing $146.5k with no redistributed debt, and ends below its safety line (CCR) but not below its shutdown line (SCR). The wstETH branch liquidates 36 troves, with its pool absorbing $3.3M and no redistributed debt, while remaining above its safety line (CCR) and shutdown line (SCR).",
+   "think": false,
+   "total_duration": 2390999999,
+   "wall_s": 2.4
+  }
+ ],
+ "judge": [
+  {
+   "not_evaluated": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "pass": 1
+  }
+ ],
+ "llm": {
+  "backend": "ollama",
+  "digest": "sha256:53cffc453b371845",
+  "model": "qwen3.5:9b",
+  "version": "openai-compat"
+ },
+ "not_applicable": [
+  {
+   "entry_id": "DET-90",
+   "reason": "archetype #1"
+  }
+ ],
+ "outcome": "held_first_publication",
+ "pass2_skipped": null,
+ "pipeline_version": "0.1.0",
+ "publication": null,
+ "report_hash": "bb4d9c940c331c8de4bb4c6a2cb3c4c58efe7d74a3cade292d0dda9a444badd2",
+ "results": [
+  {
+   "entry_id": "DET-02",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-12",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-77",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-83",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-86",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-01",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-03",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-04",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-07",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-20",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-21",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-33",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-55",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-61",
+   "result": "pass",
+   "scope_condition": "T-07 (L1)",
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-62",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-63",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-65",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-66",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-68",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-08",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-10",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-29a",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-71",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-76e",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-82",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-52",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-14",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-19",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-70",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-11",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-06",
+   "result": "pass",
+   "scope_condition": "(c)'s base-state CR replay is dormant: no printed base-CR field until B-10's table",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-16",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-22",
+   "result": "pass",
+   "scope_condition": "no stabilizer operations: slice 0, ceiling 0 (R-9)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-28",
+   "result": "pass",
+   "scope_condition": "gsm_count = 0 explicit; no GSM class on this token",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-34",
+   "result": "pass",
+   "scope_condition": "0 above-floor non-F rows reasoned; below_dust_floor at freeze is the set file's (freeze.build_freeze)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-67",
+   "result": "pass",
+   "scope_condition": "2 paths derive exactly",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-72",
+   "result": "pass",
+   "scope_condition": "2 on-chain paths consistent",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-05",
+   "result": "pass",
+   "scope_condition": "no stabilizer operations: (c)/(d) not applicable",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-15",
+   "result": "pass",
+   "scope_condition": "residual 0 = 0 named causes 0 + unexplained 0 (0.000000% of supply_ruled)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32",
+   "result": "pass",
+   "scope_condition": "T-02 (L1) off-venue share > 25%: X 0.318789 (14478302 / 21253773); open point memo §11.6, dated 2026-11-28",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-24",
+   "result": "pass",
+   "scope_condition": "DET-24(a) asserted as provenance, not value equality: `pool_composition_at_block` does not exist on the bundle (R-B2.5)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-29bc",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-30",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-31",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-35",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-50",
+   "result": "pass",
+   "scope_condition": "target 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 at share 0.9551668453553348679244083781 via paired_direct; compound-tail and joint-cell limbs dormant until the cells exist (B-4/5/6)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-45",
+   "result": "pass",
+   "scope_condition": "no stabilizer: H1 does not apply to this token",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-26",
+   "result": "pass",
+   "scope_condition": "no stabilizer: Member 1's trajectory has no crvUSD-shaped term",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-27",
+   "result": "pass",
+   "scope_condition": "no stabilizer: no burn capacity term",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-69",
+   "result": "pass",
+   "scope_condition": "marked == consumed == none",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-23c",
+   "result": "pass",
+   "scope_condition": "no stabilizer_* in any of 47 cell lineages",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32-lineage",
+   "result": "pass",
+   "scope_condition": "no offvenue_* in 47 cell lineages or exit_depth reads",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-25",
+   "result": "pass",
+   "scope_condition": "Member-1 forced_sell == bad_debt on every cell; no stabilizer source",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-37",
+   "result": "pass",
+   "scope_condition": "47 cells; LST axis live",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-38",
+   "result": "pass",
+   "scope_condition": "m4 key set exact on 47 cells (10 keys)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-39",
+   "result": "pass",
+   "scope_condition": "gap = post - pre on every cell; both readings present",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-40",
+   "result": "pass",
+   "scope_condition": "bad_debt >= 0, pct_supply replays, monotone on shock / LST / LP",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-41",
+   "result": "pass",
+   "scope_condition": "LP-0 identity holds; 0 undefined ratio(s) treated as +infinity (R-B4.14)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-42",
+   "result": "pass",
+   "scope_condition": "structurally_insulated: every Member-2 numerator is 0 by construction",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-43",
+   "result": "pass",
+   "scope_condition": "ten exact zeros, the literal, twelve curve values on DET-31's grid with s = 2% marked, and 5 LP-0 cell replays",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-44",
+   "result": "pass",
+   "scope_condition": "required IDs on every cell; 0 EMA_lag lines flagged",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-48",
+   "result": "pass",
+   "scope_condition": "grid exact; 3 reference rows carrying R14's literal",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-49",
+   "result": "pass",
+   "scope_condition": "axis {0, 0.05, 0.10}; headline M1-s50-d0-lp0 at d = 0",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-46",
+   "result": "pass",
+   "scope_condition": "no GSM: H2 routing does not apply to this token",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-47",
+   "result": "pass",
+   "scope_condition": "no GSM: H5's two-sided capacity does not apply to this token",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-51",
+   "result": "pass",
+   "scope_condition": "per-branch capacity, flags, bad-debt identity and H4's gate on 47 cells",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-84",
+   "result": "pass",
+   "scope_condition": "784 rows replay from their owners; table_hash 5ac74be2",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-14cd",
+   "result": "pass",
+   "scope_condition": "3 segments printed, sum 100.0",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-22-S3",
+   "result": "pass",
+   "scope_condition": "slice row, ceiling bound, 0 operation row(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-29c",
+   "result": "pass",
+   "scope_condition": "K90 share 1; one-liner printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-17",
+   "result": "pass",
+   "scope_condition": "three bars in order; 0 truncated reason(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-18",
+   "result": "pass",
+   "scope_condition": "D = 0 node(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-36",
+   "result": "pass",
+   "scope_condition": "LP-flight lines printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-53",
+   "result": "pass",
+   "scope_condition": "8 rows rendered; four literals present; capacity lineage entries: 0",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-54",
+   "result": "pass",
+   "scope_condition": "X = 200 bps",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-56",
+   "result": "pass",
+   "scope_condition": "scope-out sentences printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-57",
+   "result": "pass",
+   "scope_condition": "9 required IDs",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-73",
+   "result": "pass",
+   "scope_condition": "14 audits; bounty; lmc yes; staleness_date 2026-11-28; 3 source-conflict notes with both citations",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-74",
+   "result": "pass",
+   "scope_condition": "class I 8 value(s) dated; class D dates printed; class S absent (M1 is a memo tag)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-79",
+   "result": "pass",
+   "scope_condition": "18 literals, 4 patterns, 0 matches",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-88",
+   "result": "pass",
+   "scope_condition": "no grade, score, letter or verdict field",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-89",
+   "result": "pass",
+   "scope_condition": "display rule emitted; decimals() read; every figure a fmt output",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-12-S3",
+   "result": "pass",
+   "scope_condition": "2 trigger(s) on the flags line; log entries on the printed table",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-58",
+   "result": "pass",
+   "scope_condition": "2 open Level-1 entr(ies) flagged",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-59",
+   "result": "pass",
+   "scope_condition": "no open Level 2/3 entry; no banner",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-60",
+   "result": "pass",
+   "scope_condition": "2 quarantine line(s); every fired trigger has one entry",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-87",
+   "result": "pass",
+   "scope_condition": "manifest hashes present; 0 resolution(s) evidenced",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-80",
+   "result": "pass",
+   "scope_condition": "6 slots present and bounded",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-01",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-02",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-03",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-04",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-05",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-06",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-85",
+   "result": "pass",
+   "scope_condition": "94 results, no error",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-13",
+   "result": "pass",
+   "scope_condition": "(a)-(e), (g) hold over 95 results; (f) vacuous: DET-09 unregistered (A-16)",
+   "stage": "S3"
+  }
+ ],
+ "revision_cause": [],
+ "revision_count": 0,
+ "rubric_hash": "0446171d",
+ "run_block": 26512810,
+ "sheet_hash": "19d8adb9",
+ "slots_missing": [],
+ "stress_hash": "d01137282199943510405211034a9a73a0ad0f147bb10cd14fa3a0cf88d245a7",
+ "table_hash": "5ac74be28317e2ebb09531745c5dd835dea2bcb931c9f5b27e37b560833888a9",
+ "template_hash": "70ae413ea5786b3f610e5c139f6fae5f9d15aeb17dbbaa67b836a904e59839da",
+ "token": "BOLD",
+ "tree_hash": "28aa5c542f2d46aab85fc67897b61a437b95de39d9157b39fc83c90e3979849a",
+ "triggers": [
+  {
+   "level": 1,
+   "source_entry": "DET-61",
+   "trigger": "T-07"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-32",
+   "trigger": "T-02"
+  }
+ ],
+ "unregistered": [
+  {
+   "entry_id": "DET-09",
+   "queue_item": "P-4.01 (DET-09 set-file inputs: GHO discovery_m absent, LUSD 0.4459 - ruling)"
+  },
+  {
+   "entry_id": "DET-75",
+   "queue_item": "P-4.01 #25/#26 (field-existence clause; FR-14 fields)"
+  },
+  {
+   "entry_id": "DET-76abcd",
+   "queue_item": "P-4.01 (DET-76 limbs a-d beside the registered DET-76e)"
+  },
+  {
+   "entry_id": "DET-81",
+   "queue_item": "P-4.01 (GHO [[reference_feed]] rows, gap column - P-7.05)"
+  },
+  {
+   "entry_id": "DET-23abd",
+   "queue_item": "P-4.01 (DET-23 limbs a/b/d beside the registered DET-23c)"
+  },
+  {
+   "entry_id": "DET-64",
+   "queue_item": "P-4.01 (GHO attribution cross-check: aggregate reads)"
+  }
+ ]
+}

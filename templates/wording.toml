@@ -52,6 +52,7 @@ scope_failure_tellor = "oracle failure/staleness: see the Tellor_fallback counte
 scope_sequencer = "sequencer/infra risk n/a — mainnet only."
 audit_status = "Audit status as of {date}."
 tag_date = "(analyst-supplied {date})"
+tag_date_agent = "(agent-supplied {date})"
 agent_tag_date = "(agent-supplied {date}; {url}; as of {asof})"
 slice_row = "protocol stabilizer debt"
 ceiling_row = "ceiling aggregate: the upper bound of the protocol stabilizer slice"
@@ -332,6 +333,7 @@ audits = "Audits, bug bounty and counterparties"
 crvUSD = "across the crvUSD mint markets in scope"
 GHO = "across the Aave facilitators in scope"
 LUSD = "across all Liquity troves"
+BOLD = "across BOLD's three branches"
 default = "across the markets in scope"
 
 [tips]
@@ -369,6 +371,7 @@ Tellor_fallback = "no computed value: the line records the price feed's fallback
 crvUSD = "crvUSD minted but not borrowed, held by the protocol's own contracts, not in circulation; the named causes account for it"
 GHO = "residual is supply minus originated debt; 0 here because GHO's originated debt is the sum of its facilitators' bucket levels and every GHO is minted by a facilitator"
 LUSD = "residual is supply minus originated debt; 0 here because every LUSD is minted as trove debt, the gas compensation each trove holds included"
+BOLD = "residual is supply minus recorded trove debt; 0 here because BOLD is minted only as trove debt, interest included once it is recorded"
 
 # B-13 ruling I: each residual-cause family in words, matched on the family literal's
 # opening words; passed to the generator as the rows' labels.
@@ -412,6 +415,15 @@ ceiling = "ceiling"
 debt = "debt"
 killed_provide = "killed (provide)"
 killed_withdraw = "killed (withdraw)"
+# P-11.12: BOLD's per-branch metric-4 columns
+offset_debt = "absorbed by the pool"
+redistributed_debt = "redistributed"
+redistributed_positions_below_100 = "bad debt"
+safety_mode_flag = "below safety line"
+shutdown_flag = "below shutdown line"
+sp_effective = "pool after flight"
+tcr_post = "collateral ratio after"
+troves_liquidated = "troves liquidated"
 max_ratio = "max ratio"
 r = "debt share"
 reason = "reason"
@@ -423,6 +435,24 @@ staleness = "not assessed in this pilot"
 [memo]
 section = "docs/context/archetype-memo-1-cdp.md"
 sheet = "docs/context/intake-sheets-cdp.md"
+
+# P-11.12: a token whose intake sheet is its own file (the page's sheet link).
+[memo_sheet]
+BOLD = "docs/context/intake-sheet-bold.md"
+
+# P-11.08's standing rule, printed (A-59 DET-73): words only; the texts are the sheet's.
+[conflicts]
+heading = "Where the issuer's documents and the deployed code disagree"
+intro = "The model follows the verified deployed code. Each difference is printed here with both sources."
+docs_say = "The issuer's documents say:"
+code_says = "The deployed code says:"
+follows = "This report follows"
+
+# A-59 DET-74 (class D): the sheet's other values read from public documents.
+[agent_sources]
+summary = "Sheet values an agent read from public documents"
+not_stated = "no date stated by the document"
+intro = "Each value below was fetched from the linked public document on the date shown; the intake sheet records the document's hash."
 
 # Step 9 (P-9.01 D4): the repository the memo/sheet links resolve to, on its real
 # default branch; the header nav's link back to the selector page.
@@ -625,11 +655,41 @@ freeze_reference = "Exit venues are the pool set frozen on the freeze date shown
 [token_labels.LUSD]
 lp_flight_share = "share of liquidity providers and Stability Pool depositors leaving"
 
+# P-11.12: BOLD's metric-4 words (display only; no figure, no table value, no rubric literal).
+[token_labels.BOLD]
+# memo 6.2.7(1): both readings are taken after the price shock
+m1_pre = "collateral coverage at the shocked price before liquidations"
+m1_post = "collateral coverage at the shocked price after liquidations"
+m1_pre_share_below_100 = "share of trove debt below full collateral before liquidations"
+m1_post_share_below_100 = "share of trove debt below full collateral after liquidations"
+# memo 6.2.7(3): forced-sell volume is unbacked supply that holders exit; BOLD sells no collateral
+m3_forced_sell_volume = "forced sales of supply that is no longer fully backed"
+# offvenue.py (DET-32): `curve` is every Curve mainnet pool holding the token
+offvenue_curve_mainnet_liquidity = "DEX liquidity in all Curve pools on Ethereum mainnet that hold the token"
+offvenue_x = "share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet"
+offvenue_literal = "the report's printed off-venue sentence"
+lp_flight_share = "share of liquidity providers and Stability Pool depositors leaving"
+sp_effective_cell = "the three branches' Stability Pool deposits less the scenario's depositor-flight share"
+redistributed_debt = "debt passed to a branch's surviving troves when its Stability Pool cannot absorb it; a reallocation, not an absorption"
+redistributed_positions_below_100 = "redistributed trove debt left below full collateral, which is how bad debt is defined for BOLD"
+redemption_capacity = "BOLD that can be redeemed against troves before the redemption fee reaches its ceiling, or the reason none is counted"
+safety_mode_flag = "whether any branch's post-shock collateral ratio is below its safety line (CCR), where it restricts borrowing"
+shutdown_flag = "whether any branch's post-shock collateral ratio is below its shutdown line (SCR)"
+branch_detail = "per branch"
+offset_debt = "debt the branch's pool absorbed"
+sp_effective = "pool deposits after depositor flight"
+troves_liquidated = "troves liquidated"
+
+# P-11.12: a token's own words for the stress grid.
+[token_grid.BOLD]
+legend = "Each cell: forced sales (supply no longer fully backed) ÷ liquidity available to absorb them; “exit exhausted” = no liquidity left at that level of liquidity-provider flight."
+
 # Step 11 (gate 6, 6b A; Q38 G9(a)): the display symbol of the Member-2 depeg target, by address
 # (template-owned display word; labels.toml's signed paired-asset rows own the identity). A target
 # with no entry here prints as its address alone.
 [member2_symbol]
 "0xdac17f958d2ee523a2206206994597c13d831ec7" = "USDT"
+"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48" = "USDC"
 
 # Step 11 (C-3; P-10.14's flag): a depth-truncated node that is an analyzed-set link names the
 # link beside the generic reason (display words, no figure; the labels row owns the label).

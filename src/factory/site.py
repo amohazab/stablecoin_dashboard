@@ -95,13 +95,15 @@ def first_sentence(text: str) -> str:
     return head + "." if sep else para
 
 
-def rewrites(w: dict, arch: str = "cdp") -> list[tuple[str, str]]:
+def rewrites(w: dict, arch: str = "cdp",
+             token: str | None = None) -> list[tuple[str, str]]:
     """D4: (old, new) pairs - the memo/sheet hrefs to the repository on its branch, and
     the header nav gaining the selector link, both exactly as the fixed templates render.
     P-10.10: an archetype-#2 page links memo #2 and its own sheet."""
     blob = f'{w["repo"]["url"]}/blob/{w["repo"]["branch"]}'
     docs = ([w["synthetic"]["memo"], w["synthetic"]["sheet"]] if arch == "synthetic"
-            else [w["memo"][k] for k in ("section", "sheet")])
+            else [w["memo"]["section"],               # P-11.12: a token's own sheet file
+                  w.get("memo_sheet", {}).get(token, w["memo"]["sheet"])])
     pairs = [(f'href="../../../{d}"', f'href="{blob}/{d}"') for d in docs]
     pairs.append((HEADER_NAV, f'<a href="../index.html">{w["nav"]["all_tokens"]}</a>' + HEADER_NAV))
     return pairs
@@ -233,7 +235,7 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
     from factory.mirror import archetype
     arch = archetype(token)
     if arch == "synthetic":
-        pairs = rewrites(w, arch)
+        pairs = rewrites(w, arch, token)
     sz_flag, _ = structural_zero(rows)
     figures = []
     for key, fid in CARD_ROWS_SYNTHETIC if arch == "synthetic" else CARD_ROWS:
