@@ -11288,3 +11288,64 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Artifacts:** `src/factory/{stress.py,validate/harness.py}` · `tests/test_stress.py`; `PROGRESS.md`.
 - **Follow-ups spawned:** crvUSD's re-run by `schtasks /run`; a page line saying the depth leader has moved
   (after the re-run, with the GHO templates work); DET-50's two unasserted limbs; those open in P-11.18.
+
+## P-11.20 — crvUSD republished; USDe's basis rows dated by the newer of attestation and proof of reserves
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 51e88a5399579a9e61454ef2efd578c42f40a6c415bee0504443180ebee8fa02
+- **Content:**
+  **P-11.19 APPENDED** at `27c68c9`, pushed: confirmed `7e5eec3d…`, slice `d392e84e…`; suite last 470;
+  review calls 279,411 and 282,882 agent tokens.
+  **crvUSD RE-RUN** (`schtasks /run`, `20261128T192633Z`, AC power, clean tree; commit `6838e5e`): S0/S1
+  26/26, tree 14/14, stress 26/26; report `c01cfe7d` published, 90 pass, 6 not_evaluated, no triggers,
+  nothing withheld; `crvUSD:31` resolved `intake_change`, the 09-30 T-28 `data_correction`. Live: block
+  26515813, no halt banner, 12 admin rows (4 held by the multisig), "Rule changes: no delay". Headline exit
+  liquidity $4.9M ($17.0M before); the 30% LP-flight column now reads "exit exhausted" at all four price
+  falls (10-27: under 0.1%).
+  **FINDING (crvUSD prose):** the summary ends "giving a ratio of forced sales w exit liquidity of < 0.1%",
+  the writer's garble of "forced sales ÷ exit liquidity". The figures are right; the checks test figures.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) the slot stays live; the GHO templates round adds a
+  prompt rule against "÷" and its stand-ins, which reaches each token's next generation. No hand edit and
+  no re-roll of the published text.
+  **USDe** (Amin, verbatim in P-11.17: "follow the sheet's rule — staleness from the newer…"; overrules
+  P-11.16's reviewer decision (a) and C-USDE-DATES ruling 4). Researcher
+  (`step11-research-C-USDE-NEWER.md` `b73a8b1b…`; it stopped on the 5-hour usage limit and was resumed):
+  `/api/por` `lastUpdatedAt` 2026-11-27T00:05:50Z; 88 entries, the newest two 7 days apart; sha256
+  `978f750c…`, matching the saved file.
+  **SHEET** (dated value refresh, A-58): Crypto Basis and Equity and RWA Basis 10-21 → 11-27 with that
+  marker; the row text keeps the 10-21 attestation. `69634610` → `062f404e`, rubric header, mirror, one
+  `intake_trigger` (set `d8df0853`).
+  **CODE:** `synthetic_tree.dated`: a two-source row takes the newer of the sheet's value and the run's
+  FR-U22 date (read each run until now, never used). When the proof of reserves dates it, A-28 measures it
+  weekly (overdue after 14 days). A-28 says "the source that dates the node"; the code's note said "the
+  attestation".
+  **REVIEWER DECISIONS, overrulable by Amin:** (b) if the route ever reads older than the sheet's value,
+  that value stands and is still measured weekly: the one sheet value may come from either source and the
+  code cannot tell which, so the shorter limit is the one that cannot hide a stalled proof of reserves.
+  **REHEARSAL** (throwaway copy, no `.env` copied, deleted after; evidence
+  `out/reports/step11-C-USDE-NEWER-rehearsal/`), block 26516007: S0/S1 21/21 (T-07 L1), tree 11/11,
+  stress 7/7; both basis nodes 11-27, 1 day, limit 14; average age 40.5 days; nothing overdue.
+  **T-29 FORECAST for 12-04, on this round's code:** none: basis rows within 14 days while the weekly report
+  keeps posting; Institutional Lending 43 days (limit 60); Liquid Stables 64 (limit 184).
+  **REVIEWER DECISIONS, continued:** (c) Liquid Stables' "worst issuer cadence" (memo #2 §4; the sheet)
+  reads as the label row most overdue against its own cadence: the largest age ÷ cadence, ties to the
+  shorter cadence; the node takes that row's date and limit. The code takes the oldest date and breaks the
+  tie by row order (USDT, quarterly), so a monthly issuer could go 184 days unflagged. Round C-USDE-WORST,
+  before 12-04. Effect at 12-04: the four monthly issuers dated 09-30 are 64 days old against 60, so T-29
+  fires at Level 1 on Liquid Stables unless October reports are refreshed first.
+  **AS-COUNTED. Builder:** (1) P-11.16 forecast T-29 on PYUSD, USDtb, USDG and RLUSD; they are zero-weight
+  label rows and T-29 runs on category nodes, so no row of the four can fire it, and the 12-03 refresh was
+  planned on that. (2) This round's first draft measured a possibly PoR-sourced value monthly, and left
+  Liquid Stables' row-order dependence as a finding. **Design layer:** C-USDE-DATES ruling 5 confirmed
+  P-11.16's forecast on the four label rows and its 12-03 refresh round.
+  **PROOFS:** suite **473 passed** (3 new); ruff clean.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T19:19:24Z --until 2026-11-28T20:06:54Z`):
+  claude-opus-5-5: 7 msgs, input 18, output 4,667, cache write 281,766, cache read 1,664,354 ·
+  claude-sonnet-5-5: 44 msgs, input 92, output 60,641, cache write 838,122, cache read 14,546,950 ·
+  `<synthetic>`: 2 msgs, all zero; researcher resume 375,715 agent tokens.
+- **Artifacts:** `docs/context/{intake-sheet-usde.md,rubic_v1.md}` · `config/usde_sheet.toml` ·
+  `src/factory/synthetic_tree.py` · `tests/test_usde_tree.py` · `out/logs/events_usde.jsonl`; `PROGRESS.md`.
+- **Follow-ups spawned:** C-USDE-WORST before 12-04, with the October issuer reports refreshed if published;
+  the GHO work before 12-02 (A3, the $331.6M, labels, BOLD's "0.80", the depth-leader line, m-of-n on the
+  page, the "÷" rule); USDe's 12-04 run.

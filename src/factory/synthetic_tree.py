@@ -48,13 +48,30 @@ def _days(b: Bundle, date: str) -> int:
 
 def cadence_days(text: str) -> int | None:
     """A-28: the cadence a `recurses` node's date is measured against - for a two-source
-    cadence (attestation + PoR) the source that dates the node, the attestation. NAMED
-    DEFAULT: quarterly 92 d, monthly 30 d, weekly 7 d; any other wording is not assessed."""
+    cadence (attestation + PoR) that of the source that dates the node (`dated`). NAMED
+    DEFAULT: quarterly 92 d, monthly 30 d, weekly 7 d; any other wording is not assessed;
+    a two-source text read as one yields its first listed source's."""
     t = text.lower()
     for word, days in (("quarterly", 92), ("monthly", 30), ("weekly", 7)):
         if word in t:
             return days
     return None
+
+
+def dated(b: Bundle, row: dict) -> tuple[str, int | None]:
+    """A category node's date and the cadence it is measured against. Memo #2 §4.5 and the
+    sheet's two basis rows: "custodian attestation + weekly PoR; staleness = days since the
+    newer". The sheet row carries a dated value; each run reads the weekly PoR's
+    `lastUpdatedAt` (FR-U22). The newer of the two dates the node, and when that is the PoR's,
+    A-28 measures it weekly. Should the route ever read older than the sheet's date, the
+    sheet's date stands and is still measured weekly (reviewer decision, P-11.20): the one
+    sheet value may come from either source, the code cannot tell which, and the shorter
+    limit is the one that cannot hide a stalled proof of reserves."""
+    sheet, cadence = str(row["last_disclosure_date"]), row["disclosure_cadence"]
+    if "weekly PoR" not in cadence:
+        return sheet, cadence_days(cadence)
+    por = _dt.date.fromisoformat(str(b.synthetic.reads["FR-U22"].value)[:10]).isoformat()
+    return max(sheet, por), cadence_days("weekly")
 
 
 def qualifier_synthetic(b: Bundle) -> tuple[list[QualifierRow], str]:
@@ -88,12 +105,12 @@ def fold_synthetic(b: Bundle, cfg: Config) -> VerifiabilityTree:
     share = {c: Decimal(v) / Decimal(backing) for c, v in cats.items()}
 
     # staleness: the `recurses` category nodes (Liquid Stables' row derived, P-10.05)
-    D = []
+    D, limits = [], {}
     for c in cats:
         if label[c] != "recurses":
             continue
         d = cfg.disclosures.get(c)
-        last = str(d["last_disclosure_date"]) if d else None
+        last, limits[c] = dated(b, d) if d else (None, None)
         D.append(StalenessNode(category=c, symbol=c, share=share[c], last_disclosure_date=last,
                                staleness_days=_days(b, last) if last else None))
     trunc = shares.recurses_truncated
@@ -144,12 +161,9 @@ def fold_synthetic(b: Bundle, cfg: Config) -> VerifiabilityTree:
         "t29": [{"category": x.symbol, "last_disclosure_date": x.last_disclosure_date,
                  "age_days": x.staleness_days,
                  "cadence": cfg.disclosures[x.symbol]["disclosure_cadence"],
-                 "cadence_days": cadence_days(cfg.disclosures[x.symbol]["disclosure_cadence"]),
-                 "overdue": (x.staleness_days is not None
-                             and cadence_days(cfg.disclosures[x.symbol]["disclosure_cadence"])
-                             is not None
-                             and x.staleness_days > 2 * cadence_days(
-                                 cfg.disclosures[x.symbol]["disclosure_cadence"]))}
+                 "cadence_days": limits[x.symbol],
+                 "overdue": (x.staleness_days is not None and limits[x.symbol] is not None
+                             and x.staleness_days > 2 * limits[x.symbol])}
                 for x in D],
         "status_backing_usd": st_v["backing_usd"],
         "unlisted_categories": unlisted,

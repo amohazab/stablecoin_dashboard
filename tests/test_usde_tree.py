@@ -2,6 +2,7 @@
 on a hand-built bundle - no network, no stored USDe artifact."""
 
 import pathlib
+from dataclasses import replace
 from decimal import Decimal
 from types import SimpleNamespace as NS
 
@@ -19,7 +20,7 @@ def _r(v):
     return NS(value=v)
 
 
-def bundle(liquid_disclosed="700"):
+def bundle(liquid_disclosed="700", por="2026-10-23T00:03:49.000Z"):
     cats = {"Crypto Basis": 150, "Equity and RWA Basis": 10, "Institutional Lending": 150,
             "Liquid Stables": 270, "DeFi Lending": 350, "RWA": 70}
     reads = {
@@ -29,6 +30,7 @@ def bundle(liquid_disclosed="700"):
         "FR-U19": _r({"balances": {}, "eth": 0}),
         "FR-U20": _r(cats),
         "FR-U21": _r({"backing_usd": "1000", "reserve_fund_usd": "6", "supply_usd": "999"}),
+        "FR-U22": _r(por),
         "FR-U23": _r({"0x" + "1" * 40: {PYUSD: 500 * 10 ** 6}}),
         "FR-U24": _r({"addresses": [], "balances": {"0x" + "2" * 40: {PYUSD: 200 * 10 ** 6}},
                       "decimals": {PYUSD: 6}}),
@@ -73,3 +75,42 @@ def test_a28_cadence_measures_against_the_dating_source():
     assert {x["category"]: x["overdue"] for x in t.synthetic["t29"]} == {
         "Crypto Basis": False, "Equity and RWA Basis": False,
         "Institutional Lending": False, "Liquid Stables": False}
+
+
+def _cfg(sheet_date="2026-10-21"):
+    """The real config with the four non-derived category rows dated `sheet_date`, so these
+    tests do not move when the sheet's values are refreshed."""
+    rows = {k: dict(v) for k, v in CFG.disclosures.items()}
+    for c in ("Crypto Basis", "Equity and RWA Basis", "Institutional Lending"):
+        rows[c]["last_disclosure_date"] = sheet_date
+    return replace(CFG, disclosures=rows)
+
+
+def _dates(t):
+    return {x["category"]: (x["last_disclosure_date"], x["cadence_days"], x["overdue"])
+            for x in t.synthetic["t29"]}
+
+
+def test_a_two_source_node_takes_the_newer_of_the_sheet_date_and_the_weekly_por():
+    got = _dates(fold_synthetic(bundle(por="2026-10-23T00:03:49.000Z"), _cfg()))
+    for c in ("Crypto Basis", "Equity and RWA Basis"):
+        assert got[c] == ("2026-10-23", 7, False)
+    assert got["Institutional Lending"] == ("2026-10-21", 30, False)   # monthly only
+    node = {x.symbol: x for x in fold_synthetic(bundle(), _cfg()).staleness.D}["Crypto Basis"]
+    assert (node.last_disclosure_date, node.staleness_days) == ("2026-10-23", 2)
+
+
+def test_a_por_older_than_the_sheet_date_keeps_that_date_and_still_measures_weekly():
+    got = _dates(fold_synthetic(bundle(por="2026-10-01T00:00:00.000Z"), _cfg()))
+    assert got["Crypto Basis"] == ("2026-10-21", 7, False)             # 4 days <= 14
+    old = _dates(fold_synthetic(bundle(por="2026-09-01T00:00:00.000Z"),
+                                _cfg(sheet_date="2026-10-05")))
+    assert old["Crypto Basis"] == ("2026-10-05", 7, True)              # 20 days > 14
+    assert old["Institutional Lending"] == ("2026-10-05", 30, False)
+
+
+def test_a_por_that_dates_the_node_fires_t29_after_two_weeks():
+    got = _dates(fold_synthetic(bundle(por="2026-10-10T00:00:00.000Z"),
+                                _cfg(sheet_date="2026-09-27")))
+    assert got["Crypto Basis"] == ("2026-10-10", 7, True)              # 15 days > 14
+    assert got["Institutional Lending"] == ("2026-09-27", 30, False)   # 28 days <= 60
