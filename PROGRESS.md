@@ -10151,3 +10151,64 @@ Status: Step 10 COMPLETE — 2026-10-27 (opened 2026-10-25, P-10.01; closed P-10
 - **Artifacts:** `tools/light_sample_check.py` (USDe mode); `PROGRESS.md` (this entry, Step
   10 status line); tag `v1.1`.
 - **Follow-ups spawned:** the five carried-forward items.
+
+## P-11.01 — Step 11 opened: runtime off the laptop; the judge stays withdrawn
+
+- **Date:** 2026-11-28
+- **Type:** decision + implementation
+- **Confirmed by:** Amin
+- **Content:**
+  **OPENED AT** `c184476` (v1.1 `b9adeef` plus the scheduled chains). **STANDING RULINGS
+  R1–R5 (Amin, kickoff):** R1 runtime model calls leave the laptop, free hosted tiers, no
+  local model, one OpenAI-compatible adapter with retry, backoff and failover, keys from
+  `.env` · R2 the judge restored on the hosted path, failing prose withheld · R3 agent
+  fills carry `[AGENT-SUPPLIED <date>: value; source URL; as-of; sha256]` · R4 Amin's only
+  inputs: token and archetype, rulings outside precedent, the first page of each new
+  token, laptop one-offs · R5 Claude Pro budget, Sonnet main, Opus reviewer, one commit
+  per round. R1's provider premises did not hold; the gate answers replace them.
+  **FINDINGS (live, 2026-11-28):**
+  - Mistral's free tier has no API (HTTP 402 `billing_no_api_budget_configured`): dropped.
+  - Groq lists no Llama chat model for the key (`llama-3.3-70b-versatile`, `llama-3.1-8b-instant`
+    `model_not_found`); chat models seen: `openai/gpt-oss-120b`, `gpt-oss-20b`,
+    `qwen/qwen3.8-27b`, `allam-2-7b`. Free limits per model: 30 requests/min, 1,000/day,
+    8,000 tokens/min, 200,000 tokens/day; the counters are per model.
+  - Gemini free tier is 20 requests a day per model (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`,
+    seen on `gemini-3.6-flash`; `gemini-3.5-flash` exhausted by the first rehearsal;
+    `gemini-2.5-flash` retired to new users). `gemini-3.5-flash-lite` served 12 calls in a run.
+  **GATE ANSWERS:** A1 judge `openai/gpt-oss-120b` · B1 mutual Gemini/Groq failover,
+  Mistral dropped · C the Groq 8K-token minute is paced (implementer default); LLM-03 runs
+  on `gemini-3.5-flash-lite` (named exception) · **G2 (supersedes the writer line):** writer
+  `qwen/qwen3.8-27b`, judge `gpt-oss-120b`, each backed up by `gemini-3.5-flash` then
+  `gemini-3.5-flash-lite`; a Groq per-day cap halts the LLM stage with the A-25 notice; a
+  Gemini per-day 429 retires that model for the run; per-minute Groq 429s wait and retry
+  on the same model, never fail over · G4 `test_a_leak_list_literal_stops_the_build` fixed
+  on its own (`e2398d9`: LUSD's page no longer printed the planted notice string).
+  **BUILT** (`c0291c1`): `src/factory/report/hosted.py` (`HostedClient` behind `llm.py`'s
+  `chat(body)` seam; `LLM_BACKEND` hosted by default, `ollama` kept off; per-model Groq
+  pacing; answers cut at the budget fail over; extra schema keys pruned and counted).
+  Implementer defaults, named in code: `MIN_COMPLETION` 1500, `HEADROOM` 2, `REASONING`
+  low, pruning, LLM-05 only when a flag or counterfactual slot is declared, pass 2 skips a
+  slot empty at pass 1 (it crashed with `KeyError` once the judge ran), `judge()` takes the
+  archetype's slot table, `value_counterfactual` worded "value" for the generator.
+  `--judge` runs the judge; the default stays A-24's. Tests: `tests/test_hosted.py` (13).
+  **Q13 CONTROL AND A3 REHEARSALS:** `out/reports/step11-q13-readback.md`. Neither
+  `gpt-oss-120b` (cannot complete: two calls exceed Groq's minute, one is cut at budget) nor
+  `gemini-3.5-flash-lite` (7 surviving defects on the clean page) passes as written; both
+  detect the planted figure raw. No exemption. Shipped configuration, USDe@26285908 in a
+  scratch copy: published, 62 of 62 evaluated pass, T-07 only, 405 s.
+  **RULED (Amin, 2026-11-28):** the judge stays withdrawn, hosted writer kept, A-53
+  unchanged. A-54 / A-55 / A-56 are drafts (`out/reports/step11-A2-amendment-text.md`,
+  `step11-A23ext-text.md`), not applied. The A-22 per-slot scoping is to be corrected
+  (a slot's call carries its section's other slots' paragraphs), deferred while the judge
+  is withdrawn; no amendment now. The LUSD member2 finding goes to P-11.02.
+  **USAGE (Amin):** session 28% → 32% at the rulings, 38% at close; week 4%; Phase A's
+  start reading was not supplied.
+  **AS-COUNTED.** Builder: the first rehearsal's judge calls reserved 2 × `num_predict` and
+  never reached Groq; the first plants landed in a table row, not prose; a constant-clock
+  test hung one pytest process (stopped by task, not by name).
+  **PROOFS:** suite **437 passed** (433 + 4); ruff clean.
+- **Artifacts:** `src/factory/report/{hosted,llm,__main__}.py` · `src/factory/chain.py` ·
+  `templates/wording.toml` · `tests/test_hosted.py` · `tests/fixtures/hosted/` ·
+  `tests/test_site.py` (`e2398d9`); `PROGRESS.md`.
+- **Follow-ups spawned:** A-22 per-slot scoping correction (with the judge); P-11.02
+  (LUSD member2); A-54 / A-55 / A-56 stay drafts; Phase B.
