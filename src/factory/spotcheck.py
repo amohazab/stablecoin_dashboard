@@ -882,6 +882,52 @@ def write_stress(bundle, report, out_dir: pathlib.Path) -> pathlib.Path:
     return path
 
 
+def _branched_section(bundle, report, head) -> list[str]:
+    """BOLD (P-11.11): DET-51 per branch for the headline cell, with each branch's two
+    pinned reads - the price simulation and the Stability Pool - as ready calls."""
+    from decimal import Decimal
+
+    e = Decimal(10 ** 18)
+    rb = bundle.header.run_block
+    comp = next((c for c in report.cells if c.id == "M2-compound"), head)
+    rc = comp.m4.get("redemption_capacity") or {}
+    detail = head.m4.get("branch_detail") or {}
+    out = ["## 2. DET-51 for BOLD - per-branch absorption (headline cell) and H4", "",
+           "| branch | price (fetchPrice) | SP deposits | troves liquidated | offset | "
+           "redistributed | bad debt | TCR post | safety | shutdown |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for br in bundle.branched.branches:
+        d = detail.get(br.symbol, {})
+        out.append(
+            f"| {br.symbol} | {Decimal(br.price) / e:,.2f} | "
+            f"{Decimal(br.sp_deposits) / e:,.2f} | {d.get('troves_liquidated')} | "
+            f"{Decimal(d.get('offset_debt', 0)) / e:,.2f} | "
+            f"{Decimal(d.get('redistributed_debt', 0)) / e:,.2f} | "
+            f"{Decimal(d.get('redistributed_positions_below_100', 0)) / e:,.2f} | "
+            f"{str(d.get('tcr_post'))[:8]} | {d.get('safety_mode_flag')} | "
+            f"{d.get('shutdown_flag')} |")
+    out += ["", "Sum of the bad-debt column = headline `m2.bad_debt` "
+            f"`{head.m2.bad_debt}` (DET-51's identity).", "",
+            "Pinned calls (decode the FIRST word):", "", "```powershell"]
+    for br in bundle.branched.branches:
+        for label, to, sig, want in (
+                (f"{br.symbol} price", br.price_feed, "fetchPrice()", br.price),
+                (f"{br.symbol} SP deposits", br.stability_pool,
+                 "getTotalBoldDeposits()", br.sp_deposits)):
+            out += [f"# {label} - expect {_hexint(want)}",
+                    _cmd(PRIMARY, _call_body(to, _calldata(sig), rb))]
+    out += ["```", "",
+            "| quantity | value | where it comes from |", "|---|---|---|",
+            f"| sp_effective_cell (headline, LP {head.lp}) | "
+            f"{Decimal(head.m4.get('sp_effective_cell', 0)) / e:,.2f} | Σ branch deposits "
+            f"x (1 - {head.lp}) |",
+            f"| redemption_capacity (compound) | {Decimal(rc.get('value', 0)) / e:,.2f} | "
+            f"{rc.get('reason', '')} |",
+            "", "Member-1 cells carry `redemption_capacity = 0, reason = \"crash path "
+            "excluded\"`, which is the entry's own wording."]
+    return out
+
+
 def stress_sheet_text(bundle, report, out_dir: pathlib.Path) -> str:
     """R17's hand-verification sheet for a promoted stress artifact (B-4b).
 
@@ -977,6 +1023,8 @@ def stress_sheet_text(bundle, report, out_dir: pathlib.Path) -> str:
                   f"{head.m4.get('collateral_sellable')}",
                   f"- `gsm_mint_headroom` {head.m4.get('gsm_mint_headroom')}",
                   f"- **`binding_side` {head.m4.get('binding_side')}**"]
+    elif bundle.branched is not None:
+        lines += _branched_section(bundle, report, head)
     else:
         # LUSD: no stabilizer and no GSM. The mechanism section is DET-51's
         # H3/H4 — what the Stability Pool would absorb, and what H4 lets a

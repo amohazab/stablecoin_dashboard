@@ -1836,6 +1836,9 @@ def det_38(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
 def _code_m4_keys(b: Bundle) -> tuple:
     """The cell builder's emission order for this bundle's shape — a GSM set is
     GHO's builder, a live stabilizer crvUSD's, neither LUSD's."""
+    if b.branched is not None:                                     # BOLD (A-59)
+        from factory.bold_cells import M4_KEYS as BOLD_KEYS
+        return BOLD_KEYS
     if b.gsms:
         from factory.gho_cells import M4_KEYS as GHO_KEYS
         return GHO_KEYS
@@ -2034,6 +2037,8 @@ def det_44(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
     if b.gsms:
         need = {"M1": set(), "JOINT": {"H2_freezer"},
                 "M2": {"H2_freezer"}, "M2_COMPOUND": {"H2_freezer"}}
+    elif b.branched is not None:         # A-59: no required ID for BOLD
+        need = {m: set() for m in ("M1", "M2", "M2_COMPOUND", "JOINT")}
     elif not b.stabilizer.operations:
         need = {m: {"Tellor_fallback"}
                 for m in ("M1", "M2", "M2_COMPOUND", "JOINT")}
@@ -2362,6 +2367,8 @@ def det_51(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
         return "not a trove book: DET-51's H3/H4 specifics do not apply"
     if not r.cells:
         return "no cells"
+    if b.branched is not None:
+        return _det_51_branched(b, r)
     sp = b.supply.stability_pool_deposits
     if not sp:
         raise Level3("DET-51: the capacity lineage needs `sp_balance_read` and "
@@ -2396,6 +2403,56 @@ def det_51(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
         raise Level3("DET-51: the Stability-Pool absorption literal is absent")
     return (f"sp_effective_cell, the bad-debt identity, recovery_mode_flag and "
             f"H4's gate asserted on {checked} cells")
+
+
+def _det_51_branched(b: Bundle, r: StressReport) -> str:
+    """DET-51 for BOLD (A-59): per-branch capacity summed, the flags replayed from
+    `branch_detail` against each branch's contract CCR and SCR, H4's gate on
+    redeemable branches."""
+    brs = {x.symbol: x for x in b.branched.branches}
+    checked = 0
+    for c in r.cells:
+        detail = c.m4.get("branch_detail") or {}
+        if set(detail) != set(brs):
+            raise Level3(f"DET-51: {c.id} branch_detail covers {sorted(detail)}")
+        want_sp = sum(int(Decimal(x.sp_deposits) * (Decimal(1) - c.lp))
+                      for x in brs.values())
+        if c.m4.get("sp_effective_cell") != want_sp:
+            raise Level3(f"DET-51: {c.id} sp_effective_cell != Σ deposits × (1 − LP)")
+        if c.m4.get("redistributed_positions_below_100") != c.m2.bad_debt or \
+                sum(d["redistributed_positions_below_100"] for d in detail.values()) \
+                != c.m2.bad_debt:
+            raise Level3(f"DET-51: {c.id} bad-debt identity")
+        flags = {}
+        redeemable = 0
+        for sym, d in detail.items():
+            x = brs[sym]
+            tcr = None if d["tcr_post"] == "no debt left" else Decimal(d["tcr_post"])
+            below = {k: tcr is not None and tcr < Decimal(v) / 10 ** 18
+                     for k, v in (("safety_mode_flag", x.ccr), ("shutdown_flag", x.scr))}
+            for k, v in below.items():
+                if d[k] is not v:
+                    raise Level3(f"DET-51: {c.id} {sym} {k} != its replay")
+                flags[k] = flags.get(k, False) or v
+            redeemable += x.shutdown_time == 0 and not below["shutdown_flag"]
+        for k, v in flags.items():
+            if c.m4.get(k) is not v:
+                raise Level3(f"DET-51: {c.id} {k} != any(branch)")
+        cap = c.m4.get("redemption_capacity") or {}
+        if c.member == "M1":
+            if cap.get("value") != 0 or cap.get("reason") != "crash path excluded":
+                raise Level3(f"DET-51: {c.id} Member-1 redemption_capacity must be 0, "
+                             "reason 'crash path excluded'")
+        elif redeemable == 0:
+            if cap.get("value") != 0 or cap.get("reason") != "no redeemable branch":
+                raise Level3(f"DET-51: {c.id} no redeemable branch and the capacity is "
+                             "not the gated zero")
+        elif cap.get("value") is None or cap.get("reason") in (None, "crash path excluded"):
+            raise Level3(f"DET-51: {c.id} carries no redemption_capacity")
+        checked += 1
+    if not r.assumptions.get("absorption"):
+        raise Level3("DET-51: the Stability-Pool absorption literal is absent")
+    return f"per-branch capacity, flags, bad-debt identity and H4's gate on {checked} cells"
 
 
 def det_46(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:

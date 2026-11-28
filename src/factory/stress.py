@@ -1172,6 +1172,7 @@ STRUCTURAL_ZERO_REASON = {
     "crvUSD": ("soft liquidation converts collateral at band prices before positions "
                "become insolvent"),
     "LUSD": "assumption:engagement_thresholds",
+    "BOLD": "assumption:engagement_thresholds",
 }
 
 
@@ -1228,6 +1229,15 @@ def fold(inputs: dict, rpc=None) -> StressReport:
             mech = build_mechanism(b, cfg, rpc, inputs["raw"])
         if b.synthetic is not None:
             pass                           # the three rows are built above
+        elif b.branched is not None:       # BOLD: a trove book per branch (A-59)
+            from factory.bold_cells import build as build_bold
+            ks = k_subsets([r for r in b.pools if r.in_frozen_set])
+            mech_reads = {}
+            cells, refs, notes, assumptions = build_bold(
+                b, cfg, rpc, inputs["raw"], mech, states, numeraire, venues,
+                mech_reads, _cr, depth_after_flight,
+                _shocked_depth_after_flight, ks["90"])
+            mech = mech.model_copy(update={"reads": mech_reads})
         elif mech.llamma is not None:
             cells, refs, notes, assumptions = build_crvusd_cells(
                 b, cfg, rpc, inputs["raw"], mech, states, numeraire, frozen, reads)

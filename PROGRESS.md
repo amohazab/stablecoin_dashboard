@@ -10763,3 +10763,61 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** the BOLD tree; stress, the first promoted run and its spot-check sheet; the memo
   §5.1 extension open point for BOLD (31.9%); LUSD's DET-63 `contract_set_count` clause, its own round (needs
   a bundle field).
+
+## P-11.11 — BOLD: the first promoted run, its tree and its 47 stress cells
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on ed3181a59546bf2798501c68bd9de06acd94da0d7342fa285db4852d9812cbe7
+- **Content:**
+  **P-11.10 APPENDED** at `3c8644b`, pushed: confirmed on `97d4abe8…`, appended slice `ab6c9b67…`, equal to
+  the draft with the header placeholder restored; suite last 448; three review calls (74,181 / 85,203 /
+  88,710 agent tokens).
+  **FIRST PROMOTED RUN**, block 26512710: bundle `a342699c` (S0/S1 26/26, T-07 Level 1); tree `3aeb17cb`
+  (14/14, T-02 printed by DET-32); stress `d703cf8d`, 47 cells, 26/26. Tree: terminal 30.8% (WETH), other
+  layer 69.2% (wstETH, rETH), nothing disclosure-dependent; immutable banner; LUSD paired side linked to
+  `LUSD@26330244`; USDC 89.6% of exit depth by the tree's concentration line.
+  **STRESS** (`src/factory/bold_cells.py`, new): per branch, the deployed split — offset as far as the
+  branch's pool covers (1 BOLD stays), remainder redistributed, seized collateral capped at debt × (1 +
+  penalty), 0.5% / 2-unit collateral gas compensation on the offset part; one shock grid, LST discount on
+  wstETH and rETH; every parameter a bundle read (no read of its own); H4 from the bundle's redemption rate.
+  Wired in `stress.py`; DET-38 takes BOLD's keys, DET-44 requires no line (A-59), DET-51 replays BOLD's
+  per-branch form (`_det_51_branched`).
+  **RESULTS** (headline, −50%, no LST discount, no flight): bad debt 1,090,009 BOLD (4.18% of supply),
+  depeg-pressure ratio 0.138, system TCR 111.2% before liquidation and 137.5% after. All of it is the WETH
+  branch: its 7,001,445 BOLD pool is used up, 5,219,734 is redistributed, its TCR after is 83.6% (below SCR);
+  wstETH and rETH pools cover their liquidations. Worst cell (−70%, 10% LST discount, 60% flight): 7,592,785
+  (29.1%), ratio 8.9; at d = 0, 6,822,808 (26.2%), ratio 8.0. First liquidation at WETH −7.6%, wstETH −9.0%,
+  rETH −12.3%; WETH shutdown threshold at −23.9%. Member 2: structurally insulated, ratio 0; H4 390,057 BOLD,
+  the fee schedule binding. Exit depth at s = 2%: 7,900,610 BOLD over both pools.
+  **FOUND AND FIXED:** zombie troves redeemed to zero debt got a ratio of 0, so they were liquidated and
+  their collateral left the post-liquidation figures (surfaced as a division by zero); a zero-debt trove now
+  has no ratio to breach. `tests/test_bold_cells.py` (4) pins the split, the zombie and the last-trove rules.
+  **SPOT-CHECK:** the stress sheet gains a BOLD section (per-branch table; price and pool calls per branch);
+  sheets at `out/spotcheck/BOLD/{26512710,tree-26512710,stress-26512710}.md` for Amin's R17 check.
+  **IMPLEMENTER DEFAULTS (named):** the trove a branch keeps when every trove is below MCR (the highest-ICR
+  one; reached by no cell, every branch keeping zero-debt survivors); the spot-check section's form.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) **liquidation order ascending ICR** (nearest LUSD's
+  `crash_path`, P-11.08): the deployed `batchLiquidateTroves` takes the caller's order and keeps no ICR-sorted
+  list; a falling price meets troves in ascending ICR; it moves m2, recorded not tuned. (b)
+  **`m1.post.share_below_100` on the post-liquidation book** (memo §6.2.7 m1, DET-39): LUSD's cells reuse the
+  pre value and print 1.73% post at −50% (LUSD 26330244) from troves its pool offsets, a finding for its own
+  round. (c) **DET-44 and DET-51 for BOLD as coded** (A-59): no required ID; flags on `tcr_post` per branch,
+  LUSD's form; capacity lineage carried by the bundle's per-branch read.
+  **AS-COUNTED.** Builder: the first stress run divided by zero on zero-debt zombies; its first checked run
+  failed DET-44 (BOLD fell into LUSD's branch); the stress sheet first printed LUSD's wording for BOLD; the
+  read-back said only WETH troves go below 100% at −35% (wstETH 3 and rETH 1 do at d = 0, offset by their own
+  pools) and that LUSD's grid has no liquidation; the draft called the worst d = 0 cell the worst cell; the
+  TOKENS window ended before the draft and read-back were written, as at P-11.10; a report rehearsal ran at
+  09:13:40Z after the read-back, writing `out/rehearsal/BOLD/26512710/` and untracked
+  `out/report/BOLD/26512710/`, unmentioned there.
+  **PROOFS:** suite **452 passed** (448 + 4; the byte-for-byte test now counts five tokens); ruff clean; the
+  crvUSD, GHO, LUSD and USDe artifacts are untouched.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T09:02:33Z --until 2026-11-28T09:12:54Z`): Opus 7
+  msgs, output 4,660; Sonnet 22 msgs, output 20,277. (window ends before the draft and read-back; the rest
+  carries to P-11.12's APPENDED line).
+- **Artifacts:** `out/bundles/BOLD/26512710.json` · `out/trees/BOLD/26512710.json` ·
+  `out/stress/BOLD/26512710.json` · `src/factory/{bold_cells,stress,spotcheck}.py` ·
+  `src/factory/validate/harness.py` · `tests/{test_bold_cells,test_disclosure_snapshot}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** BOLD's report and page, to gate (d); `m1.post.share_below_100` in LUSD's builder
+  against memo §6.2.7 m1 (and the same field in GHO's and crvUSD's), its own round.
