@@ -23,6 +23,7 @@ obligations = """- The first paragraph states the single structural fact a reade
 - Never call the residual unexplained; if you mention it, say what it is from the "what the residual is" row; the unexplained amount only in the wording of "how to state the unexplained amount".
 - The exit-liquidity ratio is forced sales ÷ exit liquidity, never bad debt ÷ exit liquidity.
 - Summarise what backs the token, how much of that backing can be checked on-chain, and what the headline stress scenario shows, in that order.
+- Never say that the token or its supply is backed by a dollar amount, and never set an amount of backing against the supply; describe a backing amount only in the words of its row's label.
 - State no conclusion the rows do not support; no grades, scores or verdicts.
 - One to two paragraphs."""
 

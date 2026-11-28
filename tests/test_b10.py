@@ -58,7 +58,7 @@ def test_every_row_replays_and_the_committed_table_matches(built):
         rebuilt = [row for row in doc["rows"] if row["field_id"] != "exit.member2_target_symbol"]
         diff = [(a["field_id"], a["value"], b["value"])
                 for a, b in zip(committed["rows"], rebuilt, strict=True) if a != b]
-        assert diff == [("header.sheet_hash", "29682310", "cf0afdd9")], t
+        assert diff == [("header.sheet_hash", "29682310", "32f005e2")], t
     gho = {row["field_id"]: row for row in built["GHO"]["doc"]["rows"]}
     assert gho["supply.off_mainnet.share"]["denominator"] == "supply_ruled"
     assert gho["exit.offvenue.x"]["value"].startswith("0.9243")     # B-11d run, live fetch

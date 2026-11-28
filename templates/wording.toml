@@ -16,6 +16,8 @@ flag = "Notice: {name} (entry {id}, first fired {date})"
 behavioral_pending = "behavioral tier: pending"
 # A-25 (P-8.10): a prose slot whose draft failed the guard after its re-ask; no figure in it
 slot_missing = "No written summary for this section this run."
+# P-11.21: the supply table's row for the originated supply the tree folds
+supply_covered_row = "supply the tree covers"
 
 [pills]
 fresh_days = 30
@@ -706,3 +708,14 @@ troves_liquidated = "troves liquidated"
 [truncated_link."0x9d39a5de30e57443bff2a8307a4256c8797a3497"]
 token = "USDe"
 text = "sUSDe wraps USDe, so the backing behind it is analyzed in USDe's own report"
+
+# P-11.21 (Amin, 2026-11-28): GHO's supply is the sum of its facilitators' bucket levels and so
+# counts GHO the protocol has not issued; the traced backing stands only behind GHO issued on
+# Ethereum. The two labels say so, and one sentence on the page says what the figure covers.
+[token_labels.GHO]
+root_backing_value = "value of the collateral behind GHO issued on Ethereum, which is GHO borrowed from Aave or sold by the GSMs; it is not a figure about the whole supply"
+root_backed_supply = "GHO minted by its facilitators, whether or not it has been issued"
+
+[token_sentences.GHO]
+supply_covered_row = "GHO minted by the facilitators, issued or not"
+backing_scope = "The backing traced here, {backing}, stands behind GHO issued on Ethereum (GHO borrowed from Aave, against the share of borrowers' collateral attributed to that debt, and GHO the GSMs have sold, against the stablecoins they took in), not behind any GHO the protocol holds unlent or unsold, or any GHO minted for other chains, both of which the supply figure counts."

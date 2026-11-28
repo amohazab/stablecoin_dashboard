@@ -622,6 +622,8 @@ def build(cfg, rpc, http_get=None, key: str = "", from_block: int = 0):
     admin, aptrs, n = read_admin_surface(rpc, gho, gsms, pools, http_get, key, from_block)
     reads += n
     pointers.extend(aptrs)
+    admin, n = with_signers(rpc, cfg, admin)
+    reads += n
     # DET-55 wants a row per priced node; a boxed wrapper is priced at its
     # underlying's feed, so the row is discovered there and says so (C2).
     oracle_rows, n = read_oracle_rows(rpc, cfg, pools, [r.address for r in nodes],
@@ -910,6 +912,20 @@ def _bucket(delay: int | None) -> str:
     if delay < 86_400:
         return "<24h"
     return "1-7d" if delay <= 604_800 else ">7d"
+
+
+def with_signers(rpc, cfg, rows: list) -> tuple[list, int]:
+    """DET-68 A3 (sheet FR-G29): a multisig row carries the Safe's threshold and owner count,
+    read at `run_block`, and the member identity the signed sheet states for that holder."""
+    from factory.run import safe_signers
+    out, n = [], 0
+    for r in rows:
+        if r.holder_type == "multisig":
+            signers, reads = safe_signers(rpc, cfg, r.holder_address.lower(), rpc.run_block)
+            r = r.model_copy(update={"signers": signers, "reads": {**r.reads, **reads}})
+            n += 2
+        out.append(r)
+    return out, n
 
 
 def read_admin_surface(rpc, gho: str, gsms: list, pools: list[str], http_get, key: str,

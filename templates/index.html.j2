@@ -45,7 +45,8 @@
 {{ flags('backing') }}
 <figure class="wide tree">{{ tree_svg | safe }}</figure>
 <p class="prose">{{ governance }}</p>
-{{ slot('verifiability_narrative') }}
+{% if 'backing_scope' in w %}<p class="prose" data-line="backing-scope">{{ w.backing_scope.format(backing=c('tree.root.backing_value')) }}</p>
+{% endif %}{{ slot('verifiability_narrative') }}
 </section>
 
 <section id="break">
@@ -115,7 +116,7 @@
 <tr><th>figure</th><th class="num">value</th></tr>
 <tr><td>supply</td><td class="num" title="supply.supply_ruled">{{ v('supply.supply_ruled') }}</td></tr>
 <tr><td>originated supply</td><td class="num" title="supply.origination_sum">{{ v('supply.origination_sum') }}</td></tr>
-<tr><td>supply the tree covers</td><td class="num" title="tree.root.backed_supply">{{ v('tree.root.backed_supply') }}</td></tr>
+<tr><td>{{ w.supply_covered_row }}</td><td class="num" title="tree.root.backed_supply">{{ v('tree.root.backed_supply') }}</td></tr>
 <tr><td>residual (supply − originated)</td><td class="num" title="supply.residual">{{ v('supply.residual') }}</td></tr>
 {% for f in ids('supply.family.') if f.endswith('.total') %}{% set p = f[:-6] %}
 <tr><td>· {{ v(p ~ '.family') }} ({{ v(p ~ '.count') }})</td><td class="num" title="{{ f }}">{{ v(f) }}</td></tr>

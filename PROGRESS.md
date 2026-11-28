@@ -11349,3 +11349,66 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** C-USDE-WORST before 12-04, with the October issuer reports refreshed if published;
   the GHO work before 12-02 (A3, the $331.6M, labels, BOLD's "0.80", the depth-leader line, m-of-n on the
   page, the "÷" rule); USDe's 12-04 run.
+
+## P-11.21 — GHO's backing figure worded as covering issued GHO; GHO's signer record
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 67824e679be8b5c90f8b2379630668ac2127fba589213d713c2c04cd725d199b
+- **Content:**
+  **P-11.20 APPENDED** at `db5d40e`, pushed: confirmed `51e88a53…`, slice `1b9c4336…`; suite last 473;
+  review calls 296,749 and 300,649 agent tokens.
+  **AMIN (verbatim):** "continue. One session, in this order, all to land before GHO's 12-02 01:00 run: (1)
+  the GHO round — fix the two labels and the writer's label and rule for the $331.6M, one sentence on what it
+  covers; no new on-chain reads (the breakdown table can wait); GHO's signer record. (2) The queued small
+  fixes: BOLD's "0.80" label, crvUSD's PYUSD-leads line, the multisig's 5-of-9 on the page, the "÷" writer
+  rule. (3) USDe's Liquid Stables date change before 12-04. Then stop with a short read-back."
+  **THE $331.6M** (my reads at the published block 26514942, outside the pipeline; `step11-gho-331M.md`):
+  of GHO's $699.0M, $288.9M is unsold in the GSMs' shared reserve, $111.1M unborrowed in three Aave
+  reserves and $150.0M minted for other chains. The $331.6M is collateral behind the about $149.0M issued on
+  Ethereum: $310.5M of borrowers' collateral (2.27 × their $136.7M debt) and $21.1M of GSM stablecoins.
+  Supply stays $699.0M (P-5.01 R1).
+  **WORDS:** `[token_labels.GHO]` gives the writer's two labels (the backing value is not about the whole
+  supply; the backed-supply figure is GHO minted, issued or not). GHO's page row "supply the tree covers"
+  now reads "GHO minted by the facilitators, issued or not". One sentence under "Where the backing sits",
+  with no figure but the table's backing value, says what it covers. Every CDP summary's writer is told never
+  to say the token is backed by a dollar amount, or to set backing against supply. Other tokens' words do not
+  move.
+  **SIGNER RECORD** (the sheet's FR-G29, never built). Researcher (`step11-research-C-GHO-SIGNERS.md`
+  `87c129cc…`): a Safe v1.3.0, 4 of 7; Aave's governance docs (`8e031187…`) list its 7 addresses, name no
+  member and say identities are increasingly withheld; my check at 26514942: 4 of 7, 7 of 7 addresses match.
+  Pause row: "identity … undisclosed" with the marker; `cf0afdd9` → `32f005e2`, rubric header, three CDP
+  mirrors, three `intake_trigger` lines; `[[admin_signers]]` in `gho_roots.toml`. `gho.with_signers` reads
+  `getThreshold()` / `getOwners()` at `run_block` for each multisig row (no breakdown read); DET-68 now asks
+  A3 of every multisig row (P-11.18 (b)).
+  **FLAG:** verified value was "Protocol Emergency Guardian 5-of-9 holds EMERGENCY_ADMIN" (sheet pause row,
+  VERIFIED 2026-09-01, aave.com help page); live read is 4 of 7 at block 26514942, and aave.com now says 4
+  of 7. The tag is unedited and that point stops here for Amin; A3 reads the count each run.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) identity "undisclosed", not the researcher's "disclosed
+  (addresses only)": A3 asks whether signers' identities are disclosed; no source identifies one, the chain
+  already shows the addresses, and crvUSD's "disclosed" named all nine. (b) the signer record goes ahead
+  despite the FLAG: it rests on the sheet's per-run read, not on the tagged count.
+  **REHEARSAL** (throwaway copy, no `.env` copied; evidence `out/reports/step11-C-GHO-LABELS-rehearsal/`),
+  block 26516187: S0/S1 26/26 (T-20 L1), tree 14/14, stress 26/26; dry report with the hosted writer
+  `qwen/qwen3.8-27b`: 90 pass, 6 not_evaluated, nothing withheld, T-20 and T-02 Level 1. The summary no
+  longer sets any amount against supply (it still prints "÷": part 2); the sentence prints with $331.5M. It
+  ran before the sentence's one-sentence rewording, which moves no figure and no check, so it was not re-run.
+  **NOT LIVE:** GHO's published page (26514942) keeps the old row until the 12-02 run; the new stamp makes
+  its bundle stale, so there is no replay.
+  **FINDING (unchanged):** the pause row's scope lists three Aave pools; its role read is on one
+  access-control contract.
+  **AS-COUNTED, the Builder's:** (1) my research brief called the Safe the GSMs' emergency admin; it is the
+  Aave Guardian holding the pools' EMERGENCY_ADMIN, as sheet and bundle say; the researcher caught it. (2) I
+  first put GHO's signer row in crvUSD's roots file; GHO's loader showed no row, caught before any run. (3)
+  The page sentence was first drafted as two, against "one sentence", and one clause was not true on every
+  run (the reviewer's wording now stands).
+  **PROOFS:** suite **479 passed** (6 new; old stamp pins updated); ruff clean.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T20:06:54Z --until 2026-11-28T20:49:16Z`):
+  claude-opus-5-5: 6 msgs, input 16, output 9,789, cache write 299,474, cache read 1,448,486 ·
+  claude-sonnet-5-5: 86 msgs, input 174, output 172,000, cache write 396,447, cache read 33,485,435;
+  researcher 227,480 agent tokens (cumulative).
+- **Artifacts:** `docs/context/{intake-sheets-cdp.md,rubic_v1.md}` · `config/{gho_roots,crvusd_sheet,
+  gho_sheet,lusd_sheet}.toml` · `templates/{wording.toml,index.html.j2,prompts/slots.toml}` ·
+  `src/factory/{adapters/gho.py,validate/harness.py}` · `tests/` · `out/logs/events_{crvusd,gho,lusd}.jsonl`.
+- **Follow-ups spawned:** part 2 (small fixes) and C-USDE-WORST; Amin's re-verification of the Guardian's
+  count; the GHO breakdown rows (Amin: later); the pause row's scope.

@@ -31,3 +31,4 @@
 {"date":"2026-11-02","level":1,"resolution_date":"2026-11-28","resolution_type":"data_correction","token":"LUSD","trigger":"T-28","type":"quarantine"}
 {"bundle_hash":"627e0bf670855993b270269cf614066581e56dac7c73575f4d98b7c29e57428c","date":"2026-11-28","token":"LUSD","type":"published"}
 {"date":"2026-11-28","set_file_hash":"8bebc8a0","sheet_hash":"cf0afdd9","source":"C-CRVUSD-SHEET: crvUSD admin-power surface under the owner proxy, signed by Amin 2026-11-28; shared CDP sheet re-stamped; rubric header re-stamp","token":"LUSD","type":"intake_trigger"}
+{"date":"2026-11-28","set_file_hash":"8bebc8a0","sheet_hash":"32f005e2","source":"C-GHO-LABELS: GHO's multisig signer identity (DET-68 A3) added to the pause row (researcher, A-58 marker); shared CDP sheet re-stamped; rubric header re-stamp","token":"LUSD","type":"intake_trigger"}

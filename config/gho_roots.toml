@@ -58,3 +58,10 @@ index = 117
 found_at_block = 25934895
 date = 2026-09-09
 method = "pool_list walk at the freeze block"
+
+# ---- the Aave Guardian Safe's member identity (GHO sheet pause row, 2026-11-28) ---------
+[[admin_signers]]
+holder_address = "0x2cfe3ec4d5a6811f4b8067f0de7e47dfa938aa30"
+identity = "undisclosed"
+source = "intake-sheets-cdp.md, GHO `pause` row A3 (agent-supplied 2026-11-28, https://aave.com/docs/ecosystem/governance.md)"
+date = 2026-11-28

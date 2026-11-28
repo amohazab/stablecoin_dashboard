@@ -565,7 +565,7 @@ def det_68(b: Bundle, ctx) -> None:
                                       or not 0 < r.signers.threshold <= r.signers.count):
             raise Level3(f"DET-68: {r.power} signers on a {r.holder_type} holder, "
                          f"{r.signers.threshold}-of-{r.signers.count}")
-        if (b.header.token == "crvUSD" and r.holder_type == "multisig" and r.signers is None):
+        if r.holder_type == "multisig" and r.signers is None:      # every token (P-11.18 (b))
             raise Level3(f"DET-68: multisig holder of {r.power} without A3")
 
 

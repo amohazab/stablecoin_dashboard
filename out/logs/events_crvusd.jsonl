@@ -33,3 +33,4 @@
 {"date":"2026-09-30","level":1,"resolution_date":"2026-11-28","resolution_type":"data_correction","token":"crvUSD","trigger":"T-28","type":"quarantine"}
 {"date":"2026-11-28","level":3,"resolution_date":"2026-11-28","resolution_type":"intake_change","token":"crvUSD","trigger":"T-31","type":"quarantine"}
 {"bundle_hash":"768e1ddc1ba0e897f8ed5c1081c2e37e05873b9764681f1115f49155eead28a9","date":"2026-11-28","token":"crvUSD","type":"published"}
+{"date":"2026-11-28","set_file_hash":"9ebdd282","sheet_hash":"32f005e2","source":"C-GHO-LABELS: GHO's multisig signer identity (DET-68 A3) added to the pause row (researcher, A-58 marker); shared CDP sheet re-stamped; rubric header re-stamp","token":"crvUSD","type":"intake_trigger"}

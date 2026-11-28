@@ -16,10 +16,12 @@ W = tomllib.loads((REPO / "templates/wording.toml").read_text(encoding="utf-8"))
 def test_the_label_overlay_is_lusd_only_and_q49_words_the_sp_label():
     assert llm.token_wording(W, "LUSD")["labels"]["lp_flight_share"] == \
         "share of liquidity providers and Stability Pool depositors leaving"
-    for tok in ("crvUSD", "GHO", "USDe"):
+    for tok in ("crvUSD", "USDe"):
         assert llm.token_wording(W, tok) is W
         assert W["labels"]["lp_flight_share"] == (
             "share of liquidity providers leaving in this scenario")
+    gho = llm.token_wording(W, "GHO")                  # P-11.21: GHO's backing words only
+    assert gho["labels"]["lp_flight_share"] == W["labels"]["lp_flight_share"]
     assert W["labels"]["sp_effective_cell"] == \
         "Stability Pool balance less the scenario's depositor-flight share"
 

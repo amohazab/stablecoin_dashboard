@@ -271,7 +271,7 @@ def test_repo_config_loads_and_lend_is_populated():
     assert len(cfg.paired) == 7  # P-3.24: 7 labeled; pmUSD deliberately unlabeled
     assert cfg.paired["0xcea18a8752bb7e7817f9ae7565328fe415c0f2ca"].label == "terminal"
     assert "0xc0c17dd08263c16f6b64e772fb9b723bf1344ddf" not in cfg.paired  # pmUSD
-    assert cfg.sheet["sheet_hash"] == "cf0afdd9"  # crvUSD owner proxy (2026-11-28)
+    assert cfg.sheet["sheet_hash"] == "32f005e2"  # GHO signer record (2026-11-28)
     assert len(cfg.sheet["first_run_read"]) == 35
 
 
