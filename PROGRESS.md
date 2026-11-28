@@ -61,6 +61,9 @@ Status: DONE (opened 2026-09-14; done-condition met 2026-09-15, P-9.03).
 ## Step 10 — USDe as token #4
 Status: Step 10 COMPLETE — 2026-10-27 (opened 2026-10-25, P-10.01; closed P-10.16)
 
+## Step 11 — Automation of the build loop; BOLD (Liquity v2) as its first run
+Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
+
 ## P-3.01 — Block 0.1 anomaly dispositions; Python stack ruling; checksum task
 - **Date:** 2026-09-03
 - **Type:** flag-disposition
@@ -10212,3 +10215,32 @@ Status: Step 10 COMPLETE — 2026-10-27 (opened 2026-10-25, P-10.01; closed P-10
   `tests/test_site.py` (`e2398d9`); `PROGRESS.md`.
 - **Follow-ups spawned:** A-22 per-slot scoping correction (with the judge); P-11.02
   (LUSD member2); A-54 / A-55 / A-56 stay drafts; Phase B.
+
+## P-11.02 — LUSD republished with member2_opening withheld
+
+- **Date:** 2026-11-28
+- **Type:** decision + implementation
+- **Confirmed by:** Amin
+- **Content:**
+  **P-11.01 APPENDED** at `bf32d2b`, pushed (draft = slice, sha256 `fa37ba0a…` on both); suite last 437.
+  **FINDING** (Q13 control, `out/reports/step11-q13-readback.md`): LUSD's published member2_opening
+  (block 26330244) wrote "the available depth is $9.5M at a price impact of 1.0%" and "liquidity
+  drops to $7.7M at the same impact level". The table prints $9.5M at 2.0%
+  (`m2.curve.t0.93.s0.02`) and $7.7M at 0.5% (`m2.curve.t0.88.s0.005`); at 1.0% the rows read
+  $8.9M and $8.5M. The guard checks that a figure is printed, not which row it sits in.
+  **RULED (Amin):** republish LUSD from its stored record, no model call, member2_opening
+  withheld under the existing notice. `python -m factory.report LUSD --from-record 26330244
+  --withhold member2_opening` (the flag is new): report `3c7fb994` → `af4bfec6`, outcome
+  published, `withheld[]` "withheld, judge withdrawn", seven stored texts replayed, member2 shown as the notice,
+  results 89 pass, 6 not evaluated, 1 fail (DET-80), trigger T-28 Level 1 (LUSD:28, open until
+  LUSD's next run on a new bundle; a same-bundle `data_correction` is refused, P-10.12).
+  **SITE** rebuilt: LUSD's pages and the selector move (pill "1 notice(s): gate failure", log
+  row 48); `site.json` behavioral ages move with the date. crvUSD, GHO and USDe pages untouched
+  (no hash line moved).
+  **FLAG:** the notice reads "the local model's draft did not pass the figure guard" — the
+  A-25 wording, not true of this withholding (hosted writer, withheld by ruling). Unchanged.
+  **PROOFS:** suite **437 passed**; ruff clean; commit `cf213f1` (pushed).
+- **Artifacts:** `src/factory/report/__main__.py` (`--withhold`) · `out/{evaluation,report}/LUSD/26330244`
+  · `out/logs/events_lusd.jsonl` · `out/site/{LUSD,index.html,methodology.html,site.json}`; `PROGRESS.md`.
+- **Follow-ups spawned:** a deterministic guard check that a prose figure pair ("X at Y")
+  sits in one table row; the A-25 notice wording; member2 regenerates at LUSD's next monthly run.
