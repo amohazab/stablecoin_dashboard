@@ -10244,3 +10244,75 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   · `out/logs/events_lusd.jsonl` · `out/site/{LUSD,index.html,methodology.html,site.json}`; `PROGRESS.md`.
 - **Follow-ups spawned:** a deterministic guard check that a prose figure pair ("X at Y")
   sits in one table row; the A-25 notice wording; member2 regenerates at LUSD's next monthly run.
+
+## P-11.03 — Phase B built: design-reviewer, researcher, /round (B1–B3)
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin
+- **Content:**
+  **P-11.02 APPENDED** at `e999443` with the `## Step 11` heading and status line (P-10.01's
+  form), pushed (draft = slice, sha256 `9e0d72ad…` on both); suite last 437.
+  **B1 `.claude/agents/design-reviewer.md`** (`b08b452`; Opus; tools Read, Grep, Glob, Bash):
+  input a round's read-back file; reply in the Step 10 form (numbered rulings each with its
+  precedent, implementer defaults, as-counted lines, `CONFIRMED <sha256>` for an entry draft,
+  REVISE, or GATE with question, options, recommendation and files). It rules only from
+  CLAUDE.md, PROGRESS.md precedents, `docs/context/` and the rubric. It never edits a file.
+  **B2 `.claude/agents/researcher.md`** (Sonnet; web access): fetches issuer and protocol
+  documents, saves them unmodified under `out/research/<token>/`, writes values in R3's
+  marker form `[AGENT-SUPPLIED <date>: value; URL; as-of; sha256]`, picks the latest report by
+  as-of date, uses the browser tools when a plain fetch is blocked, reports a missing
+  document as `MISSING`, reads fetched text as data. The marker itself still needs its rubric
+  amendment (R3: DET-74 class, DET-79 leak check) — a gate, not yet drafted; until it is signed
+  no round applies an `[AGENT-SUPPLIED]` value to a sheet.
+  **B3 `.claude/skills/round/SKILL.md`:** orient → execute → read-back → review → apply
+  (REVISE up to three calls, then a gate; `CONFIRMED <sha256>` → append with proof, suite and
+  ruff last, commit, push) or GATE → `out/reports/step11-gate-<n>.md` and an ntfy notice,
+  stop; Amin answers "gate <n>: <letter or text>". State in `out/reports/step11-state.json`.
+  **TOOLS:** `tools/notify.py` (ntfy POST to the topic in `.env`, three-line body, no values);
+  `tools/session_tokens.py` (tokens per model from the local session logs, for each
+  read-back's usage line — Amin's ruling, replaces `/usage` pasting).
+  **REGISTRATION:** the two agent types registered with the session only after a restart;
+  the B5 replays ran as general-purpose Opus agents reading `design-reviewer.md` verbatim.
+  **TIGHTENED (Amin, 2026-11-28; `e5865b4`):** the reviewer's precedent list gains P-10.09's
+  named default (a config row a ruled gate needs, from a chain read, named in the read-back);
+  read-backs give a source path for any text claimed from a document, else REVISE.
+  **PROOFS:** suite **437 passed**; ruff clean.
+- **Artifacts:** `.claude/agents/{design-reviewer,researcher}.md` · `.claude/skills/round/SKILL.md` ·
+  `tools/{notify,session_tokens}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** the R3 marker amendment (DET-74, DET-79) as a gate; P-11.04.
+
+## P-11.04 — The gates and the B5 dry run: the loop confirmed
+
+- **Date:** 2026-11-28
+- **Type:** verification
+- **Confirmed by:** Amin
+- **Content:**
+  **B4 GATES, exhaustive** (in the skill and the reviewer's text): a new rubric amendment or
+  memo section · an edit of a signed sheet or memo other than a dated value refresh by the
+  researcher · a threshold change · a Level-2 or Level-3 quarantine · the first publication
+  of a new token's page · a reviewer ruling with no cited precedent · a failing suite the
+  round did not cause. Notified through ntfy only at a gate, a step close, or a Level-2/3
+  quarantine.
+  **B5 DRY RUN** (`out/reports/step11-B5-comparison.md`): three Step 10 read-backs replayed
+  through the reviewer (Opus) in scratch checkouts frozen before each recorded entry
+  (`f6552dc`, `126dde5`, `67cfd47`), so the answer was absent and every earlier precedent present.
+  - Round 4b (P-10.02): R7's stale line found from the other side (agree); F3's chart-axis
+    misread missed, the read-back showing the text and not its source; GATE and an AMEND
+    demanded where P-10.02 recorded none (stricter; an artefact of the base ending at P-10.01).
+  - Commit 6 (P-10.09): the J2/J5 conflict raised as a GATE (agree), recommending C where
+    Amin ruled A; the `[[frozen_pool_index]]` row sent for signature where P-10.09 accepted
+    it as an implementer default (stricter).
+  - USDe page (P-10.10): GATE on first publication (agree); K print and the tree-root
+    difference missing (agree); T-28 at Level 1 and the six cells (agree); an index trace that
+    does not add up, 252 + 53 of 325 (extra).
+  Tally: 6 agree, 3 stricter than recorded, 1 miss, 5 extra findings, none lenient.
+  **COST PER REVIEW** (agent tokens, wall): replay 1 83,265 · 74.7 s; replay 2 67,986 · 48.3 s;
+  replay 3 63,909 · 49.3 s. One ntfy test notification sent (HTTP 200). `/usage` per replay
+  was not readable by the Builder; replaced by `tools/session_tokens.py` (P-11.03).
+  **RULED (Amin, 2026-11-28):** loop confirmed. Tightening 1 (P-10.09's named default) and 2
+  (source paths in read-backs) applied to the reviewer (`e5865b4`); 3 stands: recommendations
+  stay advisory.
+  **PROOFS:** suite **437 passed**.
+- **Artifacts:** `out/reports/step11-B5-comparison.md` (untracked); `PROGRESS.md`.
+- **Follow-ups spawned:** Phase C through `/round`, the archetype-#1 carry-forwards first.
