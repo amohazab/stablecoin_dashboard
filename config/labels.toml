@@ -132,10 +132,10 @@ date = 2026-09-04
 [[paired_asset]]
 address = "0x9d39a5de30e57443bff2a8307a4256c8797a3497"
 symbol = "sUSDe"
-label = "recurses"
-label_source = "ruling R-2 (P-3.24) - Ethena staked USDe, off-chain exchange/custodian attestations"
-note = "UPGRADE PLANNED: when USDe enters the analyzed set at Step 10, this row moves to the recurses_truncated cross-reference treatment per the GHO pattern - a planned transition, not a rediscovery"
-date = 2026-09-04
+label = "recurses_truncated"
+label_source = "memo 4.1 analyzed-set link: sUSDe wraps USDe (memo 4.3), USDe published at Step 10 (first tree USDe@26275087); cross-referenced, never re-analyzed here (Q37, P-10.13, the GHO pattern); was ruling R-2 (P-3.24) recurses"
+note = "TRANSITION DONE (Step 11, round C-4): the planned move to the recurses_truncated cross-reference treatment, as GHO's sUSDe node (Q37); this row is not in the frozen set today, so no crvUSD tree moves until a pool pairing it re-enters the set"
+date = 2026-11-28
 
 [[paired_asset]]
 address = "0xcea18a8752bb7e7817f9ae7565328fe415c0f2ca"
