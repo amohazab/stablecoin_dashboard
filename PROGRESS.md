@@ -10394,3 +10394,90 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** the R3 marker amendment (`[AGENT-SUPPLIED]`, DET-74/79), a reviewer decision under
   standing ruling 3 replacing P-11.03's "a gate"; until then GHO's USDC date (2026-07-31) is refreshed
   only by Amin's `[ANALYST-SUPPLIED]` fill; BOLD's Inventory round.
+
+## P-11.06 — BOLD (Liquity v2): Inventory and rulings; the order of the next rounds
+
+- **Date:** 2026-11-28
+- **Type:** decision
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 56194a4fd2202d2ba0b1a0326493cae5b6ef33e9dd0ce34ab59d43c90d4756a4
+- **Content:**
+  **P-11.05 APPENDED** at `04b9519`, pushed: confirmed on `3879a9c8…`; appended slice `57a56706…`, equal to the
+  draft with the header placeholder restored (`3879a9c8…`); suite last 443; FLAG, 64 content lines.
+  **INVENTORY** `out/reports/step11-bold-inventory.md` (`f51e0ed2…`, gitignored) and the researcher's report
+  `out/reports/step11-research-bold-inv-1.md` (`c1c5f97c…`; 71 documents under `out/research/BOLD/`, each
+  hashed). Builder spot-check at block 26510910: `totalSupply()` 26,081,646.50; branch debt WETH 12,348,690 ·
+  wstETH 9,757,466 · rETH 3,975,957 (sum 26,082,113: 466.5 above supply, the unminted interest Q3 nets).
+  **RULINGS (reviewer, round C-BOLD-1; each cites its precedent in the read-back review):**
+  1. One token, one report, the existing template; branches are `markets[]` rows keyed by TroveManager address,
+     collateral nodes keyed by collToken address with the branch recorded on each read (P-4.04 R1).
+  2. One analyst anchor, BoldToken `0x6440…eb01d`, dated (P-4.16); the CollateralRegistry derived from
+     `collateralRegistryAddress()` and closed by `boldToken()`; branches by `totalCollaterals()` / `getToken(i)`
+     / `getTroveManager(i)` (DET-04); every other branch contract by forward getter, reverse closure only where
+     none exists, each confirmed at one pinned block. The legacy set (`0xb01d…`, `0xd99d…`) is unreachable from
+     the anchor and appears only as a sheet note; `lend_factory = []`; `totalCollaterals` is immutable, so a
+     change fires T-15 Level 3.
+  3. `supply_ruled` per §0.6: `totalSupply()` plus burn-and-mint bridged supply (BOLD is listed on nine chains:
+     DET-33 rows owed, unresolved rows T-19 Level 1). Backing = ActivePool + DefaultPool collateral per branch,
+     by address; CollSurplusPool and GasPool recorded, never backing.
+  4. DET-03: an ABI getter first, then a slot read with F4 provenance, else Level 3; gross and principal from
+     two independent reads; batched troves (debt held as batch shares) through their own named read; no
+     `interest_absence` read (P-3.20 Item 3).
+  5. rETH: `terminal_other_layer`, volatile, `lst_discount_applies` true (memo §4.5); keyed by the address
+     `getToken(2)` returns at a pinned block (a named config default, P-10.09); WETH uses the existing WETH row;
+     rETH's reference feed is a Chainlink-published USD or Calculated feed if one exists, else a dated
+     `no_reference_feed`; never composed by us (P-3.35 flag 3).
+  6. One shock grid per token, uniform across the three branches, LST discount on wstETH and rETH: 47 cells (36
+     + 9 + 1 + 1), per-branch figures as metric-4 detail; every parameter with a getter (MCR, CCR, SCR, BCR,
+     penalties, baseRate) read per run, never stored.
+  7. Member 2 computed at freeze; no stable collateral, so the structural-insulation finding applies; pools
+     paired with WETH, wstETH or rETH excluded as circular; LUSD as a paired asset is linked, not shocked.
+  8. Admin surface: nine A-rows `none`, the immutable qualifier, evidenced per branch in absence form;
+     Governance's 25% interest share is a mechanism line, not an A-row; the permissionless shutdown is a §12 R6
+     `state_conditional` gate, not `pause`; FUNDS_SAFE and borrower-appointed trove delegates get no row.
+  9. FINDING: WETH's TCR from the Inventory's figures is about 150.9%, 0.9 pp above its 150% CCR; in the −35%
+     cell about 98%, below SCR. A §8.1.4(d) instance in LUSD's 10 pp form would fire T-07 on the first run:
+     recorded for the sheet and stress rounds, not tuned.
+  10. FLAG on a `[VERIFIED]` value: LUSD sheet line 415 says BOLD launched 2025-01-23 (Curve proposal
+     2025-01-24, verified 2026-09-01); the researcher's reads put that date on the legacy deployment `0xb01d…`
+     (block 21640111, 2025-01-16); BOLD was redeployed as `0x6440…` (block 22483043, 2025-05-14, live
+     2025-05-19). Decided below: no edit.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) **Q9, no new memo section and no memo edit** — each branch is
+  an instance of §2/§4; H3 per branch (SP capacity not shared, redistribution within the branch); H4 one global
+  fee schedule in the registry, Member 2 and the joint cell only, its state gate checked per branch; Safety Mode
+  and shutdown are metric-4 regime flags; urgent redemption its own §12 path, R6 `state_conditional`; JIT
+  liquidation excluded by §7.1 (bias: understates); oracle-failure shutdown takes §7.3's crvUSD/GHO scope-out;
+  open for the stress round: whether urgent redemption on a shut-down branch counts toward H4 capacity; if the
+  sheet round finds a mechanism no existing form expresses, that is gate (a) then (memo §1; §15.2 P3) — every
+  listed mechanism maps onto an existing memo form; a new section would restate H3/H4 with other parameters
+  (one-owner rule). (b) DET-15(b) for BOLD: O = Σ branches' gross debt less accrued interest and
+  batch-management fee not yet minted (the crvUSD clause's shape), through the amendment log at the rubric round
+  — the same accounting shape as crvUSD (debt grows, interest minted on touch), so the identity closes on minted
+  supply, residual ≈ 0. (c) DET-03: principal = recorded debt at last touch plus pending redistributed debt;
+  accrued_interest = accrued interest plus accrued batch fee, the same line as O. (d) The BOLD sheet in its own
+  file `docs/context/intake-sheet-bold.md` (P-10.02; a `SHEET_FILE` entry; three published CDP mirrors stay at
+  `45614b2b`); on-chain values are read per run, never `[AGENT-SUPPLIED]` sheet values; constants with no getter
+  (MIN_DEBT, gas compensation, REDEMPTION_BETA, the decay factor, URGENT_REDEMPTION_BONUS) may be sheet values.
+  (e) `out/research/` is gitignored with a reason line, no manifest (P-8.01 P5; the R3 marker already carries
+  URL, as-of and sha256). (f) LUSD sheet line 415: no edit (nothing reads it; the BOLD sheet records both
+  deployments). (g) **Order:** the R3 marker amendment (DET-74 class; a DET-79 literal, since the tag's digits
+  before the colon miss the current pattern) · the BOLD sheet with first-contact reads at one pinned block and a
+  second researcher brief (rETH feed, post-shutdown liquidations, feed-directory rows) · the rubric's per-token
+  BOLD instances (DET-15(b), DET-63, DET-61, DET-55, H3/H4 lineage) · config · the adapter and a rehearsal run ·
+  the tree · stress, the first promoted run, spot-check sheet · report and page at gate (d) · the scheduled task
+  after gate (d) — publication precedes scheduling so no run publishes before Amin reads the page (P-10.10 →
+  P-10.11).
+  **AS-COUNTED.** Builder: the Inventory and read-back said "sum = supply" (26,082,113 vs 26,081,646.50); C4 was
+  dispositioned as changing no figure although BOLD on nine chains feeds `supply_ruled`; the contradiction of
+  LUSD sheet line 415 was not reported; Q2 recommended two anchors where P-4.16 gives one; the branch derivation
+  route was stated without a read; Q12 put the scheduled task before first publication; the state file kept
+  C-carry's fields; the researcher wrote and deleted a stray file outside its paths (`scratch_placeholder.txt`
+  under `AppData\Roaming`), unreported in the read-back. C-carry's third review call was miscounted "second" and
+  its TOKENS window ended inside the measuring turn (P-11.05's confirmation, 170,037 agent tokens). Design
+  layer: none.
+  **PROOFS:** suite 443 passed; ruff clean; `git status` shows no tracked `out/` change (CDP outputs
+  byte-identical). **TOKENS** (`tools/session_tokens.py --since 2026-11-28T03:07:00Z --until
+  2026-11-28T03:25:15Z`): Opus 34 msgs, output 82,687; Sonnet 14 msgs, output 18,729. Reviewer call 1: 270,176
+  agent tokens.
+- **Artifacts:** `.gitignore` (`out/research/`); `PROGRESS.md`. Untracked: the Inventory, the research report.
+- **Follow-ups spawned:** the R3 marker amendment (next round); the BOLD sheet round; the §8.1.4(d)
+  instance for BOLD's CCR margin; GHO's USDC attestation date still waits on that amendment.

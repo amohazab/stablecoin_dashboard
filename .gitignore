@@ -20,3 +20,7 @@ out/behavioral-raw/
 tests/fixtures/webacy-raw/
 # Scheduler run logs and the chain lock (P-8.04 Q9)
 out/logs/scheduler/
+
+# Step 11: third-party documents saved by the researcher (audit PDFs and pages, repo and docs copies);
+# the R3 marker carries URL, as-of and sha256 for every value applied (P-11.06, C-BOLD-1 Q11)
+out/research/
