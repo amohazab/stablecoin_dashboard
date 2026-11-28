@@ -89,7 +89,7 @@
 <table class="striped"><tr><th>depth-truncated node</th><th>reason</th><th class="num">share of backing</th></tr>
 {% for f in ids('verif.truncated.') if f.endswith('.share') %}
 {% set sym = raw('tree.node.' ~ f.split('.')[2] ~ '.symbol') if ('tree.node.' ~ f.split('.')[2] ~ '.symbol') in rows else '' %}
-<tr><td>{{ rows[f].label[11:] }}</td><td>{{ v(f[:-6] ~ '.reason') }}{% for n in ids('note.') if n.endswith('.applies_to') and sym in raw(n) %}<br><span class="meta">{{ v(n[:-11] ~ '.note') }} {{ w.rubric.tag_date.format(date=v(n[:-11] ~ '.date')) }}</span>{% endfor %}</td><td class="num" title="{{ f }}">{{ v(f) }}</td></tr>
+<tr><td>{{ rows[f].label[11:] }}</td><td>{{ v(f[:-6] ~ '.reason') }}{% set lk = w.get('truncated_link', {}).get(f.split('.')[2]) %}{% if lk %}<br><span class="meta">{{ lk.text }}: <a href="../{{ lk.token }}/index.html">{{ lk.token }} report</a></span>{% endif %}{% for n in ids('note.') if n.endswith('.applies_to') and sym in raw(n) %}<br><span class="meta">{{ v(n[:-11] ~ '.note') }} {{ w.rubric.tag_date.format(date=v(n[:-11] ~ '.date')) }}</span>{% endfor %}</td><td class="num" title="{{ f }}">{{ v(f) }}</td></tr>
 {% endfor %}</table>
 {% endif %}
 {% if ids('verif.staleness.0x') %}

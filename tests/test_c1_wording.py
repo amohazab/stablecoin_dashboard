@@ -37,3 +37,19 @@ def test_the_member2_symbol_table_and_the_page_line():
     bare = jinja2.Template(re.sub(r"^.*?Depeg", "Depeg", line)).render(
         rows={}, v=lambda f: "0xdac1…1ec7")
     assert "target: <code>0xdac1…1ec7</code>" in bare
+
+
+def test_gho_names_the_usde_link_beside_its_susde_truncation():
+    addr = "0x9d39a5de30e57443bff2a8307a4256c8797a3497"                    # GHO's sUSDe node
+    assert W["truncated_link"][addr]["token"] == "USDe"
+    assert "truncated_link" in (REPO / "templates/index.html.j2").read_text(encoding="utf-8")
+    import json
+    tree = json.loads(max((REPO / "out/trees/GHO").glob("2*.json")).read_text(encoding="utf-8"))
+    assert addr in {n["address"] for n in tree["truncated_nodes"]}         # the page row it joins
+
+
+def test_crvusd_susde_paired_row_carries_the_cross_reference_treatment():
+    from factory.config import load
+    row = load(REPO / "config", "crvUSD").paired[
+        "0x9d39a5de30e57443bff2a8307a4256c8797a3497"]
+    assert row.label == "recurses_truncated" and "analyzed-set link" in row.label_source

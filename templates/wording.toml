@@ -629,3 +629,10 @@ lp_flight_share = "share of liquidity providers and Stability Pool depositors le
 # with no entry here prints as its address alone.
 [member2_symbol]
 "0xdac17f958d2ee523a2206206994597c13d831ec7" = "USDT"
+
+# Step 11 (C-3; P-10.14's flag): a depth-truncated node that is an analyzed-set link names the
+# link beside the generic reason (display words, no figure; the labels row owns the label).
+# Keyed by the node's address; the link is relative, the token pages sharing out/site/.
+[truncated_link."0x9d39a5de30e57443bff2a8307a4256c8797a3497"]
+token = "USDe"
+text = "sUSDe wraps USDe, so the backing behind it is analyzed in USDe's own report"
