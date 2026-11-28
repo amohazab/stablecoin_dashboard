@@ -163,7 +163,7 @@
    "section": "header",
    "source_path": "bundle/header/run_block",
    "unit": "block",
-   "value": 26512810
+   "value": 26515002
   },
   {
    "denominator": null,
@@ -173,7 +173,7 @@
    "section": "header",
    "source_path": "bundle/header/block_timestamp",
    "unit": "unix_s",
-   "value": 1795857875
+   "value": 1795884179
   },
   {
    "denominator": null,
@@ -193,7 +193,7 @@
    "section": "header",
    "source_path": "bundle/header/bundle_hash",
    "unit": "hash",
-   "value": "87cbe3e68bd7c6a1b2f1647b86dc22b0231fbb03b6f1ddf9d6c7316b4fab629e"
+   "value": "676f2daf8c180ed8fd9cc077a9edfec81ad48a34213ffc0b129e895a8e734b3b"
   },
   {
    "denominator": null,
@@ -223,7 +223,7 @@
    "section": "header",
    "source_path": "tree/tree_hash",
    "unit": "hash",
-   "value": "28aa5c542f2d46aab85fc67897b61a437b95de39d9157b39fc83c90e3979849a"
+   "value": "23f9a6b4515d7bbb2b1cdbcce14867832b0904e237aaf4cdf3795497989e2f87"
   },
   {
    "denominator": null,
@@ -233,7 +233,7 @@
    "section": "header",
    "source_path": "stress/header/stress_hash",
    "unit": "hash",
-   "value": "d01137282199943510405211034a9a73a0ad0f147bb10cd14fa3a0cf88d245a7"
+   "value": "94c4959cabf11339f5f9bcbc22c9c45546d7a59ce32cfbf44242a20ad47a71ea"
   },
   {
    "denominator": "backing_value",
@@ -243,7 +243,7 @@
    "section": "verifiability",
    "source_path": "tree/bars/[name=terminal]/share",
    "unit": "ratio",
-   "value": "0.3073960707556942586212494091"
+   "value": "0.3074160970633331159692262984"
   },
   {
    "denominator": "backing_value",
@@ -253,7 +253,7 @@
    "section": "verifiability",
    "source_path": "tree/bars/[name=terminal_other_layer]/share",
    "unit": "ratio",
-   "value": "0.6926039292443057413787505909"
+   "value": "0.6925839029366668840307737016"
   },
   {
    "denominator": "backing_value",
@@ -373,7 +373,7 @@
    "section": "verifiability",
    "source_path": "tree/nodes/[address=0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0]/share",
    "unit": "ratio",
-   "value": "0.5118179448367754093574095225"
+   "value": "0.5117861406435844094931150911"
   },
   {
    "denominator": null,
@@ -413,7 +413,7 @@
    "section": "verifiability",
    "source_path": "tree/nodes/[address=0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2]/share",
    "unit": "ratio",
-   "value": "0.3073960707556942586212494091"
+   "value": "0.3074160970633331159692262984"
   },
   {
    "denominator": null,
@@ -453,7 +453,7 @@
    "section": "verifiability",
    "source_path": "tree/nodes/[address=0xae78736cd615f374d3085123a210448e74fc6393]/share",
    "unit": "ratio",
-   "value": "0.1807859844075303320213410684"
+   "value": "0.1807977622930824745376586105"
   },
   {
    "denominator": null,
@@ -603,7 +603,7 @@
    "section": "supply",
    "source_path": "bundle/supply/total_supply",
    "unit": "base_units",
-   "value": 26082249570652209181165384
+   "value": 26143619600945673369761288
   },
   {
    "denominator": null,
@@ -613,7 +613,7 @@
    "section": "supply",
    "source_path": "bundle/supply/supply_ruled",
    "unit": "base_units",
-   "value": 26082249570652209181165384
+   "value": 26143619600945673369761288
   },
   {
    "denominator": null,
@@ -623,7 +623,7 @@
    "section": "supply",
    "source_path": "bundle/supply/origination_sum",
    "unit": "base_units",
-   "value": 26082249570652209181165384
+   "value": 26143619600945673369761288
   },
   {
    "denominator": null,
@@ -703,7 +703,7 @@
    "section": "supply",
    "source_path": "tree/root/backing_value",
    "unit": "value_scale_units",
-   "value": 57881429661500833811101457
+   "value": 57810681074398268571166771
   },
   {
    "denominator": null,
@@ -723,7 +723,7 @@
    "section": "supply",
    "source_path": "tree/root/backed_supply",
    "unit": "base_units",
-   "value": 26082249570652209181165384
+   "value": 26143619600945673369761288
   },
   {
    "denominator": null,
@@ -743,7 +743,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m1/pre/ratio",
    "unit": "ratio",
-   "value": "1.109557945666927239556821155"
+   "value": "1.105619743432493102447261378"
   },
   {
    "denominator": null,
@@ -753,7 +753,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.372777329954768605468815129"
+   "value": "1.375716291595737275411727943"
   },
   {
    "denominator": null,
@@ -763,7 +763,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m1/pre/share_below_100",
    "unit": "ratio",
-   "value": "0.5613423536841640453161896788"
+   "value": "0.5620756262462565839061341438"
   },
   {
    "denominator": null,
@@ -773,7 +773,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m1/post/share_below_100",
    "unit": "ratio",
-   "value": "0.3423666617399335893662459041"
+   "value": "0.3407947326620965514253769351"
   },
   {
    "denominator": null,
@@ -783,7 +783,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m1/gap",
    "unit": "ratio",
-   "value": "0.263219384287841365911993974"
+   "value": "0.270096548163244172964466565"
   },
   {
    "denominator": null,
@@ -793,7 +793,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m2/bad_debt",
    "unit": "base_units",
-   "value": 1103659496742392813720232
+   "value": 1063176883446505036433218
   },
   {
    "denominator": "supply_ruled",
@@ -803,7 +803,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m2/pct_supply",
    "unit": "ratio",
-   "value": "0.04231458232744741176207878356"
+   "value": "0.04066678216998106656590060471"
   },
   {
    "denominator": null,
@@ -813,7 +813,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m3/forced_sell_volume",
    "unit": "base_units",
-   "value": 1103659496742392813720232
+   "value": 1063176883446505036433218
   },
   {
    "denominator": null,
@@ -823,7 +823,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m3/exit_depth",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": "exit_depth",
@@ -833,7 +833,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m3/ratio",
    "unit": "ratio",
-   "value": "0.1393038566158070798672005289"
+   "value": "0.1332444862895073175004016807"
   },
   {
    "denominator": null,
@@ -853,7 +853,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/cells/[id=M2-t0.93-lp0]/m3/exit_depth",
    "unit": "base_units",
-   "value": 7317474258718518304043155
+   "value": 7375612905433197680276345
   },
   {
    "denominator": "exit_depth",
@@ -873,7 +873,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/WETH/offset_debt",
    "unit": "base_units",
-   "value": 7001445010803438783492816
+   "value": 7134917622199186246597014
   },
   {
    "denominator": null,
@@ -883,7 +883,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/WETH/redistributed_debt",
    "unit": "base_units",
-   "value": 5219755348135947022176858
+   "value": 5086754018039787657666110
   },
   {
    "denominator": null,
@@ -893,7 +893,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/WETH/redistributed_positions_below_100",
    "unit": "base_units",
-   "value": 1103659496742392813720232
+   "value": 1063176883446505036433218
   },
   {
    "denominator": null,
@@ -923,7 +923,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/WETH/sp_effective",
    "unit": "base_units",
-   "value": 7001446010803438783492816
+   "value": 7134918622199186246597014
   },
   {
    "denominator": null,
@@ -933,7 +933,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/WETH/tcr_post",
    "unit": "ratio",
-   "value": "0.8333096737625866598803144858"
+   "value": "0.8366785951771798299876895342"
   },
   {
    "denominator": null,
@@ -953,7 +953,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/rETH/offset_debt",
    "unit": "base_units",
-   "value": 146471448124395185628526
+   "value": 146480342003592499363532
   },
   {
    "denominator": null,
@@ -1003,7 +1003,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/rETH/sp_effective",
    "unit": "base_units",
-   "value": 1607067928346052360768491
+   "value": 1607342656712201375586822
   },
   {
    "denominator": null,
@@ -1013,7 +1013,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/rETH/tcr_post",
    "unit": "ratio",
-   "value": "1.331594171608052588816392341"
+   "value": "1.329999960723423894232659137"
   },
   {
    "denominator": null,
@@ -1033,7 +1033,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/wstETH/offset_debt",
    "unit": "base_units",
-   "value": 3315506075686248373402540
+   "value": 3561144273670265791253238
   },
   {
    "denominator": null,
@@ -1083,7 +1083,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/wstETH/sp_effective",
    "unit": "base_units",
-   "value": 6062141378973797678640986
+   "value": 6062691676002126350578591
   },
   {
    "denominator": null,
@@ -1093,7 +1093,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/wstETH/tcr_post",
    "unit": "ratio",
-   "value": "1.845055710122990128829458381"
+   "value": "1.852936549620715133743900988"
   },
   {
    "denominator": null,
@@ -1103,7 +1103,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/branch_detail/wstETH/troves_liquidated",
    "unit": "count",
-   "value": 36
+   "value": 39
   },
   {
    "denominator": null,
@@ -1113,7 +1113,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/exit_depth_cell",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": null,
@@ -1153,7 +1153,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/redistributed_debt",
    "unit": "base_units",
-   "value": 5219755348135947022176858
+   "value": 5086754018039787657666110
   },
   {
    "denominator": null,
@@ -1163,7 +1163,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/redistributed_positions_below_100",
    "unit": "base_units",
-   "value": 1103659496742392813720232
+   "value": 1063176883446505036433218
   },
   {
    "denominator": null,
@@ -1193,7 +1193,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/sp_effective_cell",
    "unit": "base_units",
-   "value": 14670655318123288822902293
+   "value": 14804952954913513972762427
   },
   {
    "denominator": null,
@@ -1203,7 +1203,7 @@
    "section": "mechanism state",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m4/tcr_post",
    "unit": "ratio",
-   "value": "1.372777329954768605468815129"
+   "value": "1.375716291595737275411727943"
   },
   {
    "denominator": null,
@@ -1213,7 +1213,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s20-d0-lp0]/m1/post/ratio",
    "unit": "ratio",
-   "value": "2.086140729087354582028861338"
+   "value": "2.084204587522088292082233493"
   },
   {
    "denominator": null,
@@ -1243,7 +1243,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s20-d0-lp0]/m3/exit_depth",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": null,
@@ -1253,7 +1253,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s20-d0-lp30]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.977196654327519047221781029"
+   "value": "1.973333370184894682823943602"
   },
   {
    "denominator": null,
@@ -1283,7 +1283,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s20-d0-lp30]/m3/exit_depth",
    "unit": "base_units",
-   "value": 4227616490484701444943385
+   "value": 4257418667606525851128196
   },
   {
    "denominator": null,
@@ -1293,7 +1293,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s20-d0-lp60]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.888232025811082909756984706"
+   "value": "1.882952687862716348292686475"
   },
   {
    "denominator": null,
@@ -1323,7 +1323,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s20-d0-lp60]/m3/exit_depth",
    "unit": "base_units",
-   "value": 855105043980413286260369
+   "value": 874688856933680820127254
   },
   {
    "denominator": null,
@@ -1333,7 +1333,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp0]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.760607910162936033847542774"
+   "value": "1.761065297329073285334730583"
   },
   {
    "denominator": null,
@@ -1343,7 +1343,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp0]/m2/bad_debt",
    "unit": "base_units",
-   "value": 229426153177052132780675
+   "value": 213709166074512411615380
   },
   {
    "denominator": "exit_depth",
@@ -1353,7 +1353,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp0]/m3/ratio",
    "unit": "ratio",
-   "value": "0.02895815968641285771417104020"
+   "value": "0.02678347177437496667369348136"
   },
   {
    "denominator": null,
@@ -1363,7 +1363,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp0]/m3/exit_depth",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": null,
@@ -1373,7 +1373,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp30]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.656277818239701629570835217"
+   "value": "1.654328988785843964186949590"
   },
   {
    "denominator": null,
@@ -1383,7 +1383,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp30]/m2/bad_debt",
    "unit": "base_units",
-   "value": 587731369849043127514781
+   "value": 576573364180734468976319
   },
   {
    "denominator": "exit_depth",
@@ -1393,7 +1393,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp30]/m3/ratio",
    "unit": "ratio",
-   "value": "0.1390219219675858065021138288"
+   "value": "0.1354279222214426235531031894"
   },
   {
    "denominator": null,
@@ -1403,7 +1403,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp30]/m3/exit_depth",
    "unit": "base_units",
-   "value": 4227616490484701444943385
+   "value": 4257418667606525851128196
   },
   {
    "denominator": null,
@@ -1413,7 +1413,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp60]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.572747802461098119706342426"
+   "value": "1.569119655259053192510110682"
   },
   {
    "denominator": null,
@@ -1423,7 +1423,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp60]/m2/bad_debt",
    "unit": "base_units",
-   "value": 950678192222731210741794
+   "value": 948557547934579026285981
   },
   {
    "denominator": "exit_depth",
@@ -1433,7 +1433,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp60]/m3/ratio",
    "unit": "ratio",
-   "value": "1.111767728321933611446917815"
+   "value": "1.084451391389451475743205570"
   },
   {
    "denominator": null,
@@ -1443,7 +1443,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s35-d0-lp60]/m3/exit_depth",
    "unit": "base_units",
-   "value": 855105043980413286260369
+   "value": 874688856933680820127254
   },
   {
    "denominator": null,
@@ -1453,7 +1453,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.372777329954768605468815129"
+   "value": "1.375716291595737275411727943"
   },
   {
    "denominator": null,
@@ -1463,7 +1463,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m2/bad_debt",
    "unit": "base_units",
-   "value": 1103659496742392813720232
+   "value": 1063176883446505036433218
   },
   {
    "denominator": "exit_depth",
@@ -1473,7 +1473,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m3/ratio",
    "unit": "ratio",
-   "value": "0.1393038566158070798672005289"
+   "value": "0.1332444862895073175004016807"
   },
   {
    "denominator": null,
@@ -1483,7 +1483,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp0]/m3/exit_depth",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": null,
@@ -1493,7 +1493,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp30]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.285682578699790765157499474"
+   "value": "1.285285244785105058453418636"
   },
   {
    "denominator": null,
@@ -1503,7 +1503,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp30]/m2/bad_debt",
    "unit": "base_units",
-   "value": 1863994387238008571603664
+   "value": 1836259094295850282244503
   },
   {
    "denominator": "exit_depth",
@@ -1513,7 +1513,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp30]/m3/ratio",
    "unit": "ratio",
-   "value": "0.4409090539393508979502158540"
+   "value": "0.4313080854056984334271344769"
   },
   {
    "denominator": null,
@@ -1523,7 +1523,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp30]/m3/exit_depth",
    "unit": "base_units",
-   "value": 4227616490484701444943385
+   "value": 4257418667606525851128196
   },
   {
    "denominator": null,
@@ -1533,7 +1533,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp60]/m1/post/ratio",
    "unit": "ratio",
-   "value": "1.211243453530429954610811589"
+   "value": "1.207733731440695916336134272"
   },
   {
    "denominator": null,
@@ -1543,7 +1543,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp60]/m2/bad_debt",
    "unit": "base_units",
-   "value": 2635545141954280754096813
+   "value": 2628461648294022384963838
   },
   {
    "denominator": "exit_depth",
@@ -1553,7 +1553,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp60]/m3/ratio",
    "unit": "ratio",
-   "value": "3.082130272189868590514882909"
+   "value": "3.005024732461308994036938985"
   },
   {
    "denominator": null,
@@ -1563,7 +1563,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s50-d0-lp60]/m3/exit_depth",
    "unit": "base_units",
-   "value": 855105043980413286260369
+   "value": 874688856933680820127254
   },
   {
    "denominator": null,
@@ -1573,7 +1573,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp0]/m1/post/ratio",
    "unit": "ratio",
-   "value": "0.8143834898938381778668478207"
+   "value": "0.8162370560588833702540141098"
   },
   {
    "denominator": null,
@@ -1583,7 +1583,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp0]/m2/bad_debt",
    "unit": "base_units",
-   "value": 3415435449287199780084676
+   "value": 3350362345091036784763463
   },
   {
    "denominator": "exit_depth",
@@ -1593,7 +1593,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp0]/m3/ratio",
    "unit": "ratio",
-   "value": "0.4310961229549426606883604914"
+   "value": "0.4198899698686180411246124518"
   },
   {
    "denominator": null,
@@ -1603,7 +1603,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp0]/m3/exit_depth",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": null,
@@ -1613,7 +1613,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp30]/m1/post/ratio",
    "unit": "ratio",
-   "value": "0.7704095830271350946716471496"
+   "value": "0.7702722335708969345005775420"
   },
   {
    "denominator": null,
@@ -1623,7 +1623,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp30]/m2/bad_debt",
    "unit": "base_units",
-   "value": 4927758079957828572028078
+   "value": 4891893146791198525126224
   },
   {
    "denominator": "exit_depth",
@@ -1633,7 +1633,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp30]/m3/ratio",
    "unit": "ratio",
-   "value": "1.165611424557778425711080856"
+   "value": "1.149027974160071806517655701"
   },
   {
    "denominator": null,
@@ -1643,7 +1643,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp30]/m3/exit_depth",
    "unit": "base_units",
-   "value": 4227616490484701444943385
+   "value": 4257418667606525851128196
   },
   {
    "denominator": null,
@@ -1653,7 +1653,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp60]/m1/post/ratio",
    "unit": "ratio",
-   "value": "0.7254340190637364820304529909"
+   "value": "0.7232996180006745196317971114"
   },
   {
    "denominator": null,
@@ -1663,7 +1663,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp60]/m2/bad_debt",
    "unit": "base_units",
-   "value": 6847404671418078234562139
+   "value": 6862107799273097022912110
   },
   {
    "denominator": "exit_depth",
@@ -1673,7 +1673,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp60]/m3/ratio",
    "unit": "ratio",
-   "value": "8.007676623615989691564069737"
+   "value": "7.845198603911544011200700009"
   },
   {
    "denominator": null,
@@ -1683,7 +1683,7 @@
    "section": "stress (Member 1)",
    "source_path": "stress/cells/[id=M1-s70-d0-lp60]/m3/exit_depth",
    "unit": "base_units",
-   "value": 855105043980413286260369
+   "value": 874688856933680820127254
   },
   {
    "denominator": null,
@@ -1693,7 +1693,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/sensitivity_rows/[k=80]/depth_at_2pct",
    "unit": "base_units",
-   "value": 7567478643159604267801339
+   "value": 7628428763292054789703909
   },
   {
    "denominator": "frozen_set_tvl",
@@ -1703,7 +1703,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/sensitivity_rows/[k=80]/share_of_F",
    "unit": "ratio",
-   "value": "0.8978112190863732263357411195"
+   "value": "0.8971061176922079208097079711"
   },
   {
    "denominator": null,
@@ -1713,7 +1713,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/sensitivity_rows/[k=90]/depth_at_2pct",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": "frozen_set_tvl",
@@ -1733,7 +1733,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/sensitivity_rows/[k=95]/depth_at_2pct",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": "frozen_set_tvl",
@@ -1783,7 +1783,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.005]/total",
    "unit": "base_units",
-   "value": 5915089387652392086895351
+   "value": 5959685775072608236524454
   },
   {
    "denominator": null,
@@ -1793,7 +1793,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.005]/pool_depth",
    "unit": "base_units",
-   "value": 5915089387652392086895351
+   "value": 5959685775072608236524454
   },
   {
    "denominator": null,
@@ -1823,7 +1823,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.01]/total",
    "unit": "base_units",
-   "value": 7032824282342481114416696
+   "value": 7085688943813765908298822
   },
   {
    "denominator": null,
@@ -1833,7 +1833,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.01]/pool_depth",
    "unit": "base_units",
-   "value": 7032824282342481114416696
+   "value": 7085688943813765908298822
   },
   {
    "denominator": null,
@@ -1863,7 +1863,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.02]/total",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": null,
@@ -1873,7 +1873,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.02]/pool_depth",
    "unit": "base_units",
-   "value": 7922677257861060693298630
+   "value": 7979143550724377375829070
   },
   {
    "denominator": null,
@@ -1903,7 +1903,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.05]/total",
    "unit": "base_units",
-   "value": 8771450469862402962476631
+   "value": 8837545226478024273954549
   },
   {
    "denominator": null,
@@ -1913,7 +1913,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.05]/pool_depth",
    "unit": "base_units",
-   "value": 8771450469862402962476631
+   "value": 8837545226478024273954549
   },
   {
    "denominator": null,
@@ -1953,7 +1953,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/concentration/share_of_exit_depth",
    "unit": "ratio",
-   "value": "0.9551668453553348679244083781"
+   "value": "0.9560460611840373084567074313"
   },
   {
    "denominator": null,
@@ -1993,7 +1993,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/dex_liquidity_total_discovered",
    "unit": "usd_whole",
-   "value": 21253773
+   "value": 21556850
   },
   {
    "denominator": null,
@@ -2003,7 +2003,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/curve_mainnet_liquidity",
    "unit": "usd_whole",
-   "value": 14478302
+   "value": 14781294
   },
   {
    "denominator": "dex_liquidity_total_discovered",
@@ -2013,7 +2013,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/x",
    "unit": "ratio",
-   "value": "0.3187890921767161058885874052"
+   "value": "0.3143110426616133618780109339"
   },
   {
    "denominator": null,
@@ -2023,7 +2023,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/literal",
    "unit": "literal",
-   "value": "31.9% of discovered DEX liquidity lies outside modeled venues"
+   "value": "31.4% of discovered DEX liquidity lies outside modeled venues"
   },
   {
    "denominator": null,
@@ -2083,7 +2083,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.88/0.005",
    "unit": "base_units",
-   "value": 5049229669862461791256282
+   "value": 5086948064815404081175641
   },
   {
    "denominator": null,
@@ -2093,7 +2093,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.88/0.01",
    "unit": "base_units",
-   "value": 6063798910770698256141761
+   "value": 6119050997606561442469744
   },
   {
    "denominator": null,
@@ -2103,7 +2103,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.88/0.02",
    "unit": "base_units",
-   "value": 6889948181008325742853333
+   "value": 6941982100077971933241081
   },
   {
    "denominator": null,
@@ -2113,7 +2113,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.88/0.05",
    "unit": "base_units",
-   "value": 7669088996994281153937045
+   "value": 7726613432197662428818005
   },
   {
    "denominator": null,
@@ -2123,7 +2123,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.93/0.005",
    "unit": "base_units",
-   "value": 5409942189614353079331029
+   "value": 5450755895666307167395046
   },
   {
    "denominator": null,
@@ -2133,7 +2133,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.93/0.01",
    "unit": "base_units",
-   "value": 6472564260386998273670648
+   "value": 6521973788982271268386485
   },
   {
    "denominator": null,
@@ -2143,7 +2143,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.93/0.02",
    "unit": "base_units",
-   "value": 7317474258718518304043155
+   "value": 7375612905433197680276345
   },
   {
    "denominator": null,
@@ -2153,7 +2153,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.93/0.05",
    "unit": "base_units",
-   "value": 8127384232621047373031591
+   "value": 8189257181672161472871198
   },
   {
    "denominator": null,
@@ -2163,7 +2163,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.97/0.005",
    "unit": "base_units",
-   "value": 5698685323645890756651289
+   "value": 5741599494078176185819824
   },
   {
    "denominator": null,
@@ -2173,7 +2173,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.97/0.01",
    "unit": "base_units",
-   "value": 6792891845311852466576770
+   "value": 6844086112389946273557194
   },
   {
    "denominator": null,
@@ -2183,7 +2183,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.97/0.02",
    "unit": "base_units",
-   "value": 7664881421431606363246833
+   "value": 7720512900302282851508511
   },
   {
    "denominator": null,
@@ -2193,7 +2193,7 @@
    "section": "stress (Member 2)",
    "source_path": "stress/assumptions/m2_curves/0.97/0.05",
    "unit": "base_units",
-   "value": 8495446132683772353399663
+   "value": 8560057305122944273385440
   },
   {
    "denominator": null,
@@ -2621,7 +2621,7 @@
    "section": "assumptions",
    "source_path": "stress/assumptions/engagement_thresholds",
    "unit": "literal",
-   "value": "collateral-price shocks that first engage each branch - WETH: first liquidation -7.26% (min ICR 1.1861), safety restrictions already below (TCR 1.4408), shutdown -23.65%; wstETH: first liquidation -9.03% (min ICR 1.3191), safety restrictions -47.30% (TCR 3.0360), shutdown -60.47%; rETH: first liquidation -11.94% (min ICR 1.3627), safety restrictions -39.20% (TCR 2.6318), shutdown -54.40%"
+   "value": "collateral-price shocks that first engage each branch - WETH: first liquidation -7.15% (min ICR 1.1847), safety restrictions already below (TCR 1.4391), shutdown -23.56%; wstETH: first liquidation -8.76% (min ICR 1.3152), safety restrictions -46.90% (TCR 3.0135), shutdown -60.18%; rETH: first liquidation -11.82% (min ICR 1.3609), safety restrictions -39.13% (TCR 2.6286), shutdown -54.35%"
   },
   {
    "denominator": null,
@@ -6831,7 +6831,7 @@
    "section": "mechanism state",
    "source_path": "gate/DET-61/ccr_WETH/tcr",
    "unit": "ratio",
-   "value": "1.440794845376240539686554944"
+   "value": "1.439072005307933828317043448"
   },
   {
    "denominator": null,
@@ -6851,7 +6851,7 @@
    "section": "mechanism state",
    "source_path": "gate/DET-61/ccr_WETH/u",
    "unit": "ratio",
-   "value": "1.041092008910053381475224425"
+   "value": "1.042338392010501759810396019"
   },
   {
    "denominator": null,
@@ -8004,7 +8004,7 @@
    "value": "n/a — archetype #1 holds no off-chain counterparties; no WBTC custodian exposure — no WBTC node in the BOLD tree."
   }
  ],
- "run_block": 26512810,
- "table_hash": "5ac74be28317e2ebb09531745c5dd835dea2bcb931c9f5b27e37b560833888a9",
+ "run_block": 26515002,
+ "table_hash": "919f6114fdaf11fbc8b283cfe56fbc95d35ec97d547a714ceb5ed3ecccc10d88",
  "token": "BOLD"
 }
