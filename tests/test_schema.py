@@ -326,7 +326,7 @@ def test_the_mirrors_carry_m4_and_bias_and_retire_member2_target():
     from factory.config import load
     for token, n in (("crvUSD", 18), ("GHO", 9), ("LUSD", 9)):
         cfg = load(REPO / "config", token)
-        assert cfg.sheet["sheet_hash"] == "45614b2b"      # Q37 stamp (P-10.14a)
+        assert cfg.sheet["sheet_hash"] == "4d264d25"      # GHO USDC refresh stamp (P-11.08)
         assert len(cfg.m4_fields) == n
         assert len(cfg.bias_table) == 9
         assert {str(r["date"]) for r in cfg.bias_table} == {"2026-09-14"}   # B-11d edit C

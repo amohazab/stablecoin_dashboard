@@ -52,7 +52,9 @@ def inputs():
     from factory.stress import load_inputs
     out = {}
     for tok, blk in BLOCKS.items():
-        inp = load_inputs(REPO, tok)
+        # P-11.08: load_inputs pairs the latest promoted bundle (replaced below by the recorded
+        # one) with the current mirror; a sheet re-stamp before the next monthly run is expected
+        inp = load_inputs(REPO, tok, allow_stale_sheet=True)
         # P-8.06: the recorded block, not the token's newest run
         from factory.schema import Bundle, VerifiabilityTree
         from tests.llm_fake import restamp_bundle  # P-10.14c: the current sheet stamp

@@ -105,7 +105,9 @@ def runs():
     from factory.stress import load_inputs
     out = {}
     for tok, blk in BLOCKS.items():
-        inp = load_inputs(REPO, tok)
+        # P-11.08: load_inputs pairs the latest promoted bundle (replaced below by the recorded
+        # one) with the current mirror; a sheet re-stamp before the next monthly run is expected
+        inp = load_inputs(REPO, tok, allow_stale_sheet=True)
         # P-8.06: the recorded block, not the token's newest run (LUSD 26052560)
         inp["bundle"] = Bundle.model_validate_json((REPO / f"out/bundles/{tok}/{blk}.json")
                                                    .read_text(encoding="utf-8"))

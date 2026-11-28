@@ -10551,3 +10551,57 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   date", `table.py` line 465, `synthetic_table.py` line 347) names its kind; the BOLD sheet round; GHO's
   USDC attestation date refreshed by the researcher as a value refresh (it moves the shared CDP sheet
   hash: its own round).
+
+## P-11.08 — GHO's USDC disclosure date refreshed; the source-over-docs standing rule
+
+- **Date:** 2026-11-28
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 380155c31f8ac71cb2fed0d0c729e2b59aa0bb7d029b5a9cc4e8b35184b6d0f0
+- **Content:**
+  **P-11.07 APPENDED** at `3c924d6`, pushed: confirmed on `a55b8996…`, appended slice `fa3cbd09…` (CRLF,
+  from its header), equal to the draft with the header placeholder restored (`a55b8996…`); suite last 448.
+  **AMIN (chat, 2026-11-28, session d91c98b9 log line 32):** "Run straight through to the next gate in the
+  four-item list; do not stop at checkpoints between rounds." **Standing rule:** "when issuer docs contradict
+  the verified deployed source, the source wins for the model; the conflict is printed on the page as a
+  disclosure note citing both. Applies to BOLD's C1–C3." Also approved: "the AddressesRegistry re-ruling via
+  the reviewer; the GHO USDC date refresh as its own round before GHO's next monthly run." Order: "BOLD sheet
+  → config → adapter → tree → stress → page (gate d, I read it) → scheduled task (print the schtasks
+  command)." The standing rule is recorded here, as he asked ("record in the next entry", line 32).
+  **REFRESH** (researcher, `out/reports/step11-research-gho-usdc-refresh.md`, `89942ac3…`): Circle's latest
+  USDC examination report is October 2026, report dates 2026-10-23 and 2026-10-30, Deloitte & Touche LLP;
+  Builder checked the saved PDF's hash `b6af59ec…` and read the report dates in its text.
+  `intake-sheets-cdp.md` GHO aUSDC row: `last_disclosure_date` 2026-07-31 → **2026-10-30**, its
+  `[ANALYST-SUPPLIED 2026-09-13: …]` tag replaced by an `[AGENT-SUPPLIED 2026-11-28: …]` tag (A-58); cadence
+  words unchanged; waEthUSDC inherits the row (memo §4.3). At GHO's 2026-12-02 run the date is 33 d old
+  against A-57's 60 d (was 124 d): T-29 does not fire on USDC.
+  **STAMPS:** sheet `45614b2b` → `4d264d25`; the three CDP mirrors regenerated (only GHO's USDC row and the
+  stamp move); rubric header re-stamp `afe343cc` → `53356713` (that line only); one `intake_trigger` per CDP
+  log, dated 2026-11-28, set-file hashes unchanged (`9ebdd282`, `062b5a0c`, `8bebc8a0`). The monthly runs
+  (crvUSD 12-01, GHO 12-02, LUSD 12-03) bundle against the new stamp; the weekly run reads no sheet stamp
+  (`chain.py` weekly = behavioral + site). Until then a report folded from a stored bundle stops on the
+  stamp (`assert_sheet_coherent`, unchanged).
+  **TESTS:** `test_s3`, `test_b12` and `test_b10._det84` call `load_inputs`, which pairs the latest promoted
+  bundle with the current mirror before the test swaps in its recorded bundle; those three calls now pass
+  `allow_stale_sheet=True` (test code only). Pins: `test_discovery`, `test_schema`, `test_b10` → `4d264d25`.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) **GHO aUSDC refresh** (P-11.05 (3); A-58; R3 "existing tags
+  stand until their next refresh"): 2026-10-30 is the later report date of the October 2026 report (p2), as
+  2026-07-31 was July's; the tag becomes agent-supplied at this refresh; the 2026-11-25 signature date is not
+  in the value; no threshold, figure or printed row moves. (b) **`allow_stale_sheet=True` in the three
+  fixtures** (nearest P-10.14c, P-6.01 R3): each fixture discards the latest promoted bundle the stop checks
+  and folds a recorded one; `load_inputs` and `assert_sheet_coherent` are unchanged and no production caller
+  passes the flag; not a check widened to pass (convention 6). (c) **USDe's USDC, USDtb and RLUSD dates not
+  refreshed here** (P-11.05 (3); P-11.07's "its own round"): Amin's approval named GHO only; T-29 Level 1 at
+  USDe's 2026-12-04 run on dates 95 d old is the rule working.
+  **AS-COUNTED.** Builder: the first suite run after the re-stamp failed 1 and errored 24 (the fixtures
+  above); the first review's draft lacked the P-11.07 slice hash and log lines, and `design-reviewer.md` was
+  edited without instruction (first with an unquoted gloss), reverted. Design layer: call 1's REVISE 3 offered
+  to keep the bullet if quoted; it lacked any instruction (reverted at call 2).
+  **PROOFS:** suite **448 passed**; ruff clean; no stored bundle, tree, stress or report file changed.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T03:43:21Z --until 2026-11-28T08:15:39Z`, shared with
+  the BOLD sheet preparation): Opus 5 msgs, output 6,486; Sonnet 172 msgs, output 219,367. Researcher
+  (Sonnet): 134,884 agent tokens. Reviewer calls 1 and 2: 55,680 and 61,973 agent tokens.
+- **Artifacts:** `docs/context/{intake-sheets-cdp,rubic_v1}.md` · `config/{crvusd,gho,lusd}_sheet.toml` ·
+  `out/logs/events_{crvusd,gho,lusd}.jsonl` ·
+  `tests/{test_b10,test_b12,test_s3,test_discovery,test_schema}.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** the BOLD sheet round; USDe's USDC, USDtb and RLUSD date refresh, its own round
+  (reviewer decision (c)).

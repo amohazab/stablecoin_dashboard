@@ -58,7 +58,7 @@ def test_every_row_replays_and_the_committed_table_matches(built):
         rebuilt = [row for row in doc["rows"] if row["field_id"] != "exit.member2_target_symbol"]
         diff = [(a["field_id"], a["value"], b["value"])
                 for a, b in zip(committed["rows"], rebuilt, strict=True) if a != b]
-        assert diff == [("header.sheet_hash", "29682310", "45614b2b")], t
+        assert diff == [("header.sheet_hash", "29682310", "4d264d25")], t
     gho = {row["field_id"]: row for row in built["GHO"]["doc"]["rows"]}
     assert gho["supply.off_mainnet.share"]["denominator"] == "supply_ruled"
     assert gho["exit.offvenue.x"]["value"].startswith("0.9243")     # B-11d run, live fetch
@@ -67,7 +67,7 @@ def test_every_row_replays_and_the_committed_table_matches(built):
 def _det84(token, doc):
     from factory.schema import Bundle, StressReport, VerifiabilityTree
     from factory.stress import load_inputs
-    inp = load_inputs(REPO, token)
+    inp = load_inputs(REPO, token, allow_stale_sheet=True)   # P-11.08: bundle replaced below
     blk = doc["run_block"]                        # P-8.06: the table's own (recorded) block
     from tests.llm_fake import restamp_bundle  # P-10.14c: the current sheet stamp
     inp["bundle"] = restamp_bundle(Bundle.model_validate_json(
