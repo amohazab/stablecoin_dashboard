@@ -18,35 +18,35 @@
  },
  "behavioral_as_of": "2026-11-28",
  "behavioral_status": {
-  "fetched_at": "2026-11-28T16:52:43+00:00",
+  "fetched_at": "2026-11-28T19:29:24+00:00",
   "notes": {
    "crvUSD": "holderConcentration.top30 not reported by Webacy"
   },
   "ok": true,
   "reason": null,
-  "snapshot_stamp": "20261128T165158Z"
+  "snapshot_stamp": "20261128T192837Z"
  },
  "branch": "master",
- "log_rows": 55,
+ "log_rows": 57,
  "repo_url": "https://github.com/amohazab/stablecoin_dashboard",
  "tokens": {
   "BOLD": {
    "behavioral": {
     "age_days": 0,
     "as_of": "2026-11-28",
-    "block_sha256": "5c05c919a976b106cb924f41c6033bc97cfec2db5b6fb08a84be71e23f9c7cd1",
+    "block_sha256": "b5455822a3cf675208dfa8f559e482cc5237d0c18ff802b28322e926a81d5f01",
     "captions": [
      "7-day max |deviation|: 41.5 bp",
-     "Share of liquidity among the 8 Ethereum pools Webacy lists, $15.8M",
+     "Share of liquidity among the 8 Ethereum pools Webacy lists, $16.0M",
      "Share of supply held, 1,369 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 8 Ethereum pools Webacy lists, $15.8M",
+    "donut_caption": "Share of liquidity among the 8 Ethereum pools Webacy lists, $16.0M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-11-28 16:52",
-    "fetched_at": "2026-11-28T16:52:34+00:00",
+    "fetched": "2026-11-28 19:29",
+    "fetched_at": "2026-11-28T19:29:15+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
@@ -63,8 +63,8 @@
     "max_abs_bp": "41.5",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/BOLD/20261128T165158Z.json",
-    "snapshot_sha256": "c1187ab752062c991e90df964a93402f32b98e2fb8740eac78b0034def9ce95a",
+    "snapshot": "out/behavioral/BOLD/20261128T192837Z.json",
+    "snapshot_sha256": "92ad697f50e35e07002fd0440a5e3e40baabd8e5ff1d5b2794e18cb34d48fbc4",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 0,
@@ -80,7 +80,7 @@
    "report_hash": "d97d8de55c61c74861115b73553caf264e7753e39bc3863d5d601c426bd01580",
    "rewrites": {
     "index.html": {
-     "after": "8d91cfdc633d30131bf467d375771b64472bb874bbaa511ff8e7cd7cfa01ba1f",
+     "after": "88a9bb5915942cafcfa848c6f873956689a80dd9167400e1053df48df5a7ed41",
      "before": "dc02289ae8e1aaaf319b8e4d3aa2abfdb471bbe4afb6c5129d49b11841ab3859",
      "substitutions": [
       {
@@ -104,7 +104,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 5c05c919a976b106cb924f41c6033bc97cfec2db5b6fb08a84be71e23f9c7cd1><section id=\"check\">",
+       "new": "<behavioral block, sha256 b5455822a3cf675208dfa8f559e482cc5237d0c18ff802b28322e926a81d5f01><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -116,20 +116,20 @@
    "behavioral": {
     "age_days": 0,
     "as_of": "2026-11-28",
-    "block_sha256": "7515a7679cb96a3f146b98f240636f54b19f5124fc5e1466d9325a44e8d2a633",
+    "block_sha256": "98ab6e65f544c3db6455045f7a5347bd84be1ea1c94b26f882014a261cc669fb",
     "captions": [
      "7-day max |deviation|: 27.4 bp",
-     "Share of liquidity among the 10 Ethereum pools Webacy lists, $5.3M",
+     "Share of liquidity among the 10 Ethereum pools Webacy lists, $5.4M",
      "Net supply change, per Webacy",
      "Share of supply held, 8,228 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $5.3M",
+    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $5.4M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-11-28 16:52",
-    "fetched_at": "2026-11-28T16:52:12+00:00",
+    "fetched": "2026-11-28 19:28",
+    "fetched_at": "2026-11-28T19:28:52+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
@@ -146,8 +146,8 @@
     "max_abs_bp": "27.4",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/GHO/20261128T165158Z.json",
-    "snapshot_sha256": "2906becfcd41f5edc39915163815e0371f4475372980b11b7f2b9bfcfd134ae4",
+    "snapshot": "out/behavioral/GHO/20261128T192837Z.json",
+    "snapshot_sha256": "aef129f2166360fb6f432b4fb4b0af80de273e41cb50fa600e5105a7ef362b33",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
@@ -165,7 +165,7 @@
    "report_hash": "222a1f29c5991cadc83cd985e46502feb7e61e4ca6b834beac5020c6033ea217",
    "rewrites": {
     "index.html": {
-     "after": "169e05c7690e9392ef39e698692acd3fef91245fed2d86732f939db5cdb294f2",
+     "after": "ab2f0e1d6e190e15acbcd061313d35ee4159cbcb1d14bd7da09ed9edf4835d3d",
      "before": "78b2f933a974e03e7c03e87966db7e2565939c72043418f79ef4b4b66ad1cb88",
      "substitutions": [
       {
@@ -189,7 +189,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 7515a7679cb96a3f146b98f240636f54b19f5124fc5e1466d9325a44e8d2a633><section id=\"check\">",
+       "new": "<behavioral block, sha256 98ab6e65f544c3db6455045f7a5347bd84be1ea1c94b26f882014a261cc669fb><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -201,7 +201,7 @@
    "behavioral": {
     "age_days": 0,
     "as_of": "2026-11-28",
-    "block_sha256": "3a79bc7436c8488ecf7c3ed79237c2827a68afc13b087cfbdc3d11af3eb533ce",
+    "block_sha256": "75c1e8f6c9f2b439ea1c05e1909d9bdabe68bc8fed7cca19c8f8def14041bc94",
     "captions": [
      "7-day max |deviation|: 123.9 bp",
      "Net supply change, per Webacy",
@@ -211,8 +211,8 @@
     "depeg_stale": false,
     "donut_excluded": 0,
     "donut_slices": 0,
-    "fetched": "2026-11-28 16:52",
-    "fetched_at": "2026-11-28T16:52:19+00:00",
+    "fetched": "2026-11-28 19:28",
+    "fetched_at": "2026-11-28T19:28:59+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
@@ -229,8 +229,8 @@
     "max_abs_bp": "123.9",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/LUSD/20261128T165158Z.json",
-    "snapshot_sha256": "f0c48ced894f0b4675f2eef2997f0d866ddca6bb0b00ac30a8749ae9a8eb91c7",
+    "snapshot": "out/behavioral/LUSD/20261128T192837Z.json",
+    "snapshot_sha256": "2a3ea499c093df940cc9aad40a8d838df8a3c0205b94e68db9aff8db00ad9988",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
@@ -248,7 +248,7 @@
    "report_hash": "4c7fd4299ed01ee0849528c7d50cd8165273c31da4df0d561102a71698aca979",
    "rewrites": {
     "index.html": {
-     "after": "39a10f469128364586dcae463ba619a0648fd5205810226ea7376390a005f72e",
+     "after": "1a22775435d69d1dd364088bc94f317d966344fce78bfa49839d3cffef9f72a0",
      "before": "0ba583606687c6c177494d556b60e3300af3205ab33e66b85c0643534661608a",
      "substitutions": [
       {
@@ -272,7 +272,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 3a79bc7436c8488ecf7c3ed79237c2827a68afc13b087cfbdc3d11af3eb533ce><section id=\"check\">",
+       "new": "<behavioral block, sha256 75c1e8f6c9f2b439ea1c05e1909d9bdabe68bc8fed7cca19c8f8def14041bc94><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -284,20 +284,20 @@
    "behavioral": {
     "age_days": 0,
     "as_of": "2026-11-28",
-    "block_sha256": "7ed088212a12249721ab10cbea80dd480314fc9cfb694ec9a066aa670ca7f0aa",
+    "block_sha256": "efcfa22737ce5f1ec822782195190439ac615200a95188d17cc68acdd906d5be",
     "captions": [
      "7-day max |deviation|: 11.7 bp",
-     "Share of liquidity among the 10 Ethereum pools Webacy lists, $18.1M",
+     "Share of liquidity among the 10 Ethereum pools Webacy lists, $18.2M",
      "Net supply change, per Webacy",
      "Share of supply held, 47,233 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $18.1M",
+    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $18.2M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-11-28 16:52",
-    "fetched_at": "2026-11-28T16:52:26+00:00",
+    "fetched": "2026-11-28 19:29",
+    "fetched_at": "2026-11-28T19:29:07+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
@@ -314,8 +314,8 @@
     "max_abs_bp": "11.7",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/USDe/20261128T165158Z.json",
-    "snapshot_sha256": "cb0f25d31dbd66ee8f56bbdbda74bfe8217a44353a55dc97ca98dbdae27467f9",
+    "snapshot": "out/behavioral/USDe/20261128T192837Z.json",
+    "snapshot_sha256": "b9c6e29698ceba31fc118bf5acc03b2b3087466cc01ab0d525ec2674806b7a5a",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
@@ -333,7 +333,7 @@
    "report_hash": "7b2604e7a3caa45043ec97d853db66aead99bee0361e3eb41353daa7703f185d",
    "rewrites": {
     "index.html": {
-     "after": "cb699dc501dece62b6b0df1f0473e9036811ebbdc9e39f4b8b6c73e216ac6d2e",
+     "after": "c3f2d918e61e2583bfbcd0a278bec96af7d9a21a4a39c4b79c6b57beb45f539e",
      "before": "03094c231e29186f910d05ffd1778f2433caeb9f4bd75834545145368fa6bccb",
      "substitutions": [
       {
@@ -357,7 +357,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 7ed088212a12249721ab10cbea80dd480314fc9cfb694ec9a066aa670ca7f0aa><section id=\"check\">",
+       "new": "<behavioral block, sha256 efcfa22737ce5f1ec822782195190439ac615200a95188d17cc68acdd906d5be><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -369,19 +369,19 @@
    "behavioral": {
     "age_days": 0,
     "as_of": "2026-11-28",
-    "block_sha256": "ca6c571b6d0bd89a32f3e20fcf3adbecd655ff7f374b8b67cbf253619f3aca5f",
+    "block_sha256": "1040a09dd1e6835c5c6bb4b2ba0be2bc307f915ac858febb36b23c6efb2461e6",
     "captions": [
      "7-day max |deviation|: 52.5 bp",
-     "Share of liquidity among the 10 Ethereum pools Webacy lists, $182.2M",
+     "Share of liquidity among the 10 Ethereum pools Webacy lists, $182.9M",
      "Net supply change, per Webacy"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $182.2M",
+    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $182.9M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-11-28 16:52",
-    "fetched_at": "2026-11-28T16:52:04+00:00",
+    "fetched": "2026-11-28 19:28",
+    "fetched_at": "2026-11-28T19:28:44+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
@@ -393,8 +393,8 @@
     "max_abs_bp": "52.5",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/crvUSD/20261128T165158Z.json",
-    "snapshot_sha256": "1e3174a349aac1da3c9e8576204dd137e5c7ab204222fce889c973a573194b4a",
+    "snapshot": "out/behavioral/crvUSD/20261128T192837Z.json",
+    "snapshot_sha256": "aa8ebbdf080bd322b4ec87e86db5c912805e0c5042a33e9befdc20eaf05efa52",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
@@ -405,15 +405,15 @@
     "unknown_notes": []
    },
    "counts": "90 evaluated",
-   "figures": "Supply $2.1B · Bad debt, headline scenario $4, structurally zero · Exit liquidity, headline scenario $17.0M",
-   "finding": "The single structural fact a reader must know is that bad debt is structurally zero on the Member-1 grid because soft liquidation converts collateral at band prices before positions become insolvent.",
+   "figures": "Supply $2.1B · Bad debt, headline scenario $1, structurally zero · Exit liquidity, headline scenario $4.9M",
+   "finding": "Bad debt is structurally zero on the Member-1 grid because soft liquidation converts collateral at band prices before positions become insolvent.",
    "outcome": "published",
-   "pill": "<span class=\"pill amber\">1 notice(s): gate failure</span>",
-   "report_hash": "0a14f96a037ff6b8842bd25b664871874b2bf80d19be702d6846c1072b1e2f21",
+   "pill": "<span class=\"pill green\">No warnings this run</span>",
+   "report_hash": "c01cfe7d367147c8a612ac2aa5f4385258cecc940ee88d699d9d28d25e66c966",
    "rewrites": {
     "index.html": {
-     "after": "21f8905e926f26953ebb9566d4d059f0498b4e64c7e86ec2d90de6e9f372b3c4",
-     "before": "b8e23da0688a14bb16d31e602e00cba30cf9b57be8264fd2b4d1fafcc2647059",
+     "after": "289b409ea0896e28b711fde4246c0cd24622a7707f529aa9349c38ee0c2005dc",
+     "before": "1f6c4302b767ca23ad6ba15051df26bbfcdd62a5cf10668fbf11619257f0da50",
      "substitutions": [
       {
        "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-1-cdp.md\"",
@@ -436,13 +436,13 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 ca6c571b6d0bd89a32f3e20fcf3adbecd655ff7f374b8b67cbf253619f3aca5f><section id=\"check\">",
+       "new": "<behavioral block, sha256 1040a09dd1e6835c5c6bb4b2ba0be2bc307f915ac858febb36b23c6efb2461e6><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
     }
    },
-   "run_block": 26284576
+   "run_block": 26515813
   }
  }
 }
