@@ -11496,3 +11496,51 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 - **Follow-ups spawned:** Amin's call on GHO's flag text before 12-02 01:00 (P-11.22); October issuer
   reports on 12-03 if published; the Guardian's count (P-11.21 FLAG); crvUSD's quarterly set refresh;
   GHO's breakdown rows; the GHO pause row's scope; DET-50's two unasserted limbs.
+
+## P-11.24 — GHO's scheduled report leaves out the flag explanations (gate: A)
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 2a47a751c8de1f942ca6797ca07ca9374e65c986dd68c8336a5eba9b183dc8ec
+- **Content:**
+  **P-11.23 APPENDED** at `c57bd53`, pushed: confirmed `2288feb9…`, slice `720473a1…`; suite last 491;
+  review calls 330,377 and 333,762 agent tokens.
+  **AMIN (verbatim):** "gate: A. This is the final round of this session. Do only what is listed, then stop.
+  1. Build A: from GHO's next run (12-02), withhold the flag_explanations section on GHO's page. Use the
+  existing withhold mechanism (--withhold / withheld[]), applied by the scheduled chain run, not by a hand
+  republish. The notices pill and the notice rows themselves still show; only the written explanation is
+  replaced by the A-61 notice. Choose the smallest way to make it per-token (name it as an implementer
+  default). No other token changes. No new on-chain reads, no republish of any live page tonight. 2. Prove
+  it: a dry run in a throwaway copy (no .env copied, deleted after) on GHO's latest bundle or a fresh block,
+  showing flag_explanations withheld, no other section affected, and no new Level-2/3 trigger. Suite last,
+  ruff clean. 3. Record and push: one PROGRESS entry through /round (reviewer review, standard header),
+  commit, push. 4. Close-out read-back, short, in chat (no file): [commits and suite count; what changes on
+  each page at its next run; the queued follow-ups as one list; a read-only PowerShell check of "Start only
+  on AC power" for the six tasks, which Amin changes]. Do not start any other round, research or refactor.
+  If anything in steps 1–3 needs a decision outside the four gates, decide it as reviewer default and list
+  it; stop only for a real gate."
+  **CODE:** on a live run `--withhold` was not read (only replays took it) and generation did not skip a
+  withheld slot. Now: `chain.WITHHELD_SLOTS = {"GHO": ("flag_explanations",)}` adds `--withhold` to GHO's
+  report step alone; the report stage reads it; a withheld slot gets no model call and prints A-61's notice.
+  **IMPLEMENTER DEFAULTS:** the per-token form (that table in `chain.py`, dated); the record keeps the
+  mechanism's literal `withheld, judge withdrawn`; a test pins that each name is a slot the token declares.
+  A hand run of `factory.report GHO --llm` without the flag would still write the section.
+  **PROOF** (throwaway copy, no `.env` copied, deleted after; `out/reports/step11-C-GHO-FLAGS-rehearsal/`),
+  fresh block 26516589: S0/S1 26/26 (T-20 Level 1), tree 14/14, stress 26/26. A: writer run, nothing
+  withheld. B: A replayed with the slot withheld, no model call: their report pages differ in 8 lines only
+  (the slot → the notice; T-28's notice row for the open `GHO:30`; the pill 2 → 3); the diagram is
+  identical. C: the chain's own arguments plus `--dry`, hosted writer: called for `structural_summary`
+  alone; flag slot withheld; all three notice rows and the pill print; results 89 pass, 6 not_evaluated,
+  1 fail (DET-80); triggers T-20, T-02 and T-28, all Level 1; nothing at Level 2 or 3.
+  **EFFECT:** while the slot is withheld each GHO run fails DET-80 and keeps T-28 at Level 1. No other
+  token's plan changes (pinned by test). No live page was republished.
+  **FINDING:** A's flag text was false again ("…leaving out liquidity in all Curve pools on Ethereum
+  mainnet…"; the freeze notice "fired because the freeze date is set to 2026-09-08"): 5 of 7 GHO dry runs.
+  **PROOFS:** suite **493 passed (2 new)**; ruff clean.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T21:45:42Z --until 2026-11-28T22:09:55Z`):
+  claude-opus-5-5: 5 msgs, input 14, output 4,382, cache write 332,595, cache read 1,309,888 ·
+  claude-sonnet-5-5: 25 msgs, input 56, output 37,257, cache write 56,961, cache read 17,312,240.
+- **Artifacts:** `src/factory/{chain.py,report/__main__.py}` · `tests/{test_chain,test_b13}.py`;
+  `PROGRESS.md`.
+- **Follow-ups spawned:** none new; the open ones are in the close-out read-back. Restoring GHO's flag
+  section waits for a check that reads meaning.

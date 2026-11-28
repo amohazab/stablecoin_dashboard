@@ -40,6 +40,10 @@ from collections.abc import Callable
 from factory import halt
 
 TOKENS = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD")  # one monthly task each (Q36; P-11.13)
+# P-11.24 (Amin, 2026-11-28, "gate: A"): written sections a token's scheduled report leaves out
+# (`--withhold`; the page prints A-61's notice, the record lists them in `withheld`). GHO's flag
+# text stated falsehoods that pass every check, with no judge to read meaning (P-11.22 FINDING).
+WITHHELD_SLOTS = {"GHO": ("flag_explanations",)}
 STALE_LOCK_S = 12 * 3600
 # any `NAME_KEY=value` or `NAME_URL=value` assignment with a value (the export scan's rule,
 # widened); the values themselves are compared for the three keys the pipeline reads
@@ -51,10 +55,13 @@ def plan(mode: str, token: str | None) -> list[tuple[str, list[str]]]:
     """The stages, in order: (name, argv after `python -m`)."""
     steps = []
     if mode == "monthly":
+        report = ["factory.report", token, "--llm"]
+        if token in WITHHELD_SLOTS:
+            report += ["--withhold", ",".join(WITHHELD_SLOTS[token])]
         steps += [(f"run {token}", ["factory.run", token]),
                   (f"tree {token}", ["factory.tree", token]),
                   (f"stress {token}", ["factory.stress", token]),
-                  (f"report {token}", ["factory.report", token, "--llm"])]
+                  (f"report {token}", report)]
     return steps + [("behavioral", ["factory.behavioral"]), ("site", ["factory.site"])]
 
 

@@ -7,10 +7,13 @@ import datetime as dt
 import os
 import pathlib
 import time
+import tomllib
 
 import pytest
 
 from factory import chain
+from factory.mirror import archetype
+from factory.report import llm
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 NOW = dt.datetime(2026, 10, 1, 1, 0, tzinfo=dt.UTC)
@@ -49,7 +52,11 @@ def runner_with(fail: str | None = None, outcome: str = "published"):
 def test_the_plan_orders_the_token_stages_before_the_shared_tail():
     assert [n for n, _ in chain.plan("monthly", "GHO")] == [
         "run GHO", "tree GHO", "stress GHO", "report GHO", "behavioral", "site"]
-    assert dict(chain.plan("monthly", "GHO"))["report GHO"] == ["factory.report", "GHO", "--llm"]
+    assert dict(chain.plan("monthly", "GHO"))["report GHO"] == [
+        "factory.report", "GHO", "--llm", "--withhold", "flag_explanations"]       # P-11.24
+    for token in ("crvUSD", "LUSD", "USDe", "BOLD"):
+        assert dict(chain.plan("monthly", token))[f"report {token}"] == [
+            "factory.report", token, "--llm"], token
     assert [n for n, _ in chain.plan("weekly", None)] == ["behavioral", "site"]
 
 
@@ -257,3 +264,13 @@ def test_the_dry_run_names_the_alert_folder_and_writes_nothing(tmp_path):
     assert code == 0 and alerts(tmp_path) == []
     assert f"alerts: {tmp_path / 'Desktop'} (none written in a dry run)" in log
     assert chain.desktop().name == "Desktop"
+
+
+def test_every_withheld_slot_is_one_the_token_declares():
+    """A misspelt name would withhold nothing and publish the section."""
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    manifest = tomllib.loads((repo / "templates/manifest.toml").read_text(encoding="utf-8"))
+    for token, slots in chain.WITHHELD_SLOTS.items():
+        assert token in chain.TOKENS
+        assert set(slots) <= set(llm.declared_slots(manifest, archetype(token))), token
+

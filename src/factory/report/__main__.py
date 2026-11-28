@@ -631,7 +631,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         carries its own pass-1 text and only its own defects (seventh live run, ruling a)."""
         if client is None:
             return {}
-        todo = declared
+        todo = [x for x in declared if x not in withhold]  # P-11.24: no call for a withheld one
         prose = {}
         if replay is not None and own is None:     # --from-record: no model call (P-8.10)
             kept = replayed_prose(replay)
@@ -994,8 +994,12 @@ if __name__ == "__main__":
             from factory.report.hosted import client_for
             _client = client_for(_repo)      # Step 11: hosted by default, LLM_BACKEND=ollama local
         _preview = "--preview" in sys.argv[2:]   # generation only, needs --llm (seventh run)
+        # P-11.24: on a live run `--withhold <slots>` (the chain passes it) leaves them as the
+        # A-61 notice without a model call
+        _held = (tuple(sys.argv[sys.argv.index("--withhold") + 1].split(","))
+                 if "--withhold" in sys.argv[2:] else ())
         # A-24 still stands until its amendment is signed: `--judge` runs the judge (R2)
-        r = build(_repo, sys.argv[1], client=_client, preview=_preview,
+        r = build(_repo, sys.argv[1], client=_client, preview=_preview, withhold=_held,
                   judge_withdrawn=None if "--judge" in sys.argv[2:] else "default",
                   dry="--dry" in sys.argv[2:])
     except Exception as exc:

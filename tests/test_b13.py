@@ -512,3 +512,20 @@ def test_the_freshness_pill_prints_zero_days_with_its_unit():
     out = pills(rows, {"triggers": []}, {}, w, v=lambda fid: shown[fid])
     assert out[0][1] == ("Disclosures 0 days old on average · worst WBTC, 0 days old, "
                          "30.6% of backing")
+
+
+def test_a_slot_withheld_on_a_live_run_gets_no_model_call_and_prints_the_notice(tmp_path):
+    # P-11.24: the chain's `--withhold` on a fresh run, not a replay
+    root = tmp_repo(tmp_path)
+    fake = FakeClient("k8_positive_control")
+    r = build(root, "LUSD", client=fake, withhold=("flag_explanations",))
+    rec = r["record"]
+    assert "flag_explanations" not in fake.slot_calls and "structural_summary" in fake.slot_calls
+    assert rec.slots_missing == ["flag_explanations"]
+    assert [w["slot"] for w in rec.withheld] == ["flag_explanations"]
+    assert [x.entry_id for x in rec.results if x.result == "fail"] == ["DET-80"]
+    assert [(x["trigger"], x["level"]) for x in rec.triggers if x["level"] > 1] == []
+    page = (pathlib.Path(r["site"]) / "index.html").read_text(encoding="utf-8")
+    assert 'class="slot-missing" data-slot="flag_explanations"' in page
+    assert 'class="slot-missing" data-slot="structural_summary"' not in page
+
