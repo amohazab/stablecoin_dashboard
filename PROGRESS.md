@@ -11089,3 +11089,59 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   12-02 run; `crvUSD:31` resolves at crvUSD's re-run by the first differing hash in `EVIDENCE_ORDER`
   (template before sheet; a template-covered change landing first types it `template_change`); USDe's
   dates and run; memo §8.1.1's shared-source rows.
+
+## P-11.16 — USDe's disclosure dates and attestation wallet list refreshed
+
+- **Date:** 2026-11-28
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 0ff73b5caac088dfd61878a16226e55fdee9bda3edf6177df4fb9559d39490f1
+- **Content:**
+  **P-11.15 APPENDED** at `80c2d72`, pushed: confirmed on `089a4701…`, appended slice `53427dbf…`, equal to
+  the draft with the header placeholder restored; suite last 463; review calls 197,938, then 220,620 (call 2,
+  resumed after the Opus 5-hour limit stopped it) and 224,132 tokens. crvUSD's live page shows "Last
+  successful run: 2026-10-27 / Current run: quarantined — run halted".
+  **AMIN (gate 8):** "Then the USDe date refresh, before 12-04."
+  **RESEARCH** (`out/reports/step11-research-C-USDE-DATES.md`, `ee89cc6b…`; documents under
+  `out/research/usde/`). **REFRESH**, A-58 markers verbatim, P-11.08's signed-edit form:
+
+  | row | last_disclosure_date | source |
+  |---|---|---|
+  | Crypto Basis, Equity and RWA Basis, Institutional Lending, DeFi Lending | 09-27 → 10-21 | Ethena |
+  | USDT (USDT0 inherits; so "Liquid Stables", derived, is now 09-30) | 06-30 → 09-30 | BDO |
+  | USDC | 08-31 → 10-30 | Circle |
+  | USDtb · RLUSD | 08-31 → 09-30 | Anchorage · Ripple |
+
+  PYUSD and USDG: no report newer than the signed 09-30. The RWA row is unchanged (JAAA is a live read; no
+  STAC verification statement was found; the sheet's STAC URL returns 404).
+  **WALLETS** (group (ii), refreshed monthly from the attestation it dates): the October post lists the
+  eleven and `0xd7fcade5…56a0` (checked in the saved copy), sheet and `config/usde_roots.toml` both.
+  **STAMPS:** sheet `a2e270cd` → `69634610`, rubric header (that line), mirror, one `intake_trigger`
+  (set file `d8df0853` unchanged). `tests/test_usde_report.py` folds the stored bundle with the stale-sheet
+  allowance (P-11.08's form).
+  **REHEARSAL** in a temporary repo copy, keys held in memory: S0/S1 21/21 at block 26515497, T-07 L1; the
+  14 group-(ii) addresses read, the new one holding two assets. The real tree is untouched.
+  **FORECAST for 12-04** (A-57/A-28 cadences): T-29 Level 1 on PYUSD, USDG, RLUSD and USDtb (09-30, 65 days
+  against 60) unless October reports are published and refreshed first; Ethena 44, USDC 35 and USDT 65
+  (limit 184) are inside.
+  **OPEN FOR AMIN:** the category rows say staleness is "days since the newer" of the attestation and the
+  weekly proof of reserves (latest 11-27); the signed values date them by the monthly attestation, and so
+  does this refresh (the pipeline reads the weekly route and does not use its date).
+  **FINDINGS, issuer side:** the October post numbers itself "twenty-first" after September's
+  "twenty-second"; its summary gives Ceffu $0.542bn, its body $0.524bn (letter: at least $524,852,213.61); a
+  Ripple Prime letter has no amount line; Ripple's page and its report name different issuer entities. The
+  researcher read JAAA's feed through a public RPC (`ethereum-rpc.publicnode.com`), sending public contract
+  addresses only.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) refresh by the signed entries' document family
+  (monthly attestation to monthly attestation), the "newer" wording left for Amin; (b) the wallet added with
+  the attestation that dates it (the sheet's DET-04 monthly list; P-11.05 (3)).
+  **AS-COUNTED.** Builder: the apply script stopped on its last print after every edit was written (checked
+  by diff); the first rehearsal could not read the API key from a copy without `.env`. Design layer: none.
+  **PROOFS:** suite **463 passed**; ruff clean; the site build changes nothing under `out/`.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T17:17:54Z --until 2026-11-28T18:26:29Z`):
+  claude-opus-5-5: 11 msgs, input 28, output 11,409, cache write 420,762, cache read 1,901,029 ·
+  claude-sonnet-5-5: 107 msgs, input 217, output 129,112, cache write 452,206, cache read 50,263,279.
+  The researcher call 364,271 agent tokens.
+- **Artifacts:** `docs/context/{intake-sheet-usde,rubic_v1}.md` · `config/{usde_sheet,usde_roots}.toml` ·
+  `out/logs/events_usde.jsonl` · `tests/test_usde_report.py`; `PROGRESS.md`.
+- **Follow-ups spawned:** a second refresh on 12-03 if the four October reports are out; the STAC source;
+  the "newer" wording, Amin's.

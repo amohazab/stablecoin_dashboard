@@ -111,15 +111,15 @@ source = "memo #1 §5.5 dust floor; memo #2 §5 delta 2; intake-sheet-usde.md, P
 # Dated analyst list, refreshed monthly; read on-chain in union with the route's
 # Ethereum addressEntries, each address once. Solana rows are disclosed, not read (D17).
 [attestation_wallets]
-source = "September attestation post, 'Coinbase Onchain Wallets', https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-september-3; as-of 2026-09-27"
-date = 2026-10-25
+source = "October attestation post, 'Coinbase Onchain Wallets', https://ethena.ghost.io/custodian-attestations-of-assets-backing-usde-october-2/; as-of 2026-10-21"
+date = 2026-11-28
 ethereum = [
   "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4", "0xb8734a14fbd4aa2d44e6aa830405ffc861ba313c",
   "0x1c3b25019ed4e4876e7af7903cc3e1e23287c337", "0x2bf5d9a2326ad3c5ef8208f91af79c3ca1f0f67c",
   "0x3feaa7483fcfba130e68b41369dd78ff30465459", "0x3e9924b65eb75d05b7448305e66d1f490e70623d",
   "0x1a52abd3de0caceb71c5871386bec4f6eb80cc8e", "0xc1f00a3b50cbf62d91a0bed27e978eaed0470e58",
   "0x61e614ec5e2f282ca42f313afacb45738ddacdae", "0xb127f6f301de26c72a4f4b65f2f15e12fae31e0b",
-  "0xa13fee3e98808fe0ab4ae86509c6a068b3d24174",
+  "0xa13fee3e98808fe0ab4ae86509c6a068b3d24174", "0xd7fcade52afb60fbf0e1e5f72a683f43820f56a0",
 ]
 other_chain = ["C23FGxQB2LsoTbZsQr5w3R7b3sw5saxPLGJ4ujvyH34L", "4FaQc6QZ5skFjcDF64mKcXRhtCCsnArZcr1xumPNrbtN"]
 

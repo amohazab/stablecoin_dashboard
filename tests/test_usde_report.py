@@ -17,7 +17,8 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 
 
 def _doc():
-    inp = load_inputs(REPO, "USDe")
+    # C-USDE-DATES (the P-11.08 form): the sheet re-stamp precedes the next run's bundle
+    inp = load_inputs(REPO, "USDe", allow_stale_sheet=True)
     b, t, cfg = inp["bundle"], inp["tree"], inp["cfg"]
     from factory.schema import StressReport
     d = REPO / "out/stress/USDe"

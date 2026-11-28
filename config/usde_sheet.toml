@@ -1,10 +1,10 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheet-usde.md, USDe section.
-# Derived from sheet version sha256_first8 = a2e270cd.
+# Derived from sheet version sha256_first8 = 69634610.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "a2e270cd"
+sheet_hash = "69634610"
 
 near_bound_threshold = 0.80
 counterparties = "filled per memo #2 §14 (Q26, D6) — direct custodians Copper, Ceffu, Anchorage Digital Bank, Kraken Financial; lending counterparties FalconX International Lending Opportunities SPC (loans $236.64m, over-collateralised ~166% by BTC/ETH/SOL/XRP/USD/USDC at Anchorage, BitGo, Kraken under account-control agreements) and one unnamed borrower under Anchorage's secured lending arrangement ($81m against $145.54m BTC); derivatives Ripple Prime (Hidden Road Partners CIV US LLC d/b/a Ripple Prime), FCM for CME and Coinbase Derivatives Exchange; basis-hedge exchanges Binance (via Ceffu), OKX, Bybit, Deribit (via Copper), CDE (via Hidden Road); on-chain wallets, Coinbase-labeled; per-run shares from the backing-assets route (FR-U36), letters as monthly confirmation [ANALYST-SUPPLIED 2026-10-25: letter values — Copper Markets (Switzerland) AG $668,759,532.90 incl. unrealised P&L; Ceffu Digital Pte. Ltd. ≥ $733,212,922.85 (post headline $0.675bn); Anchorage Digital Bank NA $576,576,634 held + $81,000,000 USDC/USDT loaned against $145,541,292 BTC in tri-party custody (post headline $0.657bn); Kraken Financial $41,690.76; Ethena x FalconX SPV collateral $393,803,618.69 (Anchorage $137,516,667, BitGo $181,930,552, Payward/Kraken $74,408,775.45) against loans of $236,644,959.12; Ripple Prime FCM account equity $7,934,609.93; Coinbase on-chain wallets $2.620bn; MintRedeem contract $89.230m; total backing $4.953bn; reserve fund $62.095m; 101.34% incl. reserve fund; USDe supply 4.949bn; September attestation post and its custodian letters, https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-september-3; route https://app.ethena.fi/api/positions/current/backing-assets read 2026-10-25; as-of 2026-09-27]"
@@ -21,29 +21,29 @@ bias_table_date = 2026-10-25
 row_key = "Crypto Basis"
 memo_row = "Crypto Basis"
 disclosure_cadence = "monthly attestation + weekly PoR"
-last_disclosure_date = "2026-09-27"
-source = "ANALYST-SUPPLIED 2026-10-25: monthly (twenty-second monthly report, published 2026-10-10); September attestation post, https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-september-3; as-of 2026-09-27"
+last_disclosure_date = "2026-10-21"
+source = "AGENT-SUPPLIED 2026-11-28: \"As of 23:59 UTC October 21st 2026\" (post \"Custodian Attestations of Assets Backing USDe: October\"); https://ethena.ghost.io/custodian-attestations-of-assets-backing-usde-october-2/; as-of 2026-10-21; sha256 89e3c0b8145a1645adab073a4261f6c213b0759015e9cfffa246756c91708568"
 
 [[disclosure]]
 row_key = "Equity and RWA Basis"
 memo_row = "Equity and RWA Basis"
 disclosure_cadence = "monthly attestation + weekly PoR"
-last_disclosure_date = "2026-09-27"
-source = "ANALYST-SUPPLIED 2026-10-25: monthly; September attestation post; as-of 2026-09-27"
+last_disclosure_date = "2026-10-21"
+source = "AGENT-SUPPLIED 2026-11-28: \"As of 23:59 UTC October 21st 2026\" (post \"Custodian Attestations of Assets Backing USDe: October\"); https://ethena.ghost.io/custodian-attestations-of-assets-backing-usde-october-2/; as-of 2026-10-21; sha256 89e3c0b8145a1645adab073a4261f6c213b0759015e9cfffa246756c91708568"
 
 [[disclosure]]
 row_key = "Institutional Lending"
 memo_row = "Institutional Lending"
 disclosure_cadence = "monthly attestation"
-last_disclosure_date = "2026-09-27"
-source = "ANALYST-SUPPLIED 2026-10-25: monthly; September attestation post; as-of 2026-09-27"
+last_disclosure_date = "2026-10-21"
+source = "AGENT-SUPPLIED 2026-11-28: \"As of 23:59 UTC October 21st 2026\" (post \"Custodian Attestations of Assets Backing USDe: October\"); https://ethena.ghost.io/custodian-attestations-of-assets-backing-usde-october-2/; as-of 2026-10-21; sha256 89e3c0b8145a1645adab073a4261f6c213b0759015e9cfffa246756c91708568"
 
 [[disclosure]]
 row_key = "DeFi Lending"
 memo_row = "DeFi Lending"
 disclosure_cadence = "monthly attestation"
-last_disclosure_date = "2026-09-27"
-source = "ANALYST-SUPPLIED 2026-10-25: monthly; September attestation post; as-of 2026-09-27"
+last_disclosure_date = "2026-10-21"
+source = "AGENT-SUPPLIED 2026-11-28: \"As of 23:59 UTC October 21st 2026\" (post \"Custodian Attestations of Assets Backing USDe: October\"); https://ethena.ghost.io/custodian-attestations-of-assets-backing-usde-october-2/; as-of 2026-10-21; sha256 89e3c0b8145a1645adab073a4261f6c213b0759015e9cfffa246756c91708568"
 
 [[disclosure]]
 row_key = "RWA (JAAA, STAC)"
@@ -56,15 +56,15 @@ source = "ANALYST-SUPPLIED 2026-10-25: JAAA `nav_schedule`, heartbeat 86,436 s o
 row_key = "USDT 0xdac17f958d2ee523a2206206994597c13d831ec7; USDT0 (as USDT — route lists it on Plasma and Mantle only, other chain)"
 memo_row = "memo #1 USDT"
 disclosure_cadence = "quarterly BDO attestation"
-last_disclosure_date = "2026-06-30"
-source = "ANALYST-SUPPLIED 2026-10-25: most recent reserves report as of 2026-06-30; https://tether.to/en/transparency/; as-of 2026-06-30"
+last_disclosure_date = "2026-09-30"
+source = "AGENT-SUPPLIED 2026-11-28: \"as at 30 September 2026\"; https://assets.ctfassets.net/vyse88cgwfbl/7nQYtcoP9GxIUFSyro2dGK/8d0521470b9e99c8c0831019cabea4ee/ISAE_3000R_-_Opinion_Tether_International_Financial_Figure_30-09-2026.pdf; as-of 2026-09-30; sha256 65078231c56c094b7f6a4addae578f864d0ec6a528fa8507664d8e3caa4c654f"
 
 [[disclosure]]
 row_key = "USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
 memo_row = "memo #1 USDC"
 disclosure_cadence = "monthly, Deloitte & Touche LLP (AICPA)"
-last_disclosure_date = "2026-08-31"
-source = "ANALYST-SUPPLIED 2026-10-25: USDC Reserve Report as of 11 and 31 August 2026, issued 2026-09-29; https://www.circle.com/transparency; as-of 2026-08-31"
+last_disclosure_date = "2026-10-30"
+source = "AGENT-SUPPLIED 2026-11-28: \"as of October 23, 2026 and October 30, 2026 at 11:59pm Coordinated Universal Time (the “Report Dates”)\"; https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf; as-of 2026-10-30; sha256 b6af59ec5e8b83dff32fd37c3fb273d960bbc61105a1598921030c3776c2c833"
 
 [[disclosure]]
 row_key = "PYUSD 0x6c3ea9036406852006290770bedfcaba0e23a0e8"
@@ -77,8 +77,8 @@ source = "ANALYST-SUPPLIED 2026-10-25: as of 17 and 30 September 2026, issued 20
 row_key = "USDtb 0xc139190f447e929f090edeb554d95abb8b18ac1c"
 memo_row = "memo #2 USDtb (new)"
 disclosure_cadence = "monthly reserve attestation, Deloitte & Touche LLP (AICPA)"
-last_disclosure_date = "2026-08-31"
-source = "ANALYST-SUPPLIED 2026-10-25: signed 2026-09-28, 529,269,213 redeemable tokens against $530,419,653 reserves (cash + BUIDL in segregated accounts); https://anchorage.com/platform/usdtb-reserve-attestations; as-of 2026-08-31"
+last_disclosure_date = "2026-09-30"
+source = "AGENT-SUPPLIED 2026-11-28: \"as of September 30, 2026, at 11:59:59 PM Coordinated Universal Time (the “Report Date”)\"; https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf; as-of 2026-09-30; sha256 11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
 
 [[disclosure]]
 row_key = "USDG 0xe343167631d89b6ffc58b88d6b7fb0228795491d"
@@ -91,8 +91,8 @@ source = "ANALYST-SUPPLIED 2026-10-25: as of 17 and 30 September 2026, issued 20
 row_key = "RLUSD 0x8292bb45bf1ee4d140127049757c2e0ff06317ed (`symbol()` at 26269287)"
 memo_row = "memo #2 RLUSD (new, D18)"
 disclosure_cadence = "monthly, Deloitte & Touche LLP (AICPA)"
-last_disclosure_date = "2026-08-31"
-source = "ANALYST-SUPPLIED 2026-10-25: \"RLUSD Reserve Report August 2026\" as of 17 and 31 August 2026, issued 2026-09-29, issuer Standard Custody & Trust Company (NYDFS); https://ripple.com/products/stablecoin/transparency/; as-of 2026-08-31"
+last_disclosure_date = "2026-09-30"
+source = "AGENT-SUPPLIED 2026-11-28: \"as of September 21, 2026, and September 30, 2026, at 5:00pm Eastern Time (the “Report Dates”)\"; https://cdn.sanity.io/files/ior4a5y3/production/850ed07e8f0556b3b1c1d43eb2a0fc4ef6538ce1.pdf/RLUSD%20Attestation%20Report%20(Sep)_Final%20Signed.pdf; as-of 2026-09-30; sha256 6b48bedc97423ed9bf9e5330a783ef4f7a386dd9571bd6648a2e01ce2e931db6"
 
 # oracle_feed[] - DET-54/55, 6 signed rows (P-7.01 R21).
 
