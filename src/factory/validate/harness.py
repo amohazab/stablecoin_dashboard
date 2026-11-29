@@ -3357,8 +3357,16 @@ def _det_18_pair(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -
         if "no disclosure-dependent nodes" not in idx_txt:
             raise Level3('DET-18: D empty and "no disclosure-dependent nodes" not printed')
     else:
+        if t.balance_sheet is not None:            # gate (d) B item 6: the printed name
+            from factory.report.balance_table import reader_name
+
+            def shown(sym: str) -> str:
+                return reader_name(sym, page["wording"]["balance_sheet"])
+        else:
+            def shown(sym: str) -> str:
+                return sym
         missing = [n.symbol for n in st.D
-                   if not any(n.symbol in e and str(n.last_disclosure_date) in e
+                   if not any(shown(n.symbol) in e and str(n.last_disclosure_date) in e
                               for e in s["el"]["index"])]
         if missing:
             raise Level3(f"DET-18: per-node staleness column lacks {missing}")
@@ -3367,7 +3375,7 @@ def _det_18_pair(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -
         def carries(e: str) -> bool:
             days = re.findall(r"(\d+(?:\.\d+)?) ?(?:d|days?)\b", e)
             pcts = re.findall(r"(\d+(?:\.\d+)?)%", e)
-            return (w.symbol in e
+            return (shown(w.symbol) in e
                     and any(_printed_equals(x, st.weighted_days) for x in days)
                     and any(_printed_equals(x, Decimal(w.days)) for x in days)
                     and any(_printed_equals(x, w.share * 100) for x in pcts))

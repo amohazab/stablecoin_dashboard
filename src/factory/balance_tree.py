@@ -216,6 +216,10 @@ def fold_balance_sheet(b: Bundle, cfg: Config) -> VerifiabilityTree:
                        for k, v in ns.items()},
         "ledger_coverage": str(Decimal(backing) / Decimal(ns["net"])),
         "ledger_sentence": LEDGER_SENTENCE,
+        # gate (d) B item 8: each scaled vault's readable excess as a figure (wad), beside
+        # its flag line, so the page prints it in DAI
+        "readable_excess": {n["parent"]: str(n["readable_excess"]) for n in nodes
+                            if n.get("readable_excess")},
         "reconciliation": {"gap": str(gap), "buffer_wad": str(buf // RAY),
                            "difference": str(gap + buf // RAY)},
         "t29": [{"category": x.symbol, "last_disclosure_date": x.last_disclosure_date,

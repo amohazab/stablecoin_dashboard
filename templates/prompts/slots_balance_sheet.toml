@@ -8,12 +8,14 @@ wording_overlay = "balance_sheet"
 paragraphs = [1, 2]
 two_decimal_ratios = true
 page_section = "finding"
-prefixes = ["header.archetype", "net.net", "net.gross", "coverage.ledger", "coverage.sentence", "coverage.reconciliation.gap", "ledger.buffer.buffer", "verif.bar.", "stress.input.net_allocator_exposure", "stress.input.pocket", "cell.S1-h05.h", "cell.S1-h05.loss", "cell.S1-h05.post_loss_coverage", "cell.S1-max.star", "cell.S1-max.post_loss_coverage", "cell.S2-p93-f0.price", "cell.S2-p93-f0.post_loss_coverage", "cell.S2-p93-f0.depeg_pressure_ratio", "cell.S4-x25.X", "cell.S4-x25.depeg_pressure_ratio", "mech.row3_condition"]
-obligations = """- The first paragraph states the single structural fact a reader must know: DAI and USDS are the debt of one on-chain ledger, and most of that debt is credit to allocators and loans to off-chain borrowers, which can be checked on-chain only one layer down or not at all; present this as the design's finding, not as missing backing.
-- Never write "unbacked", "not backed" or "untraced"; the classes describe how backing can be checked, not whether it exists.
+prefixes = ["header.archetype", "net.net", "net.gross", "coverage.ledger", "coverage.sentence", "coverage.reconciliation.gap", "ledger.buffer.buffer", "verif.bar.", "verif.truncated_share", "stress.input.net_allocator_exposure", "stress.input.pocket", "cell.S1-h05.h", "cell.S1-h05.loss", "cell.S1-h05.post_loss_coverage", "cell.S1-max.star", "cell.S1-max.post_loss_coverage", "cell.S2-p93-f0.price", "cell.S2-p93-f0.post_loss_coverage", "cell.S2-p93-f0.depeg_pressure_ratio", "cell.S3-d50.shock", "cell.S3-d50.bad_debt", "cell.S3-d50.post_loss_coverage", "cell.S4-x25.X", "cell.S4-x25.depeg_pressure_ratio"]
+obligations = """- The first paragraph states the single structural fact a reader must know: DAI and USDS are the debt of one on-chain ledger, and most of that debt is credit to allocators and loans to off-chain borrowers, which can be followed on-chain only one layer down or not at all; present this as the design's finding, not as missing backing.
+- Name each backing class by its label exactly as given ("checkable on-chain", "verifiable on another layer, not verified here", "depends on disclosures"). Never write that backing is "checked", "verified" or "confirmed" through disclosures; backing in the last class depends on disclosures.
+- Give the not-analysed share as not analysed: it is part of the class that depends on disclosures, and nobody, this report included, has looked through it.
+- Never write "unbacked", "not backed" or "untraced"; the classes describe how backing can be followed, not whether it exists.
 - Call coverage "ledger coverage" every time: capped backing divided by net supply, with allocator and RWA positions counted at the debt they owe. It is not a market value of what the allocators hold.
 - The surplus buffer is negative: it is holder claims above ledger debt and absorbs nothing; never call it a cushion or a reserve.
-- Then give the stress scenarios with their own sizes: allocator loss (the share of net exposure lost, given), the largest allocator lost in full, a USDC depeg in the swap module (the price, given), and a run on the swap module (the share of free float leaving, given). Row 3 is not run: say so with its literal, and give no figure for it.
+- Then give the stress scenarios with their own sizes: allocator loss (the share of net exposure lost, given), the largest allocator lost in full (by its name, given), a USDC depeg in the swap module (the price, given), a vault collateral crash (the fall, given) and a run on the swap module (the share of free float leaving, given).
 - The depeg and run figures are a supply divided by exit liquidity; they are not a loss and not a price. The other figures are ledger coverage after the loss.
 - Never write a field id, a cell code or a word with a hyphenated code such as a scenario identifier.
 - Write a ratio in words, "divided by"; never write a division sign.
@@ -27,19 +29,25 @@ obligations = """- The first paragraph states the single structural fact a reade
 "coverage.sentence" = "how ledger coverage counts positions"
 "coverage.reconciliation.gap" = "net supply less capped backing, in tokens"
 "ledger.buffer.buffer" = "surplus buffer (negative), in DAI"
+"verif.bar.terminal" = "share of backing in the class \"checkable on-chain\""
+"verif.bar.terminal_other_layer" = "share of backing in the class \"verifiable on another layer, not verified here\""
+"verif.bar.disclosure_dependent" = "share of backing in the class \"depends on disclosures\" (it includes the not-analysed share)"
+"verif.truncated_share" = "share of backing not analysed (inside the class \"depends on disclosures\")"
 "stress.input.net_allocator_exposure" = "allocators' net exposure, in DAI"
 "stress.input.pocket" = "USDC in the swap module's pocket, in DAI"
 "cell.S1-h05.h" = "allocator loss: share of net exposure lost"
 "cell.S1-h05.loss" = "allocator loss: loss in DAI"
 "cell.S1-h05.post_loss_coverage" = "allocator loss: ledger coverage after"
-"cell.S1-max.star" = "the largest allocator"
+"cell.S1-max.star" = "the largest allocator (Spark)"
 "cell.S1-max.post_loss_coverage" = "largest allocator lost in full: ledger coverage after"
 "cell.S2-p93-f0.price" = "USDC depeg: USDC price"
 "cell.S2-p93-f0.post_loss_coverage" = "USDC depeg: ledger coverage after"
 "cell.S2-p93-f0.depeg_pressure_ratio" = "USDC depeg: module-backed supply divided by pool exit liquidity"
+"cell.S3-d50.shock" = "vault collateral crash: change in collateral prices"
+"cell.S3-d50.bad_debt" = "vault collateral crash: bad debt in DAI"
+"cell.S3-d50.post_loss_coverage" = "vault collateral crash: ledger coverage after"
 "cell.S4-x25.X" = "run on the swap module: share of free float leaving"
 "cell.S4-x25.depeg_pressure_ratio" = "run on the swap module: what the pocket cannot redeem divided by pool exit liquidity"
-"mech.row3_condition" = "vault collateral crash: why it is not run"
 
 [slot.flag_explanations]
 split = "flag"

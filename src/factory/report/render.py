@@ -38,13 +38,15 @@ from factory.report.table import COUNT_LEAVES
 
 E18 = Decimal(10) ** 18
 NUMERIC = {"base_units", "value_scale_units", "token_units", "usd_whole", "ratio", "bps",
-           "seconds", "days", "count", "usd", "tokens", "tokens_base", "rad", "wad"}
+           "seconds", "days", "count", "usd", "tokens", "tokens_base", "rad", "wad",
+           "hours", "tokens_base_2"}
 # P-10.10: `usd` - an attested or derived USD figure as a decimal string (archetype #2)
 AMOUNTS = {"base_units", "value_scale_units", "token_units", "usd_whole", "usd"}
 # Step 12 (gate 11): a count of tokens never prints a currency sign, in either form -
 # `tokens` is whole tokens, `tokens_base` 18-decimal base units. Archetype #3 only.
 TOKEN_UNITS = {"tokens": Decimal(1), "tokens_base": E18,
-               "rad": Decimal(10) ** 45, "wad": E18}      # rad / wad: archetype #4's Vat units
+               "rad": Decimal(10) ** 45, "wad": E18,      # rad / wad: archetype #4's Vat units
+               "tokens_base_2": E18}                      # gate (d) B item 7: 2 decimals compact
 QUALIFYING = ("mint", "upgrade", "set_oracle", "seize")          # DET-70 (tree.QUALIFYING)
 
 
@@ -80,13 +82,14 @@ class Formatter:
             return f"{self._q(amt, self.rule['token_amount_lt_1_decimals'])}"
         return f"{self._q(amt, 2)}"
 
-    def _compact_amount(self, amt: Decimal) -> str:
+    def _compact_amount(self, amt: Decimal, dp: int | None = None) -> str:
         sign = "-" if amt < 0 else ""
         a = abs(amt)
         pre = self.c["currency_prefix"]
         for base, suf in self.c["suffixes"]:
             if a >= base:
-                return f"{sign}{pre}{self._q(a / Decimal(base), self.c['suffixed_decimals'])}{suf}"
+                q = self.c["suffixed_decimals"] if dp is None else dp
+                return f"{sign}{pre}{self._q(a / Decimal(base), q)}{suf}"
         dp = self.c["below_1k_decimals"] if a >= 1 else self.c["below_1_decimals"]
         return f"{sign}{pre}{self._q(a, dp)}"
 
@@ -104,8 +107,12 @@ class Formatter:
                 return str(value)
         if unit in TOKEN_UNITS:
             amt = Decimal(str(value)) / TOKEN_UNITS[unit]
-            return (self._compact_amount(amt).replace(self.c["currency_prefix"], "", 1)
+            dp = 2 if unit == "tokens_base_2" else None
+            return (self._compact_amount(amt, dp).replace(self.c["currency_prefix"], "", 1)
                     if compact else self._full_amount(amt))
+        if unit == "hours":                        # gate (d) B item 3: a delay in hours
+            n = int(value)
+            return f"{n // 3600} hours" if n % 3600 == 0 else f"{n} seconds"
         if unit in ("utc_second", "plain_date"):   # gate 11 (viii): a time in plain form
             when = (_dt.datetime.fromtimestamp(int(value), _dt.UTC)
                     if str(value).isdigit() else
@@ -968,8 +975,9 @@ def backstop_holds(rows: dict) -> None:
 def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: dict,
                    rec: dict, bundle, stress, out: pathlib.Path) -> dict:
     """Step 13: the archetype-#4 page set (memo #4) - the same two layers, the same formatter
-    and the same tree diagram; the stress section is memo #4 §6's four rows, row 3 printed
-    as the sheet's literal until FR-U12's hand check (P-13.07's reviewer decision)."""
+    and the same tree diagram; the stress section is memo #4 §6's four rows, each with its
+    chart (gate (d) B). Reader names come from the wording tables and the bundle's own
+    chainlog keys; every printed figure is a table row through `fmt`."""
     tpl = repo / "templates"
     mf = tomllib.loads((tpl / "manifest.toml").read_text(encoding="utf-8"))
     w = tomllib.loads((tpl / "wording.toml").read_text(encoding="utf-8"))
@@ -994,12 +1002,49 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
         return [f for f in rows if f.startswith(prefix)]
 
     def shown(fid: str) -> str:
+        """Gate (d) page check: one rounding per figure - a ratio prints in its two-decimal
+        form everywhere except the bar and node shares (DET-14(d), DET-18)."""
         if rows[fid]["unit"] == "ratio" and not fid.startswith(
-                ("tree.node.", "verif.bar.", "verif.truncated", "verif.staleness")):
+                ("tree.node.", "verif.bar.", "verif.truncated", "verif.staleness",
+                 "verif.share.")):
             return c(fid)
         return v(fid)
 
+    # ---- reader names (gate (d) B items 6 and 8) ------------------------------------------
+    vaults = bundle.balance_sheet.reads["FR-U09"].value["vaults"]
+
+    from factory.report.balance_table import reader_name, star_name
+
+    def star_of(key: str) -> str:
+        return star_name(key, sw)
+
+    def node_name(cat: str) -> str:
+        return reader_name(cat, sw)
+
+    def holder_name(addr: str | None) -> str:
+        names = [star_of(k) for k, x in sorted(vaults.items())
+                 if x["subproxy"] == (addr or "").lower()]
+        return " and ".join(dict.fromkeys(names)) if names else ""
+
+    escrow_of = {x["address"].lower(): sw["escrow_names"].get(k, k)
+                 for k, x in bundle.balance_sheet.reads["FR-U11"].value.items()}
+
     def label(fid: str) -> str:
+        if fid in sw["row_labels"]:
+            return sw["row_labels"][fid]
+        if fid.startswith("mech.near."):
+            key = fid[len("mech.near."):]
+            nn = sw["near_names"]
+            if key in nn:
+                return nn[key]
+            if key.startswith("auto_line_"):
+                ilk = key[len("auto_line_"):].upper().replace("_", "-")
+                name = (nn["module"] if ilk.startswith("LITE-PSM") else star_of(ilk))
+                return nn["auto_line"].format(name=name)
+        if fid.startswith("cell.") and fid.endswith(".shock"):
+            return f"row 3 price change ({fid.split('.')[1]})"
+        if fid.startswith("net.own."):
+            return f"own units held, {star_of('ALLOCATOR_' + fid[8:].upper() + '_A')}"
         return rows[fid]["label"]
 
     def ratio(cid: str) -> str:
@@ -1011,20 +1056,26 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     tnames = {k: (x["name"], x["section"]) for k, x in trigger_table(rubric).items()}
     log = rec.get("log") or {"flags": {}, "banner": None}
     day = fmt(rows["header.block_timestamp"]["value"], "plain_date")
+
+    # ---- the tree (items 5, 6, 7) ----------------------------------------------------------
+    stopped = {f.split(".")[2] for f in ids("mech.stopped.")}
     root_lines = [sw["tree_root_1"].format(backing=c("tree.root.backing_value")),
                   sw["tree_root_2"].format(net=c("net.net")),
-                  sw["tree_root_3"].format(cov=c("coverage.ledger"))]
+                  sw["tree_root_gap"].format(gap=c("coverage.reconciliation.gap"))]
     node_bar = w["tree"]["node_bar"]
     bars, columns = [], []
     for name in w["tree"]["bars"]:
         labels = tuple(k for k, x in node_bar.items() if x == name)
         bars.append((w["tree"]["bars"][name], Decimal(str(raw(f"verif.bar.{name}"))),
                      v(f"verif.bar.{name}")))
-        col = []
+        col, small = [], 0
         for f in ids("tree.node."):
             if not f.endswith(".label") or raw(f) not in labels:
                 continue
             s = f.split(".")[2]
+            if Decimal(str(raw(f"tree.node.{s}.share"))) < Decimal("0.001"):
+                small += 1                               # item 6: folded, listed in the table
+                continue
             pill = None
             if raw(f) == "recurses_truncated":
                 pill = w["tree"]["truncated_pill"]
@@ -1032,10 +1083,14 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
                 d = f"verif.staleness.{s}.staleness_days"
                 pill = (w["tree"]["days_pill_zero"] if Decimal(str(raw(d))) == 0
                         else w["tree"]["days_pill"].format(days=v(d)))
-            col.append((raw(f"tree.node.{s}.symbol"), v(f"tree.node.{s}.share"), pill))
+            if raw(f"tree.node.{s}.kind") == "lockstake" and "lsev2_sky_a" in stopped:
+                pill = sw["sky_stopped"]
+            col.append((node_name(raw(f"tree.node.{s}.symbol")), v(f"tree.node.{s}.share"), pill))
+        if small:
+            col.append((sw["smaller_lines"], sw["smaller_note"], None))
         columns.append(col)
     tree_svg = svg.tree_diagram(root_lines, None, bars, columns, sw["tree_caption"],
-                                per_column=max(len(x) for x in columns))
+                                per_column=max(len(x) for x in columns), two_line=True)
 
     def tip(key: str) -> Markup:
         text = sw["tips"].get(key, w["tips"].get(key, "")).format(
@@ -1044,15 +1099,49 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
                       '<span class="tip-text" role="tooltip">{}</span></span>').format(
                           escape(text), escape(text))
 
-    curve = [(c(f"exit.curve.s{p}.s"), Decimal(raw(f"exit.curve.s{p}.pool_depth")),
-              Decimal(raw(f"exit.curve.s{p}.gsm_contribution")), c(f"exit.curve.s{p}.total"))
-             for p in ("0.005", "0.01", "0.02", "0.05")]
-    chart_b = svg.stacked_columns(curve, w["charts"]["b_title"],
-                                  (w["charts"]["b_pool"], w["charts"]["b_gsm"]),
-                                  w["charts"]["b_x"], sw["exit_y"],
-                                  [(Decimal(0), fmt(0, "tokens_base", compact=True)),
-                                   (Decimal(raw("exit.curve.s0.05.total")),
-                                    c("exit.curve.s0.05.total"))])
+    # ---- charts (item 9) -------------------------------------------------------------------
+    pts = ("0.005", "0.01", "0.02", "0.05")
+    zero = fmt(0, "tokens_base", compact=True)
+
+    def panel(key: str, title: str) -> str:
+        top = max(Decimal(raw(f"exit.curve.s{p}.{key}")) for p in pts)
+        top_fid = next(f"exit.curve.s{p}.{key}" for p in pts
+                       if Decimal(raw(f"exit.curve.s{p}.{key}")) == top)
+        return svg.stacked_columns(
+            [(c(f"exit.curve.s{p}.s"), Decimal(raw(f"exit.curve.s{p}.{key}")), Decimal(0),
+              c(f"exit.curve.s{p}.{key}")) for p in pts], title,
+            (w["charts"]["b_pool"] if key == "pool_depth" else sw["module_legend"], ""),
+            w["charts"]["b_x"], sw["exit_y"], [(Decimal(0), zero), (top, c(top_fid))])
+    chart_pool = panel("pool_depth", sw["exit_pool_title"])
+    chart_module = panel("gsm_contribution", sw["exit_module_title"])
+    base = (Decimal(raw("stress.input.baseline_coverage")),
+            sw["baseline_ref"].format(cov=c("stress.input.baseline_coverage")))
+
+    def cov(cid: str) -> Decimal:
+        return Decimal(raw(f"cell.{cid}.post_loss_coverage"))
+
+    expo = Decimal(raw("stress.input.net_allocator_exposure"))
+    spark = ("S1-max", Decimal(raw("cell.S1-max.loss")) / expo)   # position only, not printed
+    chart1 = svg.coverage_points(
+        [(Decimal(raw(f"cell.{x}.h")), cov(x), shown(f"cell.{x}.h"),
+          c(f"cell.{x}.post_loss_coverage")) for x in ("S1-h01", "S1-h05", "S1-h10")],
+        (spark[1], cov("S1-max"), sw["row1_marked"].format(
+            star=star_of("ALLOCATOR_" + str(raw("cell.S1-max.star")) + "_A"),
+            cov=c("cell.S1-max.post_loss_coverage"))),
+        base, sw["row1_chart"], sw["row1_chart_x"], sw["coverage_y"])
+    chart2 = svg.coverage_points(
+        [(1 - Decimal(raw(f"cell.S2-p{p}-f0.price")), cov(f"S2-p{p}-f0"),
+          shown(f"cell.S2-p{p}-f0.price"), c(f"cell.S2-p{p}-f0.post_loss_coverage"))
+         for p in ("97", "93", "88")], None, base, sw["row2_chart"], sw["row2_chart_x"],
+        sw["coverage_y"])
+    chart3 = svg.coverage_points(
+        [(-Decimal(raw(f"cell.{x}.shock")), cov(x), shown(f"cell.{x}.shock"),
+          c(f"cell.{x}.post_loss_coverage")) for x in ("S3-d20", "S3-d35", "S3-d50", "S3-d70")],
+        None, base, sw["row3_chart"], sw["row3_chart_x"], sw["coverage_y"])
+    chart4 = svg.coverage_points(
+        [(Decimal(raw(f"cell.{x}.X")), cov(x), shown(f"cell.{x}.X"),
+          c(f"cell.{x}.post_loss_coverage")) for x in ("S4-x25", "S4-x50")],
+        None, base, sw["row4_chart"], sw["row4_chart_x"], sw["coverage_y"])
     prose = rec.get("prose") or {}
 
     def slot(name: str) -> Markup:
@@ -1066,6 +1155,30 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
         return Markup('<div class="prose-slot" data-slot="{}">{}</div>').format(
             name, Markup("").join(Markup("<p>{}</p>").format(x) for x in paras))
 
+    # ---- pills and powers (items 1, 2, 3) --------------------------------------------------
+    admin = admin_rows(rows)
+    for a in admin:
+        a["delay"] = v(a["prefix"] + ".delay_seconds")
+        a["name"] = holder_name(raw(a["prefix"] + ".holder_address"))
+    dao_mint = next(a for a in admin if a["power"] == "mint" and a["bucket"] != "none")
+    pause_oracle = next((a for a in admin if a["power"] == "set_oracle"
+                         and a["bucket"] != "none"), dao_mint)
+
+    def does(a: dict) -> str:
+        key = f"{a['power']}:{'none' if (a['bucket'] or 'none') == 'none' else 'delay'}"
+        text = sw["power_does"].get(key)
+        return text.format(delay=a["delay"], name=a["name"], pause=pause_oracle["delay"]) \
+            if text else ""
+    for a in admin:
+        a["does"] = does(a)
+    pl = pills(rows, rec, tnames, w, v)
+    pl[1] = ("red", sw["governance_pill"].format(delay=dao_mint["delay"]))
+    if "verif.staleness.worst.days" in rows:
+        pl[0] = (pl[0][0], sw["disclosure_pill"].format(
+            aged=v("verif.share.recurses"), avg=v("verif.staleness.weighted_days"),
+            worst=node_name(str(raw("verif.staleness.worst.symbol"))),
+            days=v("verif.staleness.worst.days"), trunc=v("verif.truncated_share")))
+
     # memo #4 §2: the difference prints only when it is not zero at the page's precision
     diff = v("coverage.reconciliation.difference")
     diff_line = (sw["difference_line"].format(diff=diff)
@@ -1074,10 +1187,12 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     env.filters["fmt"] = fmt
     ctx = dict(token=token, rows=rows, v=v, c=c, d=shown, label=label, day=day, raw=raw,
                ids=ids, ratio=ratio, grid=grid, doc=doc, man=man, rec=rec, w=w, sw=sw,
-               tnames=tnames, log=log, tree_svg=tree_svg, chart_b=chart_b, fmt=fmt,
-               pills=pills(rows, rec, tnames, w, v), admin_list=admin_rows(rows),
-               qualifying=QUALIFYING, tip=tip, slot=slot, diff_line=diff_line,
-               row3_run=False, provenance=lambda s: provenance_form(s, w))
+               tnames=tnames, log=log, tree_svg=tree_svg, chart_pool=chart_pool,
+               chart_module=chart_module, chart1=chart1, chart2=chart2, chart3=chart3,
+               chart4=chart4, fmt=fmt, pills=pl, admin_list=admin, qualifying=QUALIFYING,
+               tip=tip, slot=slot, diff_line=diff_line, row3_run=True, node_name=node_name,
+               star_of=star_of, escrow_of=escrow_of, stopped=stopped,
+               provenance=lambda s: provenance_form(s, w))
     (out / "data").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(tpl / "style.css", out.parent / "style.css")
     files = {}

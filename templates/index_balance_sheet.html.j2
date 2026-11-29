@@ -5,6 +5,7 @@
 {% for f in log.flags.get(key, []) %}<p class="flag" data-section="{{ f.section }}" data-entry="{{ f.id }}">{{ w.flag.format(name=f.name, id=f.id, date=f.date) }}</p>
 {% endfor %}
 {%- endmacro %}
+{% macro cap(s) -%}{{ s[0] | upper }}{{ s[1:] }}{%- endmacro %}
 {% block body %}
 {% if log.banner %}<div class="banner quarantine"><p>{{ log.banner.last }}</p>{% if log.banner.current %}<p>{{ log.banner.current }}</p>{% endif %}</div>{% endif %}
 {% if log.banner and log.banner.review %}<p class="banner quarantine">{{ log.banner.review }}</p>{% else %}
@@ -21,6 +22,7 @@
 <div class="cards">
   <div class="card"><div class="card-label">{{ sw.supply_card_label }}</div><div class="card-value" title="net.net">{{ c('net.net') }} DAI</div></div>
   <div class="card"><div class="card-label">{{ sw.ledger_label }}</div><div class="card-value" title="coverage.ledger">{{ c('coverage.ledger') }}</div><div class="card-note">{{ v('coverage.sentence') }}</div></div>
+  <div class="card"><div class="card-label">{{ sw.card_row1 }}</div><div class="card-value" title="cell.S1-h05.post_loss_coverage">{{ c('cell.S1-h05.post_loss_coverage') }}</div></div>
   <div class="card"><div class="card-label">{{ w.labels.exit_card }} {{ tip('exit_card') }}</div><div class="card-value" title="exit.curve.s0.02.total">{{ c('exit.curve.s0.02.total') }} DAI</div></div>
 </div>
 </section>
@@ -31,10 +33,9 @@
 <p class="prose">{{ sw.backing_lead }}</p>
 <figure class="wide tree">{{ tree_svg | safe }}</figure>
 <p class="prose" title="coverage.ledger coverage.sentence">Ledger coverage {{ c('coverage.ledger') }}: {{ v('coverage.sentence') }}</p>
-<p class="prose" title="coverage.reconciliation.gap">{% set rec_ = sw.reconciliation.format(gap=c('coverage.reconciliation.gap')) %}{{ rec_[0] | upper }}{{ rec_[1:] }}.{% if diff_line %} {{ diff_line }}{% endif %}</p>
-<p class="prose" title="ledger.buffer.buffer ledger.buffer.khump">{{ sw.buffer_line.format(buffer=c('ledger.buffer.buffer'), khump=c('ledger.buffer.khump')) }} {{ v('ledger.buffer.backstop')[0] | upper }}{{ v('ledger.buffer.backstop')[1:] }}; {{ v('ledger.buffer.caveat') }}.</p>
+<p class="prose" title="coverage.reconciliation.gap">{{ cap(sw.reconciliation.format(gap=c('coverage.reconciliation.gap'))) }}.{% if diff_line %} {{ diff_line }}{% endif %}</p>
+<p class="prose" title="ledger.buffer.buffer ledger.buffer.khump">{{ sw.buffer_line.format(buffer=c('ledger.buffer.buffer'), khump=c('ledger.buffer.khump')) }} {{ cap(v('ledger.buffer.backstop')) }}; {{ v('ledger.buffer.caveat') }}.</p>
 <p class="prose" title="net.net net.gross net.module_dai net.own_out net.own_above_debt">{{ sw.net_line.format(net=c('net.net'), gross=c('net.gross'), module=c('net.module_dai'), own=c('net.own_out'), above=c('net.own_above_debt')) }}</p>
-<p class="prose">{{ v('verif.banner') }}</p>
 </section>
 
 <section id="break">
@@ -47,52 +48,63 @@
 <h3>{{ sw.row1_title }}</h3>
 <p class="prose">{{ sw.row1_why }}</p>
 <p class="prose" title="cell.S1-h05.post_loss_coverage">{{ sw.row1_sentence.format(h=d('cell.S1-h05.h'), exposure=c('stress.input.net_allocator_exposure'), loss=c('cell.S1-h05.loss'), base=c('stress.input.baseline_coverage'), cov=c('cell.S1-h05.post_loss_coverage')) }} ({{ sw.headline_mark }})</p>
-<p class="prose" title="cell.S1-max.post_loss_coverage">{{ sw.row1_max.format(star=v('cell.S1-max.star'), loss=c('cell.S1-max.loss'), cov=c('cell.S1-max.post_loss_coverage')) }}</p>
+<p class="prose" title="cell.S1-max.post_loss_coverage">{{ sw.row1_max.format(star=star_of('ALLOCATOR_' ~ raw('cell.S1-max.star') ~ '_A'), loss=c('cell.S1-max.loss'), cov=c('cell.S1-max.post_loss_coverage')) }}</p>
+<figure class="wide">{{ chart1 | safe }}</figure>
 <table class="striped"><tr><th>share of net exposure lost</th><th class="num">loss (DAI)</th><th class="num">bad debt ÷ net supply</th><th class="num">ledger coverage after</th></tr>
-{% for cid in ('S1-h01', 'S1-h05', 'S1-h10', 'S1-max') %}<tr><td>{% if cid == 'S1-max' %}{{ v('cell.S1-max.star') }}, all{% else %}{{ d('cell.' ~ cid ~ '.h') }}{% endif %}</td><td class="num">{{ v('cell.' ~ cid ~ '.loss') }}</td><td class="num">{{ c('cell.' ~ cid ~ '.bad_debt_share_of_net_supply') }}</td><td class="num" title="cell.{{ cid }}.post_loss_coverage">{{ c('cell.' ~ cid ~ '.post_loss_coverage') }}</td></tr>
+{% for cid in ('S1-h01', 'S1-h05', 'S1-h10', 'S1-max') %}<tr><td>{% if cid == 'S1-max' %}{{ star_of('ALLOCATOR_' ~ raw('cell.S1-max.star') ~ '_A') }}, all{% else %}{{ d('cell.' ~ cid ~ '.h') }}{% endif %}</td><td class="num">{{ v('cell.' ~ cid ~ '.loss') }}</td><td class="num">{{ d('cell.' ~ cid ~ '.bad_debt_share_of_net_supply') }}</td><td class="num" title="cell.{{ cid }}.post_loss_coverage">{{ d('cell.' ~ cid ~ '.post_loss_coverage') }}</td></tr>
 {% endfor %}</table>
 
 <h3>{{ sw.row2_title }}</h3>
 <p class="prose">{{ sw.row2_why }}</p>
 <p class="prose" title="cell.S2-p93-f0.depeg_pressure_ratio">{{ sw.row2_sentence.format(p=d('cell.S2-p93-f0.price'), loss=c('cell.S2-p93-f0.loss'), cov=c('cell.S2-p93-f0.post_loss_coverage'), ratio=ratio('S2-p93-f0')) }} ({{ sw.headline_mark }})</p>
-<table class="striped"><tr><th>USDC price</th><th>liquidity-provider flight</th><th class="num">loss (DAI)</th><th class="num">ledger coverage after</th><th class="num">module-backed supply ÷ pool exit liquidity (times)</th></tr>
-{% for p in ('97', '93', '88') %}{% for f in ('0', '30', '60') %}{% set cid = 'S2-p' ~ p ~ '-f' ~ f %}<tr><td>{{ d('cell.' ~ cid ~ '.price') }}</td><td>{{ d('cell.' ~ cid ~ '.lp_flight') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.loss') }}</td><td class="num">{{ c('cell.' ~ cid ~ '.post_loss_coverage') }}</td><td class="num" title="cell.{{ cid }}.depeg_pressure_ratio">{{ ratio(cid) }}</td></tr>
-{% endfor %}{% endfor %}</table>
+<figure class="wide">{{ chart2 | safe }}</figure>
+<p class="meta">{{ sw.row2_loss_head }}</p>
+<table class="striped"><tr><th>USDC price</th><th class="num">loss (DAI)</th><th class="num">ledger coverage after</th></tr>
+{% for p in ('97', '93', '88') %}{% set cid = 'S2-p' ~ p ~ '-f0' %}<tr><td>{{ d('cell.' ~ cid ~ '.price') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.loss') }}</td><td class="num" title="cell.{{ cid }}.post_loss_coverage">{{ d('cell.' ~ cid ~ '.post_loss_coverage') }}</td></tr>
+{% endfor %}</table>
+<p class="meta">{{ sw.row2_ratio_head }}</p>
+<table class="striped"><tr><th>USDC price</th>{% for f in ('0', '30', '60') %}<th class="num">{{ sw.no_flight_head if f == '0' else 'flight ' ~ d('cell.S2-p97-f' ~ f ~ '.lp_flight') }}</th>{% endfor %}</tr>
+{% for p in ('97', '93', '88') %}<tr><td>{{ d('cell.S2-p' ~ p ~ '-f0.price') }}</td>{% for f in ('0', '30', '60') %}<td class="num" title="cell.S2-p{{ p }}-f{{ f }}.depeg_pressure_ratio">{{ ratio('S2-p' ~ p ~ '-f' ~ f) }}</td>{% endfor %}</tr>
+{% endfor %}</table>
 <p class="meta" title="exit.curve.s0.02.total exit.curve.s0.02.pool_depth exit.lp_flight_literal">Exit liquidity at a 2% price impact with no liquidity-provider flight: {{ c('exit.curve.s0.02.total') }} DAI, of which the pools {{ c('exit.curve.s0.02.pool_depth') }} DAI and the swap module's pocket the rest; row 2 takes the module out. {{ v('exit.lp_flight_literal') }}</p>
 
 <h3>{{ sw.row3_title }}</h3>
 <p class="prose">{{ sw.row3_why }}</p>
-{% if row3_run %}
-<p class="prose" title="cell.S3-d50.bad_debt">{{ sw.row3_sentence.format(d=d('cell.S3-d50.shock'), bad=c('cell.S3-d50.bad_debt'), share=c('cell.S3-d50.bad_debt_share_of_net_supply'), cov=c('cell.S3-d50.post_loss_coverage')) }} ({{ sw.headline_mark }})</p>
-{% else %}
-<p class="prose" title="mech.row3_condition">Row 3 {{ v('mech.row3_condition') }}.</p>
-{% endif %}
+<p class="prose" title="cell.S3-d50.bad_debt">{{ (sw.row3_zero if raw('cell.S3-d50.bad_debt') in ('0', 0) else sw.row3_sentence).format(d=d('cell.S3-d50.shock'), bad=c('cell.S3-d50.bad_debt'), share=d('cell.S3-d50.bad_debt_share_of_net_supply'), cov=c('cell.S3-d50.post_loss_coverage')) }} ({{ sw.headline_mark }})</p>
+<p class="prose" title="mech.lockstake.ink mech.lockstake.lssky_total_supply mech.lockstake.sky_held_by_engine">{{ sw.lockstake_line.format(ink=v('mech.lockstake.ink'), lssky=v('mech.lockstake.lssky_total_supply'), held=v('mech.lockstake.sky_held_by_engine')) }} {{ sw.lockstake_outside.format(held=c('mech.lockstake.sky_held_by_engine')) }}</p>
+<figure class="wide">{{ chart3 | safe }}</figure>
+<table class="striped"><tr><th>fall in collateral prices</th><th class="num">absorbed by stUSDS (DAI)</th><th class="num">bad debt (DAI)</th><th class="num">bad debt ÷ net supply</th><th class="num">ledger coverage after</th></tr>
+{% for cid in ('S3-d20', 'S3-d35', 'S3-d50', 'S3-d70') %}<tr><td>{{ d('cell.' ~ cid ~ '.shock') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.stusds_absorbed') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.bad_debt') }}</td><td class="num">{{ d('cell.' ~ cid ~ '.bad_debt_share_of_net_supply') }}</td><td class="num" title="cell.{{ cid }}.post_loss_coverage">{{ d('cell.' ~ cid ~ '.post_loss_coverage') }}</td></tr>
+{% endfor %}</table>
 
 <h3>{{ sw.row4_title }}</h3>
 <p class="prose">{{ sw.row4_why }}</p>
 <p class="prose" title="cell.S4-x25.depeg_pressure_ratio">{{ sw.row4_sentence.format(X=d('cell.S4-x25.X'), demand=c('cell.S4-x25.exit_demand'), pocket=c('stress.input.pocket'), redeemed=c('cell.S4-x25.redeemed_at_module'), ratio=ratio('S4-x25'), cov=c('cell.S4-x25.post_loss_coverage')) }} ({{ sw.headline_mark }})</p>
+<figure class="wide">{{ chart4 | safe }}</figure>
 <table class="striped"><tr><th>share of free float leaving</th><th class="num">exit demand (DAI)</th><th class="num">redeemed at the module (DAI)</th><th class="num">rest ÷ pool exit liquidity (times)</th><th class="num">ledger coverage after</th></tr>
-{% for cid in ('S4-x25', 'S4-x50') %}<tr><td>{{ d('cell.' ~ cid ~ '.X') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.exit_demand') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.redeemed_at_module') }}</td><td class="num" title="cell.{{ cid }}.depeg_pressure_ratio">{{ ratio(cid) }}</td><td class="num">{{ c('cell.' ~ cid ~ '.post_loss_coverage') }}</td></tr>
+{% for cid in ('S4-x25', 'S4-x50') %}<tr><td>{{ d('cell.' ~ cid ~ '.X') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.exit_demand') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.redeemed_at_module') }}</td><td class="num" title="cell.{{ cid }}.depeg_pressure_ratio">{{ ratio(cid) }}</td><td class="num">{{ d('cell.' ~ cid ~ '.post_loss_coverage') }}</td></tr>
 {% endfor %}</table>
 
-<figure class="wide">{{ chart_b | safe }}<figcaption>{{ sw.exit_chart_note }}</figcaption></figure>
+<figure class="wide">{{ chart_pool | safe }}</figure>
+<figure class="wide">{{ chart_module | safe }}<figcaption>{{ sw.exit_chart_note }}</figcaption></figure>
 
 <h3>{{ sw.cf_title }}</h3>
 <ul class="plain">
 <li>Row 2: {{ v('cell.S2-p93-f0.cf.cf.module_halted.literal') }}</li>
-{% if row3_run %}<li>Row 3: {{ v('cell.S3-d50.cf.cf.clippers_clear.literal') }}</li>{% endif %}
+<li>Row 3: {{ v('cell.S3-d50.cf.cf.clippers_clear.literal') }}</li>
 <li>Row 4: {{ v('cell.S4-x25.cf.cf.module_halted.literal') }}</li>
 </ul>
 </section>
 
 <section id="rules">
 <h2>Who can change the rules {{ tip('rules') }}</h2>
-<ul class="plain">{% for a in admin_list %}<li>{{ w.powers[a.power] | capitalize }}: {% if a.holder_type == 'none' %}no holder.{% else %}<code>{{ v(a.prefix ~ '.holder_address') }}</code>, {{ w.holders.get(a.holder_type, a.holder_type) }}, {{ w.delays[a.bucket or 'none'] }}.{% endif %}</li>
+<p class="prose">{{ sw.banner_plain.format(delay=(admin_list | selectattr('power', 'equalto', 'mint') | rejectattr('bucket', 'equalto', 'none') | first).delay) }}</p>
+<ul class="plain">{% for a in admin_list %}<li>{{ w.powers[a.power] | capitalize }}: {% if a.holder_type == 'none' %}no holder.{% else %}{{ a.does }} (<code>{{ v(a.prefix ~ '.holder_address') }}</code>{% if a.name %}, {{ a.name }}'s SubProxy{% endif %}).{% endif %}</li>
 {% endfor %}</ul>
 {% for f in ids('mech.stopped.') %}<p class="meta" title="{{ f }}">{{ sw.stopped_line.format(ilk=label(f).split(' on ')[1], level=v(f)) }}</p>{% endfor %}
 <p class="meta" title="mech.psm_tin mech.psm_tout">{{ sw.fees_line.format(tin=v('mech.psm_tin'), tout=v('mech.psm_tout')) }}</p>
 <h3>{{ sw.redemption_title }}</h3>
-<p class="prose" title="redemption.r8 mech.psm_pocket_gem">{{ sw.redemption_line.format(pocket=c('stress.input.pocket'), r8=v('redemption.r8')) }}</p>
+<p class="prose" title="redemption.r8 mech.psm_pocket_gem">{{ sw.redemption_line.format(pocket=c('stress.input.pocket'), r8=sw.r8_words.get(raw('redemption.r8'), v('redemption.r8'))) }}</p>
 </section>
 
 <section id="check">
@@ -108,10 +120,10 @@
 <details id="supply"><summary>{{ sw.summaries.ledger }}</summary>
 <p class="meta" title="supply.supply_ruled supply.line.dai supply.line.usds supply.line.pot_rad supply.line.other_rad">{{ sw.gross_line.format(gross=v('supply.supply_ruled'), dai=v('supply.line.dai'), usds=v('supply.line.usds'), pot=v('supply.line.pot_rad'), other=v('supply.line.other_rad')) }}</p>
 <table class="striped"><tr><th>figure</th><th class="num">value</th></tr>
-{% for f in ids('ledger.') + ids('supply.') + ids('net.') + ids('coverage.') if rows[f].unit != 'literal' and rows[f].unit != 'address' %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ d(f) }}</td></tr>
+{% for f in ids('ledger.') + ids('supply.') + ids('net.') + ids('coverage.') if rows[f].unit not in ('literal', 'address', 'list') and not f.startswith('supply.bridge.') %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ d(f) }}</td></tr>
 {% endfor %}</table>
-<table class="striped"><tr><th>lock-and-mint escrow</th><th class="num">DAI + USDS held</th></tr>
-{% for f in ids('supply.bridge.') if f.endswith('.amount') %}<tr><td><code>{{ v(f[:-7] ~ '.address') }}</code></td><td class="num" title="{{ f }}">{{ v(f) }}</td></tr>
+<table class="striped"><tr><th>lock-and-mint escrow</th><th>chain</th><th class="num">DAI + USDS held</th></tr>
+{% for f in ids('supply.bridge.') if f.endswith('.amount') %}<tr><td><code>{{ v(f[:-7] ~ '.address') }}</code></td><td>{{ escrow_of.get(raw(f[:-7] ~ '.address'), '') }}</td><td class="num" title="{{ f }}">{{ v(f) }}</td></tr>
 {% endfor %}</table>
 <p class="meta">{{ v('supply.bridge_disclosure') }}</p>
 <table class="striped"><tr><th>lockstake (ledger read)</th><th class="num">value</th></tr>
@@ -119,27 +131,27 @@
 {% endfor %}</table>
 <p class="meta">{{ sw.near_line.format(thr=c('mech.near.threshold')) }}</p>
 <table class="striped"><tr><th>instance</th><th class="num">value ÷ bound</th></tr>
-{% for f in ids('mech.near.') if f != 'mech.near.threshold' %}<tr><td title="{{ f }}">{{ label(f)[11:] }}</td><td class="num">{{ c(f) }}</td></tr>
+{% for f in ids('mech.near.') if f != 'mech.near.threshold' %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ c(f) }}</td></tr>
 {% endfor %}</table>
 </details>
 
 <details id="tree-nodes"><summary>{{ sw.summaries.categories }}</summary>
-<table class="striped"><tr><th>node</th><th>sleeve</th><th>label</th><th class="num">counted value (DAI)</th><th class="num">share of backing</th></tr>
+<table class="striped"><tr><th>node</th><th>sleeve</th><th>label</th><th>note</th><th class="num">counted value (DAI)</th><th class="num">share of backing</th></tr>
 {% for f in ids('tree.node.') if f.endswith('.symbol') %}{% set s = f.split('.')[2] %}
-<tr><td>{{ v(f) }}</td><td>{{ v('tree.node.' ~ s ~ '.kind') | replace('_', ' ') }}</td><td>{{ v('tree.node.' ~ s ~ '.label') | replace('_', ' ') }}</td><td class="num" title="tree.node.{{ s }}.value">{{ v('tree.node.' ~ s ~ '.value') }}</td><td class="num" title="tree.node.{{ s }}.share">{{ v('tree.node.' ~ s ~ '.share') }}</td></tr>
+<tr><td>{{ node_name(raw(f)) }}</td><td>{{ sw.kind_names.get(raw('tree.node.' ~ s ~ '.kind'), raw('tree.node.' ~ s ~ '.kind')) }}</td><td>{{ w.tree.bars[w.tree.node_bar[raw('tree.node.' ~ s ~ '.label')]] }}</td><td>{% if raw('tree.node.' ~ s ~ '.kind') == 'lockstake' %}{{ sw.sky_note }}{% if 'lsev2_sky_a' in stopped %}; {{ sw.sky_stopped }}{% endif %}{% endif %}</td><td class="num" title="tree.node.{{ s }}.value">{{ v('tree.node.' ~ s ~ '.value') }}</td><td class="num" title="tree.node.{{ s }}.share">{{ v('tree.node.' ~ s ~ '.share') }}</td></tr>
 {% endfor %}</table>
 <table class="striped"><tr><th>depth-truncated node</th><th>reason</th></tr>
-{% for f in ids('verif.truncated.') if f.endswith('.reason') %}<tr><td>{{ label(f)[18:] }}</td><td>{{ v(f) }}</td></tr>
+{% for f in ids('verif.truncated.') if f.endswith('.reason') %}<tr><td>{{ node_name(label(f)[18:]) }}</td><td>{{ v(f) }}</td></tr>
 {% endfor %}</table>
 <table class="striped"><tr><th>node</th><th>disclosure cadence</th><th class="num">age</th><th>overdue</th></tr>
-{% for f in ids('verif.t29.') if f.endswith('.category') %}{% set p = f[:-9] %}<tr><td>{{ v(f) }}</td><td>{{ v(p ~ '.cadence') }}</td><td class="num">{{ v(p ~ '.age_days') }}</td><td>{{ v(p ~ '.overdue') }}</td></tr>
+{% for f in ids('verif.t29.') if f.endswith('.category') %}{% set p = f[:-9] %}<tr><td>{{ node_name(raw(f)) }}</td><td>{{ v(p ~ '.cadence') }}</td><td class="num">{{ v(p ~ '.age_days') }}</td><td>{{ 'yes' if raw(p ~ '.overdue') else 'no' }}</td></tr>
 {% endfor %}</table>
 <table class="striped"><tr><th>disclosure-dependent node</th><th>last disclosure</th><th class="num">days old</th><th class="num">share of backing</th></tr>
-{% for f in ids('verif.staleness.') if f.endswith('.last_disclosure_date') %}{% set p = f[:-21] %}<tr><td>{{ label(f)[:-21] }} ({{ v(f) }})</td><td>{{ v(f) }}</td><td class="num">{{ v(p ~ '.staleness_days') }}</td><td class="num">{{ v(p ~ '.share') }}</td></tr>
+{% for f in ids('verif.staleness.') if f.endswith('.last_disclosure_date') %}{% set p = f[:-21] %}<tr><td title="{{ label(f)[:-21] }}">{{ node_name(label(f)[:-21]) }} ({{ v(f) }})</td><td>{{ v(f) }}</td><td class="num">{{ v(p ~ '.staleness_days') }}</td><td class="num">{{ v(p ~ '.share') }}</td></tr>
 {% endfor %}</table>
-{% if 'verif.staleness.worst.days' in rows %}<p class="meta">{{ sw.staleness_line.format(weighted=v('verif.staleness.weighted_days'), worst=v('verif.staleness.worst.symbol'), days=v('verif.staleness.worst.days'), share=v('verif.staleness.worst.share')) }}</p>{% endif %}
+{% if 'verif.staleness.worst.days' in rows %}<p class="meta">{{ sw.staleness_line.format(weighted=v('verif.staleness.weighted_days'), worst=node_name(v('verif.staleness.worst.symbol')), days=v('verif.staleness.worst.days'), share=v('verif.staleness.worst.share')) }}</p>{% endif %}
 {% if raw('verif.staleness.companion') %}<p class="meta">{{ v('verif.staleness.companion') }}</p>{% endif %}
-{% for f in ids('tree.flag.') %}<p class="meta">{{ v(f) }}</p>{% endfor %}
+{% for f in ids('tree.excess.') %}<p class="meta" title="{{ f }}">{{ sw.excess_line.format(name=star_of(label(f).split(':')[0]), excess=c(f)) }}</p>{% endfor %}
 </details>
 
 <details id="headline"><summary>{{ sw.summaries.stress }}</summary>
@@ -147,17 +159,16 @@
 {% for f in ids('stress.input.') %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ d(f) }}</td></tr>{% endfor %}
 </table>
 <table class="striped"><tr><th>cell</th><th>figure</th><th class="num">value</th></tr>
-{% for f in ids('cell.') if '.cf.' not in f and (row3_run or not f.startswith('cell.S3-')) %}<tr><td><code>{{ f.split('.')[1] }}</code></td><td>{{ sw.figure_names.get(f.split('.')[2], f.split('.')[2]) }}</td><td class="num" title="{{ f }}">{{ '∞' if (f.endswith('.depeg_pressure_ratio') and raw(f) is none) else d(f) }}</td></tr>
+{% for f in ids('cell.') if '.cf.' not in f %}<tr><td><code>{{ f.split('.')[1] }}</code></td><td>{{ sw.figure_names.get(f.split('.')[2], f.split('.')[2]) }}</td><td class="num" title="{{ f }}">{{ '∞' if (f.endswith('.depeg_pressure_ratio') and raw(f) is none) else (star_of('ALLOCATOR_' ~ raw(f) ~ '_A') if f.endswith('.star') else d(f)) }}</td></tr>
 {% endfor %}</table>
 </details>
 
 <details id="exit-liquidity"><summary>{{ w.summaries.chart_b }}</summary>
 {{ flags('chart_b') }}
-<figure class="wide">{{ chart_b | safe }}<figcaption>{{ w.charts.b_caption }}</figcaption></figure>
 <p class="meta">{{ w.rubric.freeze_line.format(date=v('header.freeze_date')) }} {{ w.rubric.k_share.format(share=v('exit.sensitivity.K90.share_of_F')) }}</p>
-<p class="meta" title="header.freeze_date exit.freeze_coverage">{{ sw.freeze_after.format(date=v('header.freeze_date'), pools=v('exit.frozen_pools'), coverage=v('exit.freeze_coverage')) }}</p>
-<p class="meta">{{ v('exit.par_literal')[0] | upper }}{{ v('exit.par_literal')[1:] }}.</p>
-<p class="meta" title="exit.member2_target">Member 2 target: <code>{{ v('exit.member2_target') }}</code>.</p>
+<p class="meta" title="header.freeze_date exit.freeze_coverage">{{ sw.freeze_after.format(date=v('header.freeze_date'), pools=v('exit.frozen_pools'), coverage=d('exit.freeze_coverage')) }}</p>
+<p class="meta">{{ cap(v('exit.par_literal')) }}.</p>
+<p class="meta" title="exit.member2_target">Member 2 target: <code>{{ v('exit.member2_target') }}</code> (USDC).</p>
 <p class="meta">{{ v('exit.offvenue.literal') }}</p>
 </details>
 
@@ -181,11 +192,11 @@
 </details>
 
 <details id="admin"><summary>{{ sw.summaries.admin }}</summary>
-<table class="striped"><tr><th>power</th><th>holder</th><th>type</th><th>delay</th><th>veto</th><th>upgradeable</th><th>scope</th><th>evidence</th></tr>
-{% for f in ids('admin.') if f.endswith('.holder_type') %}{% set p = f[:-12] %}
-<tr><td>{{ w.powers[f.split('.')[1]] }}</td><td><code>{{ v(p ~ '.holder_address') }}</code></td><td>{{ w.holders.get(raw(f), raw(f)) if raw(f) != 'none' else 'none' }}</td>
-<td>{{ v(p ~ '.delay_bucket') }}</td><td>{{ v(p ~ '.veto_address') }}</td><td>{{ v(p ~ '.upgradeability') | replace('_', ' ') }}</td>
-<td>{% for a in raw(p ~ '.scope') or [] %}<code>{{ a | fmt('address') }}</code> {% endfor %}</td>
+<table class="striped"><tr><th>power</th><th>holder</th><th>who</th><th>what it can do</th><th>delay</th><th>upgradeable</th><th>scope</th><th>evidence</th></tr>
+{% for a in admin_list %}{% set p = a.prefix %}
+<tr><td>{{ w.powers[a.power] }}</td><td><code style="white-space:nowrap">{{ v(p ~ '.holder_address') }}</code></td><td>{{ (a.name ~ "'s SubProxy") if a.name else (w.holders.get(a.holder_type, a.holder_type) if a.holder_type != 'none' else 'none') }}</td><td>{{ a.does }}</td>
+<td>{{ 'none' if (a.bucket or 'none') == 'none' else a.delay }}</td><td>{{ v(p ~ '.upgradeability') | replace('_', ' ') }}</td>
+<td>{% for x in raw(p ~ '.scope') or [] %}<code>{{ x | fmt('address') }}</code> {% endfor %}</td>
 <td>{{ v(p ~ '.A8') | replace('_', ' ') }}</td></tr>
 {% endfor %}</table>
 </details>
@@ -193,7 +204,7 @@
 <details id="oracle"><summary>{{ sw.summaries.oracle }}</summary>
 {{ flags('oracle') }}
 <table class="striped"><tr><th>ilk</th><th>price source</th></tr>
-{% for f in ids('oracle.pip.') + ids('oracle.debt_value.') %}<tr><td>{{ label(f).split(' price source')[0] }}</td><td>{% if f.startswith('oracle.pip.') %}Spot pip (the OSM) <code>{{ v(f) }}</code>{% else %}{{ v(f) }}{% endif %}</td></tr>
+{% for f in ids('oracle.pip.') + ids('oracle.debt_value.') %}<tr><td>{{ star_of(label(f).split(' price source')[0]) if label(f).startswith('ALLOCATOR') else label(f).split(' price source')[0] }}</td><td>{% if f.startswith('oracle.pip.') %}Spot pip (the OSM) <code>{{ v(f) }}</code>{% else %}{{ v(f) }}{% endif %}</td></tr>
 {% endfor %}</table>
 <p class="meta">{{ v('oracle.observation') }}.</p>
 <p class="meta">Market reference only, never backing and never a stress input: {% for f in ids('oracle.feed.') if f.endswith('.answer') %}{{ f.split('.')[2] }} / USD {{ v(f) }}{% if not loop.last %}; {% endif %}{% endfor %} at this block.</p>
@@ -210,7 +221,7 @@
 <details id="audits"><summary>{{ sw.summaries.audits }}</summary>
 <ul class="plain">{% for f in ids('audit.') if f.endswith('.firm') %}<li>{{ v(f) }} {{ v(f[:-5] ~ '.date') }}: {{ v(f[:-5] ~ '.scope') }}</li>{% endfor %}</ul>
 {% if 'audit.tag_agent.audits' in rows %}<p class="meta">Audit list: agent-supplied {{ v('audit.tag_agent.audits') }}.</p>{% endif %}
-<p class="meta">Bug bounty: {{ v('audit.bug_bounty.platform') }}, max {{ v('audit.bug_bounty.max') }}. Last material change audited: {{ v('audit.last_material_change_audited') }}. {{ w.rubric.audit_status.format(date=v('audit.staleness_date')) }}</p>
+<p class="meta">Bug bounty: {{ v('audit.bug_bounty.platform') }}, max {{ v('audit.bug_bounty.max') }}. Last material change audited: {{ v('audit.last_material_change_audited') }} ({{ sw.lmc_reading }}). {{ w.rubric.audit_status.format(date=v('audit.staleness_date')) }}</p>
 <p class="meta">Counterparties: {{ provenance(v('audit.counterparties')) }}</p>
 </details>
 

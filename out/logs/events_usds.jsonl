@@ -2,3 +2,4 @@
 {"date":"2026-11-29","set_file_hash":"2f2482f4","sheet_hash":"05b2f9bd","source":"P-13.02 - USDS intake sheet signed (gate 12); first freeze 2f2482f4 at block 26522820","token":"USDS","type":"intake_trigger"}
 {"date":"2026-11-29","set_file_hash":"2f2482f4","sheet_hash":"935357b8","source":"P-13.06 - USDS sheet edit: FR-U23 (collateral per join), FR-U24 (allocator holdings one layer down), the USDT row","token":"USDS","type":"intake_trigger"}
 {"date":"2026-11-29","set_file_hash":"2f2482f4","sheet_hash":"38fd4d3f","source":"P-13.08 - USDS sheet edit: the USDT row refreshed to Tether's 2026-09-30 attestation (P-13.06 follow-up)","token":"USDS","type":"intake_trigger"}
+{"date":"2026-11-30","set_file_hash":"2f2482f4","sheet_hash":"3d51d247","source":"gate (d) B item 4 - USDS sheet edit: the row-2 bias row 'USDC-linked assets held by allocators are not shocked' (Amin, confirmed)","token":"USDS","type":"intake_trigger"}

@@ -7,12 +7,33 @@ here. A node is keyed by its tree name's slug.
 
 from __future__ import annotations
 
+import re
+
 from factory.report.synthetic_table import slug
 from factory.report.table import TableBuilder
 
 SB = "stress/balance_sheet"
 TB = "tree/balance_sheet"
 READS = "bundle/balance_sheet/reads"
+
+
+def star_name(key: str, sw: dict) -> str:
+    """The reader name of an allocator from any key carrying `ALLOCATOR_<STAR>_A`."""
+    m = re.search(r"ALLOCATOR[_-]([A-Z]+)[_-]A", key)
+    return sw["star_names"].get(m.group(1), m.group(1).title()) if m else key
+
+
+def reader_name(cat: str, sw: dict) -> str:
+    """Gate (d) B item 6: the name a node is printed under - the page and DET-18 both read
+    it from here, so the check matches exactly what the page prints."""
+    if cat.endswith(" remainder"):
+        return f"{star_name(cat, sw)}: {sw['remainder_name']}"
+    m = re.fullmatch(r"(\S+) \((ALLOCATOR_\w+_VAULT)\)", cat)
+    if m:
+        return f"{star_name(m.group(2), sw)}: {sw['lookthrough_names'].get(m.group(1), m.group(1))}"
+    if cat.startswith("SKY"):
+        return f"{cat}: {sw['sky_note']}"
+    return cat
 
 
 def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
@@ -52,8 +73,6 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
               "residual_unexplained"):
         t.add(f"supply.{k}", k.replace("_", " "), f"bundle/supply/{k}", "tokens_base",
               "supply", "DET-15")
-    t.add("supply.stabilizer_over_supply", "stabilizer debt / supply_ruled",
-          "bundle/supply/stabilizer_over_supply", "ratio", "supply", "DET-16", "supply_ruled")
     for i in range(len(bundle["supply"]["bridges"])):
         t.add(f"supply.bridge.{i}.amount", "bridge escrow (DAI + USDS)",
               f"bundle/supply/bridges/{i}/amount", "tokens_base", "supply", "DET-33")
@@ -63,8 +82,8 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
           "literal", "supply", "DET-33")
     ns = f"{TB}/net_supply"
     for k in ("gross", "module_dai", "own_out", "own_above_debt", "net"):
-        t.add(f"net.{k}", f"net supply {k.replace('_', ' ')}", f"{ns}/{k}", "tokens_base",
-              "supply", "DET-15")
+        t.add(f"net.{k}", f"net supply {k.replace('_', ' ')}", f"{ns}/{k}",
+              "tokens_base_2" if k == "net" else "tokens_base", "supply", "DET-15")
     for s_ in sorted(tree["balance_sheet"]["net_supply"]["own_by_star"]):
         t.add(f"net.own.{slug(s_)}", f"own-held units, {s_}", f"{ns}/own_by_star/{s_}",
               "tokens_base", "supply", "DET-15")
@@ -83,6 +102,11 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
               "backing_value")
     t.add("verif.truncated_share", "depth-truncated share of bar 3", "tree/truncated_share",
           "ratio", "verifiability", "DET-17", "backing_value")
+    t.add("verif.share.recurses", "share of backing with a disclosure age",
+          "tree/shares/recurses", "ratio", "verifiability", "DET-18", "backing_value")
+    for k in sorted(tree["balance_sheet"].get("readable_excess", {})):
+        t.add(f"tree.excess.{slug(k)}", f"{k}: readable holdings above the node",
+              f"{TB}/readable_excess/{k}", "tokens_base", "verifiability", "DET-14")
     t.add("verif.unlisted_share", "unclassified — pending intake (U)", "tree/shares/unlisted",
           "ratio", "verifiability", "DET-17", "backing_value")
     t.add("verif.unclassified_literal", "unclassified literal", "tree/unclassified_literal",
@@ -130,7 +154,7 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
     for k in sorted(tree["denominators"]):
         t.add(f"denominator.{k}", f"denominator of {k}", f"tree/denominators/{k}", "denominator",
               "verifiability", "DET-19")
-    for k, u in (("backing_value", "tokens_base"), ("value_scale", "count"),
+    for k, u in (("backing_value", "tokens_base_2"), ("value_scale", "count"),
                  ("backed_supply", "tokens_base"), ("perimeter", "literal")):
         t.add(f"tree.root.{k}", k.replace("_", " "), f"tree/root/{k}", u, "supply", "DET-15")
     for i in range(len(tree["flags"])):
@@ -274,11 +298,12 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
             t.add(f"oracle.feed.{tok}.{k}", f"{tok} reference feed {k.replace('_', ' ')}",
                   f"{fd}/{tok}/{k}", u, "oracle table", "DET-54")
     for row in bundle["admin_surface"]:
-        sel = f"bundle/admin_surface/[power={row['power']}]"
+        sel = (f"bundle/admin_surface/[power={row['power']},"
+               f"holder_address={row['holder_address']}]")
         rid = f"admin.{row['power']}.{row['holder_address']}"
         for k, a_, u in (("holder_address", "A2 holder", "address"),
                          ("holder_type", "A2 type", "literal"),
-                         ("delay_seconds", "A4 delay", "seconds"),
+                         ("delay_seconds", "A4 delay", "hours"),
                          ("delay_bucket", "A4 bucket", "literal"),
                          ("veto_address", "A5 veto", "address"),
                          ("upgradeability", "A6", "literal"), ("scope", "A7 scope", "list")):

@@ -62,6 +62,7 @@
 | Unborrowed spUSDS and spDAI counted as lent | USDS | understates | the idle part of the receipt is the token's own units sitting in the market, not a claim on its borrowers |
 | No allocator capital ahead of the ledger | USDS | overstates | Stars may hold first-loss capital this pipeline does not read |
 | Inflow to the ceiling headroom only | USDS | understates | the auto-line raises the ceiling by its gap every ttl |
+| USDC-linked assets held by allocators are not shocked | USDS | understates | allocator holdings of USDC and USDC-backed receipts (spUSDC, syrupUSDC) lose value in the same depeg; row 2 shocks only the swap module's pocket and its inflow |
 | Ilk-level coverage | USDS | understates | urns below their ilk's average ratio are not resolved |
 | Liquidation capacity zero | USDS | overstates | live clippers recover collateral |
 | Pocket treated as instantly available | USDS | overstates | the whole pocket is redeemable in the window |

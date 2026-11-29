@@ -215,7 +215,7 @@ def test_the_report_table_resolves_from_the_promoted_chain():
     assert {"coverage.ledger", "net.net", "cell.S1-h05.post_loss_coverage",
             "exit.curve.s0.02.total", "mech.stopped.lsev2_sky_a"} <= ids
     got = {a["id"] for a in assumptions.build("USDS", rows) if a["required"]}
-    assert got == set(assumptions.REQUIRED_BALANCE) and len(got) == 10
+    assert got == set(assumptions.REQUIRED_BALANCE) and len(got) == 11
 
 
 def test_the_backstop_line_stops_when_its_state_moves():
@@ -231,3 +231,17 @@ def test_the_backstop_line_stops_when_its_state_moves():
     backstop_holds(rows(MAX_UINT))
     with pytest.raises(BackstopStop):
         backstop_holds(rows(50_000 * 10 ** 45))
+
+
+def test_every_allocator_subproxy_holds_a_mint_row():
+    """P-13.11 (gate (d) B item 1; memo #4 §13): each allocator's draw right is a `mint` row
+    held through its SubProxy, whatever its debt - Pattern and Interval included."""
+    import json
+    import pathlib
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    b = json.loads((repo / "out/bundles/USDS/26524140.json").read_text("utf-8"))
+    vaults = b["balance_sheet"]["reads"]["FR-U09"]["value"]["vaults"]
+    rows = {a["holder_address"]: a for a in b["admin_surface"] if a["power"] == "mint"}
+    for v in vaults.values():
+        row = rows[v["subproxy"]]
+        assert v["vault"] in row["scope"] and row["delay_bucket"] == "none"

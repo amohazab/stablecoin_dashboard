@@ -56,7 +56,7 @@ def _svg(w, h, body: list[str], title: str) -> str:
 def tree_diagram(root_lines: list[str], side_note: str | None,
                  bars: list[tuple[str, Decimal, str]],
                  columns: list[list[tuple[str, str, str | None]]], caption: str,
-                 per_column: int = 6) -> str:
+                 per_column: int = 6, two_line: bool = False) -> str:
     """R-B11.3 / R-B11.11: root box above; the three bars as one horizontal
     stacked band, a colour per class, with a legend; node boxes beneath each bar
     (symbol, share, staleness pill); the side note beside the root, outside the
@@ -105,6 +105,16 @@ def tree_diagram(root_lines: list[str], side_note: str | None,
             body.append(_lines(cx + 22, ly, [parts[0] + ",", f"{parts[1]} — {lab}"], 18,
                                size=14, weight="600"))
         items = columns[i] if i < len(columns) else []
+        if two_line:                 # gate (d) B item 6: name on line 1, share and pill on 2
+            for j, (sym, sl, pill) in enumerate(items[:per_column]):
+                by = ly + 16 + drop + 54 * j
+                body.append(_rect(cx, by, colw - 16, 46, "#f5f7fa", rx=6,
+                                  extra=f' stroke="{RULE}"'))
+                body.append(_text(cx + 10, by + 19, sym, size=12, weight="600"))
+                body.append(_text(cx + 10, by + 38, sl, size=12))
+                if pill:
+                    body.append(_text(cx + 70, by + 38, pill, size=11, fill=MUTED))
+            continue
         for j, (sym, sl, pill) in enumerate(items[:per_column]):
             by = ly + 16 + drop + 38 * j
             body.append(_rect(cx, by, colw - 16, 30, "#f5f7fa", rx=6,
@@ -120,9 +130,57 @@ def tree_diagram(root_lines: list[str], side_note: str | None,
         if len(items) > per_column:
             body.append(_text(cx + 10, ly + 16 + drop + 38 * per_column + 14,
                               f"+{len(items) - per_column} more below", size=12, fill=MUTED))
-    h = ly + 16 + drop + 38 * per_column + 34
+    h = ly + 16 + drop + (54 if two_line else 38) * per_column + 34
     body.append(_text(x0, h - 6, caption, size=13, fill=MUTED))
     return _svg(w, h, body, "verifiability tree")
+
+
+def coverage_points(points: list[tuple[Decimal, Decimal, str, str]],
+                    marked: tuple[Decimal, Decimal, str] | None,
+                    reference: tuple[Decimal, str], title: str, x_title: str,
+                    y_title: str, connect: bool = True) -> str:
+    """Gate (d) B item 9 (archetype #4): ledger coverage after a loss against the size of
+    the loss - one line through `points` [(x, y, x_label, y_label)], a dashed reference
+    line (baseline coverage) and an optional separate marked point (x, y, label). Every
+    label arrives formatted by the page's `fmt`; positions are not printed."""
+    w, h, left, top, pw, ph = 1000, 340, 90, 64, 820, 200
+    xs = [p[0] for p in points] + ([marked[0]] if marked else [])
+    ys = [p[1] for p in points] + [reference[0]] + ([marked[1]] if marked else [])
+    pad = (max(ys) - min(ys)) / 6 or Decimal("0.01")
+    lo, hi = min(ys) - pad, max(ys) + pad
+    xlo, xhi = min(xs), max(xs)
+    span = (xhi - xlo) or Decimal(1)
+
+    def px(x):
+        return left + 30 + Decimal(pw - 60) * (x - xlo) / span
+
+    def py(y):
+        return top + ph - Decimal(ph) * (y - lo) / (hi - lo)
+
+    body = [_text(20, 22, title, size=15, weight="600"),
+            f'<line x1="{left}" y1="{top + ph}" x2="{left + pw}" y2="{top + ph}" '
+            f'stroke="{MUTED}"/>',
+            f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + ph}" stroke="{MUTED}"/>',
+            _text(left, top - 14, y_title, size=12, fill=MUTED),
+            f'<line x1="{left}" y1="{_r(py(reference[0]))}" x2="{left + pw}" '
+            f'y2="{_r(py(reference[0]))}" stroke="{WARN}" stroke-dasharray="6 4"/>',
+            _text(left + pw, py(reference[0]) - 8, reference[1], anchor="end", size=12,
+                  fill="#7a5418")]
+    if connect and len(points) > 1:
+        body.append('<polyline points="' + " ".join(f"{_r(px(x))},{_r(py(y))}"
+                                                    for x, y, _a, _b in points)
+                    + f'" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>')
+    for x, y, xl, yl in points:
+        body.append(f'<circle cx="{_r(px(x))}" cy="{_r(py(y))}" r="5" fill="{ACCENT}"/>')
+        body.append(_text(px(x), py(y) + 20, yl, anchor="middle", size=12))
+        body.append(_text(px(x), top + ph + 22, xl, anchor="middle", size=13))
+    if marked:
+        x, y, lab = marked
+        body.append(f'<circle cx="{_r(px(x))}" cy="{_r(py(y))}" r="6" fill="#ffffff" '
+                    f'stroke="{WARN}" stroke-width="2.5"/>')
+        body.append(_text(px(x) - 10, py(y) - 12, lab, anchor="end", size=12, fill="#7a5418"))
+    body.append(_text(left + pw / 2, h - 12, x_title, anchor="middle", size=12, fill=MUTED))
+    return _svg(w, h, body, title)
 
 
 def _axes(left, top, pw, ph, y_ticks: list[tuple[Decimal, str]], ymax: Decimal,

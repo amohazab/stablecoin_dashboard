@@ -1,10 +1,10 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheet-usds.md, USDS section.
-# Derived from sheet version sha256_first8 = 38fd4d3f.
+# Derived from sheet version sha256_first8 = 3d51d247.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "38fd4d3f"
+sheet_hash = "3d51d247"
 
 near_bound_threshold = 0.80
 counterparties = "memo #4 §14 — each allocator by its on-chain name and vault (Spark; Grove, two vaults; Obex; Prysm; Nova; Pattern; Interval), each RWA vault with debt by its registry name, and Circle (issuer of the swap module's boxed USDC); unnamed parties printed as unnamed."
@@ -394,7 +394,7 @@ bundle_field_path = "balance_sheet.lookthrough[]"
 read_spec = "balanceOf() of each `[[lookthrough]]` token at each allocator's ALM proxies and SubProxy; convertToAssets() for ERC-4626"
 status = "open"
 
-# bias_table[] - DET-53, 7 rows mirrored from the stamped sheet; no mandatory rows on an archetype-#2 sheet (A-32).
+# bias_table[] - DET-53, 8 rows mirrored from the stamped sheet; no mandatory rows on an archetype-#2 sheet (A-32).
 
 [[bias_table]]
 mechanism = "Allocator loss on net exposure only"
@@ -422,6 +422,13 @@ mechanism = "Inflow to the ceiling headroom only"
 tokens = ["USDS"]
 direction = "understates"
 reason = "the auto-line raises the ceiling by its gap every ttl"
+mandatory = false
+
+[[bias_table]]
+mechanism = "USDC-linked assets held by allocators are not shocked"
+tokens = ["USDS"]
+direction = "understates"
+reason = "allocator holdings of USDC and USDC-backed receipts (spUSDC, syrupUSDC) lose value in the same depeg; row 2 shocks only the swap module's pocket and its inflow"
 mandatory = false
 
 [[bias_table]]

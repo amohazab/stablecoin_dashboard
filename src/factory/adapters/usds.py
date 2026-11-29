@@ -464,10 +464,22 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
                                                         "implementation: " + ", ".join(sigs),
                                                block=rb))
 
+    # the sheet's second `mint` row (memo #4 §13): each allocator's draw within its ceiling,
+    # held through its SubProxy (ALLOCATOR_ROLES.ilkAdmins), delay none; one row per SubProxy
+    # over every allocator vault (registry class 5), whatever its debt or ceiling today.
+    # IMPLEMENTER DEFAULT: holder_type `dao_governance` - each Star's own governance holds its
+    # SubProxy (the nearest closed value); the role holders (sheet A3) are not read
+    by_sub: dict[str, list[str]] = {}
+    for _vk, v in sorted(own.items()):
+        by_sub.setdefault(v["subproxy"], []).append(v["vault"])
+    allocator_mint = [row("mint", sp, "dao_governance", R["FR-U09"].provenance[0], tuple(vs))
+                      for sp, vs in sorted(by_sub.items())]
     admin = [
         row("mint", proxy, "dao_governance", pause_prov, (VAT,), dly, "proxy_upgradeable"),
         row("upgrade", proxy, "dao_governance", pause_prov, (usds,), dly, "proxy_upgradeable"),
+        *allocator_mint,
         row("set_oracle", E["OSM_MOM"], "dao_governance", mm[0].provenance, (E["OSM_MOM"],)),
+        row("set_oracle", proxy, "dao_governance", pause_prov, (E["MCD_SPOT"],), dly),
         row("seize", proxy, "dao_governance", pause_prov, (VAT,), dly),
         row("pause", E["LITE_PSM_MOM"], "dao_governance", mm[0].provenance, (psm,)),
         row("set_ceiling", E["LINE_MOM"], "dao_governance", mm[0].provenance, (VAT,)),

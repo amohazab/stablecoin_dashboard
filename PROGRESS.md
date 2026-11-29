@@ -12765,3 +12765,79 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   XML and the printed `schtasks /create`, the close entry; row 3 after FR-U12's hand check; GHO's DAI, USDS and sDAI
   nodes linking to the USDS tree; the CDP sheet's USDT rows; flag-slot entry ids shift when a later withholding adds
   T-28 — fix in generation order or a prose-id guard, never the report.
+
+## P-13.11 — Gate (d) B: the USDS page rebuilt at 26524140 and brought back once
+
+- **Date:** 2026-11-30
+- **Type:** implementation
+- **Confirmed by:** Amin (gate (d) B; standing /round ruling, P-11.04); reviewed by design-reviewer on 41f98bbf4a02c4a0ed38463380cbffac568d263c540366b3cdcaf1bc3be2f50a (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.10 APPENDED:** confirmed on `68a25d70`, slice
+  `9397c80548dd67de9f82325603d84e4e1f8ba2e7ef0da078e2829066ecaa5a20`, commit `9c235eb`, pushed; suite 533 last; ruff
+  clean.
+  **AMIN'S RULINGS (2026-11-30):** gate (d) B, fourteen items; on the Builder's stop (items 1, 4 and Obex's DAI figure
+  needed a new bundle and tree): "New run, new block"; the bias row "confirmed".
+  **SHEET EDIT** (convention 5, confirmed): the row-2 bias row "USDC-linked assets held by allocators are not
+  shocked", understates, as confirmed (`out/reports/step13-S11-docs-diff.txt`); sheet `38fd4d3f` → `3d51d247`, mirror
+  regenerated, rubric stamp follows, `intake_trigger` logged before the run.
+  **ADAPTER** (item 1; the sheet's admin table, memo #4 §13): the two rows the adapter never emitted — `mint` per
+  allocator SubProxy (`ilkAdmins`) over every class-5 vault, no debt filter after review call 1 (seven rows: Grove for
+  two vaults, Prysm, Spark, Nova, Interval, Obex, Pattern), delay none; `set_oracle` through the pause at the pause
+  delay. **TREE** (item 8): `balance_sheet.readable_excess`, each scaled vault's excess as a figure beside its flag.
+  **THE CHAINS** (each rehearsed first in a throwaway copy, deleted; no process terminated): 26524048 (bundle
+  `156e75d3`, sha256 `a7ddd2fd…3634`; tree `9e60609b`; stress `17ae0aba`), kept as a promoted run, its adapter's debt
+  filter dropping Pattern and Interval; then the page's chain, run 26524140, bundle `out/bundles/USDS/26524140.json`
+  (`4294f7fe`; sha256 `bc0d0d0f…e3d6`), 24 of 24, T-07 and T-36 at Level 1; tree `out/trees/USDS/26524140.json`
+  (`5cdb1941`; `6cc53349…75fe2`), 11 of 11, ledger coverage 99.31%; stress `out/stress/USDS/26524140.json`
+  (`1374b20a`; `d5a126f7…ad4d`), 8 of 8; light sample at 26524140 all matched.
+  **PAGE** (items 2–10): the governance and disclosure pills; each power with what it can do and its delay in hours (a
+  formatter unit `hours`); reader names for allocators and nodes; the tree's two-line boxes, lines under 0.1% folded;
+  the root box 6.17B against 6.21B, gap 43.1M (unit `tokens_base_2`); reader labels in the specialists' tables, escrow
+  chain names, R8 in words, "swap module pocket", the audit line's recorded reading; no stabilizer row; a fourth card;
+  a chart per stress row and the exit liquidity in two panels; row 3's four cells with the lockstake line ("location
+  not read").
+  **A-78** (rubric `e7339147` → `4b209948`): DET-57's archetype-#4 set gains `shock_grid_fixed` (P-13.09's decision).
+  **HAND CHECK** (item 10): `tools/light_sample_check.py --usds-lockstake <block>`: urns from Etherscan's `Open` logs
+  (the RPC caps `eth_getLogs` at 10 blocks), each ink and lsSKY's supply through the RPC; at 26523310 all matched.
+  **WRITTEN SECTIONS:** the first summary's inputs lacked the not-analysed share and the class's name (record: 0
+  occurrences); both supplied, the naming rule added, generated once (Amin's named call; `qwen/qwen3.8-27b` via groq):
+  every figure matches its row, but it prints 53.55% where the pill and DET-18's fixed companion print 53.6% —
+  withheld under "one rounding per figure". Flag explanations withheld: their text was written for 26523310. Held page
+  `out/rehearsal/USDS/26524140/index.html`: report `eba37329` (sha256 `dc0b6889…e59f`), built with no model call, 65
+  pass, 6 not evaluated, DET-80 failing at Level 1.
+  **PAGE CHECKS** (the kickoff's list, each in the gate file): screenshots of every slice of index and appendix,
+  details open; scans for `$` and key names; fixes for one rounding per figure (ledger coverage, freeze coverage,
+  ratios). DET-18 on archetype #4 matches the reader name the page prints, from one shared function
+  (`balance_table.reader_name`); key names left: the DET-57 assumption IDs (required printed), two quoted source
+  texts, the appendix's verbatim sections.
+  **REVIEWER DECISIONS, overrulable by Amin:** one allocator `mint` row for every class-5 vault, merged per SubProxy,
+  no debt or ceiling filter; DET-18 on archetype #4 printing reader names, no rubric amendment (its text names the
+  node's name); 26524048 kept as a promoted run, the page from a fresh run; the allocator role holders (sheet A3) an
+  open follow-up; the withhold dry build standing in for call 1's from-record build.
+  **IMPLEMENTER DEFAULTS:** `holder_type` `dao_governance` on the allocator `mint` rows; the formatter units `hours`
+  and `tokens_base_2`; `coverage_points` and `two_line` in `svg.py`; the reader name in the visible text with the tree
+  symbol in the element's `title`.
+  **PROOFS:** suite **534 passed** (533 + 1), run last; ruff clean; the six other tokens' offline reports at `9c235eb`
+  against the working tree, `out/reports/step13-S11-bytes.log`: every `table.json` byte-identical, pages identical
+  with embedded hashes masked.
+  **AS-COUNTED.** Builder: the adapter round left out two admin rows the sheet rules (P-13.04); the kickoff's gate (d)
+  page checks were not run on the first build, which went out with key names and inconsistent roundings; the summary
+  slot gave the not-analysed share in two-decimal form; the first hand-check draft used the RPC's capped
+  `eth_getLogs`; then, at review call 1, the allocator `mint` rows filtered on debt and dropped Pattern and Interval,
+  DET-18 read as fixing the tree symbol, the held page's sha256 misstated in the read-back, and no six-token byte
+  proof after the shared formatter and wording changes; at review call 2: the design layer's REVISE 3 instruction not
+  attributed, the gate file's summary-figure table not naming its block. Design layer: review call 1's REVISE 3 asked
+  for the dry build from the 26524048 dry record, which the CLI's `--from-record` cannot do across blocks; the build
+  used `--llm --dry --withhold` (no model call).
+  **TOKENS** (S11 review call 1: 109,756 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  23:25:20Z): claude-opus-5-5: 1112 msgs, input 2,288, output 1,204,491, cache write 3,326,236, cache read 354,804,835
+  · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `docs/context/intake-sheet-usds.md`, `docs/context/rubic_v1.md`, `config/usds_sheet.toml`,
+  `out/{bundles,trees,stress}/USDS/{26524048,26524140}.json`, `out/report/USDS/{26524048,26524140}/` (new),
+  `out/logs/events_usds.jsonl`, `src/factory/adapters/usds.py`, `src/factory/balance_tree.py`,
+  `src/factory/report/{assumptions,balance_table,render,svg}.py`, `templates/{index,appendix}_balance_sheet.html.j2`,
+  `templates/wording.toml`, `templates/prompts/slots_balance_sheet.toml`, `tests/test_usds_checks.py`,
+  `tools/light_sample_check.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** Amin's FR-U12 hand check at 26524140 and his "publish"; the allocator role holders (sheet
+  A3); the summary slot's not-analysed share in the one-decimal form; flag-slot ids under a later withholding; GHO's
+  links to the USDS tree; the CDP sheet's USDT rows.

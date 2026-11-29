@@ -7,6 +7,7 @@ Run from the repo root (reads ETH_RPC_URL from .env or the environment):
     python tools/light_sample_check.py --usde 26285908     (USDe, P-10.16)
     python tools/light_sample_check.py --usdtb 26519713    (USDtb, Step 12)
     python tools/light_sample_check.py --usds 26523310     (USDS, Step 13)
+    python tools/light_sample_check.py --usds-lockstake <block>   (USDS FR-U12, gate (d))
 
 Parses the first get_dy line of §4 in each new spot-check sheet, calls get_dy(i, j, dx)
 at run_block with the block pinned in the JSON-RPC body, decodes the first 32-byte word
@@ -18,6 +19,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 
 TOKENS = ("crvUSD", "GHO", "LUSD")
@@ -176,8 +178,83 @@ def usds_check(url: str, block: int) -> bool:
     return ok_all
 
 
+def rpc_post(url, payload):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as exc:      # a provider's range cap answers 400
+        return {"error": f"HTTP {exc.code}"}
+
+
+def usds_lockstake_check(url: str, block: int) -> bool:
+    """Gate (d) B item 10 (R17 hand check of FR-U12): the lockstake engine's urns from its
+    `Open` logs through your RPC (the address, topic and first block from the bundle's
+    pointer), each urn's `vat.urns(ilk, urn).ink` at run_block, summed, against the
+    bundle's ink and urn count; and lsSKY totalSupply against the same figure."""
+    bundle = json.load(open(os.path.join("out", "bundles", "USDS", f"{block}.json"),
+                            encoding="utf-8"))
+    r = bundle["balance_sheet"]["reads"]
+    v = r["FR-U12"]["value"]
+    ptr = v["pointer"]
+    vat = r["FR-U12"]["provenance"][0]["source_contract"]
+    entries = r["FR-U01"]["value"]["entries"]
+    # POINTER: the engine's Open logs through Etherscan (your RPC's free tier caps
+    # eth_getLogs at 10 blocks), the adapter's own walk; VERDICT: every ink through your RPC
+    import pathlib as _pl
+    sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / "src"))
+    from factory.logs_pointer import default_transport, env, get_logs
+    repo = _pl.Path(__file__).resolve().parents[1]
+    op = get_logs(ptr["address"], [ptr["topics"][0]], int(ptr["from_block"]), block,
+                  default_transport(repo), env(repo, "ETHERSCAN_API_KEY"))
+    urns = {"0x" + row.data[-40:].lower() for row in op.rows}
+    ilk = v["ilk"].encode().ljust(32, b"\0").hex()
+    urns = sorted(urns)
+    ink = 0
+    import time as _t
+    for k in range(0, len(urns), 25):
+        batch = [{"jsonrpc": "2.0", "id": j, "method": "eth_call",
+                  "params": [{"to": vat, "data": "0x2424be5c" + ilk + u[2:].rjust(64, "0")},
+                             hex(block)]} for j, u in enumerate(urns[k:k + 25])]
+        for attempt in range(10):                # the free tier rate-limits batches
+            out = rpc_post(url, batch)
+            bad = [x for x in out if "error" in x] if isinstance(out, list) else [out]
+            if not bad:
+                break
+            _t.sleep(min(30, 2 ** attempt))
+        else:
+            raise RuntimeError(f"batch {k}: {bad[0]}")
+        ink += sum(int(x["result"][2:66], 16) for x in out)
+        _t.sleep(0.2)
+    for attempt in range(10):
+        one = rpc_post(url, {"jsonrpc": "2.0", "id": 1, "method": "eth_call",
+                             "params": [{"to": entries["LOCKSTAKE_SKY"], "data": "0x18160ddd"},
+                                        hex(block)]})
+        if "error" not in one:
+            break
+        _t.sleep(min(30, 2 ** attempt))
+    lssky = int(one["result"][2:66], 16)
+    checks = [("urns from the engine's Open logs (Etherscan pointer)", int(v["urns"]), len(urns)),
+              ("sum of vat.urns(LSEV2-SKY-A, urn).ink", int(v["ink"]), ink),
+              ("lsSKY totalSupply()", int(v["lssky_total_supply"]), lssky)]
+    ok_all = True
+    for name, expected, got in checks:
+        ok = expected == got
+        ok_all &= ok
+        print(f"USDS @{block} {name}")
+        print(f"   bundle   = {expected}")
+        print(f"   rpc      = {got}   [{'MATCH' if ok else 'MISMATCH'}]")
+    return ok_all
+
+
 def main():
     url = rpc_url()
+    if len(sys.argv) == 3 and sys.argv[1] == "--usds-lockstake":
+        ok = usds_lockstake_check(url, int(sys.argv[2]))
+        print("\nALL MATCHED to the unit" if ok else
+              "\nAt least one mismatch - do not confirm; paste this output to the design chat")
+        return
     if len(sys.argv) == 3 and sys.argv[1] == "--usds":
         ok = usds_check(url, int(sys.argv[2]))
         print("\nALL MATCHED to the unit" if ok else
