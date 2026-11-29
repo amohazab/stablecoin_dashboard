@@ -1,0 +1,722 @@
+{
+ "bundle_hash": "59dc46a9dd432702cb85a440510790cd27710efd38327808e1fbd18172250fd5",
+ "generation": [
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1483,
+     "eval_duration": null,
+     "input_hash": "733a16aa8d2cc505fe9f0ba74c769e0a0ef442c51d4276146fc206768968d09c",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 3318,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 6812000000,
+     "wall_s": 6.8
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 1483,
+   "eval_duration": null,
+   "input_hash": "733a16aa8d2cc505fe9f0ba74c769e0a0ef442c51d4276146fc206768968d09c",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 3318,
+   "prompt_eval_duration": null,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [
+    "header.archetype",
+    "exam.as_of",
+    "exam.reserves_total",
+    "exam.tokens_total",
+    "exam.tokens_ethereum",
+    "exam.tokens_solana",
+    "exam.line_cash",
+    "exam.line_buidl",
+    "exam.reserve_ratio",
+    "verif.bar.terminal",
+    "verif.bar.terminal_other_layer",
+    "verif.bar.disclosure_dependent",
+    "cell.S1-x25-f0.X",
+    "cell.S1-x25-f0.depeg_pressure_ratio",
+    "cell.S2-bank.post_loss_ratio",
+    "cell.S3-h100.haircut",
+    "cell.S3-h100.post_loss_ratio"
+   ],
+   "rejected": [],
+   "replayed_from": 26519713,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "structural_summary",
+   "text": "USDtb is a reserve-backed stablecoin whose backing is held by its issuer outside Ethereum and can be checked only through the issuer's examined disclosures. At the as-of time of 30 September 2026, 23:59:59 UTC, all of the backing sits in the disclosure-dependent class: no portion is held in assets whose value can be checked directly on-chain, and none is verifiable on another layer. The examined total reserves are $538.4M, made up of $5.7M in bank deposits and $532.7M in fund shares (BUIDL). The examined redeemable tokens total 537.5M, of which 496.6M were issued on Ethereum and 40.9M on Solana. The reserve ratio at that examination is 100.17%.\n\nThree stress scenarios size the exposure. In the redemption-closed scenario, with 25.00% of the Ethereum free float leaving and no liquidity-provider flight, exit demand divided by exit liquidity is 9.56; this is a measure of pressure, not a loss or a price. In the bank-loss scenario, with all uninsured cash lost, reserves divided by redeemable tokens fall to 99.16%. In the fund-loss scenario, with a 1.00% fall in the fund's value, reserves divided by redeemable tokens fall to 99.18%.",
+   "think": false,
+   "total_duration": 6812000000,
+   "wall_s": 6.8
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 106,
+     "eval_duration": null,
+     "input_hash": "2a0c1b49022ed9054b35ad18a61fc416d2206428a38f950323cde5671929da65",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 1502,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 437000000,
+     "wall_s": 54.1
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 106,
+   "eval_duration": null,
+   "input_hash": "2a0c1b49022ed9054b35ad18a61fc416d2206428a38f950323cde5671929da65",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 1502,
+   "prompt_eval_duration": null,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [],
+   "rejected": [],
+   "replayed_from": 26519713,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "flag_explanations",
+   "text": "No notices are open for USDtb this run.",
+   "think": false,
+   "total_duration": 437000000,
+   "wall_s": 54.1
+  }
+ ],
+ "judge": [
+  {
+   "not_evaluated": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "pass": 1
+  }
+ ],
+ "llm": {
+  "backend": "hosted",
+  "digest": "sha256:53cffc453b371845",
+  "model": "qwen/qwen3.8-27b",
+  "routes": {
+   "judge": [
+    "groq:openai/gpt-oss-120b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "judge_page": [
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "writer": [
+    "groq:qwen/qwen3.8-27b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ]
+  },
+  "version": "openai-compat"
+ },
+ "not_applicable": [
+  {
+   "entry_id": "DET-03",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-07",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-20",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-21",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-71",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-82",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-90",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-06",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-28",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-05",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-35",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-50",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-45",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-26",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-27",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-23c",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-25",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-37",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-38",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-39",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-40",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-41",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-42",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-43",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-48",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-49",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-46",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-47",
+   "reason": "archetype #3"
+  },
+  {
+   "entry_id": "DET-51",
+   "reason": "archetype #3"
+  }
+ ],
+ "outcome": "published",
+ "pass2_skipped": null,
+ "pipeline_version": "0.1.0",
+ "publication": null,
+ "report_hash": "22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3",
+ "results": [
+  {
+   "entry_id": "DET-02",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-12",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-77",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-83",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-86",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-01",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-04",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-33",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-55",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-61",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-62",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-63",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-65",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-66",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-68",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-08",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-10",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-29a",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-76e",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-91",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-92",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-93",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-52",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-14",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-19",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-70",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-11",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-16",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-22",
+   "result": "pass",
+   "scope_condition": "no stabilizer operations: slice 0, ceiling 0 (R-9)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-34",
+   "result": "pass",
+   "scope_condition": "0 above-floor non-F rows reasoned; below_dust_floor at freeze is the set file's (freeze.build_freeze)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-67",
+   "result": "pass",
+   "scope_condition": "1 paths derive exactly",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-72",
+   "result": "pass",
+   "scope_condition": "no on-chain redemption path (R1 = issuer_offchain)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-15",
+   "result": "pass",
+   "scope_condition": "residual 0 = 0 named causes 0 + unexplained 0 (0.000000% of supply_ruled)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32",
+   "result": "pass",
+   "scope_condition": "X 0.008146 (20076573 / 20241458), no trigger; fetched 2026-11-29",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-24",
+   "result": "pass",
+   "scope_condition": "DET-24(a) asserted as provenance, not value equality: `pool_composition_at_block` does not exist on the bundle (R-B2.5)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-29bc",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-30",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-31",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-69",
+   "result": "pass",
+   "scope_condition": "marked == consumed == none",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32-lineage",
+   "result": "pass",
+   "scope_condition": "no offvenue_* in 0 cell lineages or exit_depth reads",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-44",
+   "result": "pass",
+   "scope_condition": "10 cells; row 1 and row 2 lines present (A-68)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-84",
+   "result": "pass",
+   "scope_condition": "540 rows replay from their owners; table_hash 49966e15",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-14cd",
+   "result": "pass",
+   "scope_condition": "3 segments printed, sum 100.0",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-22-S3",
+   "result": "pass",
+   "scope_condition": "slice row, ceiling bound, 0 operation row(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-29c",
+   "result": "pass",
+   "scope_condition": "K90 share 1; one-liner printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-17",
+   "result": "pass",
+   "scope_condition": "three bars in order; 1 truncated reason(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-18",
+   "result": "pass",
+   "scope_condition": "D = 1 node(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-36",
+   "result": "pass",
+   "scope_condition": "LP-flight lines printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-53",
+   "result": "pass",
+   "scope_condition": "5 rows rendered; four literals present; capacity lineage entries: 0",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-54",
+   "result": "pass",
+   "scope_condition": "examined value",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-56",
+   "result": "pass",
+   "scope_condition": "archetype-#3 scope-out sentences printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-57",
+   "result": "pass",
+   "scope_condition": "8 required IDs (A-36)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-73",
+   "result": "pass",
+   "scope_condition": "4 audits; bounty; lmc no; staleness_date 2026-11-28; enumeration",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-74",
+   "result": "pass",
+   "scope_condition": "class I 3 value(s) dated; class D dates printed; class S absent (M1 is a memo tag)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-79",
+   "result": "pass",
+   "scope_condition": "18 literals, 4 patterns, 0 matches",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-88",
+   "result": "pass",
+   "scope_condition": "no grade, score, letter or verdict field",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-89",
+   "result": "pass",
+   "scope_condition": "display rule emitted; decimals() read; every figure a fmt output",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-12-S3",
+   "result": "pass",
+   "scope_condition": "no triggers; flags line empty",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-58",
+   "result": "pass",
+   "scope_condition": "0 open Level-1 entr(ies) flagged",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-59",
+   "result": "pass",
+   "scope_condition": "no open Level 2/3 entry; no banner",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-60",
+   "result": "pass",
+   "scope_condition": "4 quarantine line(s); every fired trigger has one entry",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-87",
+   "result": "pass",
+   "scope_condition": "manifest hashes present; 2 resolution(s) evidenced",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-80",
+   "result": "pass",
+   "scope_condition": "2 slots present and bounded",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-01",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-02",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-03",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-04",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-05",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-06",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-85",
+   "result": "pass",
+   "scope_condition": "69 results, no error",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-13",
+   "result": "pass",
+   "scope_condition": "(a)-(e), (g) hold over 70 results; (f) vacuous: DET-09 unregistered (A-16)",
+   "stage": "S3"
+  }
+ ],
+ "revision_cause": [],
+ "revision_count": 0,
+ "rubric_hash": "46b6017c",
+ "run_block": 26519713,
+ "sheet_hash": "f0c3ec04",
+ "slots_missing": [],
+ "stress_hash": "1d1bbd0e77d67923f4a2942540e7781c5be8e4d330ec7f44100c69d09b26ac59",
+ "table_hash": "49966e1519472552b6a8e6908a2e930c127f9f82b1dac8ceeac897f167e12b3e",
+ "template_hash": "bb50659df6406b706f5c9f0c5a38349359607aad770326a605501e5f3a989f61",
+ "token": "USDtb",
+ "tree_hash": "3eec33e5548138dca0c22ac3154a8c2045442b174a552f818e426fbb0d06dcc2",
+ "triggers": [],
+ "unregistered": []
+}

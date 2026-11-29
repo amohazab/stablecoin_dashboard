@@ -135,7 +135,7 @@
 | `set_oracle` | `none` | — | — | — | `upgradeable` | — | FR-T04 |
 | `freeze_asset` | `none` | — | — | — | `upgradeable` | — | FR-T04 |
 
-**Qualifier block (memo #3 §13):** `mint`, `seize`, `upgrade` and `set_parameters` qualify; none has an on-chain delay. Banner sentence: "backing held off-chain by the issuer; no reserve asset is readable on Ethereum; on-chain keys shown below".
+**Qualifier block (memo #3 §13):** `mint`, `seize`, `upgrade` and `set_parameters` qualify; none has an on-chain delay. Banner sentence: "backing held by the issuer outside Ethereum; no reserve asset is readable on Ethereum; on-chain keys shown below".
 
 **Audit status (memo §14)** — structured (DET-73; memo #3 §14):
 - `audits[]` [AGENT-SUPPLIED 2026-11-28: four audit reports of the 2024 Ethena UStb code: Pashov, Quantstamp, Cyfrin, Code4rena; https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt; as-of NOT-STATED; sha256 80bd0c7ebd3f5be80d7706450caeadbf9ac11d2b52ad3e123499c699dd45a0dc]: Pashov 2024-10-20, 2024 Ethena UStb token and minting code · Quantstamp 2024-10-25, 2024 Ethena UStb token and minting code · Cyfrin 2024-10-31, 2024 Ethena UStb token and minting code · Code4rena 2024-12-02, 2024 Ethena UStb contest (public)

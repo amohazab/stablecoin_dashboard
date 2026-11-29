@@ -27,8 +27,12 @@ def test_the_promoted_tree_replays_and_every_tree_check_passes():
     assert [n.label for n in t.nodes] == ["recurses_truncated", "recurses"]
     assert all(r.result == "pass" for r in run_tree_checks(b, t))
     stored = _load("trees", VerifiabilityTree)
+    # the stored tree was folded before A-70: only the banner's tail differs
+    assert stored.banner != t.banner and stored.banner.endswith("on-chain keys shown below.")
+    assert t.banner.endswith("Backing held by the issuer outside Ethereum; no reserve asset is "
+                             "readable on Ethereum; on-chain keys shown below.")
     assert serialise_tree(t) == serialise_tree(stored.model_copy(
-        update={"checks": [], "tree_hash": ""}))
+        update={"checks": [], "tree_hash": "", "banner": t.banner}))
 
 
 def pytest_approx_one():

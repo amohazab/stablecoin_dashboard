@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDtb: verify this report</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="page">
+  <h1>USDtb: verify</h1>
+  
+  <div class="meta">
+    read 2026-11-29 08:27 UTC · block 26519713 ·
+    report <code title="22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3">22d2a698</code> · intake sheet <code>f0c3ec04</code>
+  </div>
+  <nav class="links meta">
+    <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
+  </nav>
+</header>
+
+<p class="prose">Two kinds of figure appear in this report. Balance and state reads are from Ethereum at block 26519713, except one: totalSupply() at block 26093737, the examination's as-of block. The 7-day supply fall is replayed from mint and burn events, and the exit pool set was fixed at its freeze block. Repeat any call the run sheet lists on your own node at the block it names. Reserve figures come from the issuer's examined report and can be re-checked only against that document, whose address and sha256 the signed intake sheet records.</p>
+
+<p class="banner">This stress artifact carries no analyst verification row.</p>
+
+<h2>Run sheet: pinned reads</h2>
+<pre class="sheet"># Spot-check - USDtb bundle at run_block 26519713
+
+As-of second 1790812799: block 26093737 at 1790812799, the next block at 1790812811.
+
+| # | block | contract | call | value in the bundle |
+|---|---|---|---|---|
+| 1 | 26519713 | 0xc139190f447e929f090edeb554d95abb8b18ac1c | `totalSupply()` | 310224883656182572000000000 |
+| 2 | 26093737 | 0xc139190f447e929f090edeb554d95abb8b18ac1c | `totalSupply() - the as-of block` | 496571141846182572000000000 |
+| 3 | 26519713 | 0xc139190f447e929f090edeb554d95abb8b18ac1c | `balanceOf(0xc708b6887db46005da033501f8aebee72d191a5d)` | 230929415000000000000 |
+| 4 | 26519713 | 0xc139190f447e929f090edeb554d95abb8b18ac1c | `paused()` | False |
+| 5 | 26519713 | 0xc139190f447e929f090edeb554d95abb8b18ac1c | `owner()` | 0xd93826bb299765c87d13aeba2a7e5d9b27a03956 |
+| 6 | 26519713 | 0x3c405f68d5c6ece868e5646cac926679839acd68 | `owner()` | 0xd93826bb299765c87d13aeba2a7e5d9b27a03956 |
+| 7 | 26519713 | 0x66704dad467a7ca508b3be15865d9b9f3e186c90 | `latestRoundData() answer` | 99957112 |
+| 8 | 26519713 | 0xc139190f447e929f090edeb554d95abb8b18ac1c | `balanceOf(0x2b5ab59163a6e93b4486f6055d33ca4a115dd4d5) - largest Ethena address` | 42019153458430000000000000 |
+
+Role holders (hasRole at run_block):
+
+- blocklister: 0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23
+- default_admin: 0xd93826bb299765c87d13aeba2a7e5d9b27a03956
+- minter_burner: 0x364366a7164fb518eafaa42af0c86eddab78e6f3
+- pauser: 0xc2a24919afb2328bab581dd7748e94906e480812
+</pre>
+<h2>Stress sheet</h2>
+<pre class="sheet"># Spot-check - USDtb stress at run_block 26519713
+
+Free float = totalSupply 310224883.656182572 - bridge escrow 230.929415 = 310224652.726767572 USDtb.
+
+Pinned pool reads (each at run_block; sell USDtb, index i, for the paired asset, index j):
+
+- pool 0xc2921134073151490193ac7369313c8e0b08e1e7: get_dy(i=1, j=0, dx=8111407842728325962771322) -&gt; 8083664880674 (block 26519713); at dx=8111415954136168691097284 -&gt; 8083672829861
+
+Modeled pools: 0xc2921134073151490193ac7369313c8e0b08e1e7
+
+| cell | formula | value |
+|---|---|---|
+| S1-x25-f0 | 0.25 x 310224652.726767572 / 8111407.842728325962771322 | 9.561368961519923010386976281 |
+| S1-x25-f30 | 0.25 x 310224652.726767572 / 2602688.687092971138703152 | 29.79847861417376442133770352 |
+| S1-x25-f60 | 0.25 x 310224652.726767572 / 0 | None |
+| S1-x50-f0 | 0.50 x 310224652.726767572 / 8111407.842728325962771322 | 19.12273792303984602077395256 |
+| S1-x50-f30 | 0.50 x 310224652.726767572 / 2602688.687092971138703152 | 59.59695722834752884267540704 |
+| S1-x50-f60 | 0.50 x 310224652.726767572 / 0 | None |
+| S2-bank | (538401872 - 5455161) / 537487768 | 0.9915513295923043219841237392 |
+| S3-h050 | (538401872 - 2663483.555) / 537487768 | 0.9967452662941345299601311113 |
+| S3-h100 | (538401872 - 5326967.11) / 537487768 | 0.9917898352804933041750635709 |
+| S3-h300 | (538401872 - 15980901.33) / 537487768 | 0.9719681112259284010347934095 |
+| break-even haircut | 914104 / 532696711 | 0.001715993324389044331831814145 |
+</pre>
+
+</main>
+</body>
+</html>

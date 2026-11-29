@@ -11,6 +11,10 @@
     "DET-64"
    ]
   },
+  "reserve": {
+   "count": 0,
+   "ids": []
+  },
   "synthetic": {
    "count": 0,
    "ids": []
@@ -27,7 +31,7 @@
   "snapshot_stamp": "20261129T010001Z"
  },
  "branch": "master",
- "log_rows": 57,
+ "log_rows": 61,
  "repo_url": "https://github.com/amohazab/stablecoin_dashboard",
  "tokens": {
   "BOLD": {
@@ -364,6 +368,91 @@
     }
    },
    "run_block": 26285908
+  },
+  "USDtb": {
+   "behavioral": {
+    "age_days": 0,
+    "as_of": "2026-11-29",
+    "block_sha256": "e97b8ac43c2062caa8a5aea59e4a42fde2ffebf9f38c021d17eff14d42537873",
+    "captions": [
+     "7-day max |deviation|: 16.3 bp",
+     "Share of liquidity among the 2 Ethereum pools Webacy lists, $20.2M",
+     "Net supply change, per Webacy",
+     "Share of supply held, 293,769 holders"
+    ],
+    "daggers": 0,
+    "depeg_stale": false,
+    "donut_caption": "Share of liquidity among the 2 Ethereum pools Webacy lists, $20.2M",
+    "donut_excluded": 0,
+    "donut_slices": 2,
+    "fetched": "2026-11-29 11:11",
+    "fetched_at": "2026-11-29T11:11:21+00:00",
+    "hci_found": true,
+    "hci_page": 1,
+    "hci_stale": false,
+    "holder_bar": true,
+    "holder_caption": "Share of supply held, 293,769 holders",
+    "holder_segments": [
+     "62.3%",
+     "4.0%",
+     "33.7%"
+    ],
+    "liquidity_exceeds_supply": false,
+    "liquidity_shown": true,
+    "markets": 2,
+    "max_abs_bp": "16.3",
+    "notes": [],
+    "notes_line": [],
+    "snapshot": "out/behavioral/USDtb/20261129T111115Z.json",
+    "snapshot_sha256": "e323b7c3c50a2252aa0b4346b3d5a40b348ffba0711c753a7be1c26a02978b38",
+    "state": "rendered",
+    "suffixes": [],
+    "supply_bars": 3,
+    "supply_base": "$345.0M",
+    "supply_caption": "Net supply change, per Webacy",
+    "supply_not_shown": null,
+    "supply_shown": true,
+    "unknown_notes": []
+   },
+   "counts": "65 evaluated, 29 not applicable (archetype #3), 3 new",
+   "figures": "USDtb supply on Ethereum at this block 310.2M USDtb · reserves / redeemable tokens 100.17% · Exit liquidity, headline scenario 8.1M USDtb",
+   "finding": "USDtb is a reserve-backed stablecoin whose backing is held by its issuer outside Ethereum and can be checked only through the issuer's examined disclosures.",
+   "outcome": "published",
+   "pill": "<span class=\"pill green\">No warnings this run</span>",
+   "report_hash": "22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3",
+   "rewrites": {
+    "index.html": {
+     "after": "5a7c76f69ff45d6717bf440edf812fad0fb3e75ddd71d9b9d15f196765dc2355",
+     "before": "2d9578fbf88fa55b4eba8a2a1bc4a192dcb574afd18f7d889897282f5e6ff2dd",
+     "substitutions": [
+      {
+       "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-3-reserve.md\"",
+       "old": "href=\"../../../docs/context/archetype-memo-3-reserve.md\""
+      },
+      {
+       "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/intake-sheet-usdtb.md\"",
+       "old": "href=\"../../../docs/context/intake-sheet-usdtb.md\""
+      },
+      {
+       "new": "<a href=\"../index.html\">all tokens</a><a href=\"index.html\">report</a><a href=\"appendix.html\">appendix</a><a href=\"verify.html\">verify</a>",
+       "old": "<a href=\"index.html\">report</a><a href=\"appendix.html\">appendix</a><a href=\"verify.html\">verify</a>"
+      },
+      {
+       "new": "The behavioral tier — how the token trades: peg deviation, liquidity, holder concentration and supply flows — is shown under \"How it trades\", from Webacy's data fetched at a timestamp rather than read at this report's block.",
+       "old": "The behavioral tier — how the token trades: peg deviation, liquidity, holder concentration and flows — will come from an external monitoring service and is pending."
+      },
+      {
+       "new": "<h2 class=\"specialists\">Detail for specialists</h2>\n",
+       "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
+      },
+      {
+       "new": "<behavioral block, sha256 e97b8ac43c2062caa8a5aea59e4a42fde2ffebf9f38c021d17eff14d42537873><section id=\"check\">",
+       "old": "<section id=\"check\">"
+      }
+     ]
+    }
+   },
+   "run_block": 26519713
   },
   "crvUSD": {
    "behavioral": {

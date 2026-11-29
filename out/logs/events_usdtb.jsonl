@@ -2,3 +2,7 @@
 {"date":"2026-11-29","set_file_hash":"9236fe9d","sheet_hash":"f0c3ec04","source":"P-12.02 - USDtb intake sheet signed (gate 10); first freeze 9236fe9d at block 26519688","token":"USDtb","type":"intake_trigger"}
 {"date":"2026-11-29","level":1,"resolution_date":null,"resolution_type":null,"token":"USDtb","trigger":"T-28","type":"quarantine"}
 {"date":"2026-11-29","level":2,"resolution_date":null,"resolution_type":null,"token":"USDtb","trigger":"T-28","type":"quarantine"}
+{"date":"2026-11-29","level":1,"resolution_date":"2026-11-29","resolution_type":"template_change","token":"USDtb","trigger":"T-28","type":"quarantine"}
+{"date":"2026-11-29","level":2,"resolution_date":"2026-11-29","resolution_type":"template_change","token":"USDtb","trigger":"T-28","type":"quarantine"}
+{"bundle_hash":"59dc46a9dd432702cb85a440510790cd27710efd38327808e1fbd18172250fd5","date":"2026-11-29","token":"USDtb","type":"published"}
+{"date":"2026-11-29","set_file_hash":"9236fe9d","sheet_hash":"9a2a5f47","source":"P-12.08 - gate 11 (i): the banner sentence, signed by Amin, with rubric A-70; effective from the next run","token":"USDtb","type":"intake_trigger"}

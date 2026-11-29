@@ -12,7 +12,7 @@
 <header class="page">
   <h1>Stablecoin Dashboard</h1>
   <p class="meta">structural risk reports for stablecoins · Amin Mohazab · github.com/amohazab</p>
-  <p class="lede">Automated structural risk reports: every figure is read from Ethereum at one fixed block and traces to the contract call that produced it. See <a href="methodology.html">the methodology page</a> and <a href="https://github.com/amohazab/stablecoin_dashboard">the repository</a>.</p>
+  <p class="lede">Automated structural risk reports: every on-chain figure is read from Ethereum at a stated block and traces to the contract call that produced it; figures from an issuer&#39;s disclosures name their source. See <a href="methodology.html">the methodology page</a> and <a href="https://github.com/amohazab/stablecoin_dashboard">the repository</a>.</p>
 
 
 </header>
@@ -72,6 +72,17 @@
   <p class="meta figures">Supply $26.1M · Bad debt, headline scenario $1.1M · Exit liquidity, headline scenario $8.0M</p>
   <div class="pills"><span class="pill amber">3 notice(s): mechanism near bound, off-venue share 31.4% and gate failure</span></div>
   <nav class="links"><a href="BOLD/index.html">report</a><a href="BOLD/appendix.html">appendix</a><a href="BOLD/verify.html">verify</a></nav>
+</article>
+
+<article class="token-card">
+  <h2><a href="USDtb/index.html">USDtb</a></h2>
+  <p class="meta">reserve-backed, attestation-verified (archetype #3)</p>
+  <p class="meta">read 2026-11-29 08:27 UTC · block 26519713 · report <code title="22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3">22d2a698</code></p>
+  <p class="meta last-ok">Last successful run: 2026-11-29</p>
+  <p class="finding">USDtb is a reserve-backed stablecoin whose backing is held by its issuer outside Ethereum and can be checked only through the issuer&#39;s examined disclosures.</p>
+  <p class="meta figures">USDtb supply on Ethereum at this block 310.2M USDtb · reserves / redeemable tokens 100.17% · Exit liquidity, headline scenario 8.1M USDtb</p>
+  <div class="pills"><span class="pill green">No warnings this run</span></div>
+  <nav class="links"><a href="USDtb/index.html">report</a><a href="USDtb/appendix.html">appendix</a><a href="USDtb/verify.html">verify</a></nav>
 </article>
 
 </div>

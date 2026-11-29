@@ -63,3 +63,12 @@ def test_a_level_1_resolution_on_unchanged_data_names_what_did_change():
     assert level1_cause([line], fire, moved)[0].resolution_type == "data_correction"
     nothing = {"bundle_hash": "b", "template_hash": "t1"}
     assert level1_cause([line], fire, nothing)[0].resolution_type == "data_correction"
+
+
+def test_a_replayed_record_keeps_the_model_that_wrote_its_text():
+    """P-12.08: `--from-record` must not name the local default for text a hosted model wrote."""
+    from factory.report import llm
+    from factory.report.__main__ import ReplayClient
+    head = {"backend": "hosted", "version": "v", "model": "m-hosted", "digest": "d"}
+    assert llm.llm_header(ReplayClient({"llm": head})) == head
+

@@ -39,7 +39,7 @@ from collections.abc import Callable
 
 from factory import halt
 
-TOKENS = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD")  # one monthly task each (Q36; P-11.13)
+TOKENS = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb")  # a monthly task each (P-11.13)
 # P-11.24 (Amin, 2026-11-28, "gate: A"): written sections a token's scheduled report leaves out
 # (`--withhold`; the page prints A-61's notice, the record lists them in `withheld`). GHO's flag
 # text stated falsehoods that pass every check, with no judge to read meaning (P-11.22 FINDING).

@@ -2,10 +2,13 @@
 check and the control comparands."""
 
 import datetime as dt
+import pathlib
 from types import SimpleNamespace as NS
 
 import pytest
 
+from factory.logbook import load_prior
+from factory.validate import harness
 from factory.validate.harness import Level3, det_91, det_92, det_93
 
 ASOF = int(dt.datetime(2026, 9, 30, 23, 59, 59, tzinfo=dt.UTC).timestamp())
@@ -68,3 +71,15 @@ def test_a_new_sheet_line_whose_sums_hold_is_not_an_identity_failure():
 def test_a_bundle_without_the_reserve_block_is_level_3(check):
     with pytest.raises(Level3, match="no reserve block"):
         check(NS(reserve=None), {"sheet": SHEET})
+
+
+def test_the_stored_bundle_serves_the_delta_checks_as_a_prior():
+    """P-12.08: a second run reads the first through `load_prior`, which must carry what
+    DET-63 and DET-65 compare."""
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    prior = load_prior(repo / "out/bundles", "USDtb", 10 ** 9)
+    assert prior.reserve.chains and prior.reserve.lines
+    now = NS(header=NS(first_run=False, token="USDtb"),
+             reserve=NS(chains=list(prior.reserve.chains), lines=dict(prior.reserve.lines)))
+    ctx = {"prior_bundle": prior}
+    assert harness.det_63(now, ctx) is None and harness.det_65(now, ctx) is None

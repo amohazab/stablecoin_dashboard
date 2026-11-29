@@ -54,7 +54,7 @@ def test_the_plan_orders_the_token_stages_before_the_shared_tail():
         "run GHO", "tree GHO", "stress GHO", "report GHO", "behavioral", "site"]
     assert dict(chain.plan("monthly", "GHO"))["report GHO"] == [
         "factory.report", "GHO", "--llm", "--withhold", "flag_explanations"]       # P-11.24
-    for token in ("crvUSD", "LUSD", "USDe", "BOLD"):
+    for token in ("crvUSD", "LUSD", "USDe", "BOLD", "USDtb"):
         assert dict(chain.plan("monthly", token))[f"report {token}"] == [
             "factory.report", token, "--llm"], token
     assert [n for n, _ in chain.plan("weekly", None)] == ["behavioral", "site"]

@@ -194,7 +194,7 @@
    "owner_entry": "DET-74",
    "section": "verifiability",
    "source_path": "mirror/examination/as_of",
-   "unit": "literal",
+   "unit": "utc_second",
    "value": "2026-09-30T23:59:59Z"
   },
   {
@@ -204,7 +204,7 @@
    "owner_entry": "DET-74",
    "section": "verifiability",
    "source_path": "mirror/examination/signed",
-   "unit": "date",
+   "unit": "plain_date",
    "value": "2026-10-26"
   },
   {
@@ -224,7 +224,7 @@
    "owner_entry": "DET-74",
    "section": "verifiability",
    "source_path": "mirror/examination/tokens_total",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "537487768"
   },
   {
@@ -234,7 +234,7 @@
    "owner_entry": "DET-74",
    "section": "verifiability",
    "source_path": "mirror/examination/tokens_ethereum",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "496571142"
   },
   {
@@ -244,7 +244,7 @@
    "owner_entry": "DET-74",
    "section": "verifiability",
    "source_path": "mirror/examination/tokens_solana",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "40916626"
   },
   {
@@ -339,6 +339,16 @@
   },
   {
    "denominator": "redeemable_tokens",
+   "field_id": "exam.full_cover",
+   "label": "reserves equal to redeemable tokens",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "wording/reserve/full_cover",
+   "unit": "ratio",
+   "value": "1"
+  },
+  {
+   "denominator": "redeemable_tokens",
    "field_id": "exam.near_bound_floor",
    "label": "reserve ratio notice floor (T-07 below it)",
    "owner_entry": "DET-61",
@@ -364,7 +374,7 @@
    "owner_entry": "DET-92",
    "section": "supply",
    "source_path": "bundle/reserve/as_of/block_timestamp",
-   "unit": "unix_s",
+   "unit": "utc_second",
    "value": 1790812799
   },
   {
@@ -374,7 +384,7 @@
    "owner_entry": "DET-92",
    "section": "supply",
    "source_path": "bundle/reserve/as_of/next_block_timestamp",
-   "unit": "unix_s",
+   "unit": "utc_second",
    "value": 1790812811
   },
   {
@@ -384,7 +394,7 @@
    "owner_entry": "DET-92",
    "section": "supply",
    "source_path": "bundle/reserve/as_of/as_of_second",
-   "unit": "unix_s",
+   "unit": "utc_second",
    "value": 1790812799
   },
   {
@@ -394,7 +404,7 @@
    "owner_entry": "DET-92",
    "section": "supply",
    "source_path": "bundle/reserve/as_of/total_supply",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 496571141846182572000000000
   },
   {
@@ -404,7 +414,7 @@
    "owner_entry": "DET-92",
    "section": "supply",
    "source_path": "tree/reserve/as_of_gap_tokens",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "-0.153817428"
   },
   {
@@ -874,7 +884,7 @@
    "owner_entry": "DET-15",
    "section": "supply",
    "source_path": "bundle/supply/total_supply",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 310224883656182572000000000
   },
   {
@@ -884,7 +894,7 @@
    "owner_entry": "DET-15",
    "section": "supply",
    "source_path": "bundle/supply/supply_ruled",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 310224883656182572000000000
   },
   {
@@ -894,7 +904,7 @@
    "owner_entry": "DET-15",
    "section": "supply",
    "source_path": "bundle/supply/origination_sum",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 310224883656182572000000000
   },
   {
@@ -904,7 +914,7 @@
    "owner_entry": "DET-15",
    "section": "supply",
    "source_path": "bundle/supply/residual",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 0
   },
   {
@@ -914,7 +924,7 @@
    "owner_entry": "DET-15",
    "section": "supply",
    "source_path": "bundle/supply/residual_unexplained",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 0
   },
   {
@@ -934,7 +944,7 @@
    "owner_entry": "DET-33",
    "section": "supply",
    "source_path": "bundle/supply/bridges/0/amount",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 230929415000000000000
   },
   {
@@ -1024,7 +1034,7 @@
    "owner_entry": "DET-15",
    "section": "supply",
    "source_path": "bundle/reserve/reads/FR-T15/value/total",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 43077302912650634360664838
   },
   {
@@ -1094,7 +1104,7 @@
    "owner_entry": "DET-57",
    "section": "stress",
    "source_path": "stress/reserve/inputs/free_float",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "310224652.726767572"
   },
   {
@@ -1104,7 +1114,7 @@
    "owner_entry": "DET-57",
    "section": "stress",
    "source_path": "stress/reserve/inputs/bridge_escrow",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "230.929415"
   },
   {
@@ -1114,7 +1124,7 @@
    "owner_entry": "DET-57",
    "section": "stress",
    "source_path": "stress/reserve/inputs/total_supply",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "310224883.656182572"
   },
   {
@@ -1164,7 +1174,7 @@
    "owner_entry": "DET-48",
    "section": "stress",
    "source_path": "stress/reserve/inputs/reference_point/from_supply",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 727186727436182572000000000
   },
   {
@@ -1174,7 +1184,7 @@
    "owner_entry": "DET-48",
    "section": "stress",
    "source_path": "stress/reserve/inputs/reference_point/to_supply",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 354090766466182572000000000
   },
   {
@@ -1234,7 +1244,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x25-f0]/exit_demand",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "77556163.18169189300"
   },
   {
@@ -1244,7 +1254,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x25-f0]/exit_depth_2pct",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "8111407.842728325962771322"
   },
   {
@@ -1364,7 +1374,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x25-f30]/exit_demand",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "77556163.18169189300"
   },
   {
@@ -1374,7 +1384,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x25-f30]/exit_depth_2pct",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "2602688.687092971138703152"
   },
   {
@@ -1434,7 +1444,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x25-f60]/exit_demand",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "77556163.18169189300"
   },
   {
@@ -1444,7 +1454,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x25-f60]/exit_depth_2pct",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "0"
   },
   {
@@ -1504,7 +1514,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x50-f0]/exit_demand",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "155112326.36338378600"
   },
   {
@@ -1514,7 +1524,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x50-f0]/exit_depth_2pct",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "8111407.842728325962771322"
   },
   {
@@ -1574,7 +1584,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x50-f30]/exit_demand",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "155112326.36338378600"
   },
   {
@@ -1584,7 +1594,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x50-f30]/exit_depth_2pct",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "2602688.687092971138703152"
   },
   {
@@ -1644,7 +1654,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x50-f60]/exit_demand",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "155112326.36338378600"
   },
   {
@@ -1654,7 +1664,7 @@
    "owner_entry": "DET-41",
    "section": "stress",
    "source_path": "stress/reserve/cells/[id=S1-x50-f60]/exit_depth_2pct",
-   "unit": "token_units",
+   "unit": "tokens",
    "value": "0"
   },
   {
@@ -2014,7 +2024,7 @@
    "owner_entry": "DET-31",
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.005]/total",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 6319812444218831964686105
   },
   {
@@ -2034,7 +2044,7 @@
    "owner_entry": "DET-31",
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.01]/total",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 7368587470897779775757286
   },
   {
@@ -2054,7 +2064,7 @@
    "owner_entry": "DET-31",
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.02]/total",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 8111407842728325962771322
   },
   {
@@ -2074,7 +2084,7 @@
    "owner_entry": "DET-31",
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.05]/total",
-   "unit": "base_units",
+   "unit": "tokens_base",
    "value": 8792783566256336717365170
   },
   {
@@ -5501,6 +5511,6 @@
   }
  ],
  "run_block": 26519713,
- "table_hash": "36050a8870c2057c816b210cf5fcd564cbf8459e368897dc85be336cc0bba0d8",
+ "table_hash": "49966e1519472552b6a8e6908a2e930c127f9f82b1dac8ceeac897f167e12b3e",
  "token": "USDtb"
 }

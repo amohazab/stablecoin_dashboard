@@ -216,7 +216,7 @@ def test_a_second_slip_shows_the_a25_notice_and_publishes(tmp_path):
 
     from factory import site
     from tests.test_b13 import REPO
-    for t in ("crvUSD", "GHO", "USDe", "BOLD"):            # every other published token
+    for t in ("crvUSD", "GHO", "USDe", "BOLD", "USDtb"):   # every other published token
         shutil.copytree(REPO / "out/site" / t, root / "out/site" / t)
         shutil.copytree(REPO / "out/evaluation" / t, root / "out/evaluation" / t,
                         dirs_exist_ok=True)

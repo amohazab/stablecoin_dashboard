@@ -31,7 +31,8 @@ VALUE_SCALE = 1                       # the examination states whole US dollars
 # memo #3 §13: memo #1 §13's qualifying set, plus `set_parameters` where its scope grants
 # the mint-burn role (the sheet's qualifier block)
 QUALIFYING = ("mint", "upgrade", "set_oracle", "seize", "set_parameters")
-BANNER_TAIL = ("Backing held off-chain by the issuer; no reserve asset is readable on "
+# A-70 (gate 11): the sheet's sentence, from the first run after block 26519713
+BANNER_TAIL = ("Backing held by the issuer outside Ethereum; no reserve asset is readable on "
                "Ethereum; on-chain keys shown below.")
 PERIMETER = ("USDtb is minted only by the token's mint-burn role; its backing is the asset "
              "lines of the issuer's latest independent examination, all chains pooled "

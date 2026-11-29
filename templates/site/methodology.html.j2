@@ -9,14 +9,14 @@
 <p class="lede">{{ s.title }} publishes structural risk reports for stablecoins: what backs each token, how much of that backing can be checked on-chain, and how it holds up under stress. An automated pipeline produces them; this page explains the rules it follows.</p>
 
 <section>
-<h2>Every number traces to a pinned call</h2>
-<p class="prose">Every figure in a report is computed from Ethereum data read at one fixed block. Each value is stored with the contract call that produced it, so anyone can repeat that call on their own node, at that block, and get the same number. An AI model writes the explanatory text around the figures. It never supplies a number: its text is checked against the report's data table before anything is published.</p>
+<h2>Every on-chain number traces to a pinned call</h2>
+<p class="prose">Every on-chain figure in a report is computed from Ethereum data read at one fixed block, with one declared exception: the USDtb report reads one value, the token's supply at its examination's as-of time, at a second block. Each such value is stored with the contract call that produced it, so anyone can repeat that call on their own node, at that block, and get the same number. Figures that come from an issuer's disclosure or examination are not read from the chain; the report names their source. An AI model writes the explanatory text around the figures. It never supplies a number: its text is checked against the report's data table before anything is published.</p>
 </section>
 
 <section>
 <h2>Gates, and why their log is public</h2>
 <p class="prose">A gate is a check that must pass before a report is published. A minor finding publishes with a visible notice; a serious one withholds the report, except where a recorded ruling published a page regardless. The two cases on this site are stated under Open notices. Every time a gate fires, a public log records the date, the token, what kind of check fired, how serious it was, and how it was resolved. Anyone can say their work is checked; a log of checks stopping reports is the evidence. The log below holds {{ n_log }} entries.</p>
-<p class="prose">The written summaries on each page come from a local language model under a guard that only lets through figures printed in the data table; no second model reviews them. When a draft does not pass that guard, its section shows a notice in place of the summary and the page still publishes, so the figures stay current. The deterministic checks run on every page.</p>
+<p class="prose">The written summaries on each page come from a language model under a guard that only lets through figures printed in the data table; no second model reviews them. When a draft does not pass that guard, its section shows a notice in place of the summary and the page still publishes, so the figures stay current. The deterministic checks run on every page.</p>
 </section>
 
 <section>
@@ -26,18 +26,23 @@
 
 <section>
 <h2>Same scenarios, each protocol's own mechanics</h2>
-<p class="prose">The archetype fixes the scenarios so the three pages are comparable; what happens under each shock is modelled from each protocol's own contracts.</p>
+<p class="prose">The archetype fixes the scenarios so the pages of one archetype are comparable; what happens under each shock is modelled from each protocol's own contracts.</p>
 </section>
 
 <section>
 <h2>A second family: synthetic dollars</h2>
-<p class="prose">USDe belongs to a second archetype. Its backing is held off-chain by the issuer, split between hedged positions at custodians and a buffer of other stablecoins, and published as disclosure categories. Nothing about that backing can be checked on-chain, so its report shows all of it as dependent on disclosures; each disclosure is pinned by hash at the run, and the on-chain buffer is reconciled against it. Its stress rows are this family's own: a reversal of the funding the basis trade earns, the loss of one custody venue or hedge exchange, and a run of redemptions. They are not comparable with the collateral-crash grid of the other three pages, by design.</p>
-<p class="prose">The same principle governs both families: every judgment is made once, when the archetype's rules and the token's intake sheet are written, and the pipeline enforces those rules on every run, with no judgment left to the run itself.</p>
+<p class="prose">USDe belongs to a second archetype. Its backing is held off-chain by the issuer, split between hedged positions at custodians and a buffer of other stablecoins, and published as disclosure categories. Nothing about that backing can be checked on-chain, so its report shows all of it as dependent on disclosures; each disclosure is pinned by hash at the run, and the on-chain buffer is reconciled against it. Its stress rows are this family's own: a reversal of the funding the basis trade earns, the loss of one custody venue or hedge exchange, and a run of redemptions. They are not comparable with the collateral-crash grid of the collateralised-debt-position pages, by design.</p>
+<p class="prose">The same principle governs every family: every judgment is made once, when the archetype's rules and the token's intake sheet are written, and the pipeline enforces those rules on every run, with no judgment left to the run itself.</p>
+</section>
+
+<section>
+<h2>A third family: reserve-backed, attestation-verified</h2>
+<p class="prose">USDtb belongs to a third archetype. An issuer-controlled role creates its supply against cash and tokenized fund shares that the issuer holds outside the token contract, and their value is checked only by an independent accountant's periodic examination. Nothing about that backing is read on Ethereum, so its report shows all of it as dependent on disclosures; the examined figures are typed into the token's intake sheet with the examination document's hash. The pipeline reproduces one side of the examination on-chain: the token's Ethereum supply at the examination's as-of time. Its stress rows are this family's own: redemption closed so that holders must exit through the market, the loss of the uninsured bank cash, and a fall in the value of the fund. They are not comparable with the other families' results.</p>
 </section>
 
 <section>
 <h2>Checked by hand</h2>
-<p class="prose">For each token, the analyst repeated a sample of the stress calls through an independent node at the report's block and compared the results with the published artifact. Each token's verify page lists the calls, so you can repeat them too.</p>
+<p class="prose">Where a token's verify page records it, the analyst repeated a sample of the stress calls through an independent node at the report's block and compared the results with the published artifact. Each token's verify page says whether this artifact was checked by hand, and lists the calls so you can repeat them.</p>
 </section>
 
 <section>
@@ -59,7 +64,7 @@
 <details>
 <summary>The six mechanisms behind the claim</summary>
 <ol class="plain">
-<li>One block, one table, one formatter: every contract read in a run carries the run's <code>run_block</code> (rubric 0.5, R-13); every rendered figure replays from a flat-table field (DET-84) and is formatted by one rule (DET-89).</li>
+<li>One block, one table, one formatter: every contract read in a run carries the run's <code>run_block</code> (rubric 0.5, R-13), with one declared exception, the reserve-backed token's as-of supply read (rubric amendment A-64); every rendered figure replays from a flat-table field (DET-84) and is formatted by one rule (DET-89).</li>
 <li>Fail-closed: a missing or erroring gate result means no publication (DET-85, T-25).</li>
 <li>Gate integrity: the page embeds the hash of what it was built from; no page publishes with an open Level 2/3 entry, and no override or output-edit resolution exists (DET-13). Pages published by ruling carry their open entries, shown in the table below.</li>
 <li>The stale-page banner: "Last successful run / Current run: quarantined", and "Under review" after four quarantined runs (DET-59, memo §8.1.2).</li>

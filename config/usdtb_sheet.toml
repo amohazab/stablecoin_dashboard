@@ -1,10 +1,10 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheet-usdtb.md, USDtb section.
-# Derived from sheet version sha256_first8 = f0c3ec04.
+# Derived from sheet version sha256_first8 = 9a2a5f47.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "f0c3ec04"
+sheet_hash = "9a2a5f47"
 
 near_bound_threshold = 0.80
 counterparties = "memo #3 §14, amounts from the 2026-09-30 examination — Anchorage Digital Bank N.A. (issuer, trustee of the reserve trust, self-custodian of the BUIDL position, $532,696,711); BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $532,696,711 at fair value); Securitize, LLC (the fund's transfer agent); unnamed FDIC-insured banks (cash $5,705,161, of which uninsured $5,455,161)."

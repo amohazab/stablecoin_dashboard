@@ -53,10 +53,11 @@ import tomllib
 from markupsafe import Markup
 
 from factory import behavioral, eventlog
-from factory.report.render import Formatter, environment, structural_zero
+from factory.report.render import TOKEN_UNITS, Formatter, environment, structural_zero
 from factory.rubric import read_trigger_table
 
-TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD")   # BOLD: gate 7, P-11.13
+# BOLD: gate 7, P-11.13; USDtb: gate 11 ("publish")
+TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb")
 PAGE_SET = ("index.html", "appendix.html", "verify.html", "data")
 CARD_ROWS = (("supply_card", "supply.supply_ruled"), ("bad_debt_card", "headline.m2.bad_debt"),
              ("exit_card", "headline.m3.exit_depth"))
@@ -64,6 +65,13 @@ CARD_ROWS = (("supply_card", "supply.supply_ruled"), ("bad_debt_card", "headline
 CARD_ROWS_SYNTHETIC = (("supply_card", "supply.supply_ruled"),
                        ("backing_card", "tree.root.status_backing"),
                        ("exit_card", "exit.curve.s0.02.total"))
+# Step 12: archetype #3's three stat cards (index_reserve.html.j2's `card-value` titles)
+CARD_ROWS_RESERVE = (("supply_card", "supply.supply_ruled"),
+                     ("ratio_card", "exam.reserve_ratio"),
+                     ("exit_card", "exit.curve.s0.02.total"))
+CARDS = {"cdp": CARD_ROWS, "synthetic": CARD_ROWS_SYNTHETIC, "reserve": CARD_ROWS_RESERVE}
+TEMPLATES = {"cdp": "index.html.j2", "synthetic": "index_synthetic.html.j2",
+             "reserve": "index_reserve.html.j2"}
 SLOT = re.compile(r'<div class="prose-slot" data-slot="structural_summary">(.*?)</div>', re.S)
 PILLS = re.compile(r'<div class="pills">\n?(.*?)\n?</div>', re.S)
 PILL = re.compile(r'<span class="pill [a-z]+">[^<]*</span>')
@@ -101,7 +109,7 @@ def rewrites(w: dict, arch: str = "cdp",
     the header nav gaining the selector link, both exactly as the fixed templates render.
     P-10.10: an archetype-#2 page links memo #2 and its own sheet."""
     blob = f'{w["repo"]["url"]}/blob/{w["repo"]["branch"]}'
-    docs = ([w["synthetic"]["memo"], w["synthetic"]["sheet"]] if arch == "synthetic"
+    docs = ([w[arch]["memo"], w[arch]["sheet"]] if arch != "cdp"
             else [w["memo"]["section"],               # P-11.12: a token's own sheet file
                   w.get("memo_sheet", {}).get(token, w["memo"]["sheet"])])
     pairs = [(f'href="../../../{d}"', f'href="{blob}/{d}"') for d in docs]
@@ -224,7 +232,7 @@ def quarantine_banner(repo: pathlib.Path, token: str, w: dict) -> dict | None:
 
 def quarantined_page(repo: pathlib.Path, arch: str, page: str, banner: dict) -> str:
     tpl = repo / "templates"
-    name = "index_synthetic.html.j2" if arch == "synthetic" else "index.html.j2"
+    name = TEMPLATES[arch]
     source = (tpl / name).read_bytes().decode("utf-8").replace("\r\n", "\n")
     lines = [x for x in source.split("\n") if x.startswith(BANNER_LINE)]
     if len(lines) != 1 or REVIEW_ELEMENT not in source:
@@ -285,14 +293,18 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
     pairs = rewrites(w, arch, token)        # each token links its own sheet (P-11.13)
     sz_flag, _ = structural_zero(rows)
     figures = []
-    for key, fid in CARD_ROWS_SYNTHETIC if arch == "synthetic" else CARD_ROWS:
+    for key, fid in CARDS[arch]:
         r = rows[fid]
         text = fmt(r["value"], r["unit"], r["denominator"], compact=True)
+        if r["unit"] in TOKEN_UNITS:             # archetype #3 prints the token's symbol
+            text = f"{text} {token}"
         card = re.search(rf'<div class="card-value" title="{re.escape(fid)}">([^<]*)</div>', page)
         if card is None or _html.unescape(card.group(1)) != text:
             raise SiteStop(f"{token}: card {fid} reads {card and card.group(1)!r}, "
                            f"table gives {text!r}")
-        label = w["labels"][key]
+        label = (w["reserve"]["headline_ratio_label"] if key == "ratio_card"
+                 else w["reserve"]["supply_card_label"]
+                 if (arch, key) == ("reserve", "supply_card") else w["labels"][key])
         figures.append(f"{label} {text}, structurally zero"
                        if fid == "headline.m2.bad_debt" and sz_flag else f"{label} {text}")
 
@@ -406,15 +418,17 @@ def counts_line(token: str, rec: dict) -> str:
     """A-33 / Q32: "n evaluated, k not applicable (archetype #2), m new" - n over the
     record's evaluated results, k its `not_applicable[]`, m the evaluated rows registered
     for archetype #2 alone (DET-90)."""
-    from factory.mirror import archetype
+    from factory.mirror import ARCHETYPE_NUMBER, archetype
     from factory.validate.harness import CHECKS
     done = [x for x in rec["results"] if x["result"] != "not_evaluated"]
-    if archetype(token) != "synthetic":                  # P-10.10: k and m omitted on #1
+    arch = archetype(token)
+    if arch == "cdp":                                    # P-10.10: k and m omitted on #1
         return f"{len(done)} evaluated"
-    only = {c.entry_id for c in CHECKS if c.archetypes == frozenset({"synthetic"})}
+    only = {c.entry_id for c in CHECKS if c.archetypes == frozenset({arch})}
     k = len(rec.get("not_applicable") or [])
     m = sum(1 for x in done if x["entry_id"] in only)
-    return f"{len(done)} evaluated, {k} not applicable (archetype #2), {m} new"
+    return (f"{len(done)} evaluated, {k} not applicable ({ARCHETYPE_NUMBER[arch]}), "
+            f"{m} new")
 
 
 def notices_sentence(cards: list[dict]) -> str:

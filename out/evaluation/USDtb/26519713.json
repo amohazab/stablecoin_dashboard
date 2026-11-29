@@ -1,6 +1,133 @@
 {
  "bundle_hash": "59dc46a9dd432702cb85a440510790cd27710efd38327808e1fbd18172250fd5",
- "generation": [],
+ "generation": [
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1483,
+     "eval_duration": null,
+     "input_hash": "733a16aa8d2cc505fe9f0ba74c769e0a0ef442c51d4276146fc206768968d09c",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 3318,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 6812000000,
+     "wall_s": 6.8
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 1483,
+   "eval_duration": null,
+   "input_hash": "733a16aa8d2cc505fe9f0ba74c769e0a0ef442c51d4276146fc206768968d09c",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 3318,
+   "prompt_eval_duration": null,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [
+    "header.archetype",
+    "exam.as_of",
+    "exam.reserves_total",
+    "exam.tokens_total",
+    "exam.tokens_ethereum",
+    "exam.tokens_solana",
+    "exam.line_cash",
+    "exam.line_buidl",
+    "exam.reserve_ratio",
+    "verif.bar.terminal",
+    "verif.bar.terminal_other_layer",
+    "verif.bar.disclosure_dependent",
+    "cell.S1-x25-f0.X",
+    "cell.S1-x25-f0.depeg_pressure_ratio",
+    "cell.S2-bank.post_loss_ratio",
+    "cell.S3-h100.haircut",
+    "cell.S3-h100.post_loss_ratio"
+   ],
+   "rejected": [],
+   "replayed_from": 26519713,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "structural_summary",
+   "text": "USDtb is a reserve-backed stablecoin whose backing is held by its issuer outside Ethereum and can be checked only through the issuer's examined disclosures. At the as-of time of 30 September 2026, 23:59:59 UTC, all of the backing sits in the disclosure-dependent class: no portion is held in assets whose value can be checked directly on-chain, and none is verifiable on another layer. The examined total reserves are $538.4M, made up of $5.7M in bank deposits and $532.7M in fund shares (BUIDL). The examined redeemable tokens total 537.5M, of which 496.6M were issued on Ethereum and 40.9M on Solana. The reserve ratio at that examination is 100.17%.\n\nThree stress scenarios size the exposure. In the redemption-closed scenario, with 25.00% of the Ethereum free float leaving and no liquidity-provider flight, exit demand divided by exit liquidity is 9.56; this is a measure of pressure, not a loss or a price. In the bank-loss scenario, with all uninsured cash lost, reserves divided by redeemable tokens fall to 99.16%. In the fund-loss scenario, with a 1.00% fall in the fund's value, reserves divided by redeemable tokens fall to 99.18%.",
+   "think": false,
+   "total_duration": 6812000000,
+   "wall_s": 6.8
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 106,
+     "eval_duration": null,
+     "input_hash": "2a0c1b49022ed9054b35ad18a61fc416d2206428a38f950323cde5671929da65",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 1502,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 437000000,
+     "wall_s": 54.1
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 106,
+   "eval_duration": null,
+   "input_hash": "2a0c1b49022ed9054b35ad18a61fc416d2206428a38f950323cde5671929da65",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 1502,
+   "prompt_eval_duration": null,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [],
+   "rejected": [],
+   "replayed_from": 26519713,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "flag_explanations",
+   "text": "No notices are open for USDtb this run.",
+   "think": false,
+   "total_duration": 437000000,
+   "wall_s": 54.1
+  }
+ ],
  "judge": [
   {
    "not_evaluated": "judge withdrawn (P-8.05): the local model failed the Q13 control",
@@ -8,10 +135,25 @@
   }
  ],
  "llm": {
-  "backend": "ollama",
-  "digest": null,
-  "model": "qwen3.5:9b",
-  "version": null
+  "backend": "hosted",
+  "digest": "sha256:53cffc453b371845",
+  "model": "qwen/qwen3.8-27b",
+  "routes": {
+   "judge": [
+    "groq:openai/gpt-oss-120b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "judge_page": [
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "writer": [
+    "groq:qwen/qwen3.8-27b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ]
+  },
+  "version": "openai-compat"
  },
  "not_applicable": [
   {
@@ -131,11 +273,11 @@
    "reason": "archetype #3"
   }
  ],
- "outcome": "blocked_S3",
+ "outcome": "published",
  "pass2_skipped": null,
  "pipeline_version": "0.1.0",
  "publication": null,
- "report_hash": "5dc3f2ebc8b238a83fb89377dee7f4d161d6208f32f8d92dd5fb93b72bbbd034",
+ "report_hash": "22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3",
  "results": [
   {
    "entry_id": "DET-02",
@@ -386,7 +528,7 @@
   {
    "entry_id": "DET-84",
    "result": "pass",
-   "scope_condition": "539 rows replay from their owners; table_hash 36050a88",
+   "scope_condition": "540 rows replay from their owners; table_hash 49966e15",
    "stage": "S2"
   },
   {
@@ -403,8 +545,8 @@
   },
   {
    "entry_id": "DET-29c",
-   "result": "fail",
-   "scope_condition": "DET-29(c): the K-subset share is not printed with the frozen set it covers",
+   "result": "pass",
+   "scope_condition": "K90 share 1; one-liner printed",
    "stage": "S3"
   },
   {
@@ -482,37 +624,37 @@
   {
    "entry_id": "DET-12-S3",
    "result": "pass",
-   "scope_condition": "1 trigger(s) on the flags line; log entries on the printed table",
+   "scope_condition": "no triggers; flags line empty",
    "stage": "S3"
   },
   {
    "entry_id": "DET-58",
    "result": "pass",
-   "scope_condition": "1 open Level-1 entr(ies) flagged",
+   "scope_condition": "0 open Level-1 entr(ies) flagged",
    "stage": "S3"
   },
   {
    "entry_id": "DET-59",
    "result": "pass",
-   "scope_condition": "banner: Current run: quarantined — gate failure; consecutive quarantined runs 1",
+   "scope_condition": "no open Level 2/3 entry; no banner",
    "stage": "S3"
   },
   {
    "entry_id": "DET-60",
    "result": "pass",
-   "scope_condition": "2 quarantine line(s); every fired trigger has one entry",
+   "scope_condition": "4 quarantine line(s); every fired trigger has one entry",
    "stage": "S3"
   },
   {
    "entry_id": "DET-87",
    "result": "pass",
-   "scope_condition": "manifest hashes present; 0 resolution(s) evidenced",
+   "scope_condition": "manifest hashes present; 2 resolution(s) evidenced",
    "stage": "S3"
   },
   {
    "entry_id": "DET-80",
-   "result": "fail",
-   "scope_condition": "DET-80: slot(s) absent or empty ['structural_summary', 'flag_explanations']",
+   "result": "pass",
+   "scope_condition": "2 slots present and bounded",
    "stage": "S3"
   },
   {
@@ -569,36 +711,12 @@
  "rubric_hash": "46b6017c",
  "run_block": 26519713,
  "sheet_hash": "f0c3ec04",
- "slots_missing": [
-  "structural_summary",
-  "flag_explanations"
- ],
+ "slots_missing": [],
  "stress_hash": "1d1bbd0e77d67923f4a2942540e7781c5be8e4d330ec7f44100c69d09b26ac59",
- "table_hash": "36050a8870c2057c816b210cf5fcd564cbf8459e368897dc85be336cc0bba0d8",
- "template_hash": "6dca7a7ac8356a61ea13b0da861cef4225e6c851b8d3184ca6179736f0cdf45b",
+ "table_hash": "49966e1519472552b6a8e6908a2e930c127f9f82b1dac8ceeac897f167e12b3e",
+ "template_hash": "bb50659df6406b706f5c9f0c5a38349359607aad770326a605501e5f3a989f61",
  "token": "USDtb",
  "tree_hash": "3eec33e5548138dca0c22ac3154a8c2045442b174a552f818e426fbb0d06dcc2",
- "triggers": [
-  {
-   "level": 2,
-   "source_entry": "DET-29c",
-   "trigger": "T-28"
-  },
-  {
-   "level": 1,
-   "source_entry": "DET-80",
-   "trigger": "T-28"
-  }
- ],
- "unregistered": [],
- "withheld": [
-  {
-   "note": "withheld, judge withdrawn",
-   "slot": "structural_summary"
-  },
-  {
-   "note": "withheld, judge withdrawn",
-   "slot": "flag_explanations"
-  }
- ]
+ "triggers": [],
+ "unregistered": []
 }

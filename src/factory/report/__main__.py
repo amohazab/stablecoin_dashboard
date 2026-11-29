@@ -319,6 +319,8 @@ class ReplayClient:
     def __init__(self, rec: dict):
         head = rec.get("llm") or {}
         self.version, self.digest = head.get("version"), head.get("digest")
+        if head:        # P-12.08: the record names the model that wrote the replayed text
+            self.header = lambda: dict(head)
 
     def chat(self, body: dict) -> dict:
         raise RuntimeError("--from-record makes no model call")

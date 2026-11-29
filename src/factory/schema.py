@@ -878,6 +878,11 @@ class PriorBranched(BaseModel, extra="ignore"):
     contract_set: list[Address]
 
 
+class PriorReserve(BaseModel, extra="ignore"):
+    chains: list[str]                                        # DET-63
+    lines: dict[str, int]                                    # DET-65
+
+
 class PriorBundle(BaseModel, extra="ignore"):
     """A stored bundle read as HISTORY, not as a current bundle.
 
@@ -918,6 +923,7 @@ class PriorBundle(BaseModel, extra="ignore"):
     nodes: list[PriorNode]
     pools: list[PriorPool] = []
     branched: PriorBranched | None = None                    # DET-63, BOLD (A-59)
+    reserve: PriorReserve | None = None                      # DET-63/65, archetype #3 (A-67)
 
 
 # ------------------------------------------------- verifiability tree -------

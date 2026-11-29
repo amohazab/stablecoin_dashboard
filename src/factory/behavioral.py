@@ -44,7 +44,8 @@ ROOTS = {"crvUSD": ("discovery_roots.toml", "crvusd_token"),
          "GHO": ("gho_roots.toml", "gho_token"),
          "LUSD": ("lusd_roots.toml", "lusd_token"),
          "USDe": ("usde_roots.toml", "usde_token"),           # Q36 (P-10.10)
-         "BOLD": ("bold_roots.toml", "bold_token")}           # P-11.13
+         "BOLD": ("bold_roots.toml", "bold_token"),           # P-11.13
+         "USDtb": ("usdtb_roots.toml", "usdtb_token")}        # gate 11
 RATE = ("X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset")
 GAP_S = 1.1
 HCI_PAGE_SIZE = 500
@@ -694,10 +695,12 @@ def plain_reason(msg: str) -> str:
 
 
 def latest_stamp(repo: pathlib.Path) -> str | None:
-    """The snapshot stamp in use: the newest stamp every token has a snapshot for."""
-    stamps = [{p.stem for p in (repo / "out/behavioral" / t).glob("*.json")} for t in ROOTS]
-    common = set.intersection(*stamps) if stamps and all(stamps) else set()
-    return max(common) if common else None
+    """The snapshot stamp in use: the oldest of the tokens' newest stamps - the full
+    fetch's stamp when one fetch wrote them all; a token fetched alone at its first
+    publication (P-10.10, P-12.08) shares no stamp with the others. None while any token
+    has no snapshot."""
+    stamps = [[p.stem for p in (repo / "out/behavioral" / t).glob("*.json")] for t in ROOTS]
+    return min(max(s) for s in stamps) if stamps and all(stamps) else None
 
 
 def write_status(repo: pathlib.Path, ok: bool, reason: str | None, now=None,

@@ -11936,3 +11936,76 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `templates/{index,appendix}_reserve.html.j2`, `templates/prompts/slots_reserve.toml`, `templates/wording.toml`,
   `tests/test_usdtb_report.py`, `PROGRESS.md`.
 - **Follow-ups spawned:** wait for "publish"; Amin's word on A-70 and on DET-18 against memo #3 §4.5.
+
+## P-12.08 — USDtb published on Amin's order; A-70; Step 12 closed
+
+- **Date:** 2026-11-29
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 397eda45abd0fa2755bb336759ebd0dae32f6e2d70d2bf0db4cc1b1b72fb5fe4
+- **Content:**
+  **P-12.07 APPENDED:** confirmed on `f6699dac`, slice `4684f187`, commit `e3623dc`, pushed; suite 518 last;
+  review calls 121,122 and 131,064 agent tokens.
+  **AMIN, THE PUBLISH ORDER** (verbatim; end of `out/reports/step11-gate-11.md`, session log line 3792): "publish;
+  A-70 signed, applied with the sheet edit in the publish commit, effective from the next run. BUIDL age: no
+  change and no amendment. Memo #3 §4.5 is met by the examination date on the line and the examination-age pill;
+  record that reading in the entry. Queue, not now: an archetype-#3 form for DET-70's "eoa + none" line and
+  DET-22's stabilizer rows."
+  **RECORDED READING (Amin's):** memo #3 §4.5 is met by the examination date on the BUIDL line and the
+  examination-age pill. No change, no amendment; P-12.07's flagged conflict with DET-18 is closed by it.
+  **PUBLISHED** 11:23 UTC, so no T-29 re-run: block 26519713, report `22d2a698`, `published`, 65 pass / 0 fail /
+  6 not_evaluated, both written sections reused, no model call. The three pages were byte-identical to the dry
+  pages Amin read, before the site stage added the Webacy block and links. Both T-28 entries closed as
+  `template_change` ("1 A"). The record carries sheet `f0c3ec04`, rubric `46b6017c`.
+  **A-70 AND THE SHEET EDIT,** applied after the publish run, same commit: sheet `9a2a5f47`, mirror, intake line
+  (set `9236fe9d`), rubric header checksum, rubric now `9ac1fae4`, `reserve_tree.BANNER_TAIL`.
+  **SITE AND SCHEDULE:** USDtb sixth in `site.TOKEN_ORDER`, `behavioral.ROOTS`, `chain.TOKENS`,
+  `docs/scheduler.md` (day 6); the site builder gained archetype #3's cards, links and counts line. One Webacy
+  fetch for USDtb alone (3 requests, all 200, stamp `20261129T111115Z`). Task XML `out/reports/task_usdtb.xml`
+  (gitignored: account SID) is crvUSD's with the name, day 6 and argument changed; Amin runs `schtasks /create`;
+  no task was changed.
+  **SHARED PAGES REWORDED** (a sixth token of a third family made them false): the front page's "every figure
+  is read from Ethereum at one fixed block"; on methodology the same claim (A-64's one exception now stated),
+  "local language model", "three pages", "other three pages", "both families", "for each token the analyst
+  repeated a sample"; a third-family section added, saying nothing about that backing "is read on Ethereum";
+  the writer is "a language model", with no claim about what names it. No other token's page file changed.
+  **FOUR DEFECTS FOUND AND FIXED:** (1) **USDtb's second run halted at Level 3:** the prior-bundle view lacked
+  archetype #3's `chains` (DET-63) and `lines` (DET-65). Only a run with a prior can show it; found by
+  rehearsing the next run, which now passes run, tree, stress, report (writer) and site, `published`, no
+  triggers, with A-70's banner. (2) `--from-record` named the local default (`ollama qwen3.5:9b`) in the
+  record header for text written by hosted `qwen/qwen3.8-27b`; the first local publish was discarded
+  uncommitted (record, log and pages restored; P-11.13's precedent) and re-run: only the header differs.
+  (3) `behavioral.latest_stamp` wanted one stamp shared by every token, so a failed 12-01 fetch would have
+  printed "Showing the snapshot fetched never"; it now takes the oldest of the tokens' newest stamps.
+  (4) The site builder had no archetype-#3 branch.
+  **REHEARSAL** after the last pipeline change that a chain run reads: crvUSD (the 12-01 run) as well, all
+  stages, `published`, no triggers; throwaway copies, no `.env`, deleted; Webacy left out.
+  **LIVE ON ANOTHER TOKEN, not changed:** GHO's published gate record has the same header fault (header
+  `ollama qwen3.5:9b`; its shown text's call is `gemini-3.5-flash-lite`). GHO's 12-02 run writes a new record.
+  **QUEUE (not now):** an archetype-#3 form for DET-70's "eoa + none" line and DET-22's stabilizer rows
+  (Amin); USDe's USDtb label row linking to USDtb's tree (Q37), USDe's next monthly run; the October
+  examination entry; on 12-06 the USDtb task (01:00) and the weekly task (03:00) share a night, and USDtb's
+  new task carries `DisallowStartIfOnBatteries` like the others (P-11.13's finding).
+  **STEP 12 CLOSED:** archetype #3 open with one token published; six tokens on the site.
+  **REVIEWER DECISIONS, overrulable by Amin:** (1) GHO's record header waits for GHO's 12-02 run (nearest
+  P-11.13): a hand edit is the forbidden path, and no page sentence relies on it. (2) Discarding the uncommitted
+  publish runs and re-running is regeneration, not a hand edit (P-3.38): nothing committed or confirmed changed.
+  (3) The rubric header's "(P-12.02)" is not re-worded (USDe sheet after C-USDE-DATES): only the checksum moves.
+  **PROOFS:** suite **520 passed** (518 + 2); ruff clean (src, tests); the five other tokens' trees, stored
+  stress files and mirrors byte-identical; no file of theirs under `out/` changed.
+  **IMPLEMENTER DEFAULTS:** USDtb last in card order; the shared-page sentences; the stamp rule.
+  **AS-COUNTED.** Builder: P-12.03-07 never ran a second USDtb run, so defect (1) sat through five rounds and
+  the pre-publish rehearsal covered only the other five; the replay header fault dates to P-8.10 and was not
+  read when P-12.07 named the record as naming its writer; two discarded publish re-runs (the A-70 banner
+  tail, then the new site template, were still in place) before the exact one; two new methodology sentences
+  were not true (review call 1). Design layer: the reviews of P-12.05 and P-12.07 accepted rehearsals of the
+  other tokens' next runs and never asked for a USDtb run with a prior, the run Step 3/4's two-run
+  done-condition (P-3.41, P-4.20) would have made; it would have caught defect (1) four rounds earlier.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-29T11:00:00Z`):
+  claude-opus-5-5: 18 msgs, input 36, output 17,316, cache write 78,291, cache read 853,022
+  claude-sonnet-5-5: 38 msgs, input 80, output 50,459, cache write 213,101, cache read 13,016,392
+- **Artifacts:** `out/{evaluation,report,site,behavioral}/USDtb/` · `out/logs/events_usdtb.jsonl` ·
+  `out/site/{index,methodology}.html`, `site.json` · `docs/context/{rubic_v1,intake-sheet-usdtb}.md` ·
+  `config/usdtb_sheet.toml` · `docs/scheduler.md` ·
+  `src/factory/{site,behavioral,chain,schema,reserve_tree}.py`, `src/factory/report/__main__.py` ·
+  `templates/wording.toml`, `templates/site/methodology.html.j2` · six test files; `PROGRESS.md`.
+- **Follow-ups spawned:** Amin registers USDtb's task; the queue above.

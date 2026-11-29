@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDtb: structural risk report</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="page">
+  <h1>USDtb</h1>
+  <p class="lede">An automated structural risk report on USDtb: balance and state reads are from Ethereum at block 26519713, plus totalSupply() at the examination&#39;s as-of block; the backing figures are those of the issuer&#39;s latest independent examination, typed into a signed intake sheet with the examination document&#39;s hash (see the verify page).</p>
+<p class="meta">reserve-backed stablecoin, attestation-verified (archetype #3) · reserve examination as of 30 September 2026, 23:59:59 UTC</p>
+  <div class="meta">
+    read 2026-11-29 08:27 UTC · block 26519713 ·
+    report <code title="22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3">22d2a698</code> · intake sheet <code>f0c3ec04</code>
+  </div>
+  <nav class="links meta">
+    <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
+  </nav>
+</header>
+
+
+
+
+
+<div class="pills">
+<span class="pill amber">Examination as of 30 September 2026: 60.0 days old</span><span class="pill red">Issuer keys can act with no delay</span><span class="pill green">No warnings this run</span>
+</div>
+
+<section class="finding" id="finding">
+<h2>The finding <span class="tip" tabindex="0" role="button" aria-label="Supply and exit liquidity are read or computed at block 26519713; the reserve ratio is from the latest examination, at its own as-of time.">?<span class="tip-text" role="tooltip">Supply and exit liquidity are read or computed at block 26519713; the reserve ratio is from the latest examination, at its own as-of time.</span></span></h2>
+
+<div class="prose-slot" data-slot="structural_summary"><p>USDtb is a reserve-backed stablecoin whose backing is held by its issuer outside Ethereum and can be checked only through the issuer&#39;s examined disclosures. At the as-of time of 30 September 2026, 23:59:59 UTC, all of the backing sits in the disclosure-dependent class: no portion is held in assets whose value can be checked directly on-chain, and none is verifiable on another layer. The examined total reserves are $538.4M, made up of $5.7M in bank deposits and $532.7M in fund shares (BUIDL). The examined redeemable tokens total 537.5M, of which 496.6M were issued on Ethereum and 40.9M on Solana. The reserve ratio at that examination is 100.17%.</p><p>Three stress scenarios size the exposure. In the redemption-closed scenario, with 25.00% of the Ethereum free float leaving and no liquidity-provider flight, exit demand divided by exit liquidity is 9.56; this is a measure of pressure, not a loss or a price. In the bank-loss scenario, with all uninsured cash lost, reserves divided by redeemable tokens fall to 99.16%. In the fund-loss scenario, with a 1.00% fall in the fund&#39;s value, reserves divided by redeemable tokens fall to 99.18%.</p></div>
+<div class="cards">
+  <div class="card"><div class="card-label">USDtb supply on Ethereum at this block <span class="tip" tabindex="0" role="button" aria-label="USDtb totalSupply() on Ethereum at block 26519713. Issuance on Solana is native there and is not read.">?<span class="tip-text" role="tooltip">USDtb totalSupply() on Ethereum at block 26519713. Issuance on Solana is native there and is not read.</span></span></div><div class="card-value" title="supply.supply_ruled">310.2M USDtb</div></div>
+  <div class="card"><div class="card-label">reserves / redeemable tokens</div><div class="card-value" title="exam.reserve_ratio">100.17%</div><div class="card-note">both from the examination as of 30 September 2026, 23:59:59 UTC, all chains it covers</div></div>
+  <div class="card"><div class="card-label">Exit liquidity, headline scenario <span class="tip" tabindex="0" role="button" aria-label="USDtb that could be sold into the frozen exit pool before its price falls 2%, with no liquidity-provider flight, at block 26519713.">?<span class="tip-text" role="tooltip">USDtb that could be sold into the frozen exit pool before its price falls 2%, with no liquidity-provider flight, at block 26519713.</span></span></div><div class="card-value" title="exit.curve.s0.02.total">8.1M USDtb</div></div>
+</div>
+</section>
+
+<section id="backing">
+<h2>Where the backing sits <span class="tip" tabindex="0" role="button" aria-label="The reserve lines of the latest examination, split by how far their value can be checked on-chain.">?<span class="tip-text" role="tooltip">The reserve lines of the latest examination, split by how far their value can be checked on-chain.</span></span></h2>
+
+<p class="prose">No reserve asset is readable on Ethereum, so no part of the backing can be verified on-chain; that is this design&#39;s finding.</p>
+<figure class="wide tree"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 324" width="100%" role="img" aria-label="verifiability tree" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>verifiability tree</title><rect x="290" y="10" width="420" height="80" fill="#ffffff" rx="10" stroke="#1f5fa8" stroke-width="1.5"/><text x="500" y="34" font-size="16" text-anchor="middle" fill="#1b2430" font-weight="600">Examined reserves $538.4M</text><text x="500" y="54" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">against 537.5M redeemable tokens</text><text x="500" y="74" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">30 September 2026, both chains</text><line x1="500" y1="90" x2="500" y2="120" stroke="#6b7886"/><rect x="20" y="120" width="0" height="36" fill="#1f5fa8"/><rect x="20" y="120" width="0" height="36" fill="#5f9ad6"/><rect x="20" y="120" width="960" height="36" fill="#c7a35a"/><rect x="20" y="168" width="14" height="14" fill="#1f5fa8" rx="3"/><text x="42" y="180" font-size="14" text-anchor="start" fill="#1b2430" font-weight="600">Checkable on-chain — 0</text><rect x="340" y="168" width="14" height="14" fill="#5f9ad6" rx="3"/><text font-size="14" text-anchor="start" fill="#1b2430" font-weight="600"><tspan x="362" y="180">Verifiable on another layer,</tspan><tspan x="362" y="198">not verified here — 0</tspan></text><rect x="660" y="168" width="14" height="14" fill="#c7a35a" rx="3"/><text x="682" y="180" font-size="14" text-anchor="start" fill="#1b2430" font-weight="600">Depends on disclosures — 100.0%</text><rect x="660" y="214" width="304" height="30" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="234" font-size="13" text-anchor="start" fill="#1b2430" font-weight="600">BUIDL fund shares</text><text x="866" y="234" font-size="13" text-anchor="end" fill="#1b2430" font-weight="normal">98.9%</text><rect x="874" y="221" width="80" height="17" fill="#ffffff" rx="8" stroke="#d9dee4"/><text x="914" y="234" font-size="11" text-anchor="middle" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="252" width="304" height="30" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="272" font-size="13" text-anchor="start" fill="#1b2430" font-weight="600">Cash (demand deposits)</text><text x="866" y="272" font-size="13" text-anchor="end" fill="#1b2430" font-weight="normal">1.1%</text><rect x="874" y="259" width="80" height="17" fill="#ffffff" rx="8" stroke="#d9dee4"/><text x="914" y="272" font-size="11" text-anchor="middle" fill="#6b7886" font-weight="normal">60.0 days old</text><text x="20" y="318" font-size="13" text-anchor="start" fill="#6b7886" font-weight="normal">Where the backing sits and how far it can be checked on-chain; shares are of the examined reserves.</text></svg></figure>
+<p class="prose" title="supply.supply_ruled">Separately, USDtb supply on Ethereum at this report&#39;s block: 310,224,883.66 USDtb. It is not part of the examination.</p>
+<p class="prose" title="exam.reserves_total exam.tokens_total exam.surplus">Examined at 30 September 2026, 23:59:59 UTC: reserves 538,401,872.00 US dollars against 537,487,768.00 redeemable tokens; surplus 914,104.00 US dollars.</p>
+<p class="prose" title="exam.tokens_ethereum exam.tokens_solana">The examination counts 496,571,142.00 redeemable tokens on Ethereum and 40,916,626.00 on Solana. Solana issuance is not read by this pipeline (other chain).</p>
+<p class="prose">The examined reserves are not divided by the supply read at this report&#39;s block: they are of a different time and cover both chains.</p>
+<p class="prose" title="asof.block asof.total_supply asof.gap_tokens">Supply side, reproduced on-chain: totalSupply() at block 26093737, the last block at or before the examination&#39;s as-of second, was 496,571,141.85; the examination&#39;s Ethereum figure is 496,571,142.00 (difference -0.1538 tokens). This is the one read in this report made at a second block. No reserve asset is reproduced on-chain.</p>
+<p class="prose" title="exam.buidl_solana exam.buidl_bsc exam.buidl_avalanche exam.buidl_aptos">The examination places the BUIDL shares on Solana ($231.9M), BNB Smart Chain ($111.4M), Avalanche ($43.8M) and Aptos ($145.5M); it shows none on Ethereum.</p>
+<p class="prose">Verifiability conditional on: mint — eoa + none; seize — eoa + none; upgrade — eoa + none; set_parameters — eoa + none. Backing held off-chain by the issuer; no reserve asset is readable on Ethereum; on-chain keys shown below.</p>
+<p class="prose">The mint function has no limit and takes no collateral. The same role can destroy any address&#39;s balance without its approval.</p>
+<p class="prose" title="holdings.ethena.total holdings.ethena.share">Held at Ethena&#39;s addresses: 43,077,302.91 (13.89% of Ethereum supply) across 14 Ethereum addresses taken from this project&#39;s signed intake sheet for Ethena&#39;s USDe, read at this report&#39;s block. A disclosure line; no stress input.</p>
+</section>
+
+<section id="break">
+<h2>What could break it <span class="tip" tabindex="0" role="button" aria-label="Ten cells in three rows: redemption closed, at two sizes and three levels of liquidity-provider flight; the loss of the uninsured cash; and three sizes of fall in the fund&#39;s value.">?<span class="tip-text" role="tooltip">Ten cells in three rows: redemption closed, at two sizes and three levels of liquidity-provider flight; the loss of the uninsured cash; and three sizes of fall in the fund&#39;s value.</span></span></h2>
+
+
+<p class="prose">Three stress rows, each a different way this design can lose: holders have to exit through the market while the issuer redeems nothing, the uninsured bank cash is lost, and the money market fund whose shares make up almost all of the reserve loses value. Results are not comparable with other report types.</p>
+<p class="prose" title="exam.reserve_ratio exam.near_bound_floor">Reserves were 100.17% of redeemable tokens in this examination. Below 100.10% the report raises the mechanism-near-bound notice.</p>
+
+<h3>Row 1 — redemption closed</h3>
+<p class="prose">Only the issuer&#39;s clients can redeem, and the published terms let it refuse, suspend or limit requests, so a holder who is not a client exits through the market.</p>
+<p class="prose" title="cell.S1-x25-f0.depeg_pressure_ratio">If the issuer redeemed nothing and 25.00% of Ethereum free float (77,556,163.18) had to leave through the frozen exit set, which holds one pool, in seven days, that demand divided by the exit liquidity at a 2% price impact (8,111,407.84) would be 9.56. (headline)</p>
+<table class="striped"><tr><th>share of free float leaving (%)</th><th>liquidity-provider flight (% of the pool)</th><th class="num">exit demand (USDtb)</th><th class="num">exit liquidity at a 2% price impact (USDtb)</th><th class="num">exit demand ÷ exit liquidity (times)</th></tr>
+<tr><td title="cell.S1-x25-f0.X">25.00%</td><td title="cell.S1-x25-f0.lp_flight">0</td><td class="num">77,556,163.18</td><td class="num">8,111,407.84</td><td class="num" title="cell.S1-x25-f0.depeg_pressure_ratio">9.56</td></tr>
+<tr><td title="cell.S1-x25-f30.X">25.00%</td><td title="cell.S1-x25-f30.lp_flight">30.00%</td><td class="num">77,556,163.18</td><td class="num">2,602,688.69</td><td class="num" title="cell.S1-x25-f30.depeg_pressure_ratio">29.80</td></tr>
+<tr><td title="cell.S1-x25-f60.X">25.00%</td><td title="cell.S1-x25-f60.lp_flight">60.00%</td><td class="num">77,556,163.18</td><td class="num">0</td><td class="num" title="cell.S1-x25-f60.depeg_pressure_ratio">∞ — no exit liquidity left</td></tr>
+<tr><td title="cell.S1-x50-f0.X">50.00%</td><td title="cell.S1-x50-f0.lp_flight">0</td><td class="num">155,112,326.36</td><td class="num">8,111,407.84</td><td class="num" title="cell.S1-x50-f0.depeg_pressure_ratio">19.12</td></tr>
+<tr><td title="cell.S1-x50-f30.X">50.00%</td><td title="cell.S1-x50-f30.lp_flight">30.00%</td><td class="num">155,112,326.36</td><td class="num">2,602,688.69</td><td class="num" title="cell.S1-x50-f30.depeg_pressure_ratio">59.60</td></tr>
+<tr><td title="cell.S1-x50-f60.X">50.00%</td><td title="cell.S1-x50-f60.lp_flight">60.00%</td><td class="num">155,112,326.36</td><td class="num">0</td><td class="num" title="cell.S1-x50-f60.depeg_pressure_ratio">∞ — no exit liquidity left</td></tr>
+</table>
+<p class="meta" title="exit.curve.s0.02.total exit.lp_flight_literal">Exit liquidity at a 2% price impact with no liquidity-provider flight: 8.1M USDtb. LP capital assumed sticky; haircut grid 0% / 30% / 60% - assumed scenario modifier, not data-derived; LP flight modeled as single-sided withdrawal of the paired asset.</p>
+<p class="prose" title="stress.refpoint.fall">For scale: the largest fall of Ethereum totalSupply() over any 7 days in the year to this block was 51.31%, from 727,186,727.44 to 354,090,766.47 USDtb (blocks 25525070 to 25575470). It is context, not an input.</p>
+
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Exit liquidity by how much price impact sellers accept" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Exit liquidity by how much price impact sellers accept</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Exit liquidity by how much price impact sellers accept</text><line x1="90" y1="256" x2="960" y2="256" stroke="#6b7886"/><line x1="90" y1="56" x2="90" y2="256" stroke="#6b7886"/><line x1="85" y1="256" x2="960" y2="256" stroke="#d9dee4"/><text x="82" y="260" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">0</text><line x1="85" y1="56" x2="960" y2="56" stroke="#d9dee4"/><text x="82" y="60" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">8.8M</text><text x="90" y="44" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">exit liquidity (USDtb)</text><rect x="144.4" y="112.3" width="108.8" height="143.7" fill="#1f5fa8"/><text x="198.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.50%</text><text x="198.8" y="104.3" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">6.3M</text><rect x="361.9" y="88.4" width="108.8" height="167.6" fill="#1f5fa8"/><text x="416.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">1.00%</text><text x="416.3" y="80.4" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">7.4M</text><rect x="579.4" y="71.5" width="108.8" height="184.5" fill="#1f5fa8"/><text x="633.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">2.00%</text><text x="633.8" y="63.5" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">8.1M</text><rect x="796.9" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="851.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">5.00%</text><text x="851.3" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">8.8M</text><text x="525" y="300" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">price impact sellers accept</text><rect x="90" y="316" width="12" height="12" fill="#1f5fa8"/><text x="108" y="326" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">pool liquidity</text></svg><figcaption>Exit liquidity by the price impact sellers accept; row 1 uses the 2% column at no liquidity-provider flight.</figcaption></figure>
+
+<h3>Row 2 — bank loss</h3>
+<p class="prose">The cash line sits in bank deposits mostly above deposit insurance.</p>
+<p class="prose" title="cell.S2-bank.post_loss_ratio">If the uninsured cash (5,455,161.00) were lost in full, reserves would be 99.16% of the redeemable tokens, on the examined figures. (headline)</p>
+
+<h3>Row 3 — fund NAV loss</h3>
+<p class="prose">Almost all of the reserve is the shares of one money market fund, so a fall in its net asset value passes straight to the reserve.</p>
+<p class="prose" title="cell.S3-h100.haircut cell.S3-h100.post_loss_ratio">If the fund&#39;s value fell by 1.00%, reserves would be 99.18% of the redeemable tokens, on the examined figures. (headline)</p>
+<table class="striped"><tr><th>fall in the fund's value</th><th class="num">loss (US dollars)</th><th class="num">reserves after (US dollars)</th><th class="num">reserves ÷ redeemable tokens</th></tr>
+<tr><td title="cell.S3-h050.haircut">0.50%</td><td class="num">2,663,483.56</td><td class="num">535,738,388.45</td><td class="num" title="cell.S3-h050.post_loss_ratio">99.67%</td></tr>
+<tr><td title="cell.S3-h100.haircut">1.00%</td><td class="num">5,326,967.11</td><td class="num">533,074,904.89</td><td class="num" title="cell.S3-h100.post_loss_ratio">99.18%</td></tr>
+<tr><td title="cell.S3-h300.haircut">3.00%</td><td class="num">15,980,901.33</td><td class="num">522,420,970.67</td><td class="num" title="cell.S3-h300.post_loss_ratio">97.20%</td></tr>
+</table>
+<p class="prose" title="stress.input.break_even_haircut">Reserves would no longer cover the redeemable tokens after a fall of more than 0.17% in the fund line. It assumes no size of loss; it uses the examined figures as of the examination&#39;s as-of time.</p>
+<figure class="wide" title="exam.reserve_ratio exam.full_cover stress.input.break_even_haircut"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="100%" role="img" aria-label="Reserves divided by redeemable tokens as the fund&#x27;s value falls" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Reserves divided by redeemable tokens as the fund&#x27;s value falls</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Reserves divided by redeemable tokens as the fund&#x27;s value falls</text><line x1="90" y1="284" x2="950" y2="284" stroke="#6b7886"/><line x1="90" y1="64" x2="90" y2="284" stroke="#6b7886"/><text x="90" y="50" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">reserves ÷ redeemable tokens</text><line x1="90" y1="96.1" x2="950" y2="96.1" stroke="#b07a2a" stroke-dasharray="6 4"/><text x="950" y="88.1" font-size="12" text-anchor="end" fill="#7a5418" font-weight="normal">reserves equal redeemable tokens: 100.00%</text><line x1="139.2" y1="64" x2="139.2" y2="284" stroke="#b07a2a" stroke-dasharray="2 4"/><text x="145.2" y="274" font-size="12" text-anchor="start" fill="#7a5418" font-weight="normal">break-even fall 0.17%</text><polyline points="90,86 233.3,115.3 376.7,144.7 950,262" fill="none" stroke="#1f5fa8" stroke-width="2.5"/><circle cx="90" cy="86" r="5" fill="#1f5fa8"/><text x="98" y="76" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">100.17%</text><text x="90" y="306" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0</text><circle cx="233.3" cy="115.3" r="5" fill="#1f5fa8"/><text x="241.3" y="105.3" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">99.67%</text><text x="233.3" y="306" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.50%</text><circle cx="376.7" cy="144.7" r="5" fill="#1f5fa8"/><text x="384.7" y="134.7" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">99.18%</text><text x="376.7" y="306" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">1.00%</text><circle cx="950" cy="262" r="5" fill="#1f5fa8"/><text x="944" y="252" font-size="12" text-anchor="end" fill="#1b2430" font-weight="normal">97.20%</text><text x="950" y="306" font-size="13" text-anchor="end" fill="#1b2430" font-weight="normal">3.00%</text><text x="520" y="348" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">fall in the fund&#x27;s value</text></svg><figcaption>Drawn from the examined figures: the point at no fall is the examination&#39;s own ratio, the other three are the row 3 cells.</figcaption></figure>
+
+<h3>Counterfactual lines</h3>
+<ul class="plain">
+<li>Row 1: the issuer redeems at par throughout; capacity unpublished, unquantified</li>
+<li title="cell.S2-bank.cf.cf.deposits_recovered.value_counterfactual">Row 2: insured and uninsured deposits both recovered (resolution), ratio unchanged (100.17%)</li>
+</ul>
+</section>
+
+<section id="rules">
+<h2>Who can change the rules <span class="tip" tabindex="0" role="button" aria-label="Who holds each administrative power over the token and how long a change takes to take effect, read at block 26519713.">?<span class="tip-text" role="tooltip">Who holds each administrative power over the token and how long a change takes to take effect, read at block 26519713.</span></span></h2>
+<p class="prose">Backing held by the issuer outside Ethereum; no reserve asset is readable on Ethereum; on-chain keys shown below.</p>
+<ul class="plain"><li>Mint without limit: <code>0x364366…e6f3</code>, address with no contract code; key custody not disclosed, with no delay.</li>
+<li>Destroy any holder&#39;s balance: <code>0x364366…e6f3</code>, address with no contract code; key custody not disclosed, with no delay.</li>
+<li>Upgrade the token&#39;s code: <code>0xd93826…3956</code>, address with no contract code; key custody not disclosed, with no delay.</li>
+<li>Grant and revoke roles, the mint role included: <code>0xd93826…3956</code>, address with no contract code; key custody not disclosed, with no delay.</li>
+<li>Pausing: <code>0xc2a249…0812</code>, address with no contract code; key custody not disclosed, with no delay.</li>
+<li>Blacklisting addresses: <code>0x8875b3…5d23</code>, address with no contract code; key custody not disclosed, with no delay.</li>
+<li>Supply cap: none exists.</li>
+<li>Oracle settings: no holder.</li>
+<li>Freezing assets: no holder.</li>
+</ul>
+<p class="meta" title="admin.blocked.blocked admin.blocked.candidates">207 addresses are blocked at this block, of 255 that the event log has ever named. Paused: no.</p>
+<h3>Who can redeem</h3>
+<p class="prose" title="redemption.r2_who redemption.r8">Redemption is with the issuer, off-chain, for its clients only, at par in US dollars net of any fees (none is charged). The terms let the issuer refuse, suspend or limit any request. No minimum and no capacity figure is published. Enforceability: discretionary. People who are not clients have no contractual right against the issuer, except as may arise under applicable law.</p>
+<ul class="plain">
+<li title="disclosure.old_minting_has_role">A retired minting contract (USDtbMinting, 0xa3ddbf92077b850e29c4805df0a2459ae048416a) does not hold the mint-burn role at this block. It is not a redemption path.</li>
+<li>Ethena documents a swap module (0x73e35c5c35a274e34ade6eb13cc7f62aee323728) for whitelisted addresses between USDtb and listed collateral. It is not an issuer redemption path.</li>
+<li>The deployed code marks its minter-contract and blacklist-manager roles as deprecated; the intake inventory found both still granted.</li>
+<li title="supply.bridge_escrow">One lock-and-mint adapter on Ethereum holds 230.93 USDtb inside totalSupply.</li>
+</ul>
+</section>
+
+<!-- behavioral:begin -->
+<section class="behavioral" id="behavioral">
+<h2>How it trades <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s view of how this token trades, fetched at the time shown under the chart; not read at this report&#x27;s block and not verified by this pipeline.">?<span class="tip-text" role="tooltip">Webacy&#x27;s view of how this token trades, fetched at the time shown under the chart; not read at this report&#x27;s block and not verified by this pipeline.</span></span></h2>
+<div class="cards">
+  <div class="card"><div class="card-label">Peg price <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s latest price for the token, against its $1 peg.">?<span class="tip-text" role="tooltip">Webacy&#x27;s latest price for the token, against its $1 peg.</span></span></div><div class="card-value">0.9993</div></div>
+  <div class="card"><div class="card-label">Deviation from peg <span class="tip" tabindex="0" role="button" aria-label="How far that price sits from the peg, in basis points (100 bp = 1%).">?<span class="tip-text" role="tooltip">How far that price sits from the peg, in basis points (100 bp = 1%).</span></span></div><div class="card-value">−7.2 bp</div></div>
+  <div class="card"><div class="card-label">Webacy depeg score <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s 0–100 depeg risk score; higher is riskier. Its tiers: ok 0–24, watch 25–49, warning 50–69, critical 70–100.">?<span class="tip-text" role="tooltip">Webacy&#x27;s 0–100 depeg risk score; higher is riskier. Its tiers: ok 0–24, watch 25–49, warning 50–69, critical 70–100.</span></span></div><div class="card-value">1 of 100</div><div class="card-note">tier ok</div></div>
+  <div class="card"><div class="card-label">DEX liquidity <span class="tip" tabindex="0" role="button" aria-label="Liquidity Webacy counts for the token across decentralised-exchange pools, with its depth tier.">?<span class="tip-text" role="tooltip">Liquidity Webacy counts for the token across decentralised-exchange pools, with its depth tier.</span></span></div><div class="card-value">$20.2M</div><div class="card-note">depth deep</div></div>
+  <div class="card"><div class="card-label">Supply change, 7 days <span class="tip" tabindex="0" role="button" aria-label="Net tokens minted less burned over seven days, per Webacy; the % is of Webacy&#x27;s circulating supply 7 days earlier ($345.0M).">?<span class="tip-text" role="tooltip">Net tokens minted less burned over seven days, per Webacy; the % is of Webacy&#x27;s circulating supply 7 days earlier ($345.0M).</span></span></div><div class="card-value">−$4.7M</div><div class="card-note">−1.4%</div></div>
+  <div class="card"><div class="card-label">Top-10 holder share <span class="tip" tabindex="0" role="button" aria-label="Share of supply held by the ten largest organic holders, with exchanges, bridges, pools and protocol contracts excluded, with Webacy&#x27;s risk band.">?<span class="tip-text" role="tooltip">Share of supply held by the ten largest organic holders, with exchanges, bridges, pools and protocol contracts excluded, with Webacy&#x27;s risk band.</span></span></div><div class="card-value">62.3%</div><div class="card-note">risk band extreme</div></div>
+</div>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="100%" role="img" aria-label="Peg deviation over seven days, in basis points" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Peg deviation over seven days, in basis points</title><text x="80" y="24" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">0</text><text x="80" y="194" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">−16.3 bp</text><line x1="90" y1="20" x2="960" y2="20" stroke="#6b7886" stroke-dasharray="6 4"/><line x1="90" y1="20" x2="90" y2="190" stroke="#d9dee4"/><polyline points="90,190 91.8,187.7 93.5,185.7 95.2,170.6 97,159.8 98.7,163 100.4,160.3 102.1,153.8 103.9,141.1 105.6,142.3 107.3,148.5 109.1,150.2 110.8,148.4 112.6,144.7 114.3,148.9 115.9,149.5 117.7,164.6 119.5,160.9 121.2,162.3 122.9,164.8 124.6,164.3 126.4,170 128.1,177.4 129.8,184.3 131.5,183.3 133.3,167.3 135,150.3 136.7,149.7 138.5,148.8 140.2,152.7 141.9,150.9 143.6,158.1 145.4,162.2 147.1,171.4 148.8,180.9 150.6,175.3 152.3,169.6 154,155.9 155.8,143.4 157.5,142.4 159.2,139.9 161,139.2 162.7,138.8 164.4,144.3 166.1,143.5 167.9,141.8 169.6,140.8 171.3,142.7 173.1,141.9 174.8,139.6 176.5,140.5 178.3,139.1 180,134.2 181.7,133.2 183.4,133.8 185.2,131 186.9,133.6 188.6,133.9 190.4,132.2 192.1,132.7 193.8,125.7 195.5,111.9 197.3,105.5 199,105.7 200.7,100.7 202.4,102.3 204.2,114.7 206,109 207.7,97 209.4,100.6 211.1,123.8 212.9,113.6 214.6,116.1 216.3,115.3 218,114.5 219.7,113.4 221.5,114.6 223.2,115.3 225,114.4 226.7,113.3 228.4,105.4 230.2,104.6 231.9,105.1 233.6,107.6 235.3,106.8 237.1,103.6 238.8,111.7 240.5,108.6 242.3,107.7 243.9,110.2 245.7,115.5 247.5,120.1 249.2,141.1 250.9,142.1 252.6,122.6 254.3,121.3 256.1,116.9 257.9,123.3 259.6,136.3 261.3,136.2 263,137.9 264.7,143.2 266.5,141.3 268.2,141.7 269.9,143.7 271.7,143.7 273.4,150 275.1,145.2 276.8,143.9 278.6,142.4 280.3,144 282,143.5 283.7,144.6 285.4,147.4 287.2,152.3 288.9,152.8 290.7,152.9 292.4,155 294.1,155.1 295.9,151.4 297.6,153.2 299.3,155.2 301,150.2 302.8,148.3 304.5,148.8 306.3,121.1 308,122 309.7,122.8 311.4,122.8 313.2,124.5 314.9,125.9 316.6,125.1 318.4,126.4 320.1,126.3 321.8,129.8 323.5,129.9 327,126.7 328.7,125.5 330.4,146.6 332.1,149.6 333.9,149.9 335.7,151.4 337.4,153.9 339.1,152.5 340.8,150.7 342.6,154.3 344.3,155.5 346,159 347.8,137.1 349.5,134.7 351.2,138.7 353,134.1 354.7,132.9 356.4,127 358.1,109.9 359.9,112.4 361.6,108.3 363.3,122.6 365,127 366.8,148.7 368.5,147 370.3,148.9 372,151 373.7,147.5 375.4,147.8 377.2,148.9 378.9,141 380.7,148.3 382.4,151 384.1,154.2 385.8,156.7 387.5,165.3 389.3,173.7 391,171.2 392.7,170.5 394.5,164.4 396.1,161.3 397.9,154.6 399.7,172.7 401.4,177.8 403.1,171.8 404.9,169.1 406.6,168.3 408.3,176.3 410,176.7 411.7,176.3 413.5,172.6 415.2,174.2 416.9,174.3 418.7,173.3 420.4,168 422.1,169.5 423.8,170.6 425.6,170.1 427.3,167.5 429,163.5 430.7,163.8 432.5,164 434.2,164.5 435.9,164.7 437.7,164.6 439.4,164.6 441.1,165.5 442.9,164.4 444.6,163.4 446.3,160.6 448.1,161.9 449.8,166.2 451.5,164.9 453.2,162.5 455,162.9 456.7,160.3 458.4,157.5 460.2,161.2 461.9,164.7 463.6,165.7 465.4,160.4 467.1,157.7 468.8,161.5 470.6,171.7 472.3,164.5 474.1,165.6 475.7,169 477.5,168.3 479.2,159.2 480.9,167.7 482.7,173.7 484.4,175.9 486.1,155.4 487.9,140.2 489.6,137.9 491.3,126.8 493,142.9 494.8,145.3 496.5,145.8 498.3,139.3 500,143.6 501.7,137.9 503.5,136.8 505.2,140.9 506.9,141.5 508.7,144 510.4,142 512.1,140.7 513.8,141.6 515.5,141.8 517.2,141.6 519,144.7 520.7,145.4 522.4,157 524.2,158.2 525.9,158.7 527.6,154.3 529.3,152.7 531.1,152.6 532.9,157.5 534.6,166.1 536.3,160.3 538,152.8 539.8,152 541.5,152.5 543.3,153.7 545,134.6 546.7,132.1 548.4,129.3 550.2,130.7 551.8,128.9 553.6,125.8 555.3,125.9 557.1,123 558.8,122.6 560.5,123.1 562.2,123.3 563.9,123.3 565.7,139.2 567.4,137.9 569.1,113.2 570.9,110.9 572.6,120.3 574.4,130.5 576,127.8 577.8,128.1 579.6,131.6 581.2,134.6 583,133.3 584.7,135 586.4,134 588.2,134.5 589.9,134.1 591.6,133.3 593.3,130.8 595.1,131.4 596.8,127.8 598.5,137.5 600.3,132.2 602,127.5 603.7,129.9 605.5,127.4 607.2,106.8 609,114.1 610.7,121.8 612.4,136.6 614.1,134.5 615.8,131.8 617.5,127.6 619.3,123.8 621.1,125.8 622.8,122.3 624.5,122.9 626.2,123.8 628,120.4 629.7,121.2 631.4,121.6 633.1,123.2 634.8,123.1 636.6,122.4 638.4,121.4 640,120.4 641.8,121.5 643.5,120.2 645.3,120.8 647,121.4 648.7,122.2 650.5,122.1 652.1,121.8 653.9,120.8 655.6,119.4 657.3,124.4 659.1,130.3 660.8,130.5 662.5,138.7 664.2,137.6 666,138.2 667.7,134.9 669.4,133.7 671.2,135.4 672.9,135.5 674.6,138.9 676.4,140.8 678.1,147.1 679.8,148.1 681.5,147.5 683.3,146.9 685,147.8 686.7,149.3 688.5,144.7 690.2,149.6 691.9,148.7 693.6,152 695.4,149.5 697.1,148.3 698.9,144.1 700.7,135.3 702.4,137.8 704,136.5 705.7,134.2 707.5,132 709.2,135.3 711,133.6 712.7,124.3 714.4,118.1 716.2,119.6 717.9,122.5 719.6,129.2 721.4,140.2 723,139.1 724.8,139.3 726.5,125.7 728.2,128 730,126.3 731.7,129.2 733.4,136.4 735.2,139.6 736.9,123.5 738.6,121 740.4,122 742.1,129.9 743.8,131.3 745.7,126.1 747.3,124.2 749,125.4 750.7,124.6 752.5,124.4 754.2,120.7 755.9,99.3 757.7,105.3 759.5,105.2 761.1,107.4 763,106.9 764.6,104.4 766.3,98.2 768,95.8 769.8,97.5 771.5,102.5 773.2,103.6 775,104.3 776.7,105.8 778.4,103.9 780.1,99.3 781.9,99.1 783.6,102 785.3,100.6 787,102.7 788.8,102.4 790.5,104 792.3,104.4 794,107.1 795.7,108.2 797.4,107.6 799.2,112.9 800.9,110.3 802.6,105.1 804.3,92.1 806.1,92.3 807.8,96.9 809.5,94.5 811.3,98 813,103.3 814.8,102.5 816.4,102.5 818.2,100.7 820,100.2 821.6,97.3 823.4,107.8 825.1,112.4 826.8,110.7 828.6,109.8 830.3,109.6 832.1,110.2 833.9,85.2 835.6,105.6 837.2,106.1 839,105 840.8,105.9 842.4,106.7 844.1,87.5 845.8,87.3 847.6,87.2 849.4,86.7 851.1,100.9 852.8,99.2 854.5,98.6 856.2,96.7 858.1,97 859.7,92.9 861.4,94.5 863.2,93.5 864.9,97.8 866.7,96.1 868.4,95.7 870.1,92.2 871.8,93.2 873.5,91.6 875.3,89.8 877,90.1 878.7,89.1 880.4,86.1 882.2,88.6 883.9,88.9 885.7,88.1 887.4,90.4 889.1,88.8 890.9,87.6 892.6,86.7 894.3,88.8 896.1,90 897.8,88.3 899.5,90.3 901.2,91 903,91.8 904.7,94.6 906.4,96.9 908.1,95.3 909.8,93.8 911.6,95 913.3,94.7 915,95.3 916.8,97.1 918.5,97.3 920.2,96.8 921.9,96.7 923.7,76.9 925.4,75.8 927.2,96.5 928.8,94.1 930.6,97.5 932.3,98.5 934,96.6 935.8,94.2 937.5,97.1 939.2,99.2 941,100 942.7,96.3 944.4,93.7 946.2,92.9 947.9,100.1 949.6,100.6 951.3,101.4 953.1,95.8 954.8,100.4 956.5,100.1 958.3,100 960,95" fill="none" stroke="#1f5fa8" stroke-width="2"/><text x="90" y="214" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">11-22 11:15</text><text x="960" y="214" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">11-29 10:55</text></svg><figcaption>7-day max |deviation|: 16.3 bp</figcaption></figure>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<figure style="flex:1 1 420px;min-width:0;margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" width="100%" role="img" aria-label="Liquidity by Ethereum DEX pool" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Liquidity by Ethereum DEX pool</title><path d="M130,20 A110,110 0 1 1 124.5,20.1 L126.7,64.1 A66,66 0 1 0 130,64 Z" fill="#1f5fa8" stroke="#ffffff" stroke-width="1.5"/><path d="M124.5,20.1 A110,110 0 0 1 130,20 L130,64 A66,66 0 0 0 126.7,64.1 Z" fill="#1e6b34" stroke="#ffffff" stroke-width="1.5"/><rect x="262" y="29" width="12" height="12" fill="#1f5fa8" rx="2"/><text x="282" y="40" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">USDtb/USDC</text><text x="282" y="55" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$20.0M · 99.2%</text><rect x="262" y="63" width="12" height="12" fill="#1e6b34" rx="2"/><text x="282" y="74" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">USDe/USDtb</text><text x="282" y="89" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$161.1k · 0.8%</text></svg><figcaption>Share of liquidity among the 2 Ethereum pools Webacy lists, $20.2M</figcaption></figure>
+<figure style="flex:1 1 420px;min-width:0;margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" width="100%" role="img" aria-label="Net supply change by window" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Net supply change by window</title><line x1="30" y1="120" x2="470" y2="120" stroke="#6b7886"/><rect x="66.7" y="120" width="73.3" height="1.8" fill="#9b2c22"/><text x="103.3" y="139.8" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="600">−$4.7M</text><text x="103.3" y="248" font-size="13" text-anchor="middle" fill="#6b7886" font-weight="normal">7 days</text><rect x="213.3" y="120" width="73.3" height="64.6" fill="#9b2c22"/><text x="250" y="202.6" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="600">−$174.4M</text><text x="250" y="248" font-size="13" text-anchor="middle" fill="#6b7886" font-weight="normal">30 days</text><rect x="360" y="120" width="73.3" height="70" fill="#9b2c22"/><text x="396.7" y="208" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="600">−$189.0M</text><text x="396.7" y="248" font-size="13" text-anchor="middle" fill="#6b7886" font-weight="normal">90 days</text></svg><figcaption>Net supply change, per Webacy</figcaption></figure>
+</div>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 110" width="100%" role="img" aria-label="Share of supply by holder group" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Share of supply by holder group</title><rect x="20" y="16" width="597.9" height="34" fill="#1f5fa8"/><rect x="617.9" y="16" width="38.5" height="34" fill="#8a5a00"/><rect x="656.4" y="16" width="323.6" height="34" fill="#5d6b79"/><rect x="20" y="74" width="12" height="12" fill="#1f5fa8" rx="2"/><text x="38" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">top 10: 62.3%</text><rect x="340" y="74" width="12" height="12" fill="#8a5a00" rx="2"/><text x="358" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">holders 11–30: 4.0%</text><rect x="660" y="74" width="12" height="12" fill="#5d6b79" rx="2"/><text x="678" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">all others: 33.7%</text></svg><figcaption>Share of supply held, 293,769 holders</figcaption></figure>
+<details class="markets"><summary>DEX pools, top 10 by liquidity</summary>
+<table class="striped"><tr><th class="num">#</th><th>DEX</th><th>pair</th><th class="num">liquidity</th><th class="num">24h volume</th><th>pool</th></tr>
+<tr><td class="num">1</td><td>Curve</td><td>USDtb/USDC</td><td class="num">$20.0M</td><td class="num">$492.4k</td><td><code title="0xc2921134073151490193ac7369313c8e0b08e1e7">0xc292…e1e7</code></td></tr>
+<tr><td class="num">2</td><td>fluid-ethereum</td><td>USDe/USDtb</td><td class="num">$161.1k</td><td class="num">$7.2k</td><td><code title="0xb0960263e39c70c9b6e9ea2a382b18095264a364">0xb096…a364</code></td></tr>
+</table></details>
+<p class="meta attribution">Behavioral data: Webacy, fetched 2026-11-29 11:11 UTC. Fetched, not computed or verified by this pipeline.</p>
+</section>
+<!-- behavioral:end -->
+<section id="check">
+<h2>How to check this <span class="tip" tabindex="0" role="button" aria-label="Balance and state reads are at block 26519713, except totalSupply() at the examination&#39;s as-of block; reserve figures come from the examination document.">?<span class="tip-text" role="tooltip">Balance and state reads are at block 26519713, except totalSupply() at the examination&#39;s as-of block; reserve figures come from the examination document.</span></span></h2>
+<p class="prose">Every balance and state read for this report is pinned to its block, except one: totalSupply() at the examination&#39;s as-of block. The 7-day supply fall is replayed from mint and burn events up to the report&#39;s block, and the exit pool set was fixed at its freeze block. Reserve figures can be re-checked only against the examination document, whose hash the intake sheet records. <a href="verify.html">Verify page</a> · report fingerprint <code title="22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3">22d2a69896f9473a</code></p>
+<p class="prose">The behavioral tier — how the token trades: peg deviation, liquidity, holder concentration and supply flows — is shown under "How it trades", from Webacy's data fetched at a timestamp rather than read at this report's block. This report is the structural tier only: what backs the token, how far that backing can be checked on-chain, and how it holds up under stress.</p>
+</section>
+
+
+<h2 class="specialists">Detail for specialists</h2>
+
+<details id="examination"><summary>The examination</summary>
+<p class="meta">Examiner: Deloitte &amp; Touche LLP, under AICPA attestation standards, against the 2025 Criteria for Stablecoin Reporting. Signed 26 October 2026.</p>
+<table class="striped"><tr><th>figure</th><th class="num">value</th></tr>
+<tr><td title="exam.as_of">As-of time of the examination</td><td class="num">30 September 2026, 23:59:59 UTC</td></tr>
+<tr><td title="exam.signed">Date signed</td><td class="num">26 October 2026</td></tr>
+<tr><td title="exam.reserves_total">Total reserves, US dollars</td><td class="num">538,401,872.00</td></tr>
+<tr><td title="exam.tokens_total">Redeemable tokens, both chains</td><td class="num">537,487,768.00</td></tr>
+<tr><td title="exam.tokens_ethereum">Redeemable tokens issued on Ethereum</td><td class="num">496,571,142.00</td></tr>
+<tr><td title="exam.tokens_solana">Redeemable tokens issued on Solana</td><td class="num">40,916,626.00</td></tr>
+<tr><td title="exam.line_cash">Cash in bank deposits, US dollars</td><td class="num">5,705,161.00</td></tr>
+<tr><td title="exam.cash_uninsured">of which above deposit insurance, US dollars</td><td class="num">5,455,161.00</td></tr>
+<tr><td title="exam.line_buidl">BUIDL fund shares, US dollars</td><td class="num">532,696,711.00</td></tr>
+<tr><td title="exam.surplus">Surplus of reserves over tokens, US dollars</td><td class="num">914,104.00</td></tr>
+<tr><td title="exam.buidl_solana">BUIDL shares on Solana, US dollars</td><td class="num">231,923,254.00</td></tr>
+<tr><td title="exam.buidl_bsc">BUIDL shares on BNB Smart Chain, US dollars</td><td class="num">111,424,958.00</td></tr>
+<tr><td title="exam.buidl_avalanche">BUIDL shares on Avalanche, US dollars</td><td class="num">43,837,472.00</td></tr>
+<tr><td title="exam.buidl_aptos">BUIDL shares on Aptos, US dollars</td><td class="num">145,511,027.00</td></tr>
+<tr><td title="exam.reserve_ratio">Reserves ÷ redeemable tokens, this examination</td><td class="num">100.17%</td></tr>
+<tr><td title="exam.full_cover">Level at which reserves equal redeemable tokens</td><td class="num">100.00%</td></tr>
+<tr><td title="exam.near_bound_floor">Level below which the near-bound notice is raised</td><td class="num">100.10%</td></tr>
+</table>
+<table class="striped"><tr><th>as-of check</th><th class="num">value</th></tr>
+<tr><td title="asof.block">As-of block</td><td class="num">26093737</td></tr>
+<tr><td title="asof.block_timestamp">Time of the as-of block</td><td class="num">30 September 2026, 23:59:59 UTC</td></tr>
+<tr><td title="asof.next_block_timestamp">Time of the next block</td><td class="num">1 October 2026, 00:00:11 UTC</td></tr>
+<tr><td title="asof.as_of_second">Examination&#39;s as-of time</td><td class="num">30 September 2026, 23:59:59 UTC</td></tr>
+<tr><td title="asof.total_supply">Ethereum supply at the as-of block, USDtb</td><td class="num">496,571,141.85</td></tr>
+<tr><td title="asof.gap_tokens">That supply less the examined Ethereum figure, tokens</td><td class="num">-0.1538</td></tr>
+</table>
+</details>
+
+<details id="tree-nodes"><summary>Reserve lines</summary>
+<table class="striped"><tr><th>reserve line</th><th>label</th><th class="num">examined value</th><th class="num">share of backing</th><th>examined at</th><th class="num">days old</th></tr>
+
+<tr><td>Tokenized fund shares (BUIDL)</td><td>depends on disclosures; not followed further</td><td class="num" title="tree.node.tokenized_fund_shares_buidl.usd">532,696,711.00</td><td class="num" title="tree.node.tokenized_fund_shares_buidl.share">98.9%</td>
+<td>30 September 2026</td><td class="num">truncated</td></tr>
+
+<tr><td>Cash (demand deposits)</td><td>depends on disclosures</td><td class="num" title="tree.node.cash_demand_deposits.usd">5,705,161.00</td><td class="num" title="tree.node.cash_demand_deposits.share">1.1%</td>
+<td>30 September 2026 (2026-09-30)</td><td class="num">60.0 days</td></tr>
+</table>
+
+<table class="striped"><tr><th>depth-truncated line</th><th>reason</th><th class="num">share of backing</th></tr>
+<tr><td>Tokenized fund shares (BUIDL)</td><td>the fund&#39;s off-chain holdings, not analyzed</td><td class="num" title="verif.truncated.tokenized_fund_shares_buidl.share">98.9%</td></tr>
+</table>
+<p class="meta">The fund&#39;s own holdings are not analyzed, so this share of the disclosure-dependent class is depth-truncated.</p>
+
+<table class="striped"><tr><th>line</th><th>disclosure cadence</th><th class="num">age</th><th>overdue</th></tr>
+<tr><td>Cash (demand deposits)</td><td>monthly</td><td class="num">60.0 days</td><td>no</td></tr>
+</table>
+<p class="meta">Disclosure age over the disclosure-dependent lines: 60.0 days on average; worst Cash (demand deposits), 60.0 days old, 1.1% of backing.</p>
+<p class="meta">98.9% of backing depth-truncated — staleness not assessed</p>
+</details>
+
+<details id="supply"><summary>Supply</summary>
+<table class="striped">
+<tr><th>figure</th><th class="num">value</th></tr>
+<tr><td>supply (Ethereum totalSupply)</td><td class="num" title="supply.supply_ruled">310,224,883.66</td></tr>
+<tr><td>bridge adapter escrow</td><td class="num" title="supply.bridge_escrow">230.93</td></tr>
+<tr><td>free float</td><td class="num" title="stress.input.free_float">310,224,652.73</td></tr>
+<tr><td>originated supply</td><td class="num" title="supply.origination_sum">310,224,883.66</td></tr>
+<tr><td>residual (supply − originated)</td><td class="num" title="supply.residual">0</td></tr>
+<tr><td>protocol stabilizer debt</td><td class="num" title="stabilizer.slice.debt">0 (0 of supply)</td></tr>
+<tr><td>ceiling aggregate: the upper bound of the protocol stabilizer slice</td><td class="num" title="stabilizer.slice.ceiling_aggregate">0 (0 of supply)</td></tr>
+</table>
+<p class="meta" title="supply.bridge_escrow">One lock-and-mint adapter on Ethereum holds 230.93 USDtb inside totalSupply. Issuance on Solana is native, not bridged, and is not read.</p>
+</details>
+
+<details id="headline"><summary>Stress cells and inputs</summary>
+<table class="striped"><tr><th>input</th><th class="num">value</th></tr>
+<tr><td title="stress.input.free_float">Ethereum free float, USDtb</td><td class="num">310,224,652.73</td></tr><tr><td title="stress.input.bridge_escrow">Held in the bridge adapter, USDtb</td><td class="num">230.93</td></tr><tr><td title="stress.input.total_supply">Ethereum supply, USDtb</td><td class="num">310,224,883.66</td></tr><tr><td title="stress.input.break_even_haircut">Break-even fall in the fund&#39;s value</td><td class="num">0.17%</td></tr>
+<tr><td title="stress.refpoint.fall">Largest 7-day fall of Ethereum supply in the past year</td><td class="num">51.31%</td></tr><tr><td title="stress.refpoint.from_block">First block of that 7-day window</td><td class="num">25525070</td></tr><tr><td title="stress.refpoint.to_block">Last block of that 7-day window</td><td class="num">25575470</td></tr><tr><td title="stress.refpoint.from_supply">Supply at the window&#39;s start, USDtb</td><td class="num">727,186,727.44</td></tr><tr><td title="stress.refpoint.to_supply">Supply at the window&#39;s end, USDtb</td><td class="num">354,090,766.47</td></tr>
+</table>
+<table class="striped"><tr><th>scenario</th><th>figure</th><th class="num">value</th></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, no liquidity-provider flight</td><td>share of free float leaving</td><td class="num" title="cell.S1-x25-f0.X">25.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, no liquidity-provider flight</td><td>liquidity-provider flight</td><td class="num" title="cell.S1-x25-f0.lp_flight">0</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, no liquidity-provider flight</td><td>exit demand, USDtb</td><td class="num" title="cell.S1-x25-f0.exit_demand">77,556,163.18</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, no liquidity-provider flight</td><td>exit liquidity at a 2% price impact, USDtb</td><td class="num" title="cell.S1-x25-f0.exit_depth_2pct">8,111,407.84</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, no liquidity-provider flight</td><td>exit demand ÷ exit liquidity, times</td><td class="num" title="cell.S1-x25-f0.depeg_pressure_ratio">9.56</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 30.00% liquidity-provider flight</td><td>share of free float leaving</td><td class="num" title="cell.S1-x25-f30.X">25.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 30.00% liquidity-provider flight</td><td>liquidity-provider flight</td><td class="num" title="cell.S1-x25-f30.lp_flight">30.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 30.00% liquidity-provider flight</td><td>exit demand, USDtb</td><td class="num" title="cell.S1-x25-f30.exit_demand">77,556,163.18</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 30.00% liquidity-provider flight</td><td>exit liquidity at a 2% price impact, USDtb</td><td class="num" title="cell.S1-x25-f30.exit_depth_2pct">2,602,688.69</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 30.00% liquidity-provider flight</td><td>exit demand ÷ exit liquidity, times</td><td class="num" title="cell.S1-x25-f30.depeg_pressure_ratio">29.80</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 60.00% liquidity-provider flight</td><td>share of free float leaving</td><td class="num" title="cell.S1-x25-f60.X">25.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 60.00% liquidity-provider flight</td><td>liquidity-provider flight</td><td class="num" title="cell.S1-x25-f60.lp_flight">60.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 60.00% liquidity-provider flight</td><td>exit demand, USDtb</td><td class="num" title="cell.S1-x25-f60.exit_demand">77,556,163.18</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 60.00% liquidity-provider flight</td><td>exit liquidity at a 2% price impact, USDtb</td><td class="num" title="cell.S1-x25-f60.exit_depth_2pct">0</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 60.00% liquidity-provider flight</td><td>exit demand ÷ exit liquidity, times</td><td class="num" title="cell.S1-x25-f60.depeg_pressure_ratio">∞ — no exit liquidity left</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, no liquidity-provider flight</td><td>share of free float leaving</td><td class="num" title="cell.S1-x50-f0.X">50.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, no liquidity-provider flight</td><td>liquidity-provider flight</td><td class="num" title="cell.S1-x50-f0.lp_flight">0</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, no liquidity-provider flight</td><td>exit demand, USDtb</td><td class="num" title="cell.S1-x50-f0.exit_demand">155,112,326.36</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, no liquidity-provider flight</td><td>exit liquidity at a 2% price impact, USDtb</td><td class="num" title="cell.S1-x50-f0.exit_depth_2pct">8,111,407.84</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, no liquidity-provider flight</td><td>exit demand ÷ exit liquidity, times</td><td class="num" title="cell.S1-x50-f0.depeg_pressure_ratio">19.12</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 30.00% liquidity-provider flight</td><td>share of free float leaving</td><td class="num" title="cell.S1-x50-f30.X">50.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 30.00% liquidity-provider flight</td><td>liquidity-provider flight</td><td class="num" title="cell.S1-x50-f30.lp_flight">30.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 30.00% liquidity-provider flight</td><td>exit demand, USDtb</td><td class="num" title="cell.S1-x50-f30.exit_demand">155,112,326.36</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 30.00% liquidity-provider flight</td><td>exit liquidity at a 2% price impact, USDtb</td><td class="num" title="cell.S1-x50-f30.exit_depth_2pct">2,602,688.69</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 30.00% liquidity-provider flight</td><td>exit demand ÷ exit liquidity, times</td><td class="num" title="cell.S1-x50-f30.depeg_pressure_ratio">59.60</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 60.00% liquidity-provider flight</td><td>share of free float leaving</td><td class="num" title="cell.S1-x50-f60.X">50.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 60.00% liquidity-provider flight</td><td>liquidity-provider flight</td><td class="num" title="cell.S1-x50-f60.lp_flight">60.00%</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 60.00% liquidity-provider flight</td><td>exit demand, USDtb</td><td class="num" title="cell.S1-x50-f60.exit_demand">155,112,326.36</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 60.00% liquidity-provider flight</td><td>exit liquidity at a 2% price impact, USDtb</td><td class="num" title="cell.S1-x50-f60.exit_depth_2pct">0</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 60.00% liquidity-provider flight</td><td>exit demand ÷ exit liquidity, times</td><td class="num" title="cell.S1-x50-f60.depeg_pressure_ratio">∞ — no exit liquidity left</td></tr>
+<tr><td>Row 2 — bank loss</td><td>loss, US dollars</td><td class="num" title="cell.S2-bank.loss">5,455,161.00</td></tr>
+<tr><td>Row 2 — bank loss</td><td>reserves after the loss, US dollars</td><td class="num" title="cell.S2-bank.post_loss_backing">532,946,711.00</td></tr>
+<tr><td>Row 2 — bank loss</td><td>reserves ÷ redeemable tokens after the loss</td><td class="num" title="cell.S2-bank.post_loss_ratio">99.16%</td></tr>
+<tr><td>Row 3 — fund NAV loss: 0.50%</td><td>fall in the fund&#39;s value</td><td class="num" title="cell.S3-h050.haircut">0.50%</td></tr>
+<tr><td>Row 3 — fund NAV loss: 0.50%</td><td>loss, US dollars</td><td class="num" title="cell.S3-h050.loss">2,663,483.56</td></tr>
+<tr><td>Row 3 — fund NAV loss: 0.50%</td><td>reserves after the loss, US dollars</td><td class="num" title="cell.S3-h050.post_loss_backing">535,738,388.45</td></tr>
+<tr><td>Row 3 — fund NAV loss: 0.50%</td><td>reserves ÷ redeemable tokens after the loss</td><td class="num" title="cell.S3-h050.post_loss_ratio">99.67%</td></tr>
+<tr><td>Row 3 — fund NAV loss: 1.00%</td><td>fall in the fund&#39;s value</td><td class="num" title="cell.S3-h100.haircut">1.00%</td></tr>
+<tr><td>Row 3 — fund NAV loss: 1.00%</td><td>loss, US dollars</td><td class="num" title="cell.S3-h100.loss">5,326,967.11</td></tr>
+<tr><td>Row 3 — fund NAV loss: 1.00%</td><td>reserves after the loss, US dollars</td><td class="num" title="cell.S3-h100.post_loss_backing">533,074,904.89</td></tr>
+<tr><td>Row 3 — fund NAV loss: 1.00%</td><td>reserves ÷ redeemable tokens after the loss</td><td class="num" title="cell.S3-h100.post_loss_ratio">99.18%</td></tr>
+<tr><td>Row 3 — fund NAV loss: 3.00%</td><td>fall in the fund&#39;s value</td><td class="num" title="cell.S3-h300.haircut">3.00%</td></tr>
+<tr><td>Row 3 — fund NAV loss: 3.00%</td><td>loss, US dollars</td><td class="num" title="cell.S3-h300.loss">15,980,901.33</td></tr>
+<tr><td>Row 3 — fund NAV loss: 3.00%</td><td>reserves after the loss, US dollars</td><td class="num" title="cell.S3-h300.post_loss_backing">522,420,970.67</td></tr>
+<tr><td>Row 3 — fund NAV loss: 3.00%</td><td>reserves ÷ redeemable tokens after the loss</td><td class="num" title="cell.S3-h300.post_loss_ratio">97.20%</td></tr>
+</table>
+<table class="striped"><tr><th>pools covering this share of the frozen set</th><th class="num">exit liquidity at a 2% price impact (USDtb)</th><th class="num">row 1 headline: exit demand ÷ exit liquidity (times)</th></tr>
+<tr><td>K = 80%</td><td class="num">8,111,407.84</td><td class="num" title="cell.S1-x25-f0.K80.ratio">9.56</td></tr>
+<tr><td>K = 90%</td><td class="num">8,111,407.84</td><td class="num" title="cell.S1-x25-f0.K90.ratio">9.56</td></tr>
+<tr><td>K = 95%</td><td class="num">8,111,407.84</td><td class="num" title="cell.S1-x25-f0.K95.ratio">9.56</td></tr>
+</table>
+<p class="meta">The same ratio over the largest pools covering 80%, 90% and 95% of the frozen set. The frozen set holds one pool, so the three rows are the same.</p>
+</details>
+
+<details id="counterfactuals"><summary>What changes under the counterfactual assumptions</summary>
+<table class="striped"><tr><th>scenario</th><th>counterfactual</th><th>figure</th><th class="num">value</th></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, no liquidity-provider flight</td><td>The issuer redeems at par</td><td>what is assumed</td><td class="num" title="cell.S1-x25-f0.cf.cf.issuer_redeems_at_par.literal">the issuer redeems at par throughout; capacity unpublished, unquantified</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, no liquidity-provider flight</td><td>The issuer redeems at par</td><td>value under that assumption</td><td class="num" title="cell.S1-x25-f0.cf.cf.issuer_redeems_at_par.value_counterfactual">—</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 30.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>what is assumed</td><td class="num" title="cell.S1-x25-f30.cf.cf.issuer_redeems_at_par.literal">the issuer redeems at par throughout; capacity unpublished, unquantified</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 30.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>value under that assumption</td><td class="num" title="cell.S1-x25-f30.cf.cf.issuer_redeems_at_par.value_counterfactual">—</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 60.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>what is assumed</td><td class="num" title="cell.S1-x25-f60.cf.cf.issuer_redeems_at_par.literal">the issuer redeems at par throughout; capacity unpublished, unquantified</td></tr>
+<tr><td>Row 1 — redemption closed: 25.00% leaving, 60.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>value under that assumption</td><td class="num" title="cell.S1-x25-f60.cf.cf.issuer_redeems_at_par.value_counterfactual">—</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, no liquidity-provider flight</td><td>The issuer redeems at par</td><td>what is assumed</td><td class="num" title="cell.S1-x50-f0.cf.cf.issuer_redeems_at_par.literal">the issuer redeems at par throughout; capacity unpublished, unquantified</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, no liquidity-provider flight</td><td>The issuer redeems at par</td><td>value under that assumption</td><td class="num" title="cell.S1-x50-f0.cf.cf.issuer_redeems_at_par.value_counterfactual">—</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 30.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>what is assumed</td><td class="num" title="cell.S1-x50-f30.cf.cf.issuer_redeems_at_par.literal">the issuer redeems at par throughout; capacity unpublished, unquantified</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 30.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>value under that assumption</td><td class="num" title="cell.S1-x50-f30.cf.cf.issuer_redeems_at_par.value_counterfactual">—</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 60.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>what is assumed</td><td class="num" title="cell.S1-x50-f60.cf.cf.issuer_redeems_at_par.literal">the issuer redeems at par throughout; capacity unpublished, unquantified</td></tr>
+<tr><td>Row 1 — redemption closed: 50.00% leaving, 60.00% liquidity-provider flight</td><td>The issuer redeems at par</td><td>value under that assumption</td><td class="num" title="cell.S1-x50-f60.cf.cf.issuer_redeems_at_par.value_counterfactual">—</td></tr>
+<tr><td>Row 2 — bank loss</td><td>Bank deposits are recovered</td><td>what is assumed</td><td class="num" title="cell.S2-bank.cf.cf.deposits_recovered.literal">insured and uninsured deposits both recovered (resolution), ratio unchanged</td></tr>
+<tr><td>Row 2 — bank loss</td><td>Bank deposits are recovered</td><td>value under that assumption</td><td class="num" title="cell.S2-bank.cf.cf.deposits_recovered.value_counterfactual">100.17%</td></tr>
+</table>
+</details>
+
+<details id="exit-liquidity"><summary>Exit liquidity at four price-impact levels</summary>
+
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Exit liquidity by how much price impact sellers accept" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Exit liquidity by how much price impact sellers accept</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Exit liquidity by how much price impact sellers accept</text><line x1="90" y1="256" x2="960" y2="256" stroke="#6b7886"/><line x1="90" y1="56" x2="90" y2="256" stroke="#6b7886"/><line x1="85" y1="256" x2="960" y2="256" stroke="#d9dee4"/><text x="82" y="260" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">0</text><line x1="85" y1="56" x2="960" y2="56" stroke="#d9dee4"/><text x="82" y="60" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">8.8M</text><text x="90" y="44" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">exit liquidity (USDtb)</text><rect x="144.4" y="112.3" width="108.8" height="143.7" fill="#1f5fa8"/><text x="198.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.50%</text><text x="198.8" y="104.3" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">6.3M</text><rect x="361.9" y="88.4" width="108.8" height="167.6" fill="#1f5fa8"/><text x="416.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">1.00%</text><text x="416.3" y="80.4" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">7.4M</text><rect x="579.4" y="71.5" width="108.8" height="184.5" fill="#1f5fa8"/><text x="633.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">2.00%</text><text x="633.8" y="63.5" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">8.1M</text><rect x="796.9" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="851.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">5.00%</text><text x="851.3" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">8.8M</text><text x="525" y="300" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">price impact sellers accept</text><rect x="90" y="316" width="12" height="12" fill="#1f5fa8"/><text x="108" y="326" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">pool liquidity</text></svg><figcaption>Exit liquidity available if sellers accept up to 0.5%, 1%, 2% or 5% price impact; the report&#39;s headline uses 2%.</figcaption></figure>
+<p class="meta">modeled pools: the largest pools covering 90% of the frozen set, which itself covered 95% of discovered on-Curve liquidity at freeze time (2026-11-29). K-subset share of the frozen set: 100.0%</p>
+<p class="meta" title="header.freeze_date exit.freeze_coverage">The line above names the floor the freeze had to reach; at the freeze on 2026-11-29 the set, one pool, covered 100.0% of discovered on-Curve liquidity.</p>
+<p class="meta">0.8% of discovered DEX liquidity lies outside modeled venues</p>
+</details>
+
+<details id="assumptions"><summary>Assumptions</summary>
+<table class="striped"><tr><th>assumption</th><th>what it means</th><th>data</th><th>source</th></tr>
+
+<tr><td>Stocks only <code>stock_only</code></td>
+<td>Stocks only: no inflows or repeated rounds are modeled; the direction of error per mechanism is in its own table.</td>
+<td><span title="bias.0.direction">bias direction: overstates</span><br><span title="bias.0.mechanism">bias mechanism: Issuer redemption set to zero</span><br><span title="bias.0.tokens">bias tokens: USDtb</span><br><span title="bias.0.reason">bias reason: on-chain burns show the issuer has processed large redemptions</span><br>… 16 more in table.json</td>
+<td>memo #1 §7.1</td></tr>
+
+<tr><td>How reserves are observed <code>observation</code></td>
+<td>Reserve lines are held at their examined values as of the examination&#39;s as-of second.</td>
+<td><span title="oracle.attested.cash_demand_deposits.assumption_applied">Cash (demand deposits) oracle row assumption applied: attested value</span><br><span title="oracle.attested.tokenized_fund_shares_buidl.assumption_applied">Tokenized fund shares (BUIDL) oracle row assumption applied: attested value</span></td>
+<td>memo #3 §7</td></tr>
+
+<tr><td>Paired asset at one dollar <code>par_numeraire</code></td>
+<td>The paired asset in the exit pool is counted at one dollar.</td>
+<td><span title="assumption.par_numeraire">par numeraire: paired assets counted at 1.00 for depth</span></td>
+<td>memo #1 §6.1.3</td></tr>
+
+<tr><td>How much leaves <code>redemption_fraction</code></td>
+<td>Row 1: a fraction of Ethereum free float exits in seven days while the issuer redeems nothing.</td>
+<td><span title="assumption.redemption_fraction">redemption fraction: X of mainnet free float in 7 days, X in {25%, 50%}, issuer capacity zero</span></td>
+<td>memo #3 §6 row 1</td></tr>
+
+<tr><td>Liquidity-provider flight <code>lp_grid</code></td>
+<td>Liquidity providers withdraw 0%, 30% or 60% of the pool, all in the paired asset: an assumed scenario modifier, not data-derived.</td>
+<td><span title="assumption.lp_grid">lp grid: LP flight 0% / 30% / 60%, assumed scenario modifier, not data-derived</span></td>
+<td>memo #1 §6.1.4</td></tr>
+
+<tr><td>Bank loss <code>bank_loss</code></td>
+<td>Row 2: the examined uninsured cash is lost in full.</td>
+<td><span title="assumption.bank_loss">bank loss: the examined uninsured cash is lost in full</span></td>
+<td>memo #3 §6 row 2</td></tr>
+
+<tr><td>Fund loss <code>fund_haircut</code></td>
+<td>Row 3: the fund&#39;s net asset value falls by 0.5%, 1% or 3%.</td>
+<td><span title="assumption.fund_haircut">fund haircut: fund NAV falls by h in {0.5%, 1%, 3%}</span></td>
+<td>memo #3 §6 row 3</td></tr>
+
+<tr><td>Which pools count <code>freeze_reference</code></td>
+<td>Exit pools are the frozen set taken at its freeze block.</td>
+<td><span title="header.freeze_date">Date the exit pool set was fixed: 2026-11-29</span><br><span title="assumption.freeze_reference">freeze reference: the frozen set at its freeze block</span></td>
+<td>memo #1 §5.7</td></tr>
+
+</table>
+<p class="meta">no collateral-sell-side bound — no on-chain liquidation path (memo #3 §1)</p>
+</details>
+
+<details id="bias"><summary>Direction of error</summary>
+<h3>stock-only capacity — direction of error per mechanism</h3>
+<table class="striped"><tr><th>mechanism</th><th>tokens</th><th>direction</th><th>reason</th></tr>
+
+<tr><td>Issuer redemption set to zero</td><td>USDtb</td><td>overstates</td><td>on-chain burns show the issuer has processed large redemptions</td></tr>
+
+<tr><td>Whole exit assumed to hit mainnet Curve</td><td>USDtb</td><td>overstates</td><td>lending markets, other venues and over-the-counter exits are not modeled</td></tr>
+
+<tr><td>Supply on other chains left out of the exit</td><td>USDtb</td><td>understates</td><td>its holders draw on the same reserve and issuer</td></tr>
+
+<tr><td>Bank loss</td><td>USDtb</td><td>n/a</td><td>a balance-sheet write-down</td></tr>
+
+<tr><td>Fund NAV loss</td><td>USDtb</td><td>n/a</td><td>a balance-sheet write-down</td></tr>
+</table>
+</details>
+
+<details id="admin"><summary>Admin powers</summary>
+<table class="striped"><tr><th>power</th><th>holder</th><th>type</th><th>delay</th><th>veto</th><th>upgradeable</th><th>scope</th><th>evidence</th></tr>
+
+<tr><td>mint without limit</td><td><code>0x364366…e6f3</code></td><td>address with no contract code; key custody not disclosed</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td><code>0xc13919…ac1c</code> </td>
+<td>contract read: hasRole(bytes32,address)</td></tr>
+
+<tr><td>destroy any holder&#39;s balance</td><td><code>0x364366…e6f3</code></td><td>address with no contract code; key custody not disclosed</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td><code>0xc13919…ac1c</code> </td>
+<td>contract read: hasRole(bytes32,address)</td></tr>
+
+<tr><td>upgrade the token&#39;s code</td><td><code>0xd93826…3956</code></td><td>address with no contract code; key custody not disclosed</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td><code>0xc13919…ac1c</code> </td>
+<td>contract read: owner()</td></tr>
+
+<tr><td>grant and revoke roles, the mint role included</td><td><code>0xd93826…3956</code></td><td>address with no contract code; key custody not disclosed</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td><code>0xc13919…ac1c</code> </td>
+<td>contract read: hasRole(bytes32,address)</td></tr>
+
+<tr><td>pausing</td><td><code>0xc2a249…0812</code></td><td>address with no contract code; key custody not disclosed</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td><code>0xc13919…ac1c</code> </td>
+<td>contract read: hasRole(bytes32,address)</td></tr>
+
+<tr><td>blacklisting addresses</td><td><code>0x8875b3…5d23</code></td><td>address with no contract code; key custody not disclosed</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td><code>0xc13919…ac1c</code> </td>
+<td>contract read: hasRole(bytes32,address)</td></tr>
+
+<tr><td>supply cap</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td></td>
+<td>absence read</td></tr>
+
+<tr><td>oracle settings</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td></td>
+<td>absence read</td></tr>
+
+<tr><td>freezing assets</td><td><code>—</code></td><td>none</td>
+<td>none</td><td>—</td><td>yes, through a proxy</td>
+<td></td>
+<td>absence read</td></tr>
+</table>
+</details>
+
+<details id="oracle"><summary>Price sources and notices</summary>
+
+<table class="striped"><tr><th>reserve line</th><th>price source</th><th>update rule</th><th>staleness</th><th>assumption</th></tr>
+<tr><td>Cash (demand deposits)</td><td>no on-chain price source; attested value</td><td>attested</td><td>not applicable attested</td><td>attested value</td></tr>
+<tr><td>Tokenized fund shares (BUIDL)</td><td>no on-chain price source; attested value</td><td>attested</td><td>not applicable attested</td><td>attested value</td></tr>
+</table>
+<p class="meta" title="oracle.feed.USDtb.answer">Market reference only, never backing and never a stress input: Chainlink USDtb / USD read 0.99957112 at this block.</p>
+<p class="meta">attested value — reserve-line nodes are held at their examined value until the next examination; their age is printed (memo #3 §7).</p>
+<p class="meta">oracle manipulation out of scope — no oracle prices backing; attested values (memo #3 §7) · the fund&#39;s own holdings and liquidity are not analyzed (memo #3 §7) · other-chain issuance and reserve shares are printed at examined figures, not read (memo #3 §7) · sequencer/infra risk n/a — mainnet only</p>
+<div class="prose-slot" data-slot="flag_explanations"><p>No notices are open for USDtb this run.</p></div>
+</details>
+
+<details id="conflicts"><summary>Document conflicts</summary>
+<h3>Where documents disagree with the code, the chain or the examination</h3>
+<table class="striped"><tr><th>id</th><th>documents say</th><th>code, chain or examination says</th><th>model follows</th></tr>
+<tr><td>C1</td><td>The project site offers a direct on-chain mint and redeem mechanism available around the clock, managed by Ethena Labs. <a href="https://usdtb.money/">source</a></td><td>Only a MINTER_BURNER_ROLE holder mints and burns; the old minting contract holds no such role. <a href="https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589">source</a></td><td>the code</td></tr>
+<tr><td>C2</td><td>The older minting documentation describes per-block mint and redeem limits. <a href="https://web.archive.org/web/20251007144642id_/https://docs.usdtb.money/usdtb-minting">source</a></td><td>The deployed token&#39;s `mint` has no limit of any kind. <a href="https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589">source</a></td><td>the code</td></tr>
+<tr><td>C3</td><td>The bounty scope lists USDtbMinting.sol as an asset in scope. <a href="https://immunefi.com/bug-bounty/ethena/scope/">source</a></td><td>That contract does not hold MINTER_BURNER_ROLE. <a href="https://ethereum-rpc.publicnode.com">source</a></td><td>the chain</td></tr>
+<tr><td>C4</td><td>The terms describe freezing or seizing where legal process requires or the issuer determines a violation. <a href="https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms">source</a></td><td>`burn(from, amount)` carries no condition: the role holder can destroy any address&#39;s balance without its approval. <a href="https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589">source</a></td><td>the code</td></tr>
+<tr><td>C5</td><td>Bridged versions are not authorised or supported and cannot be redeemed. <a href="https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms">source</a></td><td>A LayerZero adapter on Ethereum is deployed and holds USDtb. <a href="https://ethereum-rpc.publicnode.com">source</a></td><td>the chain</td></tr>
+<tr><td>C6</td><td>The protocol documentation lists a BUIDL custody address on Ethereum and Polygon. <a href="https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt">source</a></td><td>The 30 September examination reports BUIDL on Solana, BSC, Avalanche and Aptos only. <a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>the examination</td></tr>
+<tr><td>C7</td><td>The protocol documentation says the backing is held alongside a stablecoin reserve. <a href="https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt">source</a></td><td>The 30 September examination shows cash and BUIDL only. <a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>the examination</td></tr>
+<tr><td>C8</td><td>LayerZero metadata and the older documentation give one Solana token address. <a href="https://metadata.layerzero-api.com/v1/metadata/experiment/ofts/list?symbols=USDtb">source</a></td><td>The examination&#39;s supply schedule names a different Solana token address. <a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>the examination</td></tr>
+<tr><td>C9</td><td>The documentation cites three private audits and a contest of USDtb&#39;s code. <a href="https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt">source</a></td><td>The deployed implementation is a different contract, AnchorageTokenUSDtb, installed 2025-10-13. <a href="https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589">source</a></td><td>the code</td></tr>
+<tr><td>C11</td><td>The project site&#39;s live feed shows the BUIDL position at one address and no bank cash. <a href="https://usdtb.money/api/transparency/backing-and-supply/current">source</a></td><td>The 30 September examination shows bank cash, and BUIDL on four chains. <a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>the examination</td></tr>
+</table>
+<p class="meta">The list has no C10. The project&#39;s inventory numbered the conflicts C1 to C11, and C10 is not a disagreement with a document: it is two retired roles that are still granted, printed under Who can redeem.</p>
+</details>
+
+<details id="audits"><summary>Audits and counterparties</summary>
+<ul class="plain"><li>Pashov 2024-10-20: 2024 Ethena UStb token and minting code</li><li>Quantstamp 2024-10-25: 2024 Ethena UStb token and minting code</li><li>Cyfrin 2024-10-31: 2024 Ethena UStb token and minting code</li><li>Code4rena 2024-12-02: 2024 Ethena UStb contest (public)</li></ul>
+<p class="prose" title="audit.staleness_date">Audit of the deployed code: no audit of the deployed implementation located as of 2026-11-28 — pages checked: the Ethena audits page, the archived USDtb documentation, Anchorage&#39;s attestation, transparency and terms pages, and two web searches. The audits listed above review the 2024 Ethena code.</p>
+<p class="meta">Audit list: agent-supplied 2026-11-28.</p>
+<p class="meta">Bug bounty: Immunefi (Ethena&#39;s program, which lists the token), max USD 3,000,000 (agent-supplied 2026-11-28). Last material change audited: no (agent-supplied 2026-11-28). Audit status as of 2026-11-28.</p>
+<h3>Counterparties</h3>
+<p class="meta">Counterparties: memo #3 §14, amounts from the 2026-09-30 examination — Anchorage Digital Bank N.A. (issuer, trustee of the reserve trust, self-custodian of the BUIDL position, $532,696,711); BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $532,696,711 at fair value); Securitize, LLC (the fund&#39;s transfer agent); unnamed FDIC-insured banks (cash $5,705,161, of which uninsured $5,455,161).</p>
+</details>
+
+<details id="sources"><summary>Agent-supplied sources</summary>
+<table class="striped"><tr><th>id</th><th>value</th><th>source</th><th>as of</th><th>fetched</th></tr>
+<tr><td>S01</td><td>ethereum OFT_ADAPTER 0xc708b6887db46005da033501f8aebee72d191a5d (inner 0xc139190f447e929f090edeb554d95abb8b18ac1c)</td><td><a href="https://metadata.layerzero-api.com/v1/metadata/experiment/ofts/list?symbols=USDtb">source</a></td><td>NOT-STATED</td><td>2026-11-28</td></tr>
+<tr><td>S02</td><td>&#34;Deloitte &amp; Touche LLP&#34;; examination under attestation standards established by the AICPA; criteria &#34;2025 Criteria for Stablecoin Reporting: Specific to Asset-Backed Fiat-Pegged Tokens&#34;</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S03</td><td>&#34;as of September 30, 2026, at 11:59:59 PM Coordinated Universal Time&#34;</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S04</td><td>accountant report and CEO, CFO, Head of Accounting signatures dated October 26, 2026</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S05</td><td>redeemable tokens outstanding, Ethereum 496,571,142</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S06</td><td>redeemable tokens outstanding, Solana 40,916,626</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S07</td><td>redeemable tokens outstanding 537,487,768; nonredeemable &#34;-&#34;</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S08</td><td>Cash $5,705,161 (demand deposits at FDIC-insured institutions, United States)</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S09</td><td>uninsured $5,455,161</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S10</td><td>BUIDL, at fair value $532,696,711; no other asset line</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S11</td><td>total reserves $538,401,872</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S12</td><td>Surplus (Deficit) $914,104</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S13</td><td>BUIDL on Solana $231,923,254</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S14</td><td>BUIDL on BSC $111,424,958</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S15</td><td>BUIDL on Avalanche $43,837,472</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S16</td><td>BUIDL on Aptos $145,511,027; no Ethereum BUIDL line</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S17</td><td>examination as of 2026-09-30, signed 2026-10-26</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S18</td><td>&#34;BlackRock USD Institutional Digital Liquidity Fund (BUIDL)&#34;, fair value based on the daily fund NAV, redeemable at NAV through Securitize daily</td><td><a href="https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S19</td><td>price feed USDtb / USD, proxy 0x66704DAD467A7cA508B3be15865D9B9F3E186c90; no Proof of Reserve feed matched</td><td><a href="https://reference-data-directory.vercel.app/feeds-mainnet.json">source</a></td><td>NOT-STATED</td><td>2026-11-28</td></tr>
+<tr><td>S20</td><td>legacy minter-contract, blacklist-manager, whitelist roles and transfer state marked DEPRECATED</td><td><a href="https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589">source</a></td><td>NOT-STATED</td><td>2026-11-28</td></tr>
+<tr><td>S21</td><td>&#34;ADB redeems Covered Stablecoins exclusively from Clients. ADB does not redeem Covered Stablecoins from Non-Clients.&#34;</td><td><a href="https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms">source</a></td><td>2025-10-13</td><td>2026-11-28</td></tr>
+<tr><td>S22</td><td>&#34;No Covered Stablecoin Service Fees are charged in connection with USDtb.&#34;</td><td><a href="https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-service-fee-schedule">source</a></td><td>2026-08-25</td><td>2026-11-28</td></tr>
+<tr><td>S23</td><td>&#34;ADB may refuse, suspend, or limit any redemption request in its discretion&#34;</td><td><a href="https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms">source</a></td><td>2025-10-13</td><td>2026-11-28</td></tr>
+<tr><td>S24</td><td>&#34;Non-Clients have no contractual relationship with ADB under these Terms and no enforceable rights against ADB in respect of Covered Stablecoins, except as may arise under applicable law.&#34;</td><td><a href="https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms">source</a></td><td>2025-10-13</td><td>2026-11-28</td></tr>
+<tr><td>S25</td><td>terms effective 2025-10-13</td><td><a href="https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms">source</a></td><td>2025-10-13</td><td>2026-11-28</td></tr>
+</table>
+</details>
+
+<nav class="links">
+  <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-3-reserve.md">archetype memo</a>
+  <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/intake-sheet-usdtb.md">intake sheet</a>
+  <a href="verify.html">verify</a>
+  <a href="appendix.html">appendix</a>
+  <a href="data/table.json">table.json</a>
+  <a href="data/evaluation-26519713.json">gate record</a>
+</nav>
+
+
+</main>
+</body>
+</html>
