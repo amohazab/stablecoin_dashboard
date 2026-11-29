@@ -12155,3 +12155,83 @@ Status: OPEN (opened 2026-11-29, P-13.01)
 - **Follow-ups spawned:** the archetype draft and gate (a) (round S2); GHO's DAI, USDS and sDAI nodes link to this
   tree after first publication (Q37 pattern), at GHO's next monthly run; memo #1 §4.5's DAI/USDS note is out of date
   (allocators 54.85%), for gate (a).
+
+## P-13.02 — Gate 12: memo #4 and the USDS intake sheet signed; the two-call /round ruling
+
+- **Date:** 2026-11-29
+- **Type:** decision
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on a7c7bb38e9e5f1fc783cfba1215e916267af2b6ea30bf424fb0af2d53d7f9b06 (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.01 APPENDED:** confirmed by Amin on `be9f71f9`, slice
+  `be9f71f9a4947ad07c687f3c5f323b02ae2b2220b8ad3441c1590abeeda17b7d`, commit `409a697`, pushed; suite 520 last; ruff
+  clean; review call 5: 60,257 agent tokens. Its Confirmed-by line carries the template's unfilled `<sha256>`: Amin
+  confirmed it directly ("S1: B"), with no reviewer CONFIRMED.
+  **AMIN (session log `dc55d062-ae7d-4d89-9cb8-983c023ef7f4.jsonl` line 1914), verbatim:** "S1: B. I confirm P-13.01
+  on the prepared draft (sha256 be9f71f9…17b7d). No call 6." **Standing ruling for /round from now on:** "A PROGRESS
+  entry gets at most two review calls. If the second still returns REVISE on wording, counts or format, apply the
+  fixes, list them under AS-COUNTED and commit. Do not stop for me. Stop only if a figure disagrees with its evidence
+  file or a ruling is in question. The reviewer checks an entry's figures against the figures file. It does not fail
+  an entry for typed digits or count words. The renderer stays as it is now. Do not extend its rules further."
+  **GATE 12** (`out/reports/step11-gate-12.md`: six facts, 21 questions, the memo #4 draft; every figure rendered from
+  `out/research/USDS/figures-26520893.json`; S2 review calls 100,097 and 52,544 agent tokens). Before review Amin
+  ruled five changes (line 955: one coverage perimeter, Q4's two definitions, Q15's line, the spUSDS/spDAI bias row,
+  the buffer caveat) and two more (line 1914: own-held units leave net supply only up to that allocator's debt; one
+  reconciliation line). The reviewer recommended "all as recommended". **AMIN, verbatim (line 2222):** "gate 12: all
+  as recommended except 5 (wording only, no figure changes): (a) Coverage is named "ledger coverage" wherever it is
+  printed, with one sentence beside the baseline: "allocator and RWA positions are counted at the debt they owe, not
+  at the value of what they hold; vault collateral counts only up to its own debt." (b) The reconciliation is one
+  sentence: "the gap between net supply and capped backing (X) is the negative surplus buffer". A difference is
+  printed only when it is not zero. Both reviewer decisions stand (the Obex scaling; row 3 waits for the lockstake
+  collateral figure). Hint for the sheet round, unverified: the SKY missing from the engine may be delegated out
+  through vote-delegate contracts; the ledger's own collateral figure decides."
+  **MEMO #4 SIGNED:** `docs/context/archetype-memo-4-balance-sheet.md` (`d8b17fba`): the gate draft as rendered,
+  changed only in §2 (the name "ledger coverage", the two sentences as Amin wrote them), §3, §6 and its table ("ledger
+  coverage" where coverage is printed), and the title, Status line and G-tag sentence.
+  **SHEET SIGNED:** `docs/context/intake-sheet-usds.md` (`05b2f9bd`): four roots (chainlog, DAI, USDS, sDAI as a dated
+  analyst root); every other contract resolved per run from the chainlog by key or key pattern (`*_MOM`, `*_ESCROW`);
+  reads; signed comparands (USDS implementation, pause delay, authority and proxy, DAI's ward set, Mom authorities);
+  supply, own-held and net-supply rules; sleeves and nodes (allocator nodes per vault, netting per Star); two
+  disclosure rows (WBTC PoR, USDC monthly); ledger coverage with Amin's two sentences; the lockstake collateral read
+  owed before row 3 (Σ `vat.urns` ink over the engine's urns, Amin's vote-delegate hint recorded unverified); two
+  reference feeds; pool set; 19 cell ids; bias table (7 rows, no ★); quarantine instances (T-29 included); disclosure
+  lines; six source conflicts (C1–C6); the PSM redemption path; admin surface; audit status in USDtb's form
+  (`last_material_change_audited` = yes with its dated caveat) and the converter's absence sentence; counterparties;
+  22 first-run tags = 22 registry rows. `factory.mirror`: tags, reads, disclosures (2), audit status and
+  counterparties parse; source conflicts, comparands and the bias table wait for the config round.
+  **RUBRIC:** header checksum line only (`6411a137` → `a864d518`).
+  **REVIEWER DECISIONS, overrulable by Amin:** S1 call 5: a single-digit count is a figure (superseded by Amin's
+  standing ruling for reviews; the renderer keeps the rule). S2: the Obex scaling rule and row 3 waiting for the
+  lockstake collateral figure (Amin: both stand); the reconciliation's zero holds by construction while every cap
+  binds at its debt; P-13.01's two errors are fixed by as-counted lines below, not by AMEND; per-Star netting with
+  nodes per vault (S3 call 1). S3 call 1: C1–C6 printed and §9's C7–C8 not; the Atlas cited by commit-pinned URL; the
+  sDAI root keeps its analyst marker; `last_material_change_audited` = yes with the caveat (USDe's P-10.02 form); the
+  conflict and comparand parser extensions land in the config round.
+  **IMPLEMENTER DEFAULTS:** own-held counts DAI and sDAI as well; vault collateral = gem in join × `spot × mat`; the
+  sheet's trigger numbers for memo #4 §8 (e)–(g) are left to the rubric round; sheet ids use the `FR-U` prefix.
+  **AS-COUNTED.** Builder: P-13.01 says "1 Curve pool clears the floor" (2 clear it by TVL; USDS/stUSDS is excluded as
+  a wrapper) and "3pool's whole 160.17M" (DET-32's two DefiLlama Curve rows, 3pool 160.04M plus USDe/DAI 0.14M); S1
+  read-back item 3 claimed every count was a placeholder while two zeros stayed typed; the gate draft's hand-typed
+  figures were wrong in five places (1,335.60M, "about 567M", "4.4%", Q8's readable sum, JAAA shares as dollars), and
+  Q4 and Q15 were found by Amin; the S2 read-back called 1,335.61M a sum of rounded terms, missed row 3 in the lsSKY
+  note, cited no log lines and listed an entry for a round with none; the first S3 sheet listed seven of ten Mom keys,
+  ruled nodes per Star, named 3pool as a row-4 input, left out the `recurses` disclosure fields and T-29, used a
+  non-enum audit value and a wrong round in one cell, and its read-back named one failing parser of three and an
+  unsourced kickoff quote; the S3 read-back's head kept the superseded checksums and tag count; the sheet's Status
+  line paraphrased the kickoff inside quotation marks (fixed to line 15's words); the first TOKENS read came before
+  the review calls; S3 call 2's fixes applied under the standing ruling (line 1914). Design layer: call 4 set a
+  two-digit floor that let single digits through, and calls 1–4 never tested one; the P-13.01 review passed both
+  P-13.01 errors; S2 call 1 missed the lsSKY effect on row 3; S2 call 2's 98.75M was typed by hand (the rendered
+  figure is 98.78M); S3 call 1 accepted the kickoff quote once sourced without checking its words.
+  **PROOFS:** suite **520 passed** (P-13.01's last run; no code changed since; the run after this append goes in
+  P-13.03's APPENDED line, P-12.09's form); ruff clean; stored bundles, trees, stress files and the six tokens'
+  mirrors byte-identical (`git status`: the two new documents, the rubric, `PROGRESS.md`).
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read 17:29:00Z): claude-opus-5-5: 330 msgs,
+  input 672, output 441,438, cache write 1,255,843, cache read 67,282,217 · claude-sonnet-5-5: 78 msgs, input 158,
+  output 68,785, cache write 257,236, cache read 11,499,801. S3 review calls 100,235 and 50,562 agent tokens.
+- **Artifacts:** `docs/context/archetype-memo-4-balance-sheet.md` (new), `docs/context/intake-sheet-usds.md` (new),
+  `docs/context/rubic_v1.md`, `PROGRESS.md`.
+- **Follow-ups spawned:** the rubric round (archetype `balance_sheet`; gate 12 question 20's literals (i)–(vi);
+  trigger numbers for memo #4 §8 (e)–(g)); the config round adds `USDS` to `factory.mirror`'s archetype map and
+  extends `parse_source_conflicts` (a per-run chain side) and `parse_comparands` (archetype-keyed), so the sheet
+  parses whole; the lockstake collateral read before row 3; allocator role holders named in the adapter round; GHO's
+  DAI, USDS and sDAI nodes link to this tree after first publication (Q37 pattern).
