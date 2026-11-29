@@ -11653,3 +11653,55 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `docs/context/rubic_v1.md`, `PROGRESS.md`.
 - **Follow-ups spawned:** the rubric round (archetype `reserve`, T-32–T-35). The R-13 / DET-83 amendment-log
   entry for the as-of read (gate 10 question 4) is owed before the USDtb adapter's first rehearsal.
+
+## P-12.03 — Rubric: archetype `reserve`, the as-of scoping, DET-91–93 and T-32–T-35
+
+- **Date:** 2026-11-29
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 17e10f06951cb39f37e3140cb4b17fc43cd3dd07ed8484e62ba6d1646cdde617
+- **Content:**
+  **P-12.02 APPENDED:** confirmed on `1c6bfac7`, slice `265b5048b6a5442df32314895f23a96e69f290199879ab2d1e1e2ea5f6dcfeb4`,
+  commit `646ff85`, pushed; suite 493 last; review call 2 62,648 agent tokens.
+  **RUBRIC** (`0e3c1779` → `f981ed61`; gate 10 is the authority for the rulings, the amendment text is the Builder's):
+  **A-64** records Amin's hard-gate ruling (question 4): on archetype #3, `totalSupply()` alone is read at the
+  as-of block, proven by its and the next block's timestamps; a scoped exception to R-13 and DET-83; failure is
+  Level 3; brief §10, memo #1 §9 and CLAUDE.md unchanged. **A-65:** third archetype `reserve`; no marker = all
+  three; DET-36 reads `[archetypes: cdp, reserve]` (memo #3 §6 keeps the LP-flight axis); the 28 other `cdp`
+  rows and DET-90 do not run on it. **A-66:** DET-91 (keyed identities, T-33, L3), DET-92 (as-of supply check,
+  gap above 1 token T-32, L1), DET-93 (implementation T-34, L2; role holder T-35, L1), all S1 and `reserve`
+  only; trigger table 31 → 35 rows. T-35's flag renders in `header`, an existing page place.
+  **CODE:** DET-91 builds its line and chain sets from the sheet's `line_*` and `tokens_*` keys; DET-92's 18-decimal
+  scale is a named implementer default; `rubric.ARCHETYPES` gains `reserve`; the registry's default is that set; DET-36 override;
+  `det_91`/`det_92`/`det_93`, `len(CHECKS)` 97 → 100; `TRIGGER_TABLE`/`TRIGGER_SECTION` four rows;
+  `mirror.ARCHETYPE` and `SHEET_FILE` gain USDtb, `ARCHETYPE_NUMBER` names a record's not-applicable reason;
+  schema `ReserveBlock` and `AsOfRead`, `Bundle.reserve`, excluded from serialisation when None.
+  **TESTS:** `tests/test_usdtb_checks.py` (7 cases): identities and T-33; a new sheet line whose sums hold passes;
+  the 1-token bound and the unproven block; T-34 over T-35; a bundle with no reserve block is Level 3 in each check. Count and marker tests updated to 100 checks and 35 triggers.
+  **NOT YET:** the per-entry archetype-#3 instances of the entries that run on all three (DET-61's near bound,
+  DET-18, DET-63 and the rest) are amended with the code that implements them, before the first rehearsal's
+  results are accepted. DET-91–93 read the sheet's keyed values from the mirror, which the config round builds.
+  **FUTURE RUNS OF THE OTHER FOUR TOKENS:** their gate records' `not_applicable[]` gain DET-91–93 and their
+  `rubric_hash` moves; no stored record is rewritten.
+  **REVIEWER DECISIONS, overrulable by Amin:** A-65 and A-66 as separate log entries over three DET entries (one owner per condition; memo #3 §8 gives them
+  different levels and rows); when both DET-93 conditions hold it fires T-34, whose Level 2 already holds the report,
+  the role condition staying visible in the record's figures; DET-91's bundle-lines-equal-sheet-lines clause is filed
+  under T-33; A-64's wording ("a scoped exception to R-13 and to DET-83's freshness bound") as the form of Amin's Q4
+  ruling; T-35 renders in `header`.
+  **PROOFS:** suite **500 passed** (493 + 7); ruff clean; DET-12 holds markers equal to the registry; no
+  config, template or output file changed (`git status`: rubric, five source files, tests, `PROGRESS.md`), so
+  stored bundles, trees, stress files and the four other tokens' mirrors are byte-identical.
+  **AS-COUNTED.** Builder: P-12.01's entry was appended with LF line ends in the working copy (the rule is
+  CRLF); the committed text is unaffected and the confirmed text is not edited. The first rubric edit left the
+  runtime trigger-level table without T-32–T-35 (34 test failures) and gave T-35 a page section with no
+  place in the wording table; the first `det_91` kept its own copy of the sheet's line and chain names, so a new
+  line or chain would have fired T-33 at Level 3 ahead of T-01/T-09 or T-06; DET-91–93 did not raise Level 3 on a
+  bundle with no reserve block (the last two found at review call 1); the 18-decimals default first cited P-12.01, which holds no decimals figure
+  (found at review call 2). Design layer: none.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T23:40:00Z`):
+  claude-opus-5-5: 64 msgs, input 138, output 69,789, cache write 278,635, cache read 3,475,777
+  claude-sonnet-5-5: 164 msgs, input 352, output 255,770, cache write 995,860, cache read 37,555,262
+  Review calls: 56,996 and 65,176 agent tokens.
+- **Artifacts:** `docs/context/rubic_v1.md`, `src/factory/{rubric,mirror,schema}.py`,
+  `src/factory/report/record.py`, `src/factory/validate/harness.py`, `tests/test_usdtb_checks.py` (new),
+  `tests/test_{archetype_marker,b10,b12,halt,s3}.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** config, mirror and adapter (the next round), with the per-entry instances amendment.

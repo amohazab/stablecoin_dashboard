@@ -87,8 +87,11 @@ def parse_sell_side(sheet_path: pathlib.Path, token: str) -> list[dict[str, str]
 # P-10.02 (Q28, Q40): the token's archetype, the key every per-archetype rule below
 # reads; a token not listed is archetype #1. The sheet file each token's section
 # lives in (Q28: one sheet file per archetype-#2 token).
-ARCHETYPE = {"USDe": "synthetic"}
-SHEET_FILE = {"USDe": "intake-sheet-usde.md", "BOLD": "intake-sheet-bold.md"}
+ARCHETYPE = {"USDe": "synthetic", "USDtb": "reserve"}           # reserve: A-65
+ARCHETYPE_NUMBER = {"cdp": "archetype #1", "synthetic": "archetype #2",
+                    "reserve": "archetype #3"}
+SHEET_FILE = {"USDe": "intake-sheet-usde.md", "BOLD": "intake-sheet-bold.md",
+              "USDtb": "intake-sheet-usdtb.md"}
 
 
 def archetype(token: str) -> str:

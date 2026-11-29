@@ -33,6 +33,7 @@ TRIGGER_TABLE: dict[str, int] = {
     "T-28": 2,                       # A-17, C3+ (P-7.04): gate failure, report stage
     "T-29": 1, "T-30": 1,           # A-28 (P-10.02): disclosure overdue; buffer reconciliation
     "T-31": 3,                      # A-63 (P-11.15): a run halted before its report stage
+    "T-32": 1, "T-33": 3, "T-34": 2, "T-35": 1,   # A-66 (gate 10): archetype #3
 }
 
 # The printed table's `section` column (where a flag renders), mirrored for DET-12 S0
@@ -46,6 +47,7 @@ TRIGGER_SECTION: dict[str, str] = {
     "T-20": "exit liquidity", "T-21": "exit liquidity", "T-22": "exit liquidity",
     "T-23": "—", "T-24": "—", "T-25": "—", "T-26": "oracle table", "T-27": "supply",
     "T-28": "—", "T-29": "verifiability", "T-30": "verifiability", "T-31": "—",
+    "T-32": "supply", "T-33": "—", "T-34": "—", "T-35": "header",
 }
 
 STALENESS_LIMIT_DAYS = 92  # R-1
@@ -93,7 +95,7 @@ class Check:
     # A-33 / E4 (P-10.04): the archetypes the row runs on, equal to its §1 marker
     # (A-48, checked by DET-12); a token whose archetype is outside the set lists the
     # row under the record's `not_applicable[]` instead of running it.
-    archetypes: frozenset = frozenset({"cdp", "synthetic"})
+    archetypes: frozenset = ARCHETYPES
 
 
 def _page_token(b, page: dict) -> str:
@@ -197,6 +199,70 @@ def det_90(b: Bundle, ctx) -> tuple[str, int] | None:
     of backing fires T-30 at Level 1. The figures are `det90_figures`' (the report's);
     an S0/S1 check returns a trigger tuple or None (P-10.09)."""
     return ("T-30", 1) if det90_figures(b, ctx)["fires"] else None
+
+
+def _reserve_block(b: Bundle, entry: str):
+    """DET-91..93 need the archetype-#3 block; its absence is Level 3 (fail closed)."""
+    if getattr(b, "reserve", None) is None:
+        raise Level3(f"{entry}: the bundle carries no reserve block")
+    return b.reserve
+
+
+def det_91(b: Bundle, ctx) -> None:
+    """DET-91 (A-66; memo #3 §8 (f)): the keyed examination identities, zero tolerance,
+    and the bundle's asset lines against the sheet's. A failure is T-33, Level 3."""
+    reserve = _reserve_block(b, "DET-91")
+    x = ctx["sheet"]["examination"]
+    # the line and chain names are the sheet's own keys, never a list kept here
+    lines = {k.removeprefix("line_"): int(v) for k, v in x.items() if k.startswith("line_")}
+    chains = [int(v) for k, v in x.items()
+              if k.startswith("tokens_") and k != "tokens_total"]
+    total, tokens = int(x["reserves_total"]), int(x["tokens_total"])
+    bad = [name for name, ok in (
+        ("asset lines != total reserves", sum(lines.values()) == total),
+        ("chain lines != redeemable tokens", sum(chains) == tokens),
+        ("reserves - tokens != surplus", total - tokens == int(x["surplus"])),
+        ("bundle lines != sheet lines", reserve.lines == lines),
+    ) if not ok]
+    if bad:
+        raise Level3(f"DET-91: {'; '.join(bad)}", fired=[("T-33", 3)])
+
+
+DET92_TOLERANCE_TOKENS = 1                                          # gate 10, question 8
+# NAMED IMPLEMENTER DEFAULT: the token has 18 decimals. Verified source of the sheet's
+# implementation (saved under out/research/USDtb/src-AnchorageTokenUSDtb-0x9d6d77a2/):
+# AnchorageTokenUSDtb inherits ERC20PermitUpgradeable / ERC20Upgradeable and does not
+# override `decimals`; ERC20Upgradeable's reads `function decimals() public view virtual
+# override returns (uint8) { return 18; }`.
+DET92_DECIMALS = 18
+
+
+def det_92(b: Bundle, ctx) -> tuple[str, int] | None:
+    """DET-92 (A-64, A-66; memo #3 §2, §8 (e)): the as-of block is proven by timestamps
+    (else Level 3, R-13 class), then the supply there is compared with the examined
+    Ethereum figure; a gap above 1 token is T-32, Level 1."""
+    a = getattr(_reserve_block(b, "DET-92"), "as_of", None)
+    if a is None:
+        raise Level3("DET-92: the bundle carries no as-of read")
+    want = int(_dt.datetime.fromisoformat(
+        ctx["sheet"]["examination"]["as_of"].replace("Z", "+00:00")).timestamp())
+    if a.as_of_second != want or not a.block_timestamp <= want < a.next_block_timestamp:
+        raise Level3(f"DET-92: as-of block {a.block} is not proven for second {want}")
+    gap = abs(Decimal(a.total_supply) / Decimal(10) ** DET92_DECIMALS
+              - Decimal(ctx["sheet"]["examination"]["tokens_ethereum"]))
+    return ("T-32", 1) if gap > DET92_TOLERANCE_TOKENS else None
+
+
+def det_93(b: Bundle, ctx) -> tuple[str, int] | None:
+    """DET-93 (A-66; memo #3 §8 (g), (h)): the implementation and the four control-role
+    holder sets against the sheet's signed comparands. T-34 (L2) outranks T-35 (L1)."""
+    reserve = _reserve_block(b, "DET-93")
+    c = ctx["sheet"]["comparands"]
+    if reserve.implementation.lower() != c["implementation"]:
+        return ("T-34", 2)
+    moved = [role for role in ("default_admin", "minter_burner", "blocklister", "pauser")
+             if [h.lower() for h in reserve.role_holders.get(role, [])] != [c[role]]]
+    return ("T-35", 1) if moved else None
 
 
 def det_77(b: Bundle, ctx) -> None:
@@ -3918,6 +3984,9 @@ CHECKS: list[Check] = [
     Check("DET-76e", "S1", 3, det_76e),                # B-9, P-7.01 R7
     Check("DET-82", "S1", 3, det_82),
     Check("DET-90", "S1", 1, det_90, archetypes=frozenset({"synthetic"})),   # P-10.07
+    Check("DET-91", "S1", 3, det_91, archetypes=frozenset({"reserve"})),     # A-66
+    Check("DET-92", "S1", 1, det_92, archetypes=frozenset({"reserve"})),     # A-66
+    Check("DET-93", "S1", 2, det_93, archetypes=frozenset({"reserve"})),     # A-66
     Check("DET-52", "S1", 3, det_52),
     # S2 - the tree (P-5.01 R6); Level 2 = the report is not published.
     Check("DET-14", "S2", 2, det_14), Check("DET-19", "S2", 2, det_19),
@@ -4001,6 +4070,8 @@ CDP_ONLY = frozenset({
 for _c in CHECKS:
     if base_id(_c.entry_id) in CDP_ONLY:
         _c.archetypes = frozenset({"cdp"})
+    if base_id(_c.entry_id) == "DET-36":                    # A-65: memo #3 §6, row 1
+        _c.archetypes = frozenset({"cdp", "reserve"})
 
 def evaluate_harness(bundle: Bundle, ctx: dict) -> HarnessOutcome:
     """S0 then S1 for the gate-evaluation record (B-10): the same checks as

@@ -693,6 +693,30 @@ class SyntheticBlock(BaseModel):
     reads: dict[str, SyntheticRead]
 
 
+class AsOfRead(BaseModel):
+    """A-64: the one read at the declared second pin, with the timestamps that prove it."""
+
+    as_of_second: int
+    block: int
+    block_timestamp: int
+    next_block_timestamp: int
+    total_supply: int                                        # base units, at `block`
+    reads: dict[str, Provenance]
+
+
+class ReserveBlock(BaseModel):
+    """Archetype #3's reads (USDtb, Step 12). `reads` holds the sheet registry's FR-T
+    rows by tag id; the typed fields are what DET-91..93 compare. Absent on every other
+    bundle and excluded from its serialisation when None."""
+
+    archetype: Literal["reserve"] = "reserve"
+    reads: dict[str, SyntheticRead]
+    lines: dict[str, int]                                    # examined USD, by sheet line
+    implementation: Address
+    role_holders: dict[str, list[Address]]
+    as_of: AsOfRead
+
+
 class Branch(BaseModel):
     """One branch of a multi-branch trove protocol (BOLD, Step 11; BOLD sheet). Amounts are
     integer base units; `price` and `redemption_price` are 1e18-scaled USD from the
@@ -791,6 +815,7 @@ class Bundle(BaseModel):
     first_run_literals: FirstRunLiterals | None = None
     synthetic: SyntheticBlock | None = None                  # archetype #2 (P-10.06)
     branched: BranchedBlock | None = None                    # BOLD (P-11.10)
+    reserve: ReserveBlock | None = None                      # archetype #3 (Step 12)
     # B-9 (P-7.05 S14): `gate_results` and `log_entries` REMOVED. The first was
     # stamped after `finalise()`, so no stored bundle replayed its own hash
     # (Step-3 as-counted); the gate record owns results (R13) and `eventlog.py`
@@ -1137,6 +1162,8 @@ def _bundle_exclude(bundle: Bundle, base: dict) -> dict:
     out = {**base, "synthetic": True} if bundle.synthetic is None else dict(base)
     if bundle.branched is None:                              # BOLD only (P-11.10)
         out["branched"] = True
+    if bundle.reserve is None:                               # archetype #3 only
+        out["reserve"] = True
     return out
 
 

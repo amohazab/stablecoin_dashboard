@@ -23,7 +23,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, model_serializer
 
-from factory.mirror import archetype
+from factory.mirror import ARCHETYPE_NUMBER, archetype
 from factory.validate.harness import CHECKS, TRIGGER_TABLE, applies
 
 # A-16: every rubric ID not registered, by the queue item that builds it (the
@@ -159,7 +159,7 @@ def build(parts: dict, manifest: dict, s01, tree_checks, stress_checks, report_c
     got = {r.entry_id for r in results}
     token = manifest["token"]
     want = {c.entry_id for c in CHECKS if applies(c, token)}
-    reason = "archetype #2" if archetype(token) == "synthetic" else "archetype #1"
+    reason = ARCHETYPE_NUMBER[archetype(token)]                      # A-65
     not_applicable = [{"entry_id": c.entry_id, "reason": reason}
                       for c in CHECKS if not applies(c, token)]
     if got != want:

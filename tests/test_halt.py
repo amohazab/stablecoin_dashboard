@@ -57,9 +57,9 @@ def resolve_all(root: pathlib.Path) -> None:
             resolution_type="intake_change", resolution_date="2026-11-30"))
 
 
-def test_the_printed_table_carries_t31_at_level_3_with_31_rows():
+def test_the_printed_table_carries_t31_at_level_3_with_35_rows():
     printed = read_trigger_table(REPO)
-    assert len(printed) == 31 and printed["T-31"]["levels"] == [3]
+    assert len(printed) == 35 and printed["T-31"]["levels"] == [3]
     assert printed["T-31"]["name"] == "run halted" and printed["T-31"]["section"] == "—"
     assert harness.TRIGGER_TABLE["T-31"] == 3 and harness.TRIGGER_SECTION["T-31"] == "—"
 
