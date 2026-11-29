@@ -1,10 +1,10 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheet-usde.md, USDe section.
-# Derived from sheet version sha256_first8 = 062f404e.
+# Derived from sheet version sha256_first8 = e19067e7.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "062f404e"
+sheet_hash = "e19067e7"
 
 near_bound_threshold = 0.80
 counterparties = "filled per memo #2 §14 (Q26, D6) — direct custodians Copper, Ceffu, Anchorage Digital Bank, Kraken Financial; lending counterparties FalconX International Lending Opportunities SPC (loans $236.64m, over-collateralised ~166% by BTC/ETH/SOL/XRP/USD/USDC at Anchorage, BitGo, Kraken under account-control agreements) and one unnamed borrower under Anchorage's secured lending arrangement ($81m against $145.54m BTC); derivatives Ripple Prime (Hidden Road Partners CIV US LLC d/b/a Ripple Prime), FCM for CME and Coinbase Derivatives Exchange; basis-hedge exchanges Binance (via Ceffu), OKX, Bybit, Deribit (via Copper), CDE (via Hidden Road); on-chain wallets, Coinbase-labeled; per-run shares from the backing-assets route (FR-U36), letters as monthly confirmation [ANALYST-SUPPLIED 2026-10-25: letter values — Copper Markets (Switzerland) AG $668,759,532.90 incl. unrealised P&L; Ceffu Digital Pte. Ltd. ≥ $733,212,922.85 (post headline $0.675bn); Anchorage Digital Bank NA $576,576,634 held + $81,000,000 USDC/USDT loaned against $145,541,292 BTC in tri-party custody (post headline $0.657bn); Kraken Financial $41,690.76; Ethena x FalconX SPV collateral $393,803,618.69 (Anchorage $137,516,667, BitGo $181,930,552, Payward/Kraken $74,408,775.45) against loans of $236,644,959.12; Ripple Prime FCM account equity $7,934,609.93; Coinbase on-chain wallets $2.620bn; MintRedeem contract $89.230m; total backing $4.953bn; reserve fund $62.095m; 101.34% incl. reserve fund; USDe supply 4.949bn; September attestation post and its custodian letters, https://ethena.fi/blog/custodian-attestations-of-assets-backing-usde-september-3; route https://app.ethena.fi/api/positions/current/backing-assets read 2026-10-25; as-of 2026-09-27]"
@@ -91,8 +91,8 @@ source = "ANALYST-SUPPLIED 2026-10-25: as of 17 and 30 September 2026, issued 20
 row_key = "RLUSD 0x8292bb45bf1ee4d140127049757c2e0ff06317ed (`symbol()` at 26269287)"
 memo_row = "memo #2 RLUSD (new, D18)"
 disclosure_cadence = "monthly, Deloitte & Touche LLP (AICPA)"
-last_disclosure_date = "2026-09-30"
-source = "AGENT-SUPPLIED 2026-11-28: \"as of September 21, 2026, and September 30, 2026, at 5:00pm Eastern Time (the “Report Dates”)\"; https://cdn.sanity.io/files/ior4a5y3/production/850ed07e8f0556b3b1c1d43eb2a0fc4ef6538ce1.pdf/RLUSD%20Attestation%20Report%20(Sep)_Final%20Signed.pdf; as-of 2026-09-30; sha256 6b48bedc97423ed9bf9e5330a783ef4f7a386dd9571bd6648a2e01ce2e931db6"
+last_disclosure_date = "2026-10-30"
+source = "AGENT-SUPPLIED 2026-11-29: \"as of October 13, 2026, and October 30, 2026, at 5:00pm Eastern Time (the “Report Dates”)\"; https://cdn.sanity.io/files/ior4a5y3/production/cde668014d46ea16250f8eda81d4785b87f31105.pdf/RLUSD_Attestation_Report_-_October_2026%20Final.pdf; as-of 2026-10-30; sha256 68f1d59b65a2c3d93e6bcf8c1c5c3731451d3854d25588f09384be7bd6d9fcc3"
 
 # oracle_feed[] - DET-54/55, 6 signed rows (P-7.01 R21).
 

@@ -12009,3 +12009,66 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `src/factory/{site,behavioral,chain,schema,reserve_tree}.py`, `src/factory/report/__main__.py` ·
   `templates/wording.toml`, `templates/site/methodology.html.j2` · six test files; `PROGRESS.md`.
 - **Follow-ups spawned:** Amin registers USDtb's task; the queue above.
+
+## P-12.09 — Disclosure refresh: RLUSD's October report entered; the others not found
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 0dab26919846e141d744f40d0fd74c6d1383f1895b9ebbb7daec891de3c4ea06
+- **Content:**
+  **P-12.08 APPENDED:** confirmed on `397eda45`, slice `eb0791d5`, commit `6728648`, pushed; suite 520 last;
+  review calls 83,148 and 90,008 agent tokens.
+  **AMIN** (chat, 2026-11-29): "Disclosure refresh round, through /round. No other changes." Items: the
+  researcher checks for Anchorage's USDtb examination as of 2026-10-31, the October reports for USDe's PYUSD,
+  USDG, RLUSD and USDtb label rows, and any newer Tether, Circle or Ethena attestation; each published report
+  is entered as a value refresh (P-11.08's form; USDtb's three identities must hold, T-33); a report not
+  published is reported missing; no token's chain runs; the tree is clean by 00:45.
+  **RESEARCH** (`out/reports/step11-research-C-DISC-NOV.md`, `af614997…`, checked 2026-11-29).
+  **ENTERED, one row** (USDe sheet, RLUSD label row): `last_disclosure_date` 2026-09-30 → **2026-10-30**, its
+  A-58 marker replaced by the researcher's, verbatim (Ripple's October report, report dates 10-13 and 10-30,
+  AICPA examination dated 11-23; sha256 `68f1d59b…`). Builder checked the saved PDF's hash and read the report
+  dates, the AICPA sentence, the opinion and its date on p3; the firm's name is not in the text layer there and
+  rests on the researcher's rendered page. Cadence words unchanged.
+  **STAMPS:** sheet `062f404e` → `e19067e7`; mirror regenerated (that row and the stamp); rubric header that
+  checksum only (rubric `9ac1fae4` → `6411a137`); one `intake_trigger` (set `d8df0853`).
+  **MISSING** (newest as-of seen): Anchorage USDtb as of 10-31 (09-30; the attestation page links nothing
+  newer; five guessed October file names returned 404, which proves nothing) · PYUSD and USDG October
+  (09-30; the Paxos pages say "October 2026: no report") · USDtb label row (same document as the first) ·
+  Tether after 09-30 · Circle after 10-30 (the sheet's file re-downloaded, same hash) · an Ethena custodian
+  post after 10-21, so the wallet list is unchanged.
+  **USDtb's sheet is unchanged:** no examination to key, so the three identities were not exercised.
+  **OVERDUE AT THE NEXT RUNS** (A-28; each latest stored bundle folded in memory with its read time moved to
+  the run, on the new mirror; nothing written; the other reads are the stored ones):
+  - **USDe, 12-04 01:00 local:** **overdue** on Liquid Stables, 64 days against 60, dated by the 09-30 rows
+    (PYUSD, USDG, USDtb). RLUSD's refresh removes it from them and changes no flag. Other nodes inside:
+    basis 6 d of 14 (if the stored 11-27 proof of reserves were still the newest), Institutional Lending
+    43 of 60.
+  - **USDtb, 12-06 01:00 local:** **overdue** on Cash (demand deposits), 66 days against 60. BUIDL is
+    truncated and carries no age (DET-18).
+  - **crvUSD (12-01), GHO (12-02), LUSD (12-03), BOLD (12-05):** none overdue (stored trees' ages moved to
+    each run's UTC date). GHO's signed dates: USDC rows 32 days against 60, USDT rows (06-30) 154 against
+    184; its WBTC, cbBTC and cbETH dates, and crvUSD's three, are re-read each run (`disclosure.py`); LUSD
+    and BOLD have no disclosure-dependent node.
+  **WOULD CHANGE IT:** USDe's flag goes if PYUSD, USDG and USDtb are all entered with dates of 10-04 or later
+  before the run;
+  USDtb's if its October examination is entered before its run, with the identities holding.
+  **NOTED, not changed** (this round's items are USDe's and USDtb's rows): the CDP sheet's two USDT rows hold
+  06-30 while USDe's sheet holds Tether's 09-30; on the stored tree they pass 184 days before GHO's January
+  run. The researcher reports the Ethena October post's bytes changed (`89e3c0b8…` → `0d344956…`), two
+  preview-image URL lines against its 11-28 copy; the signed marker keeps the hash it was read from. To read
+  Ripple's p3 the researcher ran `pypdfium2` and `pillow` from PyPI through `uv`, outside the lock file.
+  **NO CHAIN RUN, NO REHEARSAL** (Amin's item 3 for chains; none made in a copy either); no page rebuilt.
+  **REVIEWER DECISIONS, overrulable by Amin:** the researcher's one-off `pypdfium2` and `pillow` read, via
+  `uv run --no-project` outside `uv.lock`, accepted as a research read; no lock change (nearest: P-3.04,
+  P-11.03, P-3.03 rule 2).
+  **PROOFS:** suite **520 passed**; ruff clean (src, tests); no file under `out/` changed except USDe's event
+  log.
+  **AS-COUNTED.** Builder: the first read-back gave the CDP ages as the forecast script's output (it has no
+  CDP code) and measured them one day short of GHO's run; re-measured by a second script. Design layer: none.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-29T12:00:00Z`):
+  claude-sonnet-5-5: 35 msgs, input 76, output 38,472, cache write 219,748, cache read 5,820,015
+  The researcher call 162,342 agent tokens.
+- **Artifacts:** `docs/context/{intake-sheet-usde,rubic_v1}.md` · `config/usde_sheet.toml` ·
+  `out/logs/events_usde.jsonl`; `PROGRESS.md`.
+- **Follow-ups spawned:** the October reports for PYUSD, USDG and USDtb (before 12-04) and Anchorage's
+  examination (before 12-06), if published; the CDP sheet's USDT rows before GHO's January run.
