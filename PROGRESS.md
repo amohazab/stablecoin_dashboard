@@ -64,6 +64,9 @@ Status: Step 10 COMPLETE — 2026-10-27 (opened 2026-10-25, P-10.01; closed P-10
 ## Step 11 — Automation of the build loop; BOLD (Liquity v2) as its first run
 Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 
+## Step 12 — USDtb; archetype #3 (reserve-backed, attestation-verified)
+Status: OPEN (opened 2026-11-29, P-12.01)
+
 ## P-3.01 — Block 0.1 anomaly dispositions; Python stack ruling; checksum task
 - **Date:** 2026-09-03
 - **Type:** flag-disposition
@@ -11544,3 +11547,58 @@ Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
   `PROGRESS.md`.
 - **Follow-ups spawned:** none new; the open ones are in the close-out read-back. Restoring GHO's flag
   section waits for a check that reads meaning.
+
+## P-12.01 — Step 12 opened: USDtb as the first archetype-#3 token; the Inventory
+
+- **Date:** 2026-11-29
+- **Type:** verification
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 299fc3f57def544912f9fc159d6297ffb0f981943d2cbee6b33c2493815a106e
+- **Content:**
+  **AMIN (kickoff; session log `62938183-005b-4483-abcb-d63bdfbbd094.jsonl` line 6):** "NEW TOKEN: USDtb, through the /round loop, the way BOLD went (P-11.06 to
+  P-11.13)." Ethereum mainnet only; archetype #3 (reserve-backed, attestation-verified); memo #3 is deltas
+  only (Q39); only the four gates stop; "PROGRESS: open a new step heading for USDtb (P-12.01 onward).
+  Step 11 stays as it is." Opened at `e947a8c`: suite 493, ruff clean, tree clean, next gate 10.
+  **INVENTORY** `out/reports/step12-U1-readback.md`; researcher `out/reports/step11-research-usdtb-inv-1.md`
+  (`510f52dc…`); documents and chain evidence under `out/research/USDtb/` (all gitignored). Key facts re-read at
+  block 26517190.
+  **CHAIN:** token `0xc139190f447e929f090edeb554d95abb8b18ac1c` (the USDe sheet's address, confirmed), transparent
+  proxy, implementation `AnchorageTokenUSDtb` `0x9d6d77a2…9589` (upgraded at block 23569292). One no-code address
+  `0xd93826bb…3956` is default admin and ProxyAdmin owner: upgrade and every role grant, no timelock. Separate
+  no-code addresses hold mint/burn, blocklist and pause. `mint` has no limit or collateral argument;
+  `burn(from, amount)` reaches any balance without an allowance. 207 accounts blocked (block 26517096). The 2024
+  `USDtbMinting` is dead both ways; no on-chain mint-against-collateral or redemption path exists. Ethena's PSM
+  is a permissioned swap venue holding nothing. One LayerZero adapter locks 230.93 USDtb.
+  Supply 310,224,883.656; Solana is native issuance, not read.
+  **RESERVE** (issuer, examined by Deloitte, monthly; agent-fetched): at 2026-09-30, 537,487,768 redeemable
+  tokens on two chains against $538,401,872 = cash $5,705,161 + BlackRock BUIDL $532,696,711; **no BUIDL on
+  Ethereum** (Solana, BSC, Avalanche, Aptos), so no reserve asset is readable on this chain. Reserve ÷ tokens
+  over 12 month-ends: 100.170% to 100.271%.
+  **WHAT THE PIPELINE CAN CHECK:** Ethereum `totalSupply()` at each report's as-of second equals the attested
+  Ethereum figure within 0.5 token in 12 of 12 reports (09-30: block 26093737, 496,571,141.85 vs 496,571,142).
+  **LIQUIDITY:** one Curve pool clears the floor, USDtb/USDC `0xc2921134…e1e7` ($20.08M par; the other five
+  total $12); off-venue 0.8%; no R-20 waiver needed. Chainlink `USDtb / USD` `0x66704dad…6c90` exists.
+  **FIT:** fails memo #1 §1 (no third-party collateral, no liquidation) and memo #2 §1 (no minting contract
+  taking backing deposits, no hedge book, no on-chain buffer).
+  **CONFLICTS** (P-11.08): eleven, C1–C11 in the Inventory; chief ones: a project site claims 24/7 on-chain mint
+  and redeem that the code does not have; the terms condition seizure, the code does not; published audits cover
+  the 2024 code, none located for the deployed implementation.
+  **OPEN FOR GATE (a):** the supply denominator against a two-chain reserve; the as-of read at a second pinned
+  block (a hard-gate question). **NOTE:** the 09-30 report passes A-28's 2× monthly bound (60 d) on 2026-11-30;
+  no archetype-#3 T-29 instance exists before gate (a) and the rubric round; USDe's Liquid Stables forecast
+  stands (P-11.23); no October report was linked.
+  **REVIEWER DECISIONS, overrulable by Amin:** Step 12 opened as Amin ordered; the brief's vaults phase 2 keeps
+  no number until ruled.
+  **IMPLEMENTER DEFAULTS:** the worst 7-day supply fall (−51.3%, 2026-07-14 → 07-21) from daily DefiLlama points
+  with a 100M base; inventory reads are not a pipeline run; the researcher report keeps its `step11-` name.
+  **AS-COUNTED.** Builder: two scratch scripts failed on wrong RPC attribute names and the holder scan ran past
+  the 600 s foreground limit; the first parse of the PDFs read the wrong Schedule I column; the first read-back cited memo sections without
+  paths, claimed a T-29 firing no rule provides, placed the Step heading two ways and trimmed the kickoff
+  quote differently from the entry. Design layer: none.
+  **PROOFS:** suite **493 passed**; ruff clean; `git status --short` shows no tracked change but `PROGRESS.md`;
+  stored bundles, trees, stress files and the four other tokens' mirrors byte-identical.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T23:40:00Z`, read 00:03:49Z): claude-sonnet-5-5: 88
+  msgs, input 182, output 126,915, cache write 612,019, cache read 17,806,442. Researcher: 376,467 agent tokens.
+- **Artifacts:** `PROGRESS.md` (the `## Step 12` heading and this entry). Untracked: the Inventory, the research
+  report, `out/research/USDtb/`.
+- **Follow-ups spawned:** the memo #3 draft and gate (a); USDe's USDtb label row linking to USDtb's tree after
+  first publication (Q37's pattern), at USDe's next monthly run; the brief's vaults phase 2 needs a step number.
