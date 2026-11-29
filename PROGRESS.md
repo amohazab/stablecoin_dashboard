@@ -12590,3 +12590,44 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   `docs/context/rubic_v1.md`, `PROGRESS.md`.
 - **Follow-ups spawned:** the report stage (the page held under `held_first_publication`); Member 2's crediting; the
   Tether 09-30 refresh before the page's run.
+
+## P-13.08 — USDS: the USDT row refreshed, Member 2's crediting, the chain re-run for the page
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on eba8e97c01fbbbe0380c35b4acc31ad56cfa4fc496065afb7e7bd6a4d7a1d39a (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.07 APPENDED:** confirmed on `8452f2c8`, slice
+  `bc2010d4dca23a4a24e6514baedefa92214a973c363d779086793e5b0a0accbe`, commit `e46d0f3`, pushed; suite 531 last; ruff
+  clean.
+  **SHEET EDIT** (P-13.06's reviewer decision: the refresh before the page's run; convention 5's form): the USDS
+  sheet's USDT row takes Tether's 2026-09-30 attestation, the tag already signed on `intake-sheet-usde.md`
+  (`[AGENT-SUPPLIED 2026-11-28: "as at 30 September 2026"; … sha256 65078231…654f]`), cadence "quarterly BDO
+  attestation"; sheet `935357b8` → `38fd4d3f`, mirror regenerated, rubric header stamp → `fd8afbe2`, an
+  `intake_trigger` logged before the run. The CDP sheet's two USDT rows are not touched here (their own follow-up).
+  **MEMBER 2** (P-13.07's reviewer decision): `stress.member2_candidates` takes `exit_of`, and a pool of more than two
+  coins credits its whole depth to its exit coin `j`; two-coin pools unchanged.
+  **THE CHAIN, re-run for the page** (rehearsed first in a throwaway copy, deleted; no process terminated): run at
+  26523176, bundle `out/bundles/USDS/26523176.json` (`f1b58141`; sha256 `ac4ebcb2…3e1b`), 24 of 24, T-07 and T-36 at
+  Level 1; tree `out/trees/USDS/26523176.json` (`cabe87c3`; sha256 `148eb1e4…6245`), 11 of 11, ledger coverage
+  0.993067, worst staleness row spUSDT at 60 days (2026-09-30); stress `out/stress/USDS/26523176.json` (`d2aa11b1`;
+  sha256 `3a4c8c8e…fa84`), 8 of 8, S1-h05 coverage 0.964653; Member 2's candidates USDC through the module (2,044.13M,
+  0.9516) and USDT through 3pool (104.01M, 0.0484), so USDC stays the target with 3pool's depth on its real exit coin.
+  **REVIEWER DECISIONS, overrulable by Amin:** the CDP sheet's two USDT rows deferred to their own round (a
+  three-token chain re-run); the cadence text replaced whole from the signed USDe row; an n>2 pool's depth credited
+  whole to its exit coin `j`.
+  **IMPLEMENTER DEFAULTS:** the mirror's `agent_source` ids renumbered `S03`–`S09` in sheet order with the Tether
+  source inserted; nothing outside `config/usds_sheet.toml` refers to them.
+  **PROOFS:** suite **531 passed**, run last; ruff clean; the two-coin path of `member2_candidates` is unchanged, so
+  the six other tokens' stress files keep their bytes (the suite's stress tests).
+  **AS-COUNTED.** Builder: two figures truncated against their evidence (0.9515, 0.993066); the CDP USDT follow-up
+  left out of Follow-ups spawned; the measuring script's output missing from the read-back (all found at review call
+  1). Design layer: none.
+  **TOKENS** (S9a review call 1: 51,846 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  20:11:56Z): claude-opus-5-5: 751 msgs, input 1,536, output 841,096, cache write 2,323,511, cache read 243,448,386 ·
+  claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `docs/context/intake-sheet-usds.md`, `docs/context/rubic_v1.md`, `config/usds_sheet.toml`,
+  `out/bundles/USDS/26523176.json`, `out/trees/USDS/26523176.json`, `out/stress/USDS/26523176.json` (new),
+  `out/logs/events_usds.jsonl`, `src/factory/stress.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** the Tether 2026-09-30 refresh of the CDP sheet's two USDT rows (P-13.06 follow-up; CDP
+  outputs re-run in that round); the report stage and the held page (gate (d)).

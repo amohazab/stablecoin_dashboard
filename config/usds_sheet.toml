@@ -1,10 +1,10 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheet-usds.md, USDS section.
-# Derived from sheet version sha256_first8 = 935357b8.
+# Derived from sheet version sha256_first8 = 38fd4d3f.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "935357b8"
+sheet_hash = "38fd4d3f"
 
 near_bound_threshold = 0.80
 counterparties = "memo #4 §14 — each allocator by its on-chain name and vault (Spark; Grove, two vaults; Obex; Prysm; Nova; Pattern; Interval), each RWA vault with debt by its registry name, and Circle (issuer of the swap module's boxed USDC); unnamed parties printed as unnamed."
@@ -34,9 +34,9 @@ source = "AGENT-SUPPLIED 2026-11-28: October 2026 examination report, report dat
 [[disclosure]]
 row_key = "USDT (via SparkLend spUSDT, one layer down)"
 memo_row = "USDT"
-disclosure_cadence = "quarterly BDO attestation + daily transparency page"
-last_disclosure_date = "2026-06-30"
-source = "ANALYST-SUPPLIED 2026-09-13: tether.io/transparency; Q2 2026 as-of, published 2026-07-31"
+disclosure_cadence = "quarterly BDO attestation"
+last_disclosure_date = "2026-09-30"
+source = "AGENT-SUPPLIED 2026-11-28: \"as at 30 September 2026\"; https://assets.ctfassets.net/vyse88cgwfbl/7nQYtcoP9GxIUFSyro2dGK/8d0521470b9e99c8c0831019cabea4ee/ISAE_3000R_-_Opinion_Tether_International_Financial_Figure_30-09-2026.pdf; as-of 2026-09-30; sha256 65078231c56c094b7f6a4addae578f864d0ec6a528fa8507664d8e3caa4c654f"
 
 # oracle_feed[] - DET-54/55, 0 signed rows (P-7.01 R21).
 
@@ -97,6 +97,14 @@ sha256 = "b6af59ec5e8b83dff32fd37c3fb273d960bbc61105a1598921030c3776c2c833"
 
 [[agent_source]]
 id = "S03"
+value = "\"as at 30 September 2026\""
+url = "https://assets.ctfassets.net/vyse88cgwfbl/7nQYtcoP9GxIUFSyro2dGK/8d0521470b9e99c8c0831019cabea4ee/ISAE_3000R_-_Opinion_Tether_International_Financial_Figure_30-09-2026.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "65078231c56c094b7f6a4addae578f864d0ec6a528fa8507664d8e3caa4c654f"
+
+[[agent_source]]
+id = "S04"
 value = "USDS / USD on Ethereum: proxy 0xfF30586cD0F29eD462364C7e81375FC0C71219b1, heartbeat 82800 s, deviation threshold 0.3 %, decimals 8"
 url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
 asof = "NOT-STATED"
@@ -104,7 +112,7 @@ date = "2026-11-29"
 sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
 
 [[agent_source]]
-id = "S04"
+id = "S05"
 value = "DAI / USD on Ethereum: proxy 0xAed0c38402a5d19df6E4c03F4E2DceD6e29c1ee9, heartbeat 3600 s, deviation threshold 0.25 %, decimals 8"
 url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
 asof = "NOT-STATED"
@@ -112,7 +120,7 @@ date = "2026-11-29"
 sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
 
 [[agent_source]]
-id = "S05"
+id = "S06"
 value = "converter \"Converts DAI to USDS at a fixed ratio of 1:1 and vice versa. No fees assessed. Fees cannot be enabled on this route in the future.\""
 url = "https://developers.skyeco.com/quick-start/protocol/token-routes/"
 asof = "NOT-STATED"
@@ -120,7 +128,7 @@ date = "2026-11-29"
 sha256 = "9fe1fe77fe0318b1d1a2a1d55cfee81f2e3c31b1ed892e03603b54ee609e4e27"
 
 [[agent_source]]
-id = "S06"
+id = "S07"
 value = "\"stUSDS lends USDS against SKY collateral, and you bear the first loss.\""
 url = "https://docs.sky.money/legal/skybase-international/user-risks.md"
 asof = "2026-11-19"
@@ -128,7 +136,7 @@ date = "2026-11-29"
 sha256 = "ef94b735e6941771ea6e082f89d3eca923dddf0b00f187d3dd8afa2231cbde2c"
 
 [[agent_source]]
-id = "S07"
+id = "S08"
 value = "\"Skybase International Terms of Use\", Version 2.0; no redemption right or reserve claim on USDS/DAI is granted; \"Skybase International does not control or operate any version of the Sky Protocol\""
 url = "https://docs.sky.money/legal/skybase-international/terms-of-use.md"
 asof = "2026-09-01"
@@ -136,7 +144,7 @@ date = "2026-11-29"
 sha256 = "8d0e17f965523bebbf8993480635f1d797abe98ad9d4a283eb2f42915c8b1e35"
 
 [[agent_source]]
-id = "S08"
+id = "S09"
 value = "\"Fees have not been activated for DAI -> USDC and USDC -> DAI. Fees could change in the future.\""
 url = "https://developers.skyeco.com/protocol/liquidity/litepsm/"
 asof = "NOT-STATED"

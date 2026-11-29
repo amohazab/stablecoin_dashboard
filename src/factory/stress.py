@@ -465,7 +465,8 @@ def _label_of(cfg, asset: str, flags: list, tree_labels: dict | None = None) -> 
 
 def member2_candidates(bundle, frozen, per_pool_2: dict, venues: list,
                        cfg, base_comp: dict, base_dec: dict,
-                       flags: list, tree_labels: dict | None = None) -> list[Member2Candidate]:
+                       flags: list, tree_labels: dict | None = None,
+                       exit_of: dict | None = None) -> list[Member2Candidate]:
     """DET-50's candidate table at s = 2% (R-B3.1).
 
     Three bases, each keeping the asset's OWN label: a pool's paired asset
@@ -484,6 +485,12 @@ def member2_candidates(bundle, frozen, per_pool_2: dict, venues: list,
         if not r.paired_assets or d == 0:
             continue
         each = d // len(r.paired_assets)
+        if exit_of and r.address in exit_of:
+            # P-13.08 (P-13.07's reviewer decision): a pool of more than two coins is solved
+            # as swaps into its exit coin `j` alone, so its depth is credited to that coin
+            a = exit_of[r.address]
+            out[(a, "paired_direct")] = out.get((a, "paired_direct"), 0) + d
+            continue
         for a in r.paired_assets:
             # A composite paired asset is the LP token; the composition is keyed
             # by the BASE POOL it wraps, so the expansion is keyed off the label
@@ -564,8 +571,10 @@ def build_exit_depth(bundle, states: dict[str, PoolState], numeraire: str,
         rows.append(SensitivityRow(k=k, pools=sorted(ks[k]), depth_at_2pct=d,
                                    share_of_F=share))
     per_pool_2 = depth_at[Decimal("0.02")][0]
+    exit_of = {a: states[a].coins[exit_index(states[a], states[a].coins.index(numeraire))]
+               for a in states if states[a].n > 2}                     # P-13.08
     cands = member2_candidates(bundle, frozen, per_pool_2, venues, cfg,
-                               base_comp, base_dec, flags, tree_labels)
+                               base_comp, base_dec, flags, tree_labels, exit_of)
     by_asset: dict[str, int] = {}
     for r in frozen:
         d = per_pool_2.get(r.address, 0)
