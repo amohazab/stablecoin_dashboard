@@ -12525,3 +12525,68 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   that feeds the USDS page; the balance-sheet tree spot-check writer with the stress round; FR-U24's provenance from
   the next promoted run; the stress round (memo #4 §6, 19 cells; DET-35's instance; Member 2's crediting and the
   venue); then the report stage and the held page.
+
+## P-13.07 — USDS: the stress family (19 cells), A-76 and the first stress file
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 8452f2c88fea7983f50ab42c432aafe27c69f704c96c172f0d755357c1975468 (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.06 APPENDED:** confirmed on `2bdfc12d`, slice
+  `b15594e5aef387e3466b58d63bdfbfdb408774a60ba6cc4e48a292c546814792`, commit `5854556`, pushed; suite 530 last; ruff
+  clean. The 8 wei between the tree's `root.residual` and its reconciliation gap (review call 2's ruling 4):
+  `residual` is `supply_ruled` less one floor of Σ ilk debt, while the gap is net supply less the sum of per-sleeve
+  floors; both are integer division of rad to wad, so the two differ by rounding, not by a figure.
+  **CELLS** `src/factory/balance_cells.py` (memo #4 §6; gate 12 question 14): row 1, h ∈ {1%, 5%, 10%} of net
+  allocator exposure (Σ the tree's allocator nodes) and the largest Star in full; row 2, p ∈ {0.97, 0.93, 0.88} × LP
+  flight {0, 30, 60}%, loss (1 − p) × (pocket + inflow up to the module's ceiling headroom), the inflow on both sides
+  of coverage, depeg-pressure ratio = module-backed supply ÷ pool exit depth at s = 2% after the flight; row 3, {−20,
+  −35, −50, −70}% per collateral ilk (FR-U23) and on lockstake (FR-U12's ink), each ilk covered only by its own
+  collateral, capacity zero, stUSDS absorbing lockstake first; row 4, X ∈ {25%, 50%} of free float (net supply less
+  escrowed DAI and USDS), capacity the pocket. Every cell's post-loss ledger coverage on the tree's perimeter; the
+  buffer absorbs nothing; counterfactual lines per memo #4 §6.
+  **STRESS FOLD:** on archetype #4 the pools' numeraire is DAI (the frozen pool holds DAI), and `stress.psm_venue`
+  puts the LitePSM in the exit-depth curve as memo #1 §5.10's venue (its `tout` the exit fee, the pocket's balance,
+  closed when a fee reaches 2%); `StressReport.balance_sheet` (excluded when None); the R17 sheet
+  `write_stress_balance` lists the tree's node values and the pinned reads behind them (FR-U07, FR-U12, FR-U23,
+  FR-U24) and the headline cells — the balance-sheet sheet P-13.06 deferred.
+  **A-76** (rubric → `a6a4f4ce`): DET-35's archetype-#4 instance (one venue, the module's pocket; R-19's strict test;
+  never inside pool depth) and DET-44's (exactly the 19 cells, headline `S1-h05`), with their code.
+  **REHEARSAL** in throwaway copies with no `.env` (deleted; no process terminated): the first stopped on a copy
+  without the raw dump, the second failed DET-35 (the GSM-table branch), the third passed 8 of 8.
+  **FIRST STRESS FILE** `out/stress/USDS/26522973.json` (`aca90614`; sha256 `9d37a81e…4d19`; re-folded after review
+  call 1 with memo #4 §6's two counterfactual literals verbatim — against the first fold `47f1d6be`, only those
+  literals and the header hash differ, every figure byte-identical), 8 of 8 S2 rows, from bundle 26522973 and tree
+  `6e6b650c`: net allocator exposure 3,530.93M; headline S1-h05 loss 176.55M, ledger coverage 0.9931 → 0.9647; S1-max
+  (Spark, 2,027.76M) 0.6668; row 2 pocket 2,045.45M plus headroom 738.93M, S2-p93-f0 loss 194.91M, coverage 0.9658,
+  depeg-pressure ratio 26.77 (47.96 at f30, 238.22 at f60); row 3 bad debt 0 at −20%, −35% and −50%, 63.17M at −70%
+  (coverage 0.9829); row 4 free float 6,177.80M (escrowed 37.03M), S4-x25 ratio 0.00 (coverage 0.9908), S4-x50 10.03;
+  exit depth at s = 2% 104.01M from 3pool plus 2,045.45M from the module.
+  **NOT YET:** Member 2's candidates credit the module's pocket (`gsm_venue`, 0.9516) but split 3pool's 104.01M
+  equally between USDC and USDT (52.01M each); crediting to the exit coin `j` (P-13.05) lands before the report stage
+  prints the table; the report stage and the held page.
+  **REVIEWER DECISIONS, overrulable by Amin:** the LitePSM as DET-35's one venue (a `GsmVenue` at the pocket, `tout`
+  the exit fee, open while both fees are below 2%); row 2's headroom = the module's vat `line` less its debt, the
+  784.65M pre-minted buffer left out (the memo's bias row's reason names only the auto-line, flagged, not edited); row
+  2's forced-sell = pocket + inflow over pool depth only; stUSDS absorbing lockstake losses up to its total assets;
+  row 3 printed on the page only after FR-U12's hand check (R17; at the latest gate (d)), else the sheet's literal;
+  Member 2's crediting to exit coin `j` before the report stage.
+  **IMPLEMENTER DEFAULTS:** amounts in wad USD as decimal strings; the Star of a vault from its chainlog key (Grove's
+  two vaults one Star).
+  **PROOFS:** suite **531 passed** (530 + 1), run last; ruff clean; stress files exclude `balance_sheet` when None, so
+  the six other tokens' stress files keep their bytes (the suite's stress tests).
+  **AS-COUNTED.** Builder: the first stress rehearsal copied no raw dump; DET-44 first passed vacuously on archetype
+  #4; two figure-setting choices (headroom, forced-sell) were filed as implementer defaults, the same defect as
+  P-13.05; the rows 2 and 4 counterfactual literals were paraphrased from memo #4 §6; the fold's T-21 flag and
+  DET-35's T-37 string were left on archetype #4; the NOT YET sentence contradicted the file's `gsm_venue` row (all
+  found at review call 1). Design layer: P-13.05 and P-13.06 put Member 2's crediting into the stress round without a
+  crediting rule; the sheet's row 3 spot-check condition was left beside Amin's line 2677 with no ruling on which
+  artifact it gates; both are decided here.
+  **TOKENS** (S8 review call 1: 81,790 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  19:56:52Z): claude-opus-5-5: 703 msgs, input 1,438, output 812,492, cache write 2,215,826, cache read 225,992,108 ·
+  claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `out/stress/USDS/26522973.json` (new), `src/factory/balance_cells.py` (new),
+  `src/factory/{schema,spotcheck,stress}.py`, `src/factory/validate/harness.py`, `tests/test_usds_checks.py`,
+  `docs/context/rubic_v1.md`, `PROGRESS.md`.
+- **Follow-ups spawned:** the report stage (the page held under `held_first_publication`); Member 2's crediting; the
+  Tether 09-30 refresh before the page's run.

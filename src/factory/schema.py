@@ -1513,6 +1513,8 @@ class StressReport(BaseModel):
     synthetic: dict[str, Any] | None = None
     # Archetype #3 (Step 12): the 10 cells of memo #3 §6. Excluded when None.
     reserve: dict[str, Any] | None = None
+    # Archetype #4 (Step 13): the 19 cells of memo #4 §6. Excluded when None.
+    balance_sheet: dict[str, Any] | None = None
 
 
 def finalise_stress(report: StressReport) -> StressReport:
@@ -1540,4 +1542,6 @@ def _stress_exclude(report: StressReport, base: dict) -> dict:
     out = {**base, "synthetic": True} if report.synthetic is None else dict(base)
     if report.reserve is None:                       # archetype #3 only
         out["reserve"] = True
+    if report.balance_sheet is None:                 # archetype #4 only
+        out["balance_sheet"] = True
     return out

@@ -340,6 +340,19 @@ def k_subsets(frozen: list) -> dict[str, list[str]]:
     return out
 
 
+def psm_venue(bundle) -> GsmVenue:
+    """A-76 (memo #4 §5 (2); memo #1 §5.10): the LitePSM as a deterministic exit venue -
+    a holder exits DAI into the pocket's USDC at `tout`; it enters a curve point iff
+    `tout < s` (R-19's strict test, DET-35's instance), at the pocket's balance."""
+    r = bundle.balance_sheet.reads["FR-U07"].value
+    fee = Decimal(r["tout"]) / Decimal(10 ** 18)
+    halted = max(r["tin"], r["tout"]) >= 2 * 10 ** 16
+    return GsmVenue(gsm=r["pocket"], boxed_asset=r["gem"], underlying=r["gem"],
+                    fee_exit=fee, exchange_rate=Decimal(1),
+                    balance=r["pocket_gem"] * 10 ** (18 - r["gem_decimals"]),
+                    enters=not halted, reason="swap module halted" if halted else "open")
+
+
 def gsm_venues(bundle, rpc, reads: dict) -> list[GsmVenue]:
     """DET-35 / §5.10. `fee_exit` is the BUY fee — the fee a GHO holder pays to
     leave into the boxed asset (F12); FR-G14's `getSellFee` is the MINT
@@ -1232,6 +1245,7 @@ def fold(inputs: dict, rpc=None) -> StressReport:
     cells: list = []
     synthetic = None
     reserve = None
+    balance = None
     refs: list = []
     assumptions: dict = {}
     mech = Mechanism()
@@ -1241,16 +1255,31 @@ def fold(inputs: dict, rpc=None) -> StressReport:
         base_comp: dict = {}
         base_dec: dict = {}
         numeraire = _token_address(cfg, b.header.token)
+        if getattr(b, "balance_sheet", None) is not None:   # P-13.07: the pools hold DAI
+            numeraire = cfg.root("dai_token").address
         frozen = sorted(r.address for r in b.pools if r.in_frozen_set)
         states = read_pool_states(rpc, cfg, frozen, numeraire, reads, base_vps,
                                   base_comp, base_dec)
         venues = gsm_venues(b, rpc, reads)
+        if getattr(b, "balance_sheet", None) is not None:   # A-76: the LitePSM, §5.10
+            venues = [psm_venue(b)]
         exit_depth = build_exit_depth(b, states, numeraire, venues, cfg, reads,
                                       base_vps, base_comp, base_dec, flags, rpc,
                                       {p.address: p.label for p in t.paired_assets})
-        flags += [f"T-21 GSM {v.gsm} {v.reason} — venue closed in every cell"
-                  for v in venues if not v.enters]
-        if b.reserve is not None:          # archetype #3 (Step 12): ten cells, no mechanism
+        if getattr(b, "balance_sheet", None) is None:   # T-21 is GHO's; T-37 is DET-96's
+            flags += [f"T-21 GSM {v.gsm} {v.reason} — venue closed in every cell"
+                      for v in venues if not v.enters]
+        if getattr(b, "balance_sheet", None) is not None:   # archetype #4: 19 cells (P-13.07)
+            from factory.balance_cells import build as build_balance
+            k90 = k_subsets([r for r in b.pools if r.in_frozen_set])["90"]
+            balance = build_balance(
+                b, t, lambda lp: _depth_after_flight(states, numeraire, k90, lp)[0])
+            balance["pool_indices"] = {
+                a: {"i": states[a].coins.index(numeraire),
+                    "j": exit_index(states[a], states[a].coins.index(numeraire))}
+                for a in k90}
+            mech = Mechanism()
+        elif b.reserve is not None:        # archetype #3 (Step 12): ten cells, no mechanism
             from factory.reserve_cells import build as build_reserve
             k90 = k_subsets([r for r in b.pools if r.in_frozen_set])["90"]
             reserve = build_reserve(
@@ -1267,7 +1296,8 @@ def fold(inputs: dict, rpc=None) -> StressReport:
             mech = Mechanism()
         else:
             mech = build_mechanism(b, cfg, rpc, inputs["raw"])
-        if b.synthetic is not None or b.reserve is not None:
+        if (b.synthetic is not None or b.reserve is not None
+                or getattr(b, "balance_sheet", None) is not None):
             pass                           # the rows are built above
         elif b.branched is not None:       # BOLD: a trove book per branch (A-59)
             from factory.bold_cells import build as build_bold
@@ -1322,10 +1352,11 @@ def fold(inputs: dict, rpc=None) -> StressReport:
         cells=cells,
         reference_points=refs,
         assumptions=assumptions,
-        structural_zero=(None if synthetic is not None or reserve is not None else
+        structural_zero=(None if synthetic is not None or reserve is not None
+                         or balance is not None else
                          structural_zero(b.header.token, cells, b.supply.supply_ruled,
                                          assumptions)),
-        flags=flags, synthetic=synthetic, reserve=reserve)
+        flags=flags, synthetic=synthetic, reserve=reserve, balance_sheet=balance)
 
 
 # ------------------------------------------------------------------ I/O -----
@@ -1346,7 +1377,7 @@ def emit(repo: pathlib.Path, bundle, tree, report: StressReport,
         "checks": run_stress_checks(bundle, tree, report, m4_fields, set_file)})
     ok = (all(r.result == "pass" for r in report.checks)
           and (bool(report.cells) or report.synthetic is not None   # P-10.09
-               or report.reserve is not None)
+               or report.reserve is not None or report.balance_sheet is not None)
           and not report.header.stale_sheet)
     report = finalise_stress(report)
     token, blk = report.header.token, report.header.run_block
@@ -1359,7 +1390,10 @@ def emit(repo: pathlib.Path, bundle, tree, report: StressReport,
         # rehearsal artifact has nothing to verify by hand. Gitignored with the
         # rest of `out/spotcheck/`.
         from factory.spotcheck import write_stress, write_stress_synthetic
-        if report.reserve is not None:
+        if report.balance_sheet is not None:
+            from factory.spotcheck import write_stress_balance
+            write_stress_balance(bundle, tree, report, repo)
+        elif report.reserve is not None:
             from factory.spotcheck import write_stress_reserve
             write_stress_reserve(bundle, report, repo)
         elif report.synthetic is not None:

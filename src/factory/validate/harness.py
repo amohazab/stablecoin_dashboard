@@ -2384,6 +2384,25 @@ def det_43(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
 
 def det_44(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
     """Counterfactual lines: present, under metric 4, never cells."""
+    if getattr(r, "balance_sheet", None) is not None:                  # A-76
+        from factory.balance_cells import CELL_COUNT, HEADLINES, HS, LP_FLIGHTS, PRICES, SHOCKS, XS
+        want = ([c for c, _ in HS] + ["S1-max"]
+                + [f"S2-p{int(p * 100)}-f{int(f * 100)}" for p in PRICES for f in LP_FLIGHTS]
+                + [f"S3-d{int(d * 100)}" for d in SHOCKS] + [f"S4-x{int(x * 100)}" for x in XS])
+        cells = r.balance_sheet["cells"]
+        ids = [c["id"] for c in cells]
+        if ids != want or len(ids) != CELL_COUNT:
+            raise Level3(f"DET-44: cells {ids} != memo #4 §6's {CELL_COUNT}")
+        need = {2: "cf.module_halted", 3: "cf.clippers_clear", 4: "cf.module_halted"}
+        for c in cells:
+            got = {ln["id"] for ln in c["counterfactual_lines"]}
+            if c["row"] in need and need[c["row"]] not in got:
+                raise Level3(f"DET-44: {c['id']} missing {need[c['row']]}")
+            if got & set(ids):
+                raise Level3(f"DET-44: {c['id']} uses a counterfactual ID as a cell")
+        if r.balance_sheet["headlines"] != HEADLINES:
+            raise Level3("DET-44: headlines differ from memo #4 §6")
+        return f"{CELL_COUNT} cells, headline {HEADLINES['row1']}"
     if r.reserve is not None:                                          # A-68
         cells = r.reserve["cells"]
         ids = {c["id"] for c in cells}
@@ -2937,10 +2956,33 @@ def det_50(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
             + (f"{want} at {lead.share} via {lead.basis}" if lead else "none") + unasserted)
 
 
+def _det_35_balance_sheet(b: Bundle, r: StressReport, venues: dict) -> str | None:
+    """A-76 (memo #4 §5 (2); memo #1 §5.10): one venue, the swap module's pocket, at its
+    boxed gem; it enters iff both fees are below 2%; at each curve point its contribution
+    is the pocket's balance iff `tout < s` (R-19's strict test), never inside pool depth."""
+    p = b.balance_sheet.reads["FR-U07"].value
+    if list(venues) != [p["pocket"]]:
+        raise Level3(f"DET-35: venue rows {sorted(venues)} != the module's pocket")
+    v = venues[p["pocket"]]
+    halted = max(p["tin"], p["tout"]) >= 2 * 10 ** 16
+    if v.boxed_asset != p["gem"] or v.enters == halted:
+        raise Level3("DET-35: the module venue's asset or inclusion contradicts its reads")
+    if v.balance != p["pocket_gem"] * 10 ** (18 - p["gem_decimals"]):
+        raise Level3("DET-35: the module venue's balance is not the pocket's")
+    for pt in r.exit_depth.depth_curve:
+        want = v.balance if (v.enters and v.fee_exit < pt.s) else 0
+        if pt.gsm_contribution != want:
+            raise Level3(f"DET-35: module contribution at s={pt.s} is "
+                         f"{pt.gsm_contribution}, R-19 gives {want}")
+    return "swap module halted — venue closed in every cell" if halted else None
+
+
 def det_35(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
     """§5.10's deterministic venue. One row per live GSM; R-19's STRICT
     inclusion test; the contribution never inside the pool-depth line."""
     venues = {v.gsm: v for v in r.exit_depth.gsm_venues}
+    if getattr(b, "balance_sheet", None) is not None:                 # A-76
+        return _det_35_balance_sheet(b, r, venues)
     if set(venues) != {g.address for g in b.gsms}:
         raise Level3(f"DET-35: venue rows {sorted(venues)} != live GSMs "
                      f"{sorted(g.address for g in b.gsms)}")

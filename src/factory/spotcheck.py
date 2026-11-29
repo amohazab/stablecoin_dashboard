@@ -1328,3 +1328,40 @@ def write_spotcheck_usds(bundle, out_dir: pathlib.Path) -> pathlib.Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(spotcheck_usds_text(bundle), encoding="utf-8")
     return path
+
+
+def write_stress_balance(bundle, tree, report, repo: pathlib.Path) -> pathlib.Path:
+    """P-13.07 (R17): archetype #4's stress sheet - the tree's node values and the pinned
+    reads behind them (FR-U07, FR-U12, FR-U23, FR-U24), the headline cells, at `run_block`."""
+    rb = bundle.header.run_block
+    r = {k: v.value for k, v in bundle.balance_sheet.reads.items()}
+    bs, st = tree.balance_sheet, report.balance_sheet
+    out = [f"# Spot-check - USDS stress at run_block {rb}", "",
+           "Every read is an eth_call at block " + str(rb) + "; amounts in wad unless named.", "",
+           "## Tree nodes (value = backing counted up to the sleeve's debt)", ""]
+    out += [f"- {n['name']}: {n['label']}, {n['value']}" for n in bs["nodes"]]
+    out += ["", f"Backing {tree.root.backing_value}; net supply {bs['net_supply']['net']}; "
+            f"ledger coverage {bs['ledger_coverage']}.", "", "## Pinned reads", ""]
+    p = r["FR-U07"]
+    out.append(f"1. LitePSM pocket {p['pocket']}: USDC `balanceOf` = {p['pocket_gem']}; "
+               f"module DAI `balanceOf` = {p['module_dai']}; tin {p['tin']}, tout {p['tout']}.")
+    for k, (ilk, c) in enumerate(sorted(r["FR-U23"].items()), 2):
+        out.append(f"{k}. {ilk}: gem {c['gem']} `balanceOf({c['join']})` = {c['held']}; "
+                   f"spot × mat (ray) = {c['price_ray']}; Art × rate = {c['debt_rad']}.")
+    ls = r["FR-U12"]
+    out.append(f"- Lockstake: Σ ink {ls['ink']} over {ls['urns']} urns; largest urn "
+               f"{ls['largest_urn']} ink {ls['largest_urn_ink']}; lsSKY totalSupply "
+               f"{ls['lssky_total_supply']}.")
+    for vk, v in sorted(r["FR-U24"].items()):
+        for sym, h in sorted(v["held"].items()):
+            out.append(f"- {vk} {sym} {h['token']}: units {h['units']}, assets {h['assets']} "
+                       f"over {', '.join(v['addresses'])}.")
+    out += ["", "## Headline cells", ""]
+    for cid in st["headlines"].values():
+        c = next(x for x in st["cells"] if x["id"] == cid)
+        out.append(f"- {cid}: loss {c['loss']}, post-loss coverage {c['post_loss_coverage']}, "
+                   f"depeg-pressure ratio {c.get('depeg_pressure_ratio')}.")
+    path = repo / "out/spotcheck/USDS" / f"stress-{rb}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return path

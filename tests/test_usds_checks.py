@@ -161,3 +161,28 @@ def test_the_promoted_tree_replays_from_its_bundle():
     rec = t.balance_sheet["reconciliation"]
     assert abs(Decimal(rec["difference"])) < 10 ** 6            # wad rounding, far below a cent
     assert Decimal(t.balance_sheet["ledger_coverage"]) < 1
+
+
+def test_the_promoted_stress_file_carries_memo_4s_nineteen_cells():
+    """P-13.07 (A-76): the first USDS stress file - 19 cells in memo #4 §6's order, the
+    headline S1-h05, each row's coverage on the tree's basis; DET-44 holds."""
+    import pathlib
+    from decimal import Decimal
+
+    from factory.schema import Bundle, StressReport, VerifiabilityTree
+    from factory.validate.harness import det_44
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    r = StressReport.model_validate_json(
+        (repo / "out/stress/USDS/26522973.json").read_text("utf-8"))
+    t = VerifiabilityTree.model_validate_json(
+        (repo / "out/trees/USDS/26522973.json").read_text("utf-8"))
+    b = Bundle.model_validate_json((repo / "out/bundles/USDS/26522973.json").read_text("utf-8"))
+    assert det_44(b, t, r) == "19 cells, headline S1-h05"
+    cells = {c["id"]: c for c in r.balance_sheet["cells"]}
+    head = cells["S1-h05"]
+    exposure = Decimal(r.balance_sheet["inputs"]["net_allocator_exposure"])
+    assert Decimal(head["loss"]) == Decimal("0.05") * exposure
+    net = Decimal(t.balance_sheet["net_supply"]["net"])
+    assert Decimal(head["post_loss_coverage"]) == (Decimal(t.root.backing_value)
+                                                   - Decimal(head["loss"])) / net
+    assert all(r_.result == "pass" for r_ in r.checks)
