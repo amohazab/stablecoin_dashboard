@@ -1290,6 +1290,16 @@ def _share_sum(s) -> Decimal:
     return sum((getattr(s, k) for k in TREE_LABELS), Decimal(0))
 
 
+def _reserve_values(b: Bundle, t: VerifiabilityTree) -> list[tuple[str, int]]:
+    """Archetype #3 (A-68): the (label, value) of each reserve-line node - the value from
+    the bundle's examined lines through the tree's own line map."""
+    label = {n.category: n.label for n in t.nodes}
+    line_of = t.reserve["line_of"]
+    if sorted(line_of.values()) != sorted(b.reserve.lines):
+        raise Level3("DET-14(a): the tree's lines are not the bundle's examined lines")
+    return [(label.get(c, "unlisted"), b.reserve.lines[line]) for c, line in line_of.items()]
+
+
 def _category_values(b: Bundle, t: VerifiabilityTree) -> list[tuple[str, int]]:
     """Archetype #2 (P-10.07): the (label, value) of each disclosure-category node -
     the value from the bundle's FR-U20 read, the label from the tree's own row."""
@@ -1302,8 +1312,8 @@ def det_14(b: Bundle, t: VerifiabilityTree) -> None:
     `backing_value`, exact; (b) classified shares + U = 1, each label replaying
     from the node values and from the bundle's own `share_of_backing`, 1e-6.
     Archetype #2: the node values are the six category amounts (FR-U20, D1)."""
-    if b.synthetic is not None:
-        rows = _category_values(b, t)
+    if b.synthetic is not None or b.reserve is not None:
+        rows = (_category_values if b.synthetic is not None else _reserve_values)(b, t)
         backing = sum(v for _, v in rows)
         if t.root.backing_value != backing:
             raise Level3(f"DET-14(a): backing_value {t.root.backing_value} != sum of "
@@ -1334,6 +1344,7 @@ def det_19(b: Bundle, t: VerifiabilityTree) -> None:
     replays against it; nothing is over `supply_ruled`; the stabilizer line is
     an amount (P-6.01 R1 retired the pending literal)."""
     rows = (_category_values(b, t) if b.synthetic is not None
+            else _reserve_values(b, t) if b.reserve is not None            # A-68
             else [(n.label, n.value) for n in b.nodes])                    # P-10.07
     backing = Decimal(sum(v for _, v in rows))
     want = {"terminal": ("terminal",), "terminal_other_layer": ("terminal_other_layer",),
@@ -1382,6 +1393,16 @@ def det_70(b: Bundle, t: VerifiabilityTree) -> None:
     `admin_surface`; a qualifying row needs a bucket; the shares are identical
     with the qualifier block removed."""
     from factory.tree import QUALIFYING, fold_shares, qualifier_of
+    if b.reserve is not None:                                         # A-68
+        from factory.reserve_tree import qualifier_reserve
+        rows, banner = qualifier_reserve(b)
+        if any(r.delay_bucket is None for r in rows):
+            raise Level3("DET-70: a qualifying row has no delay_bucket")
+        if t.qualifier != rows:
+            raise Level3("DET-70: qualifier[] does not replay from admin_surface")
+        if t.banner != banner:
+            raise Level3(f"DET-70: banner {t.banner!r} != replay {banner!r}")
+        return None
     if b.synthetic is not None:                                       # A-51 (P-10.08)
         from factory.synthetic_tree import qualifier_synthetic
         rows, banner = qualifier_synthetic(b)
@@ -1648,7 +1669,7 @@ def det_72(b: Bundle, t: VerifiabilityTree) -> str:
             and r.holder_type != "none"]
     bad, onchain = [], 0
     for i, p in enumerate(b.redemption_paths):
-        if p.r1_path == "none":
+        if p.r1_path in ("none", "issuer_offchain"):       # not an on-chain path
             continue
         onchain += 1
         prov = p.r10_provenance
@@ -1666,8 +1687,9 @@ def det_72(b: Bundle, t: VerifiabilityTree) -> str:
                        f", matching rows {matched or 'none'}")
     if bad:
         raise Level3("DET-72: " + "; ".join(bad))
-    return (f"{onchain} on-chain paths consistent" if onchain
-            else "no on-chain redemption path (R1 = none)")
+    return (f"{onchain} on-chain paths consistent" if onchain else
+            "no on-chain redemption path (R1 = "
+            + ", ".join(sorted({p.r1_path for p in b.redemption_paths})) + ")")
 
 
 def det_05(b: Bundle, t: VerifiabilityTree) -> str:
@@ -1742,6 +1764,14 @@ def det_15(b: Bundle, t: VerifiabilityTree) -> str:
         # A-59: recorded debt per branch; interest and batch fee not yet minted are in
         # no term, so the identity closes on minted supply with no named cause.
         o = sum(br.agg_recorded_debt + br.default_pool_debt for br in b.branched.branches)
+    elif b.reserve is not None:
+        # A-68 (memo #3 §2): A-29's form - O = mainnet totalSupply(); the evidence of the
+        # only mint path is the mint-burn role's holder set read at run_block.
+        if not b.reserve.role_holders.get("minter_burner"):
+            raise Level3("DET-15(b): the mint-burn role has no holder read (A-68)")
+        o = sp.total_supply
+        if sum(br.amount for br in sp.bridges) > o:
+            raise Level3(f"DET-15(b): the bridge escrow exceeds O {o}")
     elif b.synthetic is not None:
         # A-29: O = mainnet totalSupply(), with minter() uniqueness as evidence that no
         # second mint path exists; residual zero by construction; holder classes.
@@ -2180,6 +2210,26 @@ def det_43(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
 
 def det_44(b: Bundle, t: VerifiabilityTree, r: StressReport) -> str | None:
     """Counterfactual lines: present, under metric 4, never cells."""
+    if r.reserve is not None:                                          # A-68
+        cells = r.reserve["cells"]
+        ids = {c["id"] for c in cells}
+        for c in cells:
+            got = {ln["id"] for ln in c["counterfactual_lines"]}
+            need = ({"cf.issuer_redeems_at_par"} if c["row"] == 1 else
+                    {"cf.deposits_recovered"} if c["row"] == 2 else set())
+            if not need <= got:
+                raise Level3(f"DET-44: {c['id']} missing {sorted(need - got)}")
+            if got & ids:
+                raise Level3(f"DET-44: {c['id']} uses a counterfactual ID as a cell")
+            if c["row"] == 1 and ((c["depeg_pressure_ratio"] is None)
+                                  != (Decimal(c["exit_depth_2pct"]) == 0)):    # A-15
+                raise Level3(f"DET-44: {c['id']} ratio is null off A-15's zero-depth case")
+        want = [row1 for row1 in ("S1-x25-f0", "S1-x25-f30", "S1-x25-f60", "S1-x50-f0",
+                                  "S1-x50-f30", "S1-x50-f60")]
+        want += ["S2-bank", "S3-h050", "S3-h100", "S3-h300"]
+        if [c["id"] for c in cells] != want:
+            raise Level3(f"DET-44: cell set {[c['id'] for c in cells]} is not memo #3 §6's")
+        return f"{len(cells)} cells; row 1 and row 2 lines present (A-68)"
     if r.synthetic is not None:                                       # A-45 (P-10.09)
         cells = r.synthetic["cells"]
         ids = {c["id"] for c in cells}

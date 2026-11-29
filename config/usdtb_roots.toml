@@ -63,3 +63,14 @@ address = "0x66704dad467a7ca508b3be15865d9b9f3e186c90"
 description = "USDtb / USD"
 source = "intake-sheet-usdtb.md, Reference feed; FR-T10"
 date = 2026-11-28
+
+# ---- DET-10(d)-ii disappearance test: the frozen pool's factory index (P-12.05) --------
+# Written with the first freeze, the LUSD P-4.16 form.
+[[frozen_pool_index]]
+pool = "0xc2921134073151490193ac7369313c8e0b08e1e7"
+factory_root = "pool_factory_stable_ng"
+index = 314
+found_at_block = 26519688
+date = 2026-11-29
+method = "pool_list walk at freeze time: pool_count() = 1090, the pool appears at exactly one index (314)"
+member_coins = ["0xc139190f447e929f090edeb554d95abb8b18ac1c", "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"]

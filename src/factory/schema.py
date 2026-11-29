@@ -1107,6 +1107,9 @@ class VerifiabilityTree(BaseModel):
     # Archetype #2 (P-10.07): label rows, the reserve-fund slice, the supply classes,
     # the attested DET-55 rows. Excluded from serialisation when None.
     synthetic: dict[str, Any] | None = None
+    # Archetype #3 (Step 12): the examination, the line map and T-29's rows. Excluded
+    # from serialisation when None.
+    reserve: dict[str, Any] | None = None
 
 
 def finalise_tree(tree: VerifiabilityTree) -> VerifiabilityTree:
@@ -1121,7 +1124,8 @@ def finalise_tree(tree: VerifiabilityTree) -> VerifiabilityTree:
 
 def _tree_exclude(tree: VerifiabilityTree, base: set) -> set:
     return (base | ({"off_mainnet_line"} if tree.off_mainnet_line is None else set())
-            | ({"synthetic"} if tree.synthetic is None else set()))
+            | ({"synthetic"} if tree.synthetic is None else set())
+            | ({"reserve"} if tree.reserve is None else set()))
 
 
 def serialise_tree(tree: VerifiabilityTree) -> str:
@@ -1467,6 +1471,8 @@ class StressReport(BaseModel):
     # Archetype #2 (P-10.09): the three stress rows' cells, headlines, counterfactual
     # lines and K rows (memo #2 §6). Excluded from serialisation when None.
     synthetic: dict[str, Any] | None = None
+    # Archetype #3 (Step 12): the 10 cells of memo #3 §6. Excluded when None.
+    reserve: dict[str, Any] | None = None
 
 
 def finalise_stress(report: StressReport) -> StressReport:
@@ -1490,5 +1496,8 @@ def serialise_stress(report: StressReport) -> str:
 
 
 def _stress_exclude(report: StressReport, base: dict) -> dict:
-    """P-10.09: an archetype-#1 report carries no `synthetic` key."""
-    return {**base, "synthetic": True} if report.synthetic is None else base
+    """P-10.09: an archetype-#1 report carries no `synthetic` key (nor `reserve`)."""
+    out = {**base, "synthetic": True} if report.synthetic is None else dict(base)
+    if report.reserve is None:                       # archetype #3 only
+        out["reserve"] = True
+    return out

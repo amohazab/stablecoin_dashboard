@@ -1203,6 +1203,7 @@ def fold(inputs: dict, rpc=None) -> StressReport:
     flags: list[str] = []
     cells: list = []
     synthetic = None
+    reserve = None
     refs: list = []
     assumptions: dict = {}
     mech = Mechanism()
@@ -1221,14 +1222,24 @@ def fold(inputs: dict, rpc=None) -> StressReport:
                                       {p.address: p.label for p in t.paired_assets})
         flags += [f"T-21 GSM {v.gsm} {v.reason} — venue closed in every cell"
                   for v in venues if not v.enters]
-        if b.synthetic is not None:        # archetype #2 (P-10.09): three rows, no mechanism
+        if b.reserve is not None:          # archetype #3 (Step 12): ten cells, no mechanism
+            from factory.reserve_cells import build as build_reserve
+            k90 = k_subsets([r for r in b.pools if r.in_frozen_set])["90"]
+            reserve = build_reserve(
+                b, cfg, exit_depth,
+                lambda lp: _depth_after_flight(states, numeraire, k90, lp)[0])
+            reserve["pool_indices"] = {
+                a: {"i": states[a].coins.index(numeraire),
+                    "j": 1 - states[a].coins.index(numeraire)} for a in k90}
+            mech = Mechanism()
+        elif b.synthetic is not None:      # archetype #2 (P-10.09): three rows, no mechanism
             from factory.synthetic_cells import build as build_synthetic
             synthetic = build_synthetic(b, exit_depth)
             mech = Mechanism()
         else:
             mech = build_mechanism(b, cfg, rpc, inputs["raw"])
-        if b.synthetic is not None:
-            pass                           # the three rows are built above
+        if b.synthetic is not None or b.reserve is not None:
+            pass                           # the rows are built above
         elif b.branched is not None:       # BOLD: a trove book per branch (A-59)
             from factory.bold_cells import build as build_bold
             ks = k_subsets([r for r in b.pools if r.in_frozen_set])
@@ -1282,10 +1293,10 @@ def fold(inputs: dict, rpc=None) -> StressReport:
         cells=cells,
         reference_points=refs,
         assumptions=assumptions,
-        structural_zero=(None if synthetic is not None else
+        structural_zero=(None if synthetic is not None or reserve is not None else
                          structural_zero(b.header.token, cells, b.supply.supply_ruled,
                                          assumptions)),
-        flags=flags, synthetic=synthetic)
+        flags=flags, synthetic=synthetic, reserve=reserve)
 
 
 # ------------------------------------------------------------------ I/O -----
@@ -1305,7 +1316,8 @@ def emit(repo: pathlib.Path, bundle, tree, report: StressReport,
     report = report.model_copy(update={
         "checks": run_stress_checks(bundle, tree, report, m4_fields, set_file)})
     ok = (all(r.result == "pass" for r in report.checks)
-          and (bool(report.cells) or report.synthetic is not None)   # P-10.09
+          and (bool(report.cells) or report.synthetic is not None   # P-10.09
+               or report.reserve is not None)
           and not report.header.stale_sheet)
     report = finalise_stress(report)
     token, blk = report.header.token, report.header.run_block
@@ -1318,7 +1330,10 @@ def emit(repo: pathlib.Path, bundle, tree, report: StressReport,
         # rehearsal artifact has nothing to verify by hand. Gitignored with the
         # rest of `out/spotcheck/`.
         from factory.spotcheck import write_stress, write_stress_synthetic
-        if report.synthetic is not None:
+        if report.reserve is not None:
+            from factory.spotcheck import write_stress_reserve
+            write_stress_reserve(bundle, report, repo)
+        elif report.synthetic is not None:
             write_stress_synthetic(bundle, report, repo)
         else:
             write_stress(bundle, report, repo)

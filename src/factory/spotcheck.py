@@ -1235,3 +1235,61 @@ def write_spotcheck_usdtb(bundle, out_dir: pathlib.Path) -> pathlib.Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(spotcheck_usdtb_text(bundle), encoding="utf-8")
     return path
+
+
+def write_tree_reserve(bundle, tree, out_dir: pathlib.Path) -> pathlib.Path:
+    """R17 for the archetype-#3 tree: each share from its examined line."""
+    lines = bundle.reserve.lines
+    total = sum(lines.values())
+    out = [f"# Spot-check - USDtb tree at run_block {tree.run_block}", "",
+           f"Backing = {' + '.join(str(v) for v in lines.values())} = {total} "
+           "(examined US dollars, the signed sheet).", "",
+           "| node | line | examined USD | share = USD / backing | label |",
+           "|---|---|---|---|---|"]
+    node = {n.category: n for n in tree.nodes}
+    for c, line in tree.reserve["line_of"].items():
+        out.append(f"| {c} | {line} | {lines[line]} | {node[c].share} | {node[c].label} |")
+    st = tree.staleness
+    out += ["", "Staleness rows (recurses nodes): " + "; ".join(
+        f"{x.symbol}: {x.last_disclosure_date}, {x.staleness_days} d" for x in st.D),
+        "", f"Banner: {tree.banner}"]
+    path = out_dir / f"tree-{tree.run_block}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return path
+
+
+def stress_sheet_text_reserve(bundle, report) -> str:
+    """R17 for the archetype-#3 stress rows: the arithmetic, and the pinned pool reads."""
+    syn, rb = report.reserve, report.header.run_block
+    inp, x = syn["inputs"], syn["inputs"]["examination"]
+    out = [f"# Spot-check - USDtb stress at run_block {rb}", "",
+           f"Free float = totalSupply {inp['total_supply']} - bridge escrow "
+           f"{inp['bridge_escrow']} = {inp['free_float']} USDtb.", ""]
+    pool = report.exit_depth.sensitivity_rows[-1].pools
+    out += ["Pinned pool reads (each at run_block; sell USDtb, index i, for the paired "
+            "asset, index j):", ""]
+    for g in report.exit_depth.ground_truth:
+        ij = syn["pool_indices"][g.pool]
+        out.append(f"- pool {g.pool}: get_dy(i={ij['i']}, j={ij['j']}, dx={g.dx}) -> "
+                   f"{g.onchain_dy_at_dx} (block {rb}); at dx={g.dx + g.ddx} -> "
+                   f"{g.onchain_dy_at_dx_plus}")
+    out += ["", f"Modeled pools: {', '.join(pool)}", "",
+            "| cell | formula | value |", "|---|---|---|"]
+    for c in syn["cells"]:
+        if c["row"] == 1:
+            out.append(f"| {c['id']} | {c['X']} x {inp['free_float']} / "
+                       f"{c['exit_depth_2pct']} | {c['depeg_pressure_ratio']} |")
+        else:
+            out.append(f"| {c['id']} | ({x['reserves_total']} - {c['loss']}) / "
+                       f"{x['tokens_total']} | {c['post_loss_ratio']} |")
+    out += [f"| break-even haircut | {x['surplus']} / {x['line_buidl']} | "
+            f"{inp['break_even_haircut']} |"]
+    return "\n".join(out) + "\n"
+
+
+def write_stress_reserve(bundle, report, repo: pathlib.Path) -> pathlib.Path:
+    path = repo / "out/spotcheck/USDtb" / f"stress-{report.header.run_block}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(stress_sheet_text_reserve(bundle, report), encoding="utf-8")
+    return path

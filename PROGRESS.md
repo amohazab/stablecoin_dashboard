@@ -11759,3 +11759,59 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `tests/test_usdtb_adapter.py` (new), `src/factory/{config,mirror,rpc,run,schema,spotcheck}.py`,
   `src/factory/validate/harness.py`, `tools/freeze_pools.py`, `docs/context/rubic_v1.md`, `PROGRESS.md`.
 - **Follow-ups spawned:** the first freeze, the tree and the stress rows.
+
+## P-12.05 — USDtb's first freeze, the tree, the ten stress cells, the first promoted run
+
+- **Date:** 2026-11-29
+- **Type:** implementation + verification
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on eeb8a63b269472448d8172d3ef1edca7a5b39660efc755ecc57b1b5fd7099402
+- **Content:**
+  **P-12.04 APPENDED:** confirmed on `64751c5c`, slice `2326ba73`, commit `3034571`, pushed; suite 508 last;
+  review calls 81,571 and 87,483 agent tokens.
+  **FIRST FREEZE** `config/frozen_set_usdtb.json` (`9236fe9d`) at 26519688: one pool, Curve USDtb/USDC
+  `0xc2921134…e1e7` ($20,077,754 par), coverage 1.0000, DET-09 M 0.000059, `member2_target` null; no R-20 waiver.
+  Pool pin (factory index 314 of 1090) added to the roots; event log: `freeze`, and `intake_trigger` for sheet
+  `f0c3ec04`.
+  **FIRST PROMOTED RUN** at **26519713** (bundle `59dc46a9`): S0/S1 23 of 23 pass, no trigger. **Tree**
+  `998bdc35`, 11 of 11: bars 0 / 0 / 100; `recurses` (cash) 1.06%, `recurses_truncated` (BUIDL) 98.94%;
+  banner naming mint, seize, upgrade, set_parameters. **Stress** `4286e580`, 7 of 7: row 1 headline (25%, no
+  LP flight) 9.56× exit depth (25% of free float against 8,111,408 USDtb at s = 2%); 50% 19.12×; at 30% flight
+  29.80× and 59.60×; **at 60% flight no depth remains at s = 2% (A-15: ratio null, rendered ∞)**: at 26519713 the pool holds
+  10,242,229 USDtb and 9,835,526 USDC (19,981,270 LP); the 30% withdrawal asks for 6,020,705 of 9,835,526 USDC
+  (price after 0.998059), the 60% one for 9,831,769 of 9,835,526, leaving 3,757 (price 0.002105); row 2 99.155%;
+  row 3 99.675% / **99.179%** / 97.197%, break-even haircut 0.172%; reference 7-day fall 51.31%. Three
+  spot-check sheets in `out/spotcheck/USDtb/` (bundle, tree, stress; gitignored).
+  **CODE:** `src/factory/reserve_tree.py` and `reserve_cells.py` (new); `tree.fold` and `stress.fold` dispatch
+  on `bundle.reserve`; `VerifiabilityTree.reserve` and `StressReport.reserve`, excluded when None.
+  **A-68** (rubric → `8b755aa3`): archetype-#3 instances of DET-14, 15, 19, 30, 44, 70 and 72; A-15 applies to row 1.
+  **T-29:** at this run the examination is 60 days old and does not fire; it is past the bound from
+  2026-11-30, so a page published on or after that date needs a run that shows the flag, unless the October
+  examination is entered first.
+  **NOT YET:** the report stage (table, page, written slots, S3 rows' archetype-#3 instances); **DET-18's
+  archetype-#3 instance** (T-29 from `reserve.t29`; the present code reads bundle nodes, empty on a reserve
+  bundle), owed before any page.
+  **REVIEWER DECISIONS, overrulable by Amin:** A-15 extended to archetype #3's row 1; DET-30's rows sit on row 1's headline cell; A-68 as one entry with
+  seven instances; DET-15(b)'s clause that the bridge escrow does not exceed O.
+  P-10.09's one-pool rule applied: the three K rows are identical because F is one pool.
+  **IMPLEMENTER DEFAULTS:** the `[[frozen_pool_index]]` row (index 314 of 1090, from a chain read); the cell ids
+  `S1-x25-f0` … `S3-h300` and the tree's perimeter sentence; the banner tail is the sheet's sentence with a
+  capital and a full stop.
+  **AS-COUNTED.** Builder: DET-72's scope text stated R1 = none on an `issuer_offchain` path; A-68's first DET-44
+  clause reworded A-15 without citing it and `det_44` did not check it; the first read-back gave the zero-depth
+  conclusion without figures (and the Builder's chat line said the withdrawal exceeds the USDC side: it asks for
+  99.96% of it); the byte-identity proof left out stress files; the first draft had no defaults or as-counted
+  line, listed a P-10.09 point as a decision and omitted DET-18; the tree carried a second examination age.
+  Design layer: none.
+  **PROOFS:** suite **513 passed** (508 + 5; one test's token count 5 → 6); ruff clean; with USDtb's tree now
+  present the five other tokens' trees fold byte-identical to their folds without USDtb declared and their stored stress files re-serialise
+  byte-identical with unchanged `stress_hash`; no file of
+  another token changed.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T23:40:00Z`):
+  claude-opus-5-5: 126 msgs, input 266, output 118,621, cache write 474,543, cache read 7,154,162
+  claude-sonnet-5-5: 223 msgs, input 478, output 341,566, cache write 1,206,101, cache read 64,017,892
+- **Artifacts:** `config/frozen_set_usdtb.json`, `config/usdtb_roots.toml`, `out/{bundles,trees,stress}/USDtb/`,
+  `out/logs/events_usdtb.jsonl`, `src/factory/reserve_{tree,cells}.py` (new),
+  `src/factory/{schema,spotcheck,stress,tree}.py`, `src/factory/validate/harness.py`,
+  `docs/context/rubic_v1.md`, `tests/test_usdtb_tree_stress.py` (new), `tests/test_disclosure_snapshot.py`,
+  `PROGRESS.md`.
+- **Follow-ups spawned:** the report page, held under `held_first_publication`.

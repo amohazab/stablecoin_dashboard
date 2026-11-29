@@ -1,0 +1,2 @@
+{"date":"2026-11-29","freeze_block":26519688,"set_file_hash":"9236fe9d","set_file_path":"config/frozen_set_usdtb.json","source":"P-12.05 - USDtb first freeze, tools/freeze_pools.py, M = 0.000059","token":"USDtb","type":"freeze"}
+{"date":"2026-11-29","set_file_hash":"9236fe9d","sheet_hash":"f0c3ec04","source":"P-12.02 - USDtb intake sheet signed (gate 10); first freeze 9236fe9d at block 26519688","token":"USDtb","type":"intake_trigger"}

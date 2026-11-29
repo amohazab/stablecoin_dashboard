@@ -247,6 +247,9 @@ def fold(bundle: Bundle, cfg: Config, linked: dict | None = None,
     address to its name. Both resolved by `main`, so the fold stays pure."""
     b = bundle
     token = b.header.token
+    if b.reserve is not None:                         # archetype #3 (Step 12)
+        from factory.reserve_tree import fold_reserve
+        return fold_reserve(b, cfg)
     if b.synthetic is not None:                       # archetype #2 (P-10.07)
         from factory.synthetic_tree import fold_synthetic
         return fold_synthetic(b, cfg)
@@ -382,7 +385,10 @@ def main(repo: pathlib.Path, token: str) -> tuple[pathlib.Path, bool, Verifiabil
     written = VerifiabilityTree.model_validate_json(path.read_text(encoding="utf-8"))
     from factory.config import TOKEN_FILES
     from factory.spotcheck import write_tree, write_tree_synthetic
-    if bundle.synthetic is not None:                       # archetype #2 (P-10.09)
+    if bundle.reserve is not None:                         # archetype #3 (Step 12)
+        from factory.spotcheck import write_tree_reserve
+        write_tree_reserve(bundle, written, repo / "out/spotcheck" / token)
+    elif bundle.synthetic is not None:                     # archetype #2 (P-10.09)
         write_tree_synthetic(bundle, written, repo / "out/spotcheck" / token)
     else:
         write_tree(bundle, written, cfg, TOKEN_FILES[token]["labels"],
