@@ -40,6 +40,7 @@ from factory.depth import (
     A_PRECISION,
     BISECT_TOL,
     PoolState,
+    exit_index,
     pool_depth,
     withdraw_one_coin,
 )
@@ -213,16 +214,31 @@ def read_pool_states(rpc, cfg, pools: list[str], numeraire: str,
             bals.append(int(rpc.read([Call(addr, "balances(uint256)", ("uint256",),
                                            (k,))])[0].one()))
             reads[f"{addr}.balances({k})"] = _cr(addr, "balances(uint256)", rb, (k,))
-        if len(coins) != 2:
+        pin0 = pins.get(addr)
+        wide_ok = pin0 is not None and pin0.get("factory_root") == "pool_registry_main"
+        if len(coins) != 2 and not (wide_ok and len(coins) == 3):     # P-13.05: 3pool
             raise AssemblyStop(
                 f"{addr}: {len(coins)} coins — the depth solver models two-coin "
                 "stableswap pools only (memo §5.1); a wider pool needs a ruling.")
-        a_human, fee, admin_fee, vprice, tsupply = (
-            int(rpc.read([Call(addr, s, ("uint256",))])[0].one())
-            for s in ("A()", "fee()", "admin_fee()", "get_virtual_price()",
-                      "totalSupply()"))
-        for s in ("A()", "fee()", "admin_fee()", "get_virtual_price()", "totalSupply()"):
-            reads[f"{addr}.{s}"] = _cr(addr, s, rb)
+        if wide_ok:          # P-13.05: 3pool's LP supply sits on its separate `token()`
+            a_human, fee, admin_fee, vprice = (
+                int(rpc.read([Call(addr, s, ("uint256",))])[0].one())
+                for s in ("A()", "fee()", "admin_fee()", "get_virtual_price()"))
+            reg = cfg.root(pin0["factory_root"]).address    # the pool has no token() getter
+            lp = rpc.read([Call(reg, "get_lp_token(address)", ("address",), (addr,))]
+                          )[0].one().lower()
+            tsupply = int(rpc.read([Call(lp, "totalSupply()", ("uint256",))])[0].one())
+            for s in ("A()", "fee()", "admin_fee()", "get_virtual_price()"):
+                reads[f"{addr}.{s}"] = _cr(addr, s, rb)
+            reads[f"{reg}.get_lp_token"] = _cr(reg, "get_lp_token(address)", rb, (addr,))
+            reads[f"{lp}.totalSupply()"] = _cr(lp, "totalSupply()", rb)
+        else:
+            a_human, fee, admin_fee, vprice, tsupply = (
+                int(rpc.read([Call(addr, s, ("uint256",))])[0].one())
+                for s in ("A()", "fee()", "admin_fee()", "get_virtual_price()",
+                          "totalSupply()"))
+            for s in ("A()", "fee()", "admin_fee()", "get_virtual_price()", "totalSupply()"):
+                reads[f"{addr}.{s}"] = _cr(addr, s, rb)
         offpeg_r = rpc.read([Call(addr, "offpeg_fee_multiplier()", ("uint256",))])[0]
         offpeg = int(offpeg_r.one()) if offpeg_r.ok else None
         if offpeg is not None:
@@ -239,6 +255,17 @@ def read_pool_states(rpc, cfg, pools: list[str], numeraire: str,
                     "unknown and its shape cannot be discovered. Present config or "
                     "no run.")
             fac = cfg.root(pin["factory_root"]).address
+            if pin["factory_root"] == "pool_registry_main":           # P-13.05: 3pool
+                kind, rates = "plain_2020", [10 ** (36 - d) for d in decs]
+                out[addr] = PoolState(address=addr, kind=kind, coins=tuple(coins),
+                                      decimals=tuple(decs), balances=tuple(bals),
+                                      amp=a_human * A_PRECISION, fee=fee,
+                                      rates=tuple(rates), offpeg_fee_multiplier=None,
+                                      virtual_price=vprice, total_supply=tsupply)
+                if numeraire not in coins:
+                    raise AssemblyStop(f"{addr}: the analyzed token is not a coin of a "
+                                       "frozen pool — the frozen set is incoherent.")
+                continue
             is_meta = rpc.read([Call(fac, "is_meta(address)", ("bool",), (addr,))])[0]
             reads[f"{addr}.is_meta"] = _cr(fac, "is_meta(address)", rb, (addr,))
             if is_meta.ok and is_meta.one():
@@ -372,7 +399,7 @@ def record_ground_truth(rpc, states: dict[str, PoolState], depths: dict[str, int
     for addr, dx in sorted(depths.items()):
         p = states[addr]
         i = p.coins.index(numeraire)
-        j = 1 - i
+        j = exit_index(p, i)
         ddx = max(BISECT_TOL, dx // 10 ** 6)
         got = rpc.read([Call(addr, "get_dy(int128,int128,uint256)", ("uint256",),
                              (i, j, dx)),
@@ -503,7 +530,7 @@ def build_exit_depth(bundle, states: dict[str, PoolState], numeraire: str,
         for addr in ks["90"]:
             p = states[addr]
             i = p.coins.index(numeraire)
-            per_pool[addr] = pool_depth(p, i, 1 - i, s_num, S_DEN)
+            per_pool[addr] = pool_depth(p, i, exit_index(p, i), s_num, S_DEN)
         for v in venues:
             if gsm_enters(v, s):
                 gsm += v.balance
@@ -516,7 +543,8 @@ def build_exit_depth(bundle, states: dict[str, PoolState], numeraire: str,
         s2 = Decimal("0.02")
         s_num = int((Decimal(1) - s2) * S_DEN)
         d = sum(pool_depth(states[a], states[a].coins.index(numeraire),
-                           1 - states[a].coins.index(numeraire), s_num, S_DEN)
+                           exit_index(states[a], states[a].coins.index(numeraire)),
+                           s_num, S_DEN)
                 for a in ks[k])
         share = (Decimal(sum(r.tvl_at_par for r in frozen if r.address in ks[k]))
                  / Decimal(total_f)) if total_f else Decimal(0)
@@ -720,7 +748,7 @@ def depth_after_flight(states: dict, numeraire: str, k90: list[str],
     for addr in k90:
         p = states[addr]
         i = p.coins.index(numeraire)
-        j = 1 - i
+        j = exit_index(p, i)
         if lp > 0:
             amount = int(Decimal(p.total_supply) * lp)
             _dy, p = withdraw_one_coin(p, amount, j)
@@ -742,7 +770,7 @@ def _depth_after_flight(states: dict, numeraire: str, k90: list[str],
     for addr in k90:
         p = states[addr]
         i = p.coins.index(numeraire)
-        j = 1 - i
+        j = exit_index(p, i)
         if lp > 0:
             amount = int(Decimal(p.total_supply) * lp)
             _dy, p = withdraw_one_coin(p, amount, j)       # the paired side
@@ -787,7 +815,7 @@ def _shocked_depth_after_flight(states: dict, numeraire: str, k90: list[str],
     for addr in k90:
         p = states[addr]
         i = p.coins.index(numeraire)
-        j = 1 - i
+        j = exit_index(p, i)
         if lp > 0:
             amount = int(Decimal(p.total_supply) * lp)
             _dy, p = withdraw_one_coin(p, amount, j)
@@ -1147,7 +1175,7 @@ def _withdraw_ground_truth(rpc, states, numeraire, k90, reads) -> list[dict]:
     out = []
     for addr in k90:
         p = states[addr]
-        j = 1 - p.coins.index(numeraire)
+        j = exit_index(p, p.coins.index(numeraire))
         for lp in LPS:
             if lp == 0:
                 continue
@@ -1230,7 +1258,8 @@ def fold(inputs: dict, rpc=None) -> StressReport:
                 lambda lp: _depth_after_flight(states, numeraire, k90, lp)[0])
             reserve["pool_indices"] = {
                 a: {"i": states[a].coins.index(numeraire),
-                    "j": 1 - states[a].coins.index(numeraire)} for a in k90}
+                    "j": exit_index(states[a], states[a].coins.index(numeraire))}
+                for a in k90}
             mech = Mechanism()
         elif b.synthetic is not None:      # archetype #2 (P-10.09): three rows, no mechanism
             from factory.synthetic_cells import build as build_synthetic

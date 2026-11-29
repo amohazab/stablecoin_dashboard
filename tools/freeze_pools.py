@@ -22,7 +22,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from factory.config import load  # noqa: E402
-from factory.depth import pool_depth  # noqa: E402
+from factory.depth import exit_index, pool_depth  # noqa: E402
 from factory.discovery import catalog_get, fetch_candidates, value_candidates  # noqa: E402
 from factory.eventlog import FreezeEvent, append  # noqa: E402
 from factory.freeze import (  # noqa: E402
@@ -125,24 +125,6 @@ def main() -> int:
         print("  frozen", p.address, p.tvl_at_par, list(p.paired_assets),
               "zeroed", [(z.address, z.units) for z in p.zeroed_sides])
 
-    rows = [Row(p) for p in fs.pools]
-    k90 = k_subsets(rows)["90"]
-    states = read_pool_states(rpc, cfg, k90, numeraire, {}, {}, {}, {})
-    s_num = int((Decimal(1) - Decimal("0.02")) * S_DEN)
-    per_pool = {}
-    for addr in k90:
-        i = states[addr].coins.index(numeraire)
-        per_pool[addr] = pool_depth(states[addr], i, 1 - i, s_num, S_DEN)
-    names = analyzed_set(REPO)
-    tree_labels = {x: "linked" for x in names if x.lower() != numeraire}
-    cands2 = member2_candidates(None, rows, per_pool, [], cfg, {}, {}, [], tree_labels)
-    for c in cands2:
-        print("  member2 candidate", c.asset, c.depth_at_2pct, round(float(c.share), 4), c.label)
-    target = select_member2(cands2)
-    if cfg.pool_set.get("member2_target") == "none":    # a family with no Member 2
-        target = None
-    print("member2_target", target)
-
     pins = []
     for p in fs.pools:
         for root_id in FACTORY_ROOTS:
@@ -161,6 +143,30 @@ def main() -> int:
             raise SystemExit(f"{p.address}: not listed by any signed factory root")
     for pool, root_id, idx, n, _ in pins:
         print(f"  pin {pool} {root_id} index {idx} (pool_count {n})")
+
+    # P-13.05: the shape read below needs each frozen pool's pin (3pool's kind is its
+    # registry's); the pins are found first and handed to it, then printed for the roots file
+    if pins and not cfg.frozen_pool_index:
+        object.__setattr__(cfg, "frozen_pool_index",
+                           [{"pool": q[0], "factory_root": q[1], "index": q[2]} for q in pins])
+
+    rows = [Row(p) for p in fs.pools]
+    k90 = k_subsets(rows)["90"]
+    states = read_pool_states(rpc, cfg, k90, numeraire, {}, {}, {}, {})   # DAI: 3pool
+    s_num = int((Decimal(1) - Decimal("0.02")) * S_DEN)
+    per_pool = {}
+    for addr in k90:
+        i = states[addr].coins.index(next(c for c in nums if c in states[addr].coins))
+        per_pool[addr] = pool_depth(states[addr], i, exit_index(states[addr], i), s_num, S_DEN)
+    names = analyzed_set(REPO)
+    tree_labels = {x: "linked" for x in names if x.lower() != numeraire}
+    cands2 = member2_candidates(None, rows, per_pool, [], cfg, {}, {}, [], tree_labels)
+    for c in cands2:
+        print("  member2 candidate", c.asset, c.depth_at_2pct, round(float(c.share), 4), c.label)
+    target = select_member2(cands2)
+    if cfg.pool_set.get("member2_target") == "none":    # a family with no Member 2
+        target = None
+    print("member2_target", target)
 
     if a.write:
         from dataclasses import replace

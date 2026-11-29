@@ -118,3 +118,23 @@ def test_near_bound_instances_and_the_one_path():
     b.redemption_paths = [path.model_copy(update={"r2_who": "whitelisted"})]
     with pytest.raises(Level3, match="differs from the sheet"):
         det_66(b, {})
+
+
+def test_the_3pool_port_reproduces_get_dy_and_the_withdrawal_at_a_recorded_block():
+    """P-13.05 (R-17): block 26522815, `out/research/USDS/r17-3pool.txt` - the chain's
+    `get_dy` and `calc_withdraw_one_coin` against the `plain_2020` port, to the unit."""
+    from factory.depth import PoolState, exit_index, get_dy
+    st = PoolState(address="0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7", kind="plain_2020",
+                   coins=("dai", "usdc", "usdt"), decimals=(18, 6, 6),
+                   balances=(25965122577869551697073767, 24815441057736, 109379519295950),
+                   amp=400000, fee=1500000, rates=(10 ** 18, 10 ** 30, 10 ** 30),
+                   total_supply=None)
+    assert get_dy(st, 0, 1, 10 ** 24) == 999753710861
+    assert get_dy(st, 0, 2, 10 ** 25) == 10004414168510
+    assert get_dy(st, 1, 0, 10 ** 12) == 999856681056901696212497
+    assert get_dy(st, 2, 0, 10 ** 13) == 9984422107655226037784254
+    assert exit_index(st, 0) == 2
+    assert get_dy(st, 0, 2, 104012392138550063372477067) == 103910203494078
+    two = PoolState(address="x", kind="plain_v6", coins=("a", "b"), decimals=(18, 18),
+                    balances=(1, 1), amp=1, fee=0, rates=(1, 1))
+    assert exit_index(two, 0) == 1 and exit_index(two, 1) == 0

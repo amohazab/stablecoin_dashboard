@@ -45,7 +45,15 @@ A_PRECISION = 100
 PRECISION = 10 ** 18
 FEE_DENOMINATOR = 10 ** 10
 
-Kind = Literal["plain_v6", "ng", "metapool"]
+# P-13.04/05: `plain_2020` is Curve's 3pool, `StableSwap3Pool` `0xbebc4478…1c7`, vyper
+# 0.2.4 (verified source saved under out/research/USDS/src-3pool-0xbebc4478/). Its
+# `get_D` divides by `x * n` per coin (the metapool form); `amp` = A() with no A_PRECISION
+# in the source, which the precise `amp = A() * A_PRECISION` here reproduces exactly
+# (`(ann - A_PRECISION) / A_PRECISION` = `A*n - 1`); its `get_dy` converts out of xp space
+# FIRST and charges the fee after: `dy = (xp[j] - y - 1) * PRECISION / rates[j]`,
+# `dy - fee * dy / FEE_DENOMINATOR`. `get_y`, `get_y_D` and the one-coin withdrawal match
+# the shared code line for line.
+Kind = Literal["plain_v6", "ng", "metapool", "plain_2020"]
 
 
 class DepthError(Exception):
@@ -90,7 +98,7 @@ def get_D(xp: list[int], amp: int, kind: Kind) -> int:
     d = s
     ann = amp * n
     for _ in range(255):
-        if kind == "metapool":
+        if kind in ("metapool", "plain_2020"):
             d_p = d
             for x in xp:
                 d_p = d_p * d // (x * n)
@@ -171,6 +179,9 @@ def get_dy(p: PoolState, i: int, j: int, dx: int) -> int:
     x = xp[i] + dx * p.rates[i] // PRECISION
     y = get_y(i, j, x, xp, p.amp, d)
     dy = xp[j] - y - 1
+    if p.kind == "plain_2020":
+        dy = dy * PRECISION // p.rates[j]
+        return dy - p.fee * dy // FEE_DENOMINATOR
     if p.kind == "ng":
         if p.offpeg_fee_multiplier is None:
             raise DepthError(f"{p.address}: ng pool without offpeg_fee_multiplier")
@@ -217,6 +228,16 @@ def withdraw_one_coin(p: PoolState, lp_amount: int, i: int) -> tuple[int, PoolSt
     balances[i] -= dy
     return dy, PoolState(**{**p.__dict__, "balances": tuple(balances),
                             "total_supply": p.total_supply - lp_amount})
+
+
+def exit_index(p: PoolState, i: int) -> int:
+    """The coin a seller of coin `i` exits into. Two coins: the other one, unchanged for
+    every pool before P-13.05. More than two (NAMED IMPLEMENTER DEFAULT, P-13.05): the
+    paired coin with the largest rate-scaled balance at `run_block` - the deepest leg."""
+    if p.n == 2:
+        return 1 - i
+    xp = xp_mem(p.rates, p.balances)
+    return max((k for k in range(p.n) if k != i), key=lambda k: (xp[k], -k))
 
 
 # --------------------------------------------------------- the solver -------
@@ -332,7 +353,7 @@ def pool_depth(p: PoolState, i: int, j: int, s_num: int, s_den: int,
     return lo
 
 
-__all__ = ["A_PRECISION", "BISECT_TOL", "CAP_LITERAL", "DepthError",
+__all__ = ["A_PRECISION", "BISECT_TOL", "CAP_LITERAL", "DepthError", "exit_index",
            "FEE_DENOMINATOR",
            "PRECISION", "PoolState", "dynamic_fee", "get_D", "get_dy", "get_y",
            "marginal_price", "pool_depth", "withdraw_one_coin", "xp_mem"]

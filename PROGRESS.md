@@ -12384,3 +12384,74 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   `PROGRESS.md`.
 - **Follow-ups spawned:** the freeze round: the 3pool depth port, the first freeze and its intake line, the tree, the
   stress rows, the first promoted run.
+
+## P-13.05 — USDS: the 3pool depth port, the first freeze and the first promoted run
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on aada9a0c6bd9cdabdb82b5505cb2cce7ae963c4193b8930cb6cf93dd104bc29f (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.04 APPENDED:** confirmed on `09c0f902`, slice
+  `adf125b87e172a02439c5adb22f74b9f1fa15e26aec7101694f948e08fc431dd`, commit `0ace17b`, pushed; suite 528 last; ruff
+  clean.
+  **DEPTH PORT** (P-13.04's reviewer decision: an implementation port, not a ruling): `depth.Kind` gains `plain_2020`,
+  Curve's 3pool, from its verified source (`StableSwap3Pool`, vyper 0.2.4, saved under
+  `out/research/USDS/src-3pool-0xbebc4478/`): `get_D` in the metapool form (`x * n` per coin), the precise `amp = A()
+  × A_PRECISION` reproducing its `Ann − 1` exactly, and `get_dy` converting out of xp space before the fee; `get_y`,
+  `get_y_D` and the one-coin withdrawal unchanged. `stress.read_pool_states` admits three coins only for a pool pinned
+  to `pool_registry_main`, reads its LP supply through the registry's `get_lp_token` (the pool has no `token()`
+  getter), and `depth.exit_index` names the exit leg: two coins `1 − i`, unchanged for every pool before this entry;
+  more coins the paired coin with the largest rate-scaled balance (implementer default). **R-17 ground truth**
+  (`out/research/USDS/r17-3pool.txt`, block 26522815): 15 `get_dy` points over all five directions, the s = 2% point
+  (exit leg USDT, 104,012,392 DAI sold, 103,910,203 USDT out) and `calc_withdraw_one_coin` equal the chain to the
+  unit; no tolerance set.
+  **TOOL:** `tools/freeze_pools.py` finds each frozen pool's pin before the shape read and hands it over (3pool's kind
+  is its registry's).
+  **FIRST FREEZE** at block 26522820 (`config/frozen_set_usds.json`, `2f2482f4`; event logged): classes `main` and
+  `factory-stable-ng`, numeraires DAI and USDS, the self-referential set {sUSDS, stUSDS, sDAI}; 23 candidates, 2
+  excluded as `self_referential_wrapper` (`0x6bfa…8570`, USDS/stUSDS `0x2c7c…78ae`), 20 below the floor; DET-09 M
+  0.008808 over the on-chain total 160,235,678 (the set file; the three legs' stdout at this block was not saved); F =
+  {3pool}, coverage 0.9995; `member2_target` USDC as signed (sheet Pool set; gate 12 question 12). The freeze tool's
+  candidates tied because `member2_candidates` splits a pool's depth equally across its paired assets, with no venue
+  counted. Owed in the stress round: a three-coin pool's depth credited to its exit leg, and the LitePSM's USDC
+  counted (memo #4 §5 (4)). `[[frozen_pool_index]]`: 3pool at `pool_registry_main` index 0 of 49. The `intake_trigger`
+  line (sheet `05b2f9bd`, set `2f2482f4`) follows P-12.05's form.
+  **REHEARSAL** in a throwaway copy with no `.env` (deleted; no process terminated): run at 26522822, 24 of 24 S0/S1
+  rows pass, T-07 and T-36 at Level 1.
+  **FIRST PROMOTED RUN** at block 26522828: bundle `out/bundles/USDS/26522828.json` (`6a4760b0`; file sha256
+  `145ed41f33fb8d0ade8692ef9b0c77b724a326d367f8f268fdb103c5864b59eb`), 24 of 24 S0/S1 rows pass, worst level 1, T-07
+  (lockstake 0.8366 of `stUSDS.line()`) and T-36 (LSEV2-SKY-A); DET-32 by hand on the bundle: "T-02 (L1) off-venue
+  share > 25%: X 0.587483 (161659623 / 391886238); open point memo §11.6, dated 2026-11-29". Spot-check sheet
+  `out/spotcheck/USDS/26522828.md` (gitignored) for Amin's hand check (R17); stress row 3 waits for it.
+  **NOT YET:** the tree. Its fold needs two reads the signed registry lacks: each collateral ilk's gem held by its
+  join (memo #4 §2's cap needs the collateral value against the ilk's debt) and each allocator's holdings one layer
+  down (memo #4 §4). Both are owed as a sheet edit with new FR-U rows and a logged `intake_trigger`, then a second
+  promoted run, in the tree round. DET-28's instance lands with the tree round and DET-35's with the stress round,
+  each before the first artifact it checks is promoted. A-73's "before the first rehearsal's results are accepted" did
+  not hold: the rehearsal was accepted at P-13.04, and no tree or stress artifact exists yet (reviewer decision).
+  **REVIEWER DECISIONS, overrulable by Amin:** the exit leg of a three-coin pool is the paired coin with the largest
+  rate-scaled balance at `run_block` (USDT on 3pool), ties to the ascending index, recorded per stress file in
+  `pool_indices.j`; the round closes before the tree, and the tree round's sheet edit (two FR-U rows for reads memo #4
+  §2 and §4 already require) is not a gate, made in convention 5's form with the sheet and rubric stamps refreshed and
+  an `intake_trigger` logged; DET-28 with the tree round, DET-35 with the stress round, against A-73's wording.
+  **IMPLEMENTER DEFAULTS:** the freeze's pin read precedes its shape read; a `pool_registry_main` pin selects kind
+  `plain_2020`, DET-31's per-run `get_dy` check being the guard.
+  **PROOFS:** suite **529 passed** (528 + 1), run last; ruff clean on `src`, `tests` and the tool; the two-coin path
+  of `exit_index` is `1 − i`, so the six other tokens' depths, stress files and trees are unchanged (the suite's
+  recorded-depth and stress tests); `test_latest_committed_bundles_reserialise_byte_for_byte` covers seven tokens.
+  **AS-COUNTED.** Builder: the first port read 3pool's LP supply from the pool, and then from a `token()` getter the
+  source does not expose (two reverts before the registry read); the first dry freeze stopped because the pin was
+  computed after the shape read; the first draft wrote the R-17 block as 26522814 (the evidence file's run is
+  26522815, same state), cited three freeze legs with no saved source, filed the exit-leg choice, which sets a figure,
+  as an implementer default, and gave the tie-break as the reason for the USDC target (all found at review call 1);
+  the DET-32 quote truncated without a mark (review call 2; P-13.04's REHEARSAL quote is cut the same way). Design
+  layer: P-13.04's reviewer decision named the port and its R-17 check but not which leg a three-coin pool exits
+  through, or how its depth is credited to Member 2's candidates.
+  **TOKENS** (S6 review calls 81,669 and 32,829 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`,
+  read 19:12:03Z): claude-opus-5-5: 593 msgs, input 1,212, output 687,400, cache write 1,908,294, cache read
+  177,518,559 · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `config/frozen_set_usds.json` (new), `config/usds_roots.toml`, `out/bundles/USDS/26522828.json`
+  (new), `out/logs/events_usds.jsonl` (new), `src/factory/{depth,stress}.py`, `tools/freeze_pools.py`,
+  `tests/test_{usds_checks,disclosure_snapshot}.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** the tree round (the sheet edit for the two reads, the second promoted run, the fold); then
+  stress, the report stage and the held page.

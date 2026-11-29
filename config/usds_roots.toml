@@ -89,3 +89,14 @@ symbol = "WBTC"
 address = "0xa81fe04086865e63e12dd3776978e49deea2ea4e"
 source = "intake-sheet-usds.md, Sleeves and backing nodes - WBTC (ANALYST-SUPPLIED 2026-09-13)"
 date = 2026-09-13
+
+# ---- DET-10(d)-ii disappearance test: the frozen pool's registry index (P-13.05) ------
+# Written with the first freeze, the LUSD P-4.16 form.
+[[frozen_pool_index]]
+pool = "0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7"
+factory_root = "pool_registry_main"
+index = 0
+found_at_block = 26522820
+date = 2026-11-29
+method = "pool_list walk at freeze time: pool_count() = 49, the pool appears at exactly one index (0); remove_pool fills a freed slot with the last pool, so index 0 moves only if 3pool is removed"
+member_coins = ["0x6b175474e89094c44da98b954eedeac495271d0f", "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "0xdac17f958d2ee523a2206206994597c13d831ec7"]
