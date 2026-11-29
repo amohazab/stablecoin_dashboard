@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-11-28T19:29:24+00:00",
+ "fetched_at": "2026-11-29T01:00:47+00:00",
  "notes": {
   "crvUSD": "holderConcentration.top30 not reported by Webacy"
  },
  "ok": true,
  "reason": null,
- "snapshot_stamp": "20261128T192837Z"
+ "snapshot_stamp": "20261129T010001Z"
 }
