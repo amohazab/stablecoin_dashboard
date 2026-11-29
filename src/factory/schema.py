@@ -1144,6 +1144,9 @@ class VerifiabilityTree(BaseModel):
     # Archetype #3 (Step 12): the examination, the line map and T-29's rows. Excluded
     # from serialisation when None.
     reserve: dict[str, Any] | None = None
+    # Archetype #4 (Step 13): the node values, net supply, ledger coverage, the
+    # reconciliation and T-29's rows. Excluded from serialisation when None.
+    balance_sheet: dict[str, Any] | None = None
 
 
 def finalise_tree(tree: VerifiabilityTree) -> VerifiabilityTree:
@@ -1159,7 +1162,8 @@ def finalise_tree(tree: VerifiabilityTree) -> VerifiabilityTree:
 def _tree_exclude(tree: VerifiabilityTree, base: set) -> set:
     return (base | ({"off_mainnet_line"} if tree.off_mainnet_line is None else set())
             | ({"synthetic"} if tree.synthetic is None else set())
-            | ({"reserve"} if tree.reserve is None else set()))
+            | ({"reserve"} if tree.reserve is None else set())
+            | ({"balance_sheet"} if tree.balance_sheet is None else set()))
 
 
 def serialise_tree(tree: VerifiabilityTree) -> str:

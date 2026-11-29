@@ -77,3 +77,70 @@ symbol = "USDT"
 label = "recurses"
 label_source = "memo 4.5 USDT row - Tether attestation; same row config/labels.toml signed at P-3.24"
 date = 2026-11-29
+
+# ---- memo #4 §4's one layer down (FR-U24): a dated analyst list of the tokens read at each
+# allocator's ALM proxies and SubProxy. `valuation`: `atoken` (1:1 to `underlying`), `erc4626`
+# (convertToAssets to `underlying`), `nav_not_read` (counted in the unread remainder). A held
+# token not listed here is not read (P-13.06, from the P-13.01 inventory's holdings).
+[[lookthrough]]
+address = "0xc02ab1a5eaa8d1b114ef786d9bde108cd4364359"
+symbol = "spUSDS"
+valuation = "atoken"
+underlying = "0xdc035d45d973e3ec169d2276ddab16f1e407384f"
+label = "recurses_truncated"
+reason = "lent to SparkLend's borrowers; their collateral not analyzed"
+date = 2026-11-29
+
+[[lookthrough]]
+address = "0x4dedf26112b3ec8ec46e7e31ea5e123490b05b8b"
+symbol = "spDAI"
+valuation = "atoken"
+underlying = "0x6b175474e89094c44da98b954eedeac495271d0f"
+label = "recurses_truncated"
+reason = "lent to SparkLend's borrowers; their collateral not analyzed"
+date = 2026-11-29
+
+[[lookthrough]]
+address = "0xe7df13b8e3d6740fe17cbe928c7334243d86c92f"
+symbol = "spUSDT"
+valuation = "atoken"
+underlying = "0xdac17f958d2ee523a2206206994597c13d831ec7"
+label = "recurses"
+pass_through = "USDT"
+date = 2026-11-29
+
+[[lookthrough]]
+address = "0x377c3bd93f2a2984e1e7be6a5c22c525ed4a4815"
+symbol = "spUSDC"
+valuation = "atoken"
+underlying = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+label = "recurses"
+pass_through = "USDC"
+date = 2026-11-29
+
+[[lookthrough]]
+address = "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b"
+symbol = "syrupUSDC"
+valuation = "erc4626"
+underlying = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+label = "recurses_truncated"
+reason = "the fund's loans, not analyzed"
+date = 2026-11-29
+
+[[lookthrough]]
+address = "0x802148d518a6de2af866f9a61ffb5e5c39156db2"
+symbol = "ogusdcp"
+valuation = "erc4626"
+underlying = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+label = "recurses_truncated"
+reason = "the vault's loans, not analyzed"
+date = 2026-11-29
+
+[[lookthrough]]
+address = "0x5a0f93d040de44e78f251b03c43be9cf317dcf64"
+symbol = "JAAA"
+valuation = "nav_not_read"
+underlying = "none"
+label = "recurses_truncated"
+reason = "fund shares; NAV not read on Ethereum"
+date = 2026-11-29

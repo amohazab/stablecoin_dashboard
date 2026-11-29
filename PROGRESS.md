@@ -12455,3 +12455,73 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   `tests/test_{usds_checks,disclosure_snapshot}.py`, `PROGRESS.md`.
 - **Follow-ups spawned:** the tree round (the sheet edit for the two reads, the second promoted run, the fold); then
   stress, the report stage and the held page.
+
+## P-13.06 — USDS: the sheet's two look-through reads, A-75 and the first tree
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 2bdfc12d927a1f2754d2ce15a967f44911162585920e8c15309f65fe4370a829
+- **Content:**
+  **P-13.05 APPENDED:** confirmed on `aada9a0c`, slice
+  `2c319f865b543a263f4a9d04a757047597573b48e4e867d01b034f13c2ccf367`, commit `1c19e5a`, pushed; suite 529 last; ruff
+  clean.
+  **SHEET EDIT** (P-13.05's reviewer decision: not a gate, convention 5's form; the diff whole in
+  `out/reports/step13-S7-sheet-diff.txt`): `docs/context/intake-sheet-usds.md` gains two reads memo #4 §2 and §4
+  already require — FR-U23, each collateral ilk's gem held by its join at the ilk's OSM price, for the cap against the
+  ilk's debt; FR-U24, the label config's `[[lookthrough]]` tokens held at each allocator's ALM proxies and SubProxy
+  (`balanceOf`, `convertToAssets` for an ERC-4626), a token not listed staying in the unread remainder — and a USDT
+  node row (via SparkLend spUSDT; the CDP sheet's USDT disclosure row, its analyst tag unchanged). 24 tags = 24 rows;
+  the mirror regenerated; sheet `05b2f9bd` → `935357b8`; the rubric header stamp follows; an `intake_trigger` (sheet
+  `935357b8`, set `2f2482f4`) logged before the next run.
+  **CONFIG / ADAPTER:** `config/usds_labels.toml` gains seven `[[lookthrough]]` rows (a dated analyst list from the
+  P-13.01 inventory: spUSDS and spDAI `recurses_truncated` "lent to SparkLend's borrowers"; spUSDT and spUSDC
+  `recurses` passing through to USDT and USDC; syrupUSDC and ogusdcp `recurses_truncated` fund rows; JAAA
+  `nav_not_read`); `Config.lookthrough`; the adapter reads FR-U23 and FR-U24, its R8 literal becomes DET-67's derived
+  "enforceable_unless_paused (see R7)", and `supply.reads.total_supply` is DAI.totalSupply()'s provenance (DET-15(a),
+  `_token_address`); FR-U24 now fails closed on a failed `balanceOf` and records each call that made a value, in
+  effect from the next promoted run.
+  **A-75** (rubric → `0e73e7d6`): archetype-#4 instances of DET-14 / DET-19 (each sleeve's backing up to its debt net
+  of own-held units, replayed from the bundle's reads by one pure function with the rules the tree carries), DET-15
+  (`supply_ruled` = `vat.debt − vat.dai(vow)`; O = Σ registry ilk debt; the negative buffer the named cause), DET-28
+  (the module by registry class 6, one node, its pre-minted DAI never backing) and DET-70 (memo #1 §13's rows; the
+  shares replay from the ledger reads alone), with their code.
+  **TREE MODULE** `src/factory/balance_tree.py`: `node_values` (pure), `net_supply` (gate 12 question 5 as Amin
+  ruled), `fold_balance_sheet`; `VerifiabilityTree.balance_sheet` (excluded when None); `tree.fold` dispatches on it.
+  **RUNS:** a second promoted run at 26522947 (`out/bundles/USDS/26522947.json`, sha256 `451206f8…68e1`) read FR-U23
+  and FR-U24 and failed DET-67 and DET-15 at the tree in a dry fold (the R8 literal and the missing `total_supply`
+  key); after the fix a rehearsal in a throwaway copy (deleted; no process terminated) passed 24 of 24 and the tree 11
+  of 11; the third promoted run at 26522973 (`out/bundles/USDS/26522973.json`, `08c1cfe3`; sha256 `1dccc82d…8139`)
+  passes 24 of 24, T-07 and T-36 at Level 1.
+  **FIRST TREE** `out/trees/USDS/26522973.json` (`6e6b650c`; sha256 `4aa8ecaa…723f`), 11 of 11 S2 rows: backing
+  6,171.76M; shares terminal 0.0836, terminal_other_layer 0.0016, recurses 0.3794, recurses_truncated 0.5354, unlisted
+  0; net supply 6,214.83M (gross 7,601.97M less the module's 784.65M DAI and 602.49M own-held up to each Star's debt;
+  10.33M above a Star's debt stays in); ledger coverage 0.993070; the reconciliation gap 43.07M against the buffer
+  −43.07M, difference 11 wei (prints 0.00 DAI); JAAA (124.81M shares at BLOOM, NAV not read) in the remainder;
+  staleness rows USDC (swap module) and spUSDC 2026-10-30, WBTC from the PoR read, spUSDT 2026-06-30; one flag, Obex's
+  readable holdings above its node (scaled pro rata, gate 12's reviewer decision).
+  **REVIEWER DECISIONS, overrulable by Amin:** the USDT node row in the sheet edit, not a gate (P-13.05); USDT's 06-30
+  row copied for this tree, refreshed to 09-30 before the page's run (P-12 follow-up); the 11-wei difference exact in
+  the tree, printed at the page's precision (memo #4 §2, gate 12); the balance-sheet tree spot-check writer with the
+  stress round (R17); A-75 through the amendment log (A-68).
+  **IMPLEMENTER DEFAULTS:** values in wad USD, integer division per sleeve (the 11-wei remainder); a look-through
+  token's units counted across a vault's ALM proxies and SubProxy; a token with `nav_not_read` stays in the remainder;
+  T-29's per-run PoR date read from FR-U22; `supply.reads.total_supply` aliases DAI.totalSupply(); JAAA and STAC stay
+  in the unread remainder.
+  **PROOFS:** suite **530 passed** (529 + 1), run last; ruff clean; trees exclude `balance_sheet` when None, so the
+  six other tokens' trees keep their bytes (the suite's tree tests).
+  **AS-COUNTED.** Builder: the first fold dropped Obex's scaled-holdings flag with its zero remainder; the second
+  promoted run went out with two adapter field errors the tree checks then found; FR-U24's provenance named the
+  chainlog's `count()`, and a failed `balanceOf` counted as zero (both found at review call 1). Design layer:
+  P-13.05's reviewer decision named the sheet edit as two FR-U rows, not the USDT node row the spUSDT pass-through
+  needs.
+  **TOKENS** (S7 review call 1: 98,029 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  19:37:35Z): claude-opus-5-5: 654 msgs, input 1,336, output 755,528, cache write 2,074,563, cache read 205,472,829 ·
+  claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `docs/context/intake-sheet-usds.md`, `docs/context/rubic_v1.md`, `config/usds_{labels,sheet}.toml`,
+  `out/bundles/USDS/{26522947,26522973}.json` (new), `out/trees/USDS/26522973.json` (new),
+  `out/logs/events_usds.jsonl`, `src/factory/balance_tree.py` (new), `src/factory/{config,schema,tree}.py`,
+  `src/factory/adapters/usds.py`, `src/factory/validate/harness.py`, `tests/test_usds_checks.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** the Tether refresh of the USDS USDT row (with the CDP sheet's two USDT rows) before the run
+  that feeds the USDS page; the balance-sheet tree spot-check writer with the stress round; FR-U24's provenance from
+  the next promoted run; the stress round (memo #4 §6, 19 cells; DET-35's instance; Member 2's crediting and the
+  venue); then the report stage and the held page.

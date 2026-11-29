@@ -1419,6 +1419,18 @@ def _reserve_values(b: Bundle, t: VerifiabilityTree) -> list[tuple[str, int]]:
     return [(label.get(c, "unlisted"), b.reserve.lines[line]) for c, line in line_of.items()]
 
 
+def _balance_values(b: Bundle, t: VerifiabilityTree) -> list[tuple[str, int]]:
+    """Archetype #4 (A-75): the (label, value) of each node, replayed from the bundle's
+    reads by `balance_tree.node_values` with the rules the tree carries; the tree's node
+    names must be the replay's."""
+    from factory.balance_tree import node_values
+    rows = node_values(b, t.balance_sheet["rules"])
+    if sorted(n["name"] for n in rows) != sorted(n["name"] for n in t.balance_sheet["nodes"]):
+        raise Level3("DET-14(a): the tree's nodes are not the bundle's replay")
+    label = {n.category: n.label for n in t.nodes}
+    return [(label.get(n["name"], "unlisted"), n["value"]) for n in rows]
+
+
 def _category_values(b: Bundle, t: VerifiabilityTree) -> list[tuple[str, int]]:
     """Archetype #2 (P-10.07): the (label, value) of each disclosure-category node -
     the value from the bundle's FR-U20 read, the label from the tree's own row."""
@@ -1431,8 +1443,10 @@ def det_14(b: Bundle, t: VerifiabilityTree) -> None:
     `backing_value`, exact; (b) classified shares + U = 1, each label replaying
     from the node values and from the bundle's own `share_of_backing`, 1e-6.
     Archetype #2: the node values are the six category amounts (FR-U20, D1)."""
-    if b.synthetic is not None or b.reserve is not None:
-        rows = (_category_values if b.synthetic is not None else _reserve_values)(b, t)
+    if (b.synthetic is not None or b.reserve is not None
+            or getattr(b, "balance_sheet", None) is not None):
+        rows = (_category_values if b.synthetic is not None else _reserve_values
+                if b.reserve is not None else _balance_values)(b, t)
         backing = sum(v for _, v in rows)
         if t.root.backing_value != backing:
             raise Level3(f"DET-14(a): backing_value {t.root.backing_value} != sum of "
@@ -1464,6 +1478,7 @@ def det_19(b: Bundle, t: VerifiabilityTree) -> None:
     an amount (P-6.01 R1 retired the pending literal)."""
     rows = (_category_values(b, t) if b.synthetic is not None
             else _reserve_values(b, t) if b.reserve is not None            # A-68
+            else _balance_values(b, t) if getattr(b, "balance_sheet", None) is not None
             else [(n.label, n.value) for n in b.nodes])                    # P-10.07
     backing = Decimal(sum(v for _, v in rows))
     want = {"terminal": ("terminal",), "terminal_other_layer": ("terminal_other_layer",),
@@ -1512,6 +1527,16 @@ def det_70(b: Bundle, t: VerifiabilityTree) -> None:
     `admin_surface`; a qualifying row needs a bucket; the shares are identical
     with the qualifier block removed."""
     from factory.tree import QUALIFYING, fold_shares, qualifier_of
+    if getattr(b, "balance_sheet", None) is not None:                 # A-75
+        rows, banner = qualifier_of(b)
+        if any(r.delay_bucket is None for r in rows):
+            raise Level3("DET-70: a qualifying row has no delay_bucket")
+        if t.qualifier != rows:
+            raise Level3("DET-70: qualifier[] does not replay from admin_surface")
+        if t.banner != banner:
+            raise Level3(f"DET-70: banner {t.banner!r} != replay {banner!r}")
+        det_14(b, t)                    # the shares replay from the ledger reads alone
+        return None
     if b.reserve is not None:                                         # A-68
         from factory.reserve_tree import qualifier_reserve
         rows, banner = qualifier_reserve(b)
@@ -1658,6 +1683,25 @@ def det_22(b: Bundle, t: VerifiabilityTree) -> str:
             else "no stabilizer operations: slice 0, ceiling 0 (R-9)")
 
 
+def _det_28_balance_sheet(b: Bundle, t: VerifiabilityTree) -> str:
+    """A-75 (memo #4 §5; memo #1 §3): the swap module, found by registry class 6, is one
+    backed-branch node - its boxed gem at the pocket's balance, up to its debt net of the
+    module's pre-minted DAI, which is never backing - with the gem's §4 label."""
+    p = b.balance_sheet.reads["FR-U07"].value
+    mods = [i for i in b.balance_sheet.ilks if i.registry_class == 6 and i.debt]
+    if [i.ilk for i in mods] != [p["ilk"]]:
+        raise Level3(f"DET-28: class-6 ilks with debt {[i.ilk for i in mods]} != the module's")
+    want = min(p["pocket_gem"] * 10 ** (18 - p["gem_decimals"]),
+               max(0, mods[0].debt // 10 ** 27 - p["module_dai"]))
+    hit = [n for n in t.balance_sheet["nodes"] if n["kind"] == "swap_module"]
+    if len(hit) != 1 or hit[0]["value"] != want:
+        raise Level3(f"DET-28: the module node {hit} != {want}")
+    if hit[0]["label"] not in TREE_LABELS[:4]:
+        raise Level3(f"DET-28: boxed node label {hit[0]['label']}")
+    return (f"one swap-module node {hit[0]['name']}, value {want}; "
+            f"module DAI {p['module_dai']} excluded")
+
+
 def det_28(b: Bundle, t: VerifiabilityTree) -> str:
     """Asset-in-a-box (R-14b), over the assembly's existing enforcement
     (`gho._class_of`, `boxed_asset_walk`, `_boxed`). No GSM in the stabilizer
@@ -1671,6 +1715,8 @@ def det_28(b: Bundle, t: VerifiabilityTree) -> str:
             raise Level3(f"DET-28: GSM {o.operation_address} in the stabilizer table")
     if b.counts.gsm_count != len(b.gsms):
         raise Level3(f"DET-28: gsm_count {b.counts.gsm_count} != {len(b.gsms)} GSM rows")
+    if getattr(b, "balance_sheet", None) is not None:                 # A-75
+        return _det_28_balance_sheet(b, t)
     if not b.gsms:
         return "gsm_count = 0 explicit; no GSM class on this token"
     nodes = {n.address: n for n in b.nodes}
@@ -1864,7 +1910,12 @@ def det_15(b: Bundle, t: VerifiabilityTree) -> str:
     burn = sum(x.amount for x in sp.bridges if x.bridge_type == "burn_and_mint")
     if any("amount" not in x.reads for x in sp.bridges):
         raise Level3("DET-15(a): a bridged amount without provenance")
-    if sp.supply_ruled != sp.total_supply + burn:
+    bs = getattr(b, "balance_sheet", None)
+    if bs is not None:                                     # A-75: gate 12 question 4 A
+        buf = bs.reads["FR-U05"].value
+        if sp.supply_ruled != (bs.vat_debt - buf["vow_dai"]) // 10 ** 27:
+            raise Level3("DET-15(a): supply_ruled != vat.debt - vat.dai(vow)")
+    elif sp.supply_ruled != sp.total_supply + burn:
         raise Level3(f"DET-15(a): supply_ruled {sp.supply_ruled} != totalSupply + burn")
     token = b.header.token
     if token == "crvUSD":
@@ -1883,6 +1934,10 @@ def det_15(b: Bundle, t: VerifiabilityTree) -> str:
         # A-59: recorded debt per branch; interest and batch fee not yet minted are in
         # no term, so the identity closes on minted supply with no named cause.
         o = sum(br.agg_recorded_debt + br.default_pool_debt for br in b.branched.branches)
+    elif getattr(b, "balance_sheet", None) is not None:
+        # A-75 (memo #4 §2; gate 12 question 4 A): O = Σ registry ilk debt; the residual is
+        # named by the negative surplus buffer
+        o = sum(i.debt for i in b.balance_sheet.ilks if i.in_registry) // 10 ** 27
     elif b.reserve is not None:
         # A-68 (memo #3 §2): A-29's form - O = mainnet totalSupply(); the evidence of the
         # only mint path is the mint-burn role's holder set read at run_block.

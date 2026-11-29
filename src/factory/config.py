@@ -229,6 +229,7 @@ class Config:
     class_nodes: dict[int, dict] = field(default_factory=dict)
     usds_reference_feeds: tuple[dict, ...] = ()
     usds_por_feeds: tuple[dict, ...] = ()
+    lookthrough: tuple[dict, ...] = ()                       # FR-U24 (P-13.06)
 
     def root(self, root_id: str) -> Root:
         if root_id not in self.roots:
@@ -533,6 +534,8 @@ def load(config_dir: Path, token: str) -> Config:
                                for c in labels_raw.get("class_node", [])},
                   usds_reference_feeds=tuple(roots_raw.get("usds_reference_feed", [])),
                   usds_por_feeds=tuple(roots_raw.get("usds_por_feed", [])),
+                  lookthrough=tuple(dict(r, address=r["address"].lower())
+                                    for r in labels_raw.get("lookthrough", [])),
                   sell_side=sell_side,
                   disclosures=disclosures,
                   oracle_feeds=feeds, audit_status=dict(sheet_raw.get("audit_status", {})),

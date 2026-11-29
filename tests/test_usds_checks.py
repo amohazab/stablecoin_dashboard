@@ -83,7 +83,7 @@ def test_the_usds_mirror_reproduces_and_its_comparands_parse():
     assert mirror.generate(sheet, "USDS") == have
     cfg = load(repo / "config", "USDS")
     assert cfg.sheet["comparands"]["dai_wards"] == ["MCD_JOIN_DAI"]
-    assert set(cfg.class_nodes) == {3, 5} and len(cfg.sheet["first_run_read"]) == 22
+    assert set(cfg.class_nodes) == {3, 5} and len(cfg.sheet["first_run_read"]) == 24
     assert mirror.archetype("USDS") == "balance_sheet"
 
 
@@ -138,3 +138,26 @@ def test_the_3pool_port_reproduces_get_dy_and_the_withdrawal_at_a_recorded_block
     two = PoolState(address="x", kind="plain_v6", coins=("a", "b"), decimals=(18, 18),
                     balances=(1, 1), amp=1, fee=0, rates=(1, 1))
     assert exit_index(two, 0) == 1 and exit_index(two, 1) == 0
+
+
+def test_the_promoted_tree_replays_from_its_bundle():
+    """P-13.06 (A-75): the first USDS tree folds again from its bundle to the same nodes,
+    passes its eleven S2 rows, and its reconciliation gap equals the buffer to rounding."""
+    import pathlib
+    from decimal import Decimal
+
+    from factory import tree as T
+    from factory.config import load
+    from factory.schema import Bundle, VerifiabilityTree
+    from factory.validate.harness import run_tree_checks
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    b = Bundle.model_validate_json((repo / "out/bundles/USDS/26522973.json").read_text("utf-8"))
+    stored = VerifiabilityTree.model_validate_json(
+        (repo / "out/trees/USDS/26522973.json").read_text("utf-8"))
+    t = T.fold(b, load(repo / "config", "USDS"))
+    assert t.balance_sheet["nodes"] == stored.balance_sheet["nodes"]
+    assert t.shares == stored.shares and t.root.backing_value == stored.root.backing_value
+    assert all(r.result == "pass" for r in run_tree_checks(b, t))
+    rec = t.balance_sheet["reconciliation"]
+    assert abs(Decimal(rec["difference"])) < 10 ** 6            # wad rounding, far below a cent
+    assert Decimal(t.balance_sheet["ledger_coverage"]) < 1

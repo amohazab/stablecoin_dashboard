@@ -1,2 +1,3 @@
 {"date":"2026-11-29","freeze_block":26522820,"set_file_hash":"2f2482f4","set_file_path":"config/frozen_set_usds.json","source":"P-13.05 - USDS first freeze, tools/freeze_pools.py, M = 0.008808","token":"USDS","type":"freeze"}
 {"date":"2026-11-29","set_file_hash":"2f2482f4","sheet_hash":"05b2f9bd","source":"P-13.02 - USDS intake sheet signed (gate 12); first freeze 2f2482f4 at block 26522820","token":"USDS","type":"intake_trigger"}
+{"date":"2026-11-29","set_file_hash":"2f2482f4","sheet_hash":"935357b8","source":"P-13.06 - USDS sheet edit: FR-U23 (collateral per join), FR-U24 (allocator holdings one layer down), the USDT row","token":"USDS","type":"intake_trigger"}

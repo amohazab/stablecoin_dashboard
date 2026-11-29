@@ -250,6 +250,9 @@ def fold(bundle: Bundle, cfg: Config, linked: dict | None = None,
     if b.reserve is not None:                         # archetype #3 (Step 12)
         from factory.reserve_tree import fold_reserve
         return fold_reserve(b, cfg)
+    if getattr(b, "balance_sheet", None) is not None:  # archetype #4 (Step 13)
+        from factory.balance_tree import fold_balance_sheet
+        return fold_balance_sheet(b, cfg)
     if b.synthetic is not None:                       # archetype #2 (P-10.07)
         from factory.synthetic_tree import fold_synthetic
         return fold_synthetic(b, cfg)

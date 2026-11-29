@@ -341,6 +341,47 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
     put("FR-U21", {"esm_min": int(sd[0].one()), "esm_sum": int(sd[1].one()),
                    "end_live": int(sd[2].one())}, [y.provenance for y in sd])
 
+    # ---- FR-U23: collateral held per join (memo #4 §2's cap) -----------------------------
+    coll = {}
+    for i in names:
+        rr = reg_rows[i]
+        if rr["class"] != 1 or not state[i]["art"]:
+            continue
+        g = _req(rpc.read([Call(rr["gem"], "balanceOf(address)", ("uint256",), (_cs(rr["join"]),)),
+                           Call(rr["gem"], "decimals()", ("uint8",))]))
+        coll[i] = {"gem": rr["gem"], "join": rr["join"], "held": int(g[0].one()),
+                   "decimals": int(g[1].one()),
+                   "price_ray": state[i]["spot"] * state[i]["mat"] // RAY,   # USD per gem, ray
+                   "debt_rad": state[i]["art"] * state[i]["rate"]}
+    put("FR-U23", coll, [_cr(v["gem"], "balanceOf(address)", rb, [v["join"]])
+                         for v in coll.values()] or _cr(cl, "count()", rb))
+
+    # ---- FR-U24: allocator holdings one layer down (memo #4 §4) --------------------------
+    look, look_prov = {}, []
+    for vk, v in own.items():
+        addrs = sorted({*v["spenders"], v["subproxy"]} - {v["vault"], v["buffer"]})
+        held = {}
+        for t in cfg.lookthrough:
+            bal = _req(rpc.read([Call(t["address"], "balanceOf(address)", ("uint256",),
+                                      (_cs(a_),)) for a_ in addrs]))      # fail closed
+            per = {a_: int(x.one()) for a_, x in zip(addrs, bal, strict=True)}
+            units = sum(per.values())
+            if not units:
+                continue
+            look_prov += [_cr(t["address"], "balanceOf(address)", rb, [a_])
+                          for a_, u in per.items() if u]
+            assets = units
+            if t["valuation"] == "erc4626":
+                assets = int(_req(rpc.read([Call(t["address"], "convertToAssets(uint256)",
+                                                 ("uint256",), (units,))]))[0].one())
+                look_prov.append(_cr(t["address"], "convertToAssets(uint256)", rb, [units]))
+            udec = (int(_req(rpc.read([Call(t["underlying"], "decimals()", ("uint8",))]))[0].one())
+                    if t["underlying"] != "none" else None)
+            held[t["symbol"]] = {"token": t["address"], "units": units, "assets": assets,
+                                 "underlying_decimals": udec, "valuation": t["valuation"]}
+        look[vk] = {"addresses": addrs, "held": held}
+    put("FR-U24", look, look_prov or _cr(cl, "count()", rb))
+
     # ---- FR-U17 / FR-U22: feeds ---------------------------------------------------------------
     feeds = {}
     for f in cfg.usds_reference_feeds:
@@ -462,7 +503,8 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
                                        reads={"vow_dai": c[2].provenance,
                                               "vow_sin": c[3].provenance})],
         residual_unexplained=residual - explained, stabilizer_over_supply=0,
-        reads={"dai_total_supply": s[0].provenance, "usds_total_supply": s[1].provenance,
+        reads={"total_supply": s[0].provenance, "dai_total_supply": s[0].provenance,
+               "usds_total_supply": s[1].provenance,
                "pot": s[2].provenance, "vat_debt": c[0].provenance,
                "vow_dai": c[2].provenance})
     redemption = RedemptionPath(
@@ -470,7 +512,7 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
         r5_minimum="none",
         r6_gates=[{"kind": "pausable", "param": E["LITE_PSM_MOM"]},
                   {"kind": "capacity_limited", "param": "the pocket's gem balance"}],
-        r7_capacity="balance_sheet.psm_pocket_gem", r8="enforceable_unless_paused",
+        r7_capacity="balance_sheet.psm_pocket_gem", r8="enforceable_unless_paused (see R7)",
         r9_legal_claim="no_pure_protocol",
         r10_provenance=p[0].provenance)
     comparands = {"usds_implementation": impl, "pause_delay": str(delay),

@@ -1,10 +1,10 @@
 # DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
 # Source of truth: docs/context/intake-sheet-usds.md, USDS section.
-# Derived from sheet version sha256_first8 = 05b2f9bd.
+# Derived from sheet version sha256_first8 = 935357b8.
 # DET-77's sheet_hash check binds this mirror to that source; drift is caught
 # mechanically, never trusted away. Regenerated, never hand-patched.
 schema_version = 1
-sheet_hash = "05b2f9bd"
+sheet_hash = "935357b8"
 
 near_bound_threshold = 0.80
 counterparties = "memo #4 §14 — each allocator by its on-chain name and vault (Spark; Grove, two vaults; Obex; Prysm; Nova; Pattern; Interval), each RWA vault with debt by its registry name, and Circle (issuer of the swap module's boxed USDC); unnamed parties printed as unnamed."
@@ -15,7 +15,7 @@ attribution_method = "direct"
 # bias_table[] date - the P-6.07 signed edit's; the sheet table has no date column (P-7.01 R8).
 bias_table_date = 2026-11-29
 
-# disclosure[] - DET-76(e), 2 node-table rows; owner: the sheet (C-8).
+# disclosure[] - DET-76(e), 3 node-table rows; owner: the sheet (C-8).
 
 [[disclosure]]
 row_key = "WBTC"
@@ -30,6 +30,13 @@ memo_row = "USDC"
 disclosure_cadence = "monthly third-party attestation (Deloitte), Circle transparency page"
 last_disclosure_date = "2026-10-30"
 source = "AGENT-SUPPLIED 2026-11-28: October 2026 examination report, report dates 2026-10-23 and 2026-10-30, Deloitte & Touche LLP; https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf; as-of 2026-10-30; sha256 b6af59ec5e8b83dff32fd37c3fb273d960bbc61105a1598921030c3776c2c833"
+
+[[disclosure]]
+row_key = "USDT (via SparkLend spUSDT, one layer down)"
+memo_row = "USDT"
+disclosure_cadence = "quarterly BDO attestation + daily transparency page"
+last_disclosure_date = "2026-06-30"
+source = "ANALYST-SUPPLIED 2026-09-13: tether.io/transparency; Q2 2026 as-of, published 2026-07-31"
 
 # oracle_feed[] - DET-54/55, 0 signed rows (P-7.01 R21).
 
@@ -208,7 +215,7 @@ source_sha256 = ""
 follows = "the chain"
 
 
-# first_run_reads[] - 22 rows mirrored from the stamped sheet.
+# first_run_reads[] - 24 rows mirrored from the stamped sheet.
 # status stays "open" until a stamped sheet edit retires the prose tag (P-3.14).
 
 [[first_run_read]]
@@ -363,6 +370,20 @@ tag_id = "FR-U22"
 sheet_location = "USDS § Sleeves and backing nodes — WBTC"
 bundle_field_path = "balance_sheet.disclosures[]"
 read_spec = "latestRoundData().updatedAt on the WBTC PoR feed"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U23"
+sheet_location = "USDS § Reads per run — collateral"
+bundle_field_path = "balance_sheet.collateral[]"
+read_spec = "gem.balanceOf(join) per class-1 ilk with debt; price spot × mat"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U24"
+sheet_location = "USDS § Reads per run — look-through"
+bundle_field_path = "balance_sheet.lookthrough[]"
+read_spec = "balanceOf() of each `[[lookthrough]]` token at each allocator's ALM proxies and SubProxy; convertToAssets() for ERC-4626"
 status = "open"
 
 # bias_table[] - DET-53, 7 rows mirrored from the stamped sheet; no mandatory rows on an archetype-#2 sheet (A-32).
