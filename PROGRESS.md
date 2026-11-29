@@ -11602,3 +11602,54 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   report, `out/research/USDtb/`.
 - **Follow-ups spawned:** the memo #3 draft and gate (a); USDe's USDtb label row linking to USDtb's tree after
   first publication (Q37's pattern), at USDe's next monthly run; the brief's vaults phase 2 needs a step number.
+
+## P-12.02 — Gate 10: memo #3 and the USDtb intake sheet signed
+
+- **Date:** 2026-11-29
+- **Type:** decision
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 1c6bfac7e7f453042d604d0cb1f258762944708dac63eaee1f98f9de448d7516
+- **Content:**
+  **P-12.01 APPENDED:** confirmed on `299fc3f5`, slice `0c02e1fdcce8548c9c2ed476393db60fb4ae87d5335055c62b57fa1afb6f5462`,
+  commit `4048dd2`, pushed; suite 493 last; review calls 74,017 and 86,412 agent tokens.
+  **GATE 10** (`out/reports/step11-gate-10.md`: 15 questions and the memo #3 draft; memo review calls 141,979 and
+  158,331 agent tokens; researcher 376,467). The reviewer recommended 100.10% on question 7 against the draft's
+  100.00%. **AMIN, verbatim:** "gate 10: all as recommended except 7: 100.10%; 15: print the audit finding as a
+  dated absence with the pages checked (\"no audit of the deployed implementation located as of <date>\"; Q41's
+  form), never as \"unaudited\". Add, not blocking: one disclosure line on USDtb's page with the share of
+  Ethereum supply held at Ethena's addresses from the signed USDe sheet, read at run_block, no stress input. If
+  that needs more than a small round, queue it as a follow-up."
+  **MEMO #3 SIGNED:** `docs/context/archetype-memo-3-reserve.md` (`cf658f71`): the draft as read at the gate,
+  changed only in §8 (d) (100.10%), §14 (the audit-absence form), §2 (the as-of clause no longer conditional,
+  Q4 = A), and the title, Status line and Q-tag sentence. **Q4 = A is Amin's ruling on the block-pinning hard
+  gate:** one declared second pin for one read; its rubric amendment-log entry lands with the rubric round.
+  **SHEET SIGNED:** `docs/context/intake-sheet-usdtb.md` (`f0c3ec04`): contracts, reads, signed implementation
+  and control-role comparands, the 2026-09-30 examination's keyed values each under an A-58 marker, two backing
+  nodes, 10 stress cells, bias table, quarantine instances, ten source conflicts (C1–C9, C11), redemption path,
+  admin surface, audit status with the absence sentence, counterparties, 15 first-run reads (15 tags = 15 rows;
+  `factory.mirror`'s parsers read the section, no malformed tag).
+  **RUBRIC:** header checksum line only (`ec04d0f4` → `0e3c1779`).
+  **THE ADDED LINE** is a small round, so it is not queued: FR-T15 reads `balanceOf` at `run_block` at the
+  signed USDe sheet's Reserve Fund, EthenaMinting V2 and Ethereum attestation wallets; no stress input. It is
+  built with the adapter.
+  **REVIEWER DECISIONS, overrulable by Amin:** T-29 at its existing 2× monthly bound applies to archetype #3
+  (printed as settled in gate 10); the Chainlink `USDtb / USD` feed is a reference read only (likewise); the
+  sheet's points the gate did not name: the conflict table includes C7, C8 and C11, each having the examination
+  on one side, the model's source under question 2 (review call 1); C10 stays a legacy-role disclosure line;
+  "Ethena's addresses" are the USDe sheet's literal Reserve Fund, EthenaMinting V2 and dated Ethereum
+  attestation wallets (per-run V2 custodians and Solana wallets left out), **cross-referenced and resolved at run
+  time, not copied** (a copy was an undated static list with a second owner; review call 1); the signed
+  comparands are block 26517190's holders.
+  **AS-COUNTED.** Builder: the first sheet's conflict table left out three conflicts against the examination and
+  copied an undated address list; the first read-back said 12 addresses where the sheet held 14, did not say where
+  Amin's added line landed or that the R-13 amendment is owed, and the first entry listed P-12.01's confirmed
+  step-number decision as new. Design layer: none.
+  **PROOFS:** suite **493 passed**; ruff clean; no code changed; stored bundles, trees, stress files and the
+  four other tokens' mirrors byte-identical (`git status`: the two new documents, the rubric, `PROGRESS.md`).
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T23:40:00Z`):
+  claude-opus-5-5: 48 msgs, input 102, output 52,930, cache write 202,547, cache read 2,832,899
+  claude-sonnet-5-5: 134 msgs, input 284, output 220,930, cache write 898,346, cache read 28,695,108
+  Review call 1: 52,373 agent tokens.
+- **Artifacts:** `docs/context/archetype-memo-3-reserve.md` (new), `docs/context/intake-sheet-usdtb.md` (new),
+  `docs/context/rubic_v1.md`, `PROGRESS.md`.
+- **Follow-ups spawned:** the rubric round (archetype `reserve`, T-32–T-35). The R-13 / DET-83 amendment-log
+  entry for the as-of read (gate 10 question 4) is owed before the USDtb adapter's first rehearsal.
