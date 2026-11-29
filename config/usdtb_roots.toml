@@ -1,0 +1,65 @@
+# USDtb discovery roots - from the signed sheet (intake-sheet-usdtb.md, f0c3ec04), P-12.04.
+#
+# THE HARD GATE (memo #1 §9, memo #3 §9). Every contract a getter reaches is DERIVED per
+# run and never appears here (ProxyAdmin <- the EIP-1967 admin slot; role holders <- logs
+# and hasRole). A root is an address no getter reaches, or the anchor.
+
+schema_version = 1
+
+# Archetype #3 has no lend markets. THIS KEY MUST PRECEDE EVERY `[[root]]` TABLE (P-4.16).
+lend_factory = []
+
+[[root]]
+id = "usdtb_token"
+address = "0xc139190f447e929f090edeb554d95abb8b18ac1c"
+role = "token anchor; totalSupply(), owner(), hasRole(), balanceOf()"
+derivation_route = "analyst anchor"
+source = "intake-sheet-usdtb.md, Contracts to read; FR-T01"
+date = 2026-11-29
+
+[[root]]
+id = "oft_adapter"
+address = "0xc708b6887db46005da033501f8aebee72d191a5d"
+role = "LayerZero lockbox; USDtb.balanceOf(adapter) = bridged escrow"
+derivation_route = "analyst root: no USDtb getter returns it"
+source = "intake-sheet-usdtb.md, Contracts to read; token() = USDtb; FR-T09"
+date = 2026-11-29
+
+[[root]]
+id = "old_minting"
+address = "0xa3ddbf92077b850e29c4805df0a2459ae048416a"
+role = "retired minting contract; hasRole(MINTER_BURNER_ROLE) is read per run"
+derivation_route = "analyst root: no getter reaches it"
+source = "intake-sheet-usdtb.md, Contracts to read and Disclosure lines; FR-T08"
+date = 2026-11-29
+
+# ---- Curve enumeration: PIN-ONLY REUSE, not a new discovery root (the P-10.06 form) ----
+[[root]]
+id = "pool_factory_stable_ng"
+address = "0x6a8cbed756804b16e05e741edabd5cb544ae21bf"
+role = "Curve pool enumeration (pool_count/pool_list) for the registry class factory-stable-ng"
+derivation_route = "pin-only reuse of a signed root"
+source = "config/discovery_roots.toml's `pool_factory_stable_ng` row (P-3.35), unchanged"
+date = 2026-11-29
+
+# ---- the bridge row (DET-33) --------------------------------------------------
+[[bridge]]
+address = "0xc708b6887db46005da033501f8aebee72d191a5d"
+bridge_type = "lock_and_mint"
+source = "intake-sheet-usdtb.md, Bridged supply (LayerZero metadata, agent-supplied 2026-11-28)"
+date = 2026-11-28
+
+# ---- the pool set (memo #3 §5) ---------------------------------------------------
+# TOML has no null: "none" is the literal the set file records (Q18's form).
+[pool_set]
+floor_usd = 500000
+member2_target = "none"
+member2_note = "no Member 2 in this family"
+source = "memo #1 §5.5 dust floor; memo #3 §5; intake-sheet-usdtb.md, Pool set"
+
+# ---- the reference feed (memo #3 §4): a market price, never backing, never a stress input
+[market_feed]
+address = "0x66704dad467a7ca508b3be15865d9b9f3e186c90"
+description = "USDtb / USD"
+source = "intake-sheet-usdtb.md, Reference feed; FR-T10"
+date = 2026-11-28

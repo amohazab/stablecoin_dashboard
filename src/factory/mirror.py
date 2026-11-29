@@ -101,7 +101,8 @@ def archetype(token: str) -> str:
 # DET-53, no `neutral`. A-32 (Q19): an archetype-#2 row may carry `n/a` for a
 # scenario row whose loss is not a stock-only capacity.
 BIAS_DIRECTIONS = {"cdp": frozenset({"overstates", "understates", "both"}),
-                   "synthetic": frozenset({"overstates", "understates", "both", "n/a"})}
+                   "synthetic": frozenset({"overstates", "understates", "both", "n/a"}),
+                   "reserve": frozenset({"overstates", "understates", "both", "n/a"})}
 
 # DET-53's four memo-derived rows, mandatory as literals: (mechanism, direction).
 # The sheet marks them ★; the parse asserts the mark AND the direction, so a
@@ -115,6 +116,7 @@ BIAS_MANDATORY = {
         "Stability Pool refills (H3)": "understates",
     },
     "synthetic": {},
+    "reserve": {},
 }
 
 # NAMED IMPLEMENTER DEFAULT (P-7.01 R8): DET-53 reads "`bias_table[]` (sheet
@@ -124,7 +126,7 @@ BIAS_MANDATORY = {
 # new date here, by ruling.
 BIAS_TABLE_DATE = "2026-09-14"                # B-11d signed edit C changed a reason
 # NAMED IMPLEMENTER DEFAULT (P-10.02): USDe's table lands at the round-4 signed edit.
-BIAS_TABLE_DATE_BY_TOKEN = {"USDe": "2026-10-25"}
+BIAS_TABLE_DATE_BY_TOKEN = {"USDe": "2026-10-25", "USDtb": "2026-11-29"}
 
 BIAS_HEADING = "stock-only capacity — direction of error per mechanism"
 
@@ -238,7 +240,7 @@ def parse_disclosure_inheritance(sheet_path: pathlib.Path, token: str) -> list[d
 CONFLICT_HEADING = "**Source conflicts, printed on the page"
 # A-59 DET-74 (BOLD): every class-D agent tag not already printed by the audit line or the
 # conflict notes is listed on the page with its date and source.
-AGENT_SOURCE_TOKENS = frozenset({"BOLD"})
+AGENT_SOURCE_TOKENS = frozenset({"BOLD", "USDtb"})
 
 
 def parse_agent_sources(sheet_path: pathlib.Path, token: str) -> list[dict]:
@@ -434,7 +436,48 @@ def parse_oracle_feeds(sheet_path: pathlib.Path, token: str) -> list[dict]:
 # one node at its disclosed amount (Q8), nothing to apportion.
 # BOLD (P-11.09): `direct` - each branch's collateral attributes to its own node.
 ATTRIBUTION_METHOD = {"crvUSD": "direct", "GHO": "per_position", "LUSD": "direct",
-                      "USDe": "direct", "BOLD": "direct"}
+                      "USDe": "direct", "BOLD": "direct", "USDtb": "direct"}
+
+
+def parse_examination(sheet_path: pathlib.Path, token: str) -> dict[str, str]:
+    """Memo #3 §2 (archetype #3): the latest examination's keyed values, the table under
+    "**Latest examination" - `| Key | Value | Source |`, one agent tag per row."""
+    lines = _section(sheet_path, token)
+    start = next((i for i, ln in enumerate(lines) if ln.startswith("**Latest examination")), None)
+    if start is None:
+        raise ValueError(f"{token}: latest-examination table absent")
+    out: dict[str, str] = {}
+    for ln in lines[start + 1:]:
+        if not ln.startswith("|"):
+            if out:
+                break
+            continue
+        if re.fullmatch(r"\|[-| ]+\|", ln.strip()) or ln.startswith("| Key "):
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split(" | ")]
+        if len(cells) != 3 or len(list(AGENT_TAG.finditer(cells[2]))) != 1 or cells[0] in out:
+            raise ValueError(f"{token}: malformed examination row {ln[:60]}")
+        out[cells[0]] = cells[1]
+    return out
+
+
+COMPARAND_KEYS = {"implementation": "implementation", "DEFAULT_ADMIN": "default_admin",
+                  "MINTER_BURNER": "minter_burner", "BLOCKLISTER": "blocklister",
+                  "PAUSER": "pauser"}
+
+
+def parse_comparands(sheet_path: pathlib.Path, token: str) -> dict[str, str]:
+    """Memo #3 §8 (g), (h): the sheet's signed implementation and control-role holders."""
+    got = [ln for ln in _section(sheet_path, token) if ln.startswith("**Signed comparands**")]
+    if len(got) != 1:
+        raise ValueError(f"{token}: {len(got)} signed-comparand lines")
+    out = {}
+    for name, key in COMPARAND_KEYS.items():
+        m = re.search(rf"\b{name} (0x[0-9a-f]{{40}})", got[0])
+        if m is None:
+            raise ValueError(f"{token}: signed comparand {name} absent")
+        out[key] = m.group(1)
+    return out
 
 
 def generate(sheet_path: pathlib.Path, token: str) -> str:
@@ -516,8 +559,15 @@ def generate(sheet_path: pathlib.Path, token: str) -> str:
                 "[audit_tag_agent]", *[f"{k} = {_q(v)}" for k, v in agents.items()], ""]
     for a in parse_agent_sources(sheet_path, token):
         out += ["[[agent_source]]", *[f"{k} = {_q(v)}" for k, v in a.items()], ""]
+    if archetype(token) == "reserve":
+        out += ["# examination - memo #3 §2's keyed values, from the signed sheet.",
+                "[examination]",
+                *[f"{k} = {_q(v)}" for k, v in parse_examination(sheet_path, token).items()],
+                "", "# comparands - memo #3 §8 (g), (h), signed.", "[comparands]",
+                *[f"{k} = {_q(v)}" for k, v in parse_comparands(sheet_path, token).items()],
+                ""]
     conflicts = parse_source_conflicts(sheet_path, token)
-    if conflicts:                                   # only a sheet that has them (BOLD)
+    if conflicts:                                   # only a sheet that has them
         out += ["# source_conflict[] - P-11.08's standing rule, printed on the page (DET-73)."]
         for c in conflicts:
             out += ["[[source_conflict]]", *[f"{k} = {_q(v)}" for k, v in c.items()], ""]

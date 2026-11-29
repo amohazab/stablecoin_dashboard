@@ -11705,3 +11705,57 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `src/factory/report/record.py`, `src/factory/validate/harness.py`, `tests/test_usdtb_checks.py` (new),
   `tests/test_{archetype_marker,b10,b12,halt,s3}.py`, `PROGRESS.md`.
 - **Follow-ups spawned:** config, mirror and adapter (the next round), with the per-entry instances amendment.
+
+## P-12.04 — USDtb config, the adapter, the as-of read; the rehearsal
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 64751c5c120913cde881bde81eac888ef43e3a4443e267bb55a254ec03659ae0
+- **Content:**
+  **P-12.03 APPENDED:** confirmed on `17e10f06`, slice `07e894f4`, commit `0188d7d`, pushed; suite 500 last;
+  review call 3 70,312 agent tokens.
+  **MIRROR / CONFIG:** `mirror` gains `parse_examination` and `parse_comparands` (`[examination]`,
+  `[comparands]` on a reserve sheet), the reserve bias directions and USDtb's registrations; the mirror is the
+  generator's output. `config/usdtb_roots.toml` (4 analyst roots: token, adapter, retired minting contract, the
+  signed Curve factory; bridge; `[pool_set]` floor 500,000, `member2_target = "none"`; `[market_feed]`) and
+  `usdtb_labels.toml` (two category nodes tied to the sheet's `line_*` keys; USDC paired). USDtb declared.
+  **ADAPTER** `src/factory/adapters/usdtb.py` (FR-T01..T15). `rpc.read_as_of` is A-64's one read: it refuses any
+  call but `totalSupply()` and any block after `run_block`; the as-of block is found by bisection on header
+  timestamps. Schema: `ReserveBlock.chains`; R3 may read `US dollars` (memo #3 §12). Ethena's addresses are
+  resolved at run time from the signed USDe sheet (14 addresses).
+  **A-67** (rubric → `f3aa2a13`): archetype-#3 instances of DET-08, 55, 61, 63, 65 and 66, with their code;
+  `near_bound_threshold` does not apply (reserve ratio below 1.001 ⇒ T-07).
+  **TOOL:** `tools/freeze_pools.py` honours `[pool_set] member2_target = "none"` and takes `--source` (its source
+  line was a literal naming P-11.10).
+  **REHEARSAL** in a throwaway copy with no `.env` (the two keys passed as process variables; the copy deleted):
+  run 1 stopped at DET-77 (no logged `intake_trigger`); a rehearsal freeze there (one pool, USDtb/USDC
+  `0xc2921134…e1e7`, coverage 1.0000, DET-09 M 0.000058) and a rehearsal intake line, then run 2 at 26519622:
+  every S0/S1 row passes, no trigger. Against the inventory: the as-of block 26093737 reads
+  496,571,141.846 (examined 496,571,142); largest 7-day fall 51.31% (blocks 25525070 → 25575470); the replayed
+  starting supply 1,338,401,392.73 against the 2025-11-30 examination's 1,338,401,393 (its Schedule I lists
+  Ethereum only); 207 of 255 blocklist
+  candidates blocked; the four signed role holders, each with no code; adapter 230.93; one pool above the
+  floor; off-venue 0.81%. Held at Ethena's 14 addresses: 43,077,303 USDtb, 13.9% of supply (42,019,153 at the
+  reserve fund).
+  **NOT YET:** DET-76(e)'s reading of the category nodes (tree round; it passes with nothing to check while `nodes[]` is
+  empty); DET-15, 18, 53, 54, 56, 57, 73, 74 and the report-stage rows' archetype-#3 instances come with
+  the tree, stress and report rounds. No tree, stress file or bundle of USDtb is promoted.
+  **REVIEWER DECISIONS, overrulable by Amin:** A-67 as one entry with six per-entry instances; DET-63 returns T-12 when one chain is removed and another
+  added; the reference point spans 2,628,000 blocks (365 x 7,200); an admin row shows the signed comparand when
+  among a role's holders, else the first (the full set stays in the bundle; DET-93 flags a change); DET-76(e)'s
+  empty pass on a reserve bundle stands, the category nodes' dates being DET-18 / T-29's.
+  **IMPLEMENTER DEFAULTS:** FR-T12's provenance is the `totalSupply()` read at `run_block`, the two log walks in
+  its value; the as-of block is searched within 20,000,000 blocks below `run_block`; the adapter stops on
+  `decimals()` other than 18 and on an adapter whose `token()` is not USDtb.
+  **AS-COUNTED.** Builder: A-67's first DET-65 sentence called the top-3 clause empty below four lines, against
+  memo #1 §8.1.4(a), and `det_65` left it out; the first draft had no AS-COUNTED or IMPLEMENTER DEFAULTS line
+  and listed fewer decisions than the read-back raised (review call 1). Design layer: none.
+  **PROOFS:** suite **508 passed** (500 + 8); ruff clean; with and without USDtb declared the five other tokens'
+  trees fold byte-identical; their five mirrors regenerate unchanged; `git status` shows no file under `out/`.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T23:40:00Z`):
+  claude-opus-5-5: 89 msgs, input 190, output 88,534, cache write 362,285, cache read 4,719,169
+  claude-sonnet-5-5: 195 msgs, input 418, output 304,042, cache write 1,104,627, cache read 49,973,291
+- **Artifacts:** `config/usdtb_{roots,labels,sheet}.toml` (new), `src/factory/adapters/usdtb.py` (new),
+  `tests/test_usdtb_adapter.py` (new), `src/factory/{config,mirror,rpc,run,schema,spotcheck}.py`,
+  `src/factory/validate/harness.py`, `tools/freeze_pools.py`, `docs/context/rubic_v1.md`, `PROGRESS.md`.
+- **Follow-ups spawned:** the first freeze, the tree and the stress rows.

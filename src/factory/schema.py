@@ -486,7 +486,8 @@ class OracleRow(BaseModel):
 class RedemptionPath(BaseModel):
     r1_path: Literal["direct_on_chain", "module_on_chain", "issuer_offchain", "none"]
     r2_who: Literal["anyone", "whitelisted", "borrowers_only", "no_one"]
-    r3_received: list[Address] | Literal["n/a"]
+    # memo #3 §12 (R3 delta): an off-chain issuer path names a currency
+    r3_received: list[Address] | Literal["n/a", "US dollars"]
     r4_rate: str
     r5_minimum: str
     r6_gates: list[dict[str, Any]]
@@ -712,6 +713,7 @@ class ReserveBlock(BaseModel):
     archetype: Literal["reserve"] = "reserve"
     reads: dict[str, SyntheticRead]
     lines: dict[str, int]                                    # examined USD, by sheet line
+    chains: list[str]                                        # the supply schedule's chains
     implementation: Address
     role_holders: dict[str, list[Address]]
     as_of: AsOfRead

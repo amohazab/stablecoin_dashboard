@@ -60,6 +60,7 @@ class CategoryNode:
     label_source: str
     date: _dt.date
     reason: str | None = None
+    line: str | None = None          # archetype #3: the sheet's `line_*` examination key
 
 
 @dataclass(frozen=True)
@@ -158,6 +159,10 @@ TOKEN_FILES: dict[str, dict[str, str]] = {
     # set stays absent until the first freeze; the loader never reads it.
     "USDe": {"roots": "usde_roots.toml", "labels": "usde_labels.toml",
              "sheet": "usde_sheet.toml", "frozen_set": "frozen_set_usde.json"},
+    # P-12.04: USDtb (archetype #3), declared with its roots and labels; the frozen set
+    # lands at its first freeze.
+    "USDtb": {"roots": "usdtb_roots.toml", "labels": "usdtb_labels.toml",
+              "sheet": "usdtb_sheet.toml", "frozen_set": "frozen_set_usdtb.json"},
 }
 
 
@@ -212,6 +217,8 @@ class Config:
     label_rows: dict[str, SymbolLabelRow] = field(default_factory=dict)
     attested_rows: dict[str, dict] = field(default_factory=dict)       # DET-55, A-35
     reserve_fund: dict = field(default_factory=dict)
+    # archetype #3: the reference market feed (memo #3 §4), never backing
+    market_feed: dict = field(default_factory=dict)
     supply_classes: tuple[dict, ...] = ()
     pool_set: dict = field(default_factory=dict)
     attestation_wallets: dict = field(default_factory=dict)
@@ -370,7 +377,7 @@ def load(config_dir: Path, token: str) -> Config:
                               label=n["label"], node_class=n["node_class"],
                               lst_discount_applies=bool(n["lst_discount_applies"]),
                               label_source=n["label_source"], date=_date(n["date"]),
-                              reason=n.get("reason"))
+                              reason=n.get("reason"), line=n.get("line"))
             if cn.category in categories:
                 raise ValueError(f"duplicate category node: {cn.category}")
             if cn.lst_discount_applies and cn.node_class != "volatile":
@@ -502,6 +509,7 @@ def load(config_dir: Path, token: str) -> Config:
                   category_nodes=categories, label_rows=label_rows,
                   attested_rows=attested_rows(categories),
                   reserve_fund=dict(roots_raw.get("reserve_fund", {})),
+                  market_feed=dict(roots_raw.get("market_feed", {})),
                   supply_classes=tuple(roots_raw.get("supply_class", [])),
                   pool_set=dict(roots_raw.get("pool_set", {})),
                   attestation_wallets=dict(roots_raw.get("attestation_wallets", {})),

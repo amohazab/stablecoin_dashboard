@@ -427,6 +427,15 @@ def det_21(b: Bundle, ctx) -> None:
             raise Level3(f"DET-21: utilization replay failed on {op.operation_address}")
 
 
+# A-67 (memo #3 §8(d); gate 10, question 7): archetype #3's DET-61 instance.
+RESERVE_RATIO_MIN = Decimal("1.001")
+
+
+def reserve_ratio(examination: dict) -> Decimal:
+    """Memo #3 §2's headline: total reserves over redeemable tokens, one examination."""
+    return Decimal(examination["reserves_total"]) / Decimal(examination["tokens_total"])
+
+
 # A-37 (memo #2 §8(d)): archetype #2's two DET-61 instances and their bounds.
 A37_BACKING_RATIO_MIN = Decimal("1.01")
 A37_RESERVE_FUND_MIN = Decimal("0.005")
@@ -447,6 +456,9 @@ def det61_figures(b: Bundle) -> dict:
 
 def det_61(b: Bundle, ctx) -> tuple[str, int] | None:
     """Mechanism near bound -> T-07 at the sheet threshold (default 0.80)."""
+    if getattr(b, "reserve", None) is not None:                       # A-67 (memo #3 §8(d))
+        return ("T-07", 1) if reserve_ratio(ctx["sheet"]["examination"]) \
+            < RESERVE_RATIO_MIN else None
     if b.synthetic is not None:                                       # A-37 (P-10.09)
         # `near_bound_threshold` does not apply to archetype #2's two instances
         return ("T-07", 1) if det61_figures(b)["fires"] else None
@@ -505,6 +517,14 @@ def det_63(b: Bundle, ctx) -> tuple[str, int] | None:
     # implementer-invented consequence at a level the rubric does not assign
     # (DET-63's nearest is "wrong route = Level 2"), gating our own emitted
     # field, and retiring after exactly one run.
+    if getattr(b, "reserve", None) is not None:
+        # A-67 (memo #3 §8(c)): the chains of the examination's supply schedule
+        seen = ctx["prior_bundle"].reserve
+        if seen is None:
+            raise Level3("DET-63: the prior bundle carries no chain list")
+        if set(seen.chains) - set(b.reserve.chains):
+            return ("T-12", 2)
+        return ("T-06", 1) if set(b.reserve.chains) - set(seen.chains) else None
     if b.header.token == "BOLD":
         # A-59: BOLD counts `contract_set_count`; any delta ⇒ T-15 (immutable protocol)
         seen = ctx["prior_bundle"].branched
@@ -613,6 +633,19 @@ def det_65(b: Bundle, ctx) -> tuple[str, int] | None:
     """Composition shift; first run -> literal."""
     if b.header.first_run:
         return None
+    if getattr(b, "reserve", None) is not None:                       # A-67 (memo #3 §8(a))
+        then = ctx["prior_bundle"].reserve.lines
+        now = b.reserve.lines
+        for k in set(then) | set(now):
+            a = Decimal(then.get(k, 0)) / Decimal(sum(then.values()))
+            z = Decimal(now.get(k, 0)) / Decimal(sum(now.values()))
+            if abs(z - a) > Decimal("0.10"):
+                return ("T-04", 1)
+
+        def top3(lines):                             # memo #1 §8.1.4(a): in or out of it
+            return set(sorted((k for k, v in lines.items() if v > 0),
+                              key=lambda k: -lines[k])[:3])
+        return ("T-04", 1) if top3(then) != top3(now) else None
     prior = {n.address: n.share_of_backing for n in ctx["prior_bundle"].nodes}
     for n in b.nodes:
         if n.address in prior and abs(n.share_of_backing - prior[n.address]) > Decimal("0.10"):
@@ -697,6 +730,10 @@ def det_76e(b: Bundle, ctx) -> None:
 def det_08(b: Bundle, ctx) -> tuple[str, int] | None:
     """Unlisted node routing: U >= 5% -> T-09 (L2); 0 < U < 5% -> T-01 (L1)."""
     u = sum((n.share_of_backing for n in b.nodes if n.label == "unlisted"), Decimal(0))
+    if getattr(b, "reserve", None) is not None:          # A-67: an unlisted asset line
+        listed = {n.line for n in ctx["category_nodes"].values()}
+        u = (Decimal(sum(v for k, v in b.reserve.lines.items() if k not in listed))
+             / Decimal(sum(b.reserve.lines.values())))
     if u == 0:
         return None
     return ("T-09", 2) if u >= Decimal("0.05") else ("T-01", 1)
@@ -747,6 +784,8 @@ DET55_ENUMS = {"crvUSD": ("instant_optimistic_counterfactual", "EMA_lag"),
 
 def det_55(b: Bundle, ctx) -> None:
     """Oracle-dependency table: a row per priced node, ema_window typed."""
+    if getattr(b, "reserve", None) is not None:                       # A-67
+        return _det_55_reserve(b, ctx)
     if b.synthetic is not None:                                       # A-35 (P-10.07)
         return _det_55_synthetic(b, ctx)
     priced = {n.address for n in b.nodes if n.value > 0}
@@ -787,6 +826,19 @@ def det_55(b: Bundle, ctx) -> None:
 A35_ATTESTED = {"update_condition_type": "attested",
                 "staleness_check": "not_applicable_attested",
                 "assumption_applied": "attested_value", "counterfactual_ref": None}
+
+
+def _det_55_reserve(b: Bundle, ctx) -> None:
+    """A-67 (memo #3 §4): every category node carries A-35's `attested` row; no node is
+    priced by an oracle; the one market feed is read at `run_block` as a reference."""
+    rows, cats = ctx["attested_rows"], set(ctx["category_nodes"])
+    off = sorted(c for c in cats
+                 if any(rows.get(c, {}).get(k) != v for k, v in A35_ATTESTED.items()))
+    if off or b.oracle_rows:
+        raise Level3(f"DET-55: attested rows off on {off}; oracle rows {len(b.oracle_rows)}")
+    feed = b.reserve.reads.get("FR-T10")
+    if feed is None or any(p.block != b.header.run_block for p in feed.provenance):
+        raise Level3("DET-55: the reference feed read is absent or off run_block")
 
 
 def _det_55_synthetic(b: Bundle, ctx) -> None:
@@ -947,6 +999,19 @@ def det_66(b: Bundle, ctx) -> None:
                     ("state_conditional", param), ("capacity_limited", None)]:
                 raise Level3(f"DET-66: BOLD R6 = {{state_conditional({param}), "
                              f"capacity_limited}}; got {p.r6_gates}")
+    elif token == "USDtb":
+        # A-67 (memo #3 §12): one issuer path off-chain, whitelisted, US dollars at face
+        # value, pausable, no capacity figure, disclaimed.
+        if len(paths) != 1 or paths[0].r1_path != "issuer_offchain":
+            raise Level3("DET-66: USDtb requires exactly one issuer_offchain path; got "
+                         f"{[p.r1_path for p in paths]}")
+        p0 = paths[0]
+        got = (p0.r2_who, p0.r3_received, p0.r4_rate, p0.r5_minimum,
+               [g.get("kind") for g in p0.r6_gates], p0.r7_capacity, p0.r9_legal_claim)
+        want = ("whitelisted", "US dollars", "face_value", "none", ["pausable"],
+                "unbounded", "disclaimed")
+        if got != want:
+            raise Level3(f"DET-66: USDtb's path {got} differs from the sheet's {want}")
     elif token == "USDe":
         # A-39 (P-10.09): one `module_on_chain` path (EthenaMinting V2), R2 =
         # whitelisted, R6 = {capacity_limited, pausable}, R7 = globalMaxRedeemPerBlock

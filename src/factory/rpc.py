@@ -145,6 +145,24 @@ class RpcClient:
             results.extend(self.decode_aggregate3(chunk, raw))
         return results
 
+    def timestamp_of(self, block: int) -> int:
+        """A block header's timestamp: how A-64's as-of block is found and proven."""
+        return self._w3.eth.get_block(block)["timestamp"]
+
+    def read_as_of(self, call: Call, block: int) -> ReadResult:
+        """A-64 (gate 10, question 4): THE ONE READ off `run_block`, at the declared
+        second pin - archetype #3's as-of block, used for `totalSupply()` only. Its
+        provenance carries that block. Nothing else calls this."""
+        if call.signature != "totalSupply()":
+            raise RpcReadError(f"A-64 allows totalSupply() only, not {call.signature}")
+        if block > self._run_block:
+            raise RpcReadError("the as-of block is after run_block")
+        prov = ContractRead(source_contract=call.target.lower(), function=call.signature,
+                            args=[], block=block)
+        raw = self._w3.eth.call({"to": Web3.to_checksum_address(call.target),
+                                 "data": call.calldata}, block_identifier=block)
+        return ReadResult(call, True, tuple(abi_decode(list(call.outputs), raw)), prov)
+
     def storage(self, address: str, slot: str) -> str:
         """One raw storage slot at `run_block` — the F4 `eip1967_slot_read`
         shape's evidence (P-3.07 ruling (i) branch 2)."""

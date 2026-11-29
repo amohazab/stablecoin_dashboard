@@ -60,6 +60,7 @@ def main() -> int:
     ap.add_argument("token")
     ap.add_argument("--classes", required=True, help="Curve registry classes in scope")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--source", help="the freeze event's source line (required with --write)")
     a = ap.parse_args()
     token, classes = a.token, a.classes.split(",")
     cfg = load(REPO / "config", token)
@@ -116,6 +117,8 @@ def main() -> int:
     for c in cands2:
         print("  member2 candidate", c.asset, c.depth_at_2pct, round(float(c.share), 4), c.label)
     target = select_member2(cands2)
+    if cfg.pool_set.get("member2_target") == "none":    # a family with no Member 2
+        target = None
     print("member2_target", target)
 
     pins = []
@@ -141,13 +144,14 @@ def main() -> int:
         from dataclasses import replace
         fs = replace(fs, member2_target=target)
         path = cfg.frozen_set_path
+        assert a.source, "--source is required with --write"
         assert not path.exists(), "a set file exists: a refreeze is its own ruled event"
         path.write_text(serialise_set_file(fs), encoding="utf-8", newline="")
         h = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
         append(REPO / f"out/logs/events_{token.lower()}.jsonl", FreezeEvent(
             date=today, token=token, freeze_block=rpc.run_block, set_file_hash=h,
             set_file_path=f"config/{path.name}",
-            source=f"P-11.10 - first freeze, tools/freeze_pools.py, M = {m}"))
+            source=f"{a.source}, tools/freeze_pools.py, M = {m}"))
         print("written", path.name, h, "pins:", json.dumps(
             [{"pool": q[0], "factory_root": q[1], "index": q[2], "block": rpc.run_block}
              for q in pins]))

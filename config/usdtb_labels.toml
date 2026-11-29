@@ -1,0 +1,37 @@
+# USDtb label config - from the signed sheet (intake-sheet-usdtb.md, f0c3ec04), P-12.04.
+#
+# `[[node]]`: one node per reserve asset line of the examination, keyed by category plus
+# the report reference (memo #3 §4; DET-02 per A-44). `category` is the node's name on
+# the sheet; `line` ties it to the sheet's `line_*` examination key, so an examination
+# line with no node here is an unlisted node (memo #1 §8.2).
+
+schema_version = 1
+
+[[node]]
+category = "Cash (demand deposits)"
+line = "cash"
+attestation_ref = "09.30.26_USDtb-Stablecoin-Attestation-Report-signed"
+label = "recurses"
+node_class = "stable"
+lst_discount_applies = false
+label_source = "memo #3 §4.5 Cash row; intake-sheet-usdtb.md, Backing nodes"
+date = 2026-11-29
+
+[[node]]
+category = "Tokenized fund shares (BUIDL)"
+line = "buidl"
+attestation_ref = "09.30.26_USDtb-Stablecoin-Attestation-Report-signed"
+label = "recurses_truncated"
+reason = "the fund's off-chain holdings, not analyzed"
+node_class = "stable"
+lst_discount_applies = false
+label_source = "memo #3 §4.5 Tokenized fund shares row; intake-sheet-usdtb.md, Backing nodes"
+date = 2026-11-29
+
+# ---- paired assets of modeled pools (DET-11) ----------------------------------
+[[paired_asset]]
+address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+symbol = "USDC"
+label = "recurses"
+label_source = "memo 4.5 USDC row - Circle attestation; same row config/labels.toml signed at P-3.24"
+date = 2026-11-29

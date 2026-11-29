@@ -1195,3 +1195,43 @@ def write_stress_synthetic(bundle, report, out_dir: pathlib.Path) -> pathlib.Pat
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(stress_sheet_text_synthetic(bundle, report), encoding="utf-8")
     return path
+
+
+# ---- archetype #3 (Step 12) ------------------------------------------------------
+def spotcheck_usdtb_text(bundle) -> str:
+    """R17: pinned reads Amin can reproduce through their own RPC. Every row names its
+    block; the as-of row is the one at the second pin (A-64)."""
+    r, rb = bundle.reserve, bundle.header.run_block
+    tkn = bundle.supply.reads["total_supply"].source_contract
+    br = bundle.supply.bridges[0]
+    feed = r.reads["FR-T10"].value
+    ethena = r.reads["FR-T15"].value
+    top = max(ethena["balances"].items(), key=lambda kv: kv[1])
+    rows = [
+        (rb, tkn, "totalSupply()", bundle.supply.total_supply),
+        (r.as_of.block, tkn, "totalSupply() - the as-of block", r.as_of.total_supply),
+        (rb, tkn, f"balanceOf({br.bridge_address})", br.amount),
+        (rb, tkn, "paused()", r.reads["FR-T05"].value),
+        (rb, tkn, "owner()", r.reads["FR-T03"].value["token_owner"]),
+        (rb, r.reads["FR-T02"].value["admin"], "owner()",
+         r.reads["FR-T03"].value["proxy_admin_owner"]),
+        (rb, feed["feed"], "latestRoundData() answer", feed["answer"]),
+        (rb, tkn, f"balanceOf({top[0]}) - largest Ethena address", top[1]),
+    ]
+    out = [f"# Spot-check - USDtb bundle at run_block {rb}", "",
+           f"As-of second {r.as_of.as_of_second}: block {r.as_of.block} at "
+           f"{r.as_of.block_timestamp}, the next block at {r.as_of.next_block_timestamp}.",
+           "", "| # | block | contract | call | value in the bundle |",
+           "|---|---|---|---|---|"]
+    out += [f"| {i} | {b_} | {c_} | `{f_}` | {v} |"
+            for i, (b_, c_, f_, v) in enumerate(rows, 1)]
+    out += ["", "Role holders (hasRole at run_block):", ""]
+    out += [f"- {k}: {', '.join(v)}" for k, v in sorted(r.role_holders.items())]
+    return "\n".join(out) + "\n"
+
+
+def write_spotcheck_usdtb(bundle, out_dir: pathlib.Path) -> pathlib.Path:
+    path = out_dir / "USDtb" / f"{bundle.header.run_block}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(spotcheck_usdtb_text(bundle), encoding="utf-8")
+    return path

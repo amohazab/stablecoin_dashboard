@@ -1,0 +1,534 @@
+# DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
+# Source of truth: docs/context/intake-sheet-usdtb.md, USDtb section.
+# Derived from sheet version sha256_first8 = f0c3ec04.
+# DET-77's sheet_hash check binds this mirror to that source; drift is caught
+# mechanically, never trusted away. Regenerated, never hand-patched.
+schema_version = 1
+sheet_hash = "f0c3ec04"
+
+near_bound_threshold = 0.80
+counterparties = "memo #3 §14, amounts from the 2026-09-30 examination — Anchorage Digital Bank N.A. (issuer, trustee of the reserve trust, self-custodian of the BUIDL position, $532,696,711); BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $532,696,711 at fair value); Securitize, LLC (the fund's transfer agent); unnamed FDIC-insured banks (cash $5,705,161, of which uninsured $5,455,161)."
+attribution_method = "direct"
+# member2_target - not mirrored: DET-50's owner is the set file (R-B3.6, P-7.01 R8).
+
+# m4_fields[] - not applicable to archetype #2 (Q19, Q28).
+# bias_table[] date - the P-6.07 signed edit's; the sheet table has no date column (P-7.01 R8).
+bias_table_date = 2026-11-29
+
+# disclosure[] - DET-76(e), 2 node-table rows; owner: the sheet (C-8).
+
+[[disclosure]]
+row_key = "Cash (demand deposits)"
+memo_row = "Cash (demand deposits)"
+disclosure_cadence = "monthly"
+last_disclosure_date = "2026-09-30"
+source = "AGENT-SUPPLIED 2026-11-28: examination as of 2026-09-30, signed 2026-10-26; https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf; as-of 2026-09-30; sha256 11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[disclosure]]
+row_key = "Tokenized fund shares (BUIDL)"
+memo_row = "Tokenized fund shares (BUIDL)"
+disclosure_cadence = "monthly"
+last_disclosure_date = "2026-09-30"
+source = "AGENT-SUPPLIED 2026-11-28: \"BlackRock USD Institutional Digital Liquidity Fund (BUIDL)\", fair value based on the daily fund NAV, redeemable at NAV through Securitize daily; https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf; as-of 2026-09-30; sha256 11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+# oracle_feed[] - DET-54/55, 0 signed rows (P-7.01 R21).
+
+# audit_status - DET-73's structured block, values as signed (P-7.04).
+[audit_status]
+last_material_change_audited = "no"
+staleness_date = "2026-11-28"
+bug_bounty = { platform = "Immunefi (Ethena's program, which lists the token)", max = "USD 3,000,000" }
+audits = [
+  { firm = "Pashov", date = "2024-10-20", scope = "2024 Ethena UStb token and minting code" },
+  { firm = "Quantstamp", date = "2024-10-25", scope = "2024 Ethena UStb token and minting code" },
+  { firm = "Cyfrin", date = "2024-10-31", scope = "2024 Ethena UStb token and minting code" },
+  { firm = "Code4rena", date = "2024-12-02", scope = "2024 Ethena UStb contest (public)" },
+]
+
+# audit_tag_date - DET-74 class D: each §14 line's ANALYST-SUPPLIED date (B-11c′).
+[audit_tag_date]
+audits = "2026-11-28"
+bug_bounty = "2026-11-28"
+last_material_change_audited = "2026-11-28"
+
+# node_note[] - DET-74 class D: node-table analyst notes, rendered on their rows (B-11d).
+
+# audit_tag_agent - the audit lines an agent supplied (A-58, A-59).
+[audit_tag_agent]
+audits = "2026-11-28"
+bug_bounty = "2026-11-28"
+last_material_change_audited = "2026-11-28"
+
+[[agent_source]]
+id = "S01"
+value = "ethereum OFT_ADAPTER 0xc708b6887db46005da033501f8aebee72d191a5d (inner 0xc139190f447e929f090edeb554d95abb8b18ac1c)"
+url = "https://metadata.layerzero-api.com/v1/metadata/experiment/ofts/list?symbols=USDtb"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "6d354fa4b8ceab57dce19f79992eed5485e65b0cb87561a7baf928429e770212"
+
+[[agent_source]]
+id = "S02"
+value = "\"Deloitte & Touche LLP\"; examination under attestation standards established by the AICPA; criteria \"2025 Criteria for Stablecoin Reporting: Specific to Asset-Backed Fiat-Pegged Tokens\""
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S03"
+value = "\"as of September 30, 2026, at 11:59:59 PM Coordinated Universal Time\""
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S04"
+value = "accountant report and CEO, CFO, Head of Accounting signatures dated October 26, 2026"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S05"
+value = "redeemable tokens outstanding, Ethereum 496,571,142"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S06"
+value = "redeemable tokens outstanding, Solana 40,916,626"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S07"
+value = "redeemable tokens outstanding 537,487,768; nonredeemable \"-\""
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S08"
+value = "Cash $5,705,161 (demand deposits at FDIC-insured institutions, United States)"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S09"
+value = "uninsured $5,455,161"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S10"
+value = "BUIDL, at fair value $532,696,711; no other asset line"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S11"
+value = "total reserves $538,401,872"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S12"
+value = "Surplus (Deficit) $914,104"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S13"
+value = "BUIDL on Solana $231,923,254"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S14"
+value = "BUIDL on BSC $111,424,958"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S15"
+value = "BUIDL on Avalanche $43,837,472"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S16"
+value = "BUIDL on Aptos $145,511,027; no Ethereum BUIDL line"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S17"
+value = "examination as of 2026-09-30, signed 2026-10-26"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S18"
+value = "\"BlackRock USD Institutional Digital Liquidity Fund (BUIDL)\", fair value based on the daily fund NAV, redeemable at NAV through Securitize daily"
+url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+asof = "2026-09-30"
+date = "2026-11-28"
+sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+
+[[agent_source]]
+id = "S19"
+value = "price feed USDtb / USD, proxy 0x66704DAD467A7cA508B3be15865D9B9F3E186c90; no Proof of Reserve feed matched"
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+
+[[agent_source]]
+id = "S20"
+value = "legacy minter-contract, blacklist-manager, whitelist roles and transfer state marked DEPRECATED"
+url = "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+asof = "NOT-STATED"
+date = "2026-11-28"
+sha256 = "862f8cdfd93218fd026909a8794e127def15945f6e3d243a0beb4e51cc0ab8aa"
+
+[[agent_source]]
+id = "S21"
+value = "\"ADB redeems Covered Stablecoins exclusively from Clients. ADB does not redeem Covered Stablecoins from Non-Clients.\""
+url = "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+asof = "2025-10-13"
+date = "2026-11-28"
+sha256 = "e5521e1b372ed358894b3316063a01017c17c34461dc0e4e7c9cfda125ae0a8f"
+
+[[agent_source]]
+id = "S22"
+value = "\"No Covered Stablecoin Service Fees are charged in connection with USDtb.\""
+url = "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-service-fee-schedule"
+asof = "2026-08-25"
+date = "2026-11-28"
+sha256 = "0d66617f515231ca6407328fbc29fdfb5379c835c550553104be1b57a2b61794"
+
+[[agent_source]]
+id = "S23"
+value = "\"ADB may refuse, suspend, or limit any redemption request in its discretion\""
+url = "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+asof = "2025-10-13"
+date = "2026-11-28"
+sha256 = "e5521e1b372ed358894b3316063a01017c17c34461dc0e4e7c9cfda125ae0a8f"
+
+[[agent_source]]
+id = "S24"
+value = "\"Non-Clients have no contractual relationship with ADB under these Terms and no enforceable rights against ADB in respect of Covered Stablecoins, except as may arise under applicable law.\""
+url = "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+asof = "2025-10-13"
+date = "2026-11-28"
+sha256 = "e5521e1b372ed358894b3316063a01017c17c34461dc0e4e7c9cfda125ae0a8f"
+
+[[agent_source]]
+id = "S25"
+value = "terms effective 2025-10-13"
+url = "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+asof = "2025-10-13"
+date = "2026-11-28"
+sha256 = "e5521e1b372ed358894b3316063a01017c17c34461dc0e4e7c9cfda125ae0a8f"
+
+# examination - memo #3 §2's keyed values, from the signed sheet.
+[examination]
+as_of = "2026-09-30T23:59:59Z"
+signed = "2026-10-26"
+tokens_ethereum = "496571142"
+tokens_solana = "40916626"
+tokens_total = "537487768"
+line_cash = "5705161"
+cash_uninsured = "5455161"
+line_buidl = "532696711"
+reserves_total = "538401872"
+surplus = "914104"
+buidl_solana = "231923254"
+buidl_bsc = "111424958"
+buidl_avalanche = "43837472"
+buidl_aptos = "145511027"
+
+# comparands - memo #3 §8 (g), (h), signed.
+[comparands]
+implementation = "0x9d6d77a21702b9afcf924983fbfb84aaaae79589"
+default_admin = "0xd93826bb299765c87d13aeba2a7e5d9b27a03956"
+minter_burner = "0x364366a7164fb518eafaa42af0c86eddab78e6f3"
+blocklister = "0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23"
+pauser = "0xc2a24919afb2328bab581dd7748e94906e480812"
+
+# source_conflict[] - P-11.08's standing rule, printed on the page (DET-73).
+[[source_conflict]]
+id = "C1"
+docs = "The project site offers a direct on-chain mint and redeem mechanism available around the clock, managed by Ethena Labs."
+docs_url = "https://usdtb.money/"
+docs_sha256 = "95196a6c67063ce0504d7a588a7e5f3ddb6644c723fe4ffaec724778a582444e"
+source = "Only a MINTER_BURNER_ROLE holder mints and burns; the old minting contract holds no such role."
+source_url = "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+source_sha256 = "862f8cdfd93218fd026909a8794e127def15945f6e3d243a0beb4e51cc0ab8aa"
+follows = "the code"
+
+[[source_conflict]]
+id = "C2"
+docs = "The older minting documentation describes per-block mint and redeem limits."
+docs_url = "https://web.archive.org/web/20251007144642id_/https://docs.usdtb.money/usdtb-minting"
+docs_sha256 = "6e740c467dbcf5de97b39baa89df6cd0b0b22d2f6cec5cd89bf73a92aa712d28"
+source = "The deployed token's `mint` has no limit of any kind."
+source_url = "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+source_sha256 = "862f8cdfd93218fd026909a8794e127def15945f6e3d243a0beb4e51cc0ab8aa"
+follows = "the code"
+
+[[source_conflict]]
+id = "C3"
+docs = "The bounty scope lists USDtbMinting.sol as an asset in scope."
+docs_url = "https://immunefi.com/bug-bounty/ethena/scope/"
+docs_sha256 = "173cfae220dfc1cc4cbce47099ffcba9aec29a75d6d57a6f7131f1a416794335"
+source = "That contract does not hold MINTER_BURNER_ROLE."
+source_url = "https://ethereum-rpc.publicnode.com"
+source_sha256 = "7949a3c174a6f1d503a6595bb9b6bde4d2a1667e1e0ba12302dbb53d3f499d1c"
+follows = "the chain"
+
+[[source_conflict]]
+id = "C4"
+docs = "The terms describe freezing or seizing where legal process requires or the issuer determines a violation."
+docs_url = "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+docs_sha256 = "e5521e1b372ed358894b3316063a01017c17c34461dc0e4e7c9cfda125ae0a8f"
+source = "`burn(from, amount)` carries no condition: the role holder can destroy any address's balance without its approval."
+source_url = "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+source_sha256 = "862f8cdfd93218fd026909a8794e127def15945f6e3d243a0beb4e51cc0ab8aa"
+follows = "the code"
+
+[[source_conflict]]
+id = "C5"
+docs = "Bridged versions are not authorised or supported and cannot be redeemed."
+docs_url = "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+docs_sha256 = "e5521e1b372ed358894b3316063a01017c17c34461dc0e4e7c9cfda125ae0a8f"
+source = "A LayerZero adapter on Ethereum is deployed and holds USDtb."
+source_url = "https://ethereum-rpc.publicnode.com"
+source_sha256 = "7949a3c174a6f1d503a6595bb9b6bde4d2a1667e1e0ba12302dbb53d3f499d1c"
+follows = "the chain"
+
+[[source_conflict]]
+id = "C6"
+docs = "The protocol documentation lists a BUIDL custody address on Ethereum and Polygon."
+docs_url = "https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt"
+docs_sha256 = "80bd0c7ebd3f5be80d7706450caeadbf9ac11d2b52ad3e123499c699dd45a0dc"
+source = "The 30 September examination reports BUIDL on Solana, BSC, Avalanche and Aptos only."
+source_url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+source_sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+follows = "the examination"
+
+[[source_conflict]]
+id = "C7"
+docs = "The protocol documentation says the backing is held alongside a stablecoin reserve."
+docs_url = "https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt"
+docs_sha256 = "80bd0c7ebd3f5be80d7706450caeadbf9ac11d2b52ad3e123499c699dd45a0dc"
+source = "The 30 September examination shows cash and BUIDL only."
+source_url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+source_sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+follows = "the examination"
+
+[[source_conflict]]
+id = "C8"
+docs = "LayerZero metadata and the older documentation give one Solana token address."
+docs_url = "https://metadata.layerzero-api.com/v1/metadata/experiment/ofts/list?symbols=USDtb"
+docs_sha256 = "6d354fa4b8ceab57dce19f79992eed5485e65b0cb87561a7baf928429e770212"
+source = "The examination's supply schedule names a different Solana token address."
+source_url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+source_sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+follows = "the examination"
+
+[[source_conflict]]
+id = "C9"
+docs = "The documentation cites three private audits and a contest of USDtb's code."
+docs_url = "https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt"
+docs_sha256 = "80bd0c7ebd3f5be80d7706450caeadbf9ac11d2b52ad3e123499c699dd45a0dc"
+source = "The deployed implementation is a different contract, AnchorageTokenUSDtb, installed 2025-10-13."
+source_url = "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+source_sha256 = "862f8cdfd93218fd026909a8794e127def15945f6e3d243a0beb4e51cc0ab8aa"
+follows = "the code"
+
+[[source_conflict]]
+id = "C11"
+docs = "The project site's live feed shows the BUIDL position at one address and no bank cash."
+docs_url = "https://usdtb.money/api/transparency/backing-and-supply/current"
+docs_sha256 = "d540356b21a74b4ad0fef2129eb79d29fbda48b8f4eb6237930213c34651a2ab"
+source = "The 30 September examination shows bank cash, and BUIDL on four chains."
+source_url = "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+source_sha256 = "11225e1c5994cd6ef65098c721a7aa8b6f564e9f395a5d1bc468b8405b6bb99f"
+follows = "the examination"
+
+
+# first_run_reads[] - 15 rows mirrored from the stamped sheet.
+# status stays "open" until a stamped sheet edit retires the prose tag (P-3.14).
+
+[[first_run_read]]
+tag_id = "FR-T01"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "supply.total_supply"
+read_spec = "TKN.totalSupply()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T02"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "reserve.proxy.slots"
+read_spec = "EIP-1967 implementation and admin slots of TKN"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T03"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "reserve.proxy.owner"
+read_spec = "ProxyAdmin.owner(), TKN.owner()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T04"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "reserve.roles[]"
+read_spec = "RoleGranted / RoleRevoked logs, then hasRole()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T05"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "reserve.paused"
+read_spec = "TKN.paused()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T06"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "reserve.blocked_count"
+read_spec = "BLACKLISTED_ROLE grants less revocations, each confirmed by hasRole()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T07"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "reserve.holder_types[]"
+read_spec = "eth_getCode per role holder"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T08"
+sheet_location = "USDtb § Reads per run"
+bundle_field_path = "reserve.old_minting_has_role"
+read_spec = "TKN.hasRole(MINTER_BURNER_ROLE, USDtbMinting)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T09"
+sheet_location = "USDtb § Bridged supply"
+bundle_field_path = "supply.bridges[]"
+read_spec = "TKN.balanceOf(adapter)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T10"
+sheet_location = "USDtb § Reference feed"
+bundle_field_path = "reserve.reference_feed"
+read_spec = "latestRoundData() on the signed feed"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T11"
+sheet_location = "USDtb § As-of supply check"
+bundle_field_path = "reserve.as_of"
+read_spec = "block timestamps at and after the as-of block; TKN.totalSupply() at the as-of block"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T12"
+sheet_location = "USDtb § Row 1 reference point"
+bundle_field_path = "reserve.supply_fall_7d"
+read_spec = "mint and burn Transfer logs over 2,628,000 blocks"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T13"
+sheet_location = "USDtb § Pool set"
+bundle_field_path = "pools[]"
+read_spec = "pool discovery, memo #1 §5"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T14"
+sheet_location = "USDtb § Pool set — off-venue"
+bundle_field_path = "offvenue_share"
+read_spec = "DET-32 over the disclosed Ethereum DEX venue set"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-T15"
+sheet_location = "USDtb § Disclosure lines — Ethena"
+bundle_field_path = "reserve.ethena_holdings[]"
+read_spec = "TKN.balanceOf() per listed address"
+status = "open"
+
+# bias_table[] - DET-53, 5 rows mirrored from the stamped sheet; no mandatory rows on an archetype-#2 sheet (A-32).
+
+[[bias_table]]
+mechanism = "Issuer redemption set to zero"
+tokens = ["USDtb"]
+direction = "overstates"
+reason = "on-chain burns show the issuer has processed large redemptions"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Whole exit assumed to hit mainnet Curve"
+tokens = ["USDtb"]
+direction = "overstates"
+reason = "lending markets, other venues and over-the-counter exits are not modeled"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Supply on other chains left out of the exit"
+tokens = ["USDtb"]
+direction = "understates"
+reason = "its holders draw on the same reserve and issuer"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Bank loss"
+tokens = ["USDtb"]
+direction = "n/a"
+reason = "a balance-sheet write-down"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Fund NAV loss"
+tokens = ["USDtb"]
+direction = "n/a"
+reason = "a balance-sheet write-down"
+mandatory = false
+
+# sell_side_capacity - DET-52, per volatile node, signed at P-6.07.
