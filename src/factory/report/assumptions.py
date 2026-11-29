@@ -18,6 +18,11 @@ REQUIRED_SYNTHETIC = ("stock_only", "observation", "par_numeraire", "funding_rev
                       "venue_loss_shock", "redemption_fraction", "blocks_7d", "freeze_reference")
 
 
+# A-69: archetype #3's required IDs
+REQUIRED_RESERVE = ("stock_only", "observation", "par_numeraire", "redemption_fraction",
+                    "lp_grid", "bank_loss", "fund_haircut", "freeze_reference")
+
+
 class AssumptionsIncomplete(ValueError):
     """A required DET-57 ID with neither a data_ref nor a rule_ref."""
 
@@ -43,6 +48,8 @@ def build(token: str, rows: list[dict]) -> list[dict]:
     from factory.mirror import archetype
     if archetype(token) == "synthetic":
         return _synthetic(token, rows, add, out)
+    if archetype(token) == "reserve":
+        return _reserve(token, rows, add, out)
     add("stock_only", _ids(rows, "bias."), "memo §7.1")
     if token == "crvUSD":
         add("observation", [f for f in _ids(rows, "oracle.") if f.endswith(".ema_window_s")],
@@ -95,4 +102,23 @@ def _synthetic(token: str, rows: list[dict], add, out: list[dict]) -> list[dict]
     if got != set(REQUIRED_SYNTHETIC):
         diff = sorted(set(REQUIRED_SYNTHETIC) ^ got)
         raise AssumptionsIncomplete(f"{token}: required IDs {diff}")
+    return out
+
+
+def _reserve(token: str, rows: list[dict], add, out: list[dict]) -> list[dict]:
+    """A-69: the eight archetype-#3 IDs."""
+    add("stock_only", _ids(rows, "bias."), "memo #1 §7.1")
+    add("observation", [f for f in _ids(rows, "oracle.attested.")
+                        if f.endswith(".assumption_applied")], "memo #3 §7")
+    add("par_numeraire", ["assumption.par_numeraire"], "memo #1 §6.1.3")
+    add("redemption_fraction", ["assumption.redemption_fraction"], "memo #3 §6 row 1")
+    add("lp_grid", ["assumption.lp_grid"], "memo #1 §6.1.4")  # DET-36: the line prints once
+    add("bank_loss", ["assumption.bank_loss"], "memo #3 §6 row 2")
+    add("fund_haircut", ["assumption.fund_haircut"], "memo #3 §6 row 3")
+    add("freeze_reference", ["header.freeze_date", "assumption.freeze_reference"],
+        "memo #1 §5.7")
+    got = {a["id"] for a in out if a["required"]}
+    if got != set(REQUIRED_RESERVE):
+        raise AssumptionsIncomplete(f"{token}: required IDs "
+                                    f"{sorted(set(REQUIRED_RESERVE) ^ got)}")
     return out

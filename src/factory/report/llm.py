@@ -245,7 +245,7 @@ def prompts(repo: pathlib.Path, archetype: str = "cdp") -> dict[str, Any]:
     keeps hashing `slots.toml` only, so archetype #1's recorded fixtures stay current;
     the archetype-#2 file enters `template_hash` with every file under templates/."""
     tpl = repo / "templates/prompts"
-    name = "slots_synthetic.toml" if archetype == "synthetic" else "slots.toml"
+    name = "slots.toml" if archetype == "cdp" else f"slots_{archetype}.toml"
     return {"generate": (tpl / "generate.md").read_text(encoding="utf-8"),
             "judge": (tpl / "judge.md").read_text(encoding="utf-8"),
             "remediate": (tpl / "remediate.md").read_text(encoding="utf-8"),

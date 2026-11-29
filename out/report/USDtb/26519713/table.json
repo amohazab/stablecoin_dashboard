@@ -1,0 +1,5506 @@
+{
+ "assumptions": [
+  {
+   "data_ref": [
+    "bias.0.direction",
+    "bias.0.mechanism",
+    "bias.0.tokens",
+    "bias.0.reason",
+    "bias.1.direction",
+    "bias.1.mechanism",
+    "bias.1.tokens",
+    "bias.1.reason",
+    "bias.2.direction",
+    "bias.2.mechanism",
+    "bias.2.tokens",
+    "bias.2.reason",
+    "bias.3.direction",
+    "bias.3.mechanism",
+    "bias.3.tokens",
+    "bias.3.reason",
+    "bias.4.direction",
+    "bias.4.mechanism",
+    "bias.4.tokens",
+    "bias.4.reason"
+   ],
+   "id": "stock_only",
+   "required": true,
+   "rule_ref": "memo #1 §7.1"
+  },
+  {
+   "data_ref": [
+    "oracle.attested.cash_demand_deposits.assumption_applied",
+    "oracle.attested.tokenized_fund_shares_buidl.assumption_applied"
+   ],
+   "id": "observation",
+   "required": true,
+   "rule_ref": "memo #3 §7"
+  },
+  {
+   "data_ref": [
+    "assumption.par_numeraire"
+   ],
+   "id": "par_numeraire",
+   "required": true,
+   "rule_ref": "memo #1 §6.1.3"
+  },
+  {
+   "data_ref": [
+    "assumption.redemption_fraction"
+   ],
+   "id": "redemption_fraction",
+   "required": true,
+   "rule_ref": "memo #3 §6 row 1"
+  },
+  {
+   "data_ref": [
+    "assumption.lp_grid"
+   ],
+   "id": "lp_grid",
+   "required": true,
+   "rule_ref": "memo #1 §6.1.4"
+  },
+  {
+   "data_ref": [
+    "assumption.bank_loss"
+   ],
+   "id": "bank_loss",
+   "required": true,
+   "rule_ref": "memo #3 §6 row 2"
+  },
+  {
+   "data_ref": [
+    "assumption.fund_haircut"
+   ],
+   "id": "fund_haircut",
+   "required": true,
+   "rule_ref": "memo #3 §6 row 3"
+  },
+  {
+   "data_ref": [
+    "header.freeze_date",
+    "assumption.freeze_reference"
+   ],
+   "id": "freeze_reference",
+   "required": true,
+   "rule_ref": "memo #1 §5.7"
+  }
+ ],
+ "rows": [
+  {
+   "denominator": null,
+   "field_id": "header.token",
+   "label": "token",
+   "owner_entry": "DET-83",
+   "section": "header",
+   "source_path": "bundle/header/token",
+   "unit": "literal",
+   "value": "USDtb"
+  },
+  {
+   "denominator": null,
+   "field_id": "header.run_block",
+   "label": "run block",
+   "owner_entry": "DET-83",
+   "section": "header",
+   "source_path": "bundle/header/run_block",
+   "unit": "block",
+   "value": 26519713
+  },
+  {
+   "denominator": null,
+   "field_id": "header.block_timestamp",
+   "label": "block timestamp",
+   "owner_entry": "DET-83",
+   "section": "header",
+   "source_path": "bundle/header/block_timestamp",
+   "unit": "unix_s",
+   "value": 1795940867
+  },
+  {
+   "denominator": null,
+   "field_id": "header.sheet_hash",
+   "label": "sheet hash",
+   "owner_entry": "DET-77",
+   "section": "header",
+   "source_path": "bundle/header/sheet_hash",
+   "unit": "hash",
+   "value": "f0c3ec04"
+  },
+  {
+   "denominator": null,
+   "field_id": "header.bundle_hash",
+   "label": "bundle hash",
+   "owner_entry": "DET-13",
+   "section": "header",
+   "source_path": "bundle/header/bundle_hash",
+   "unit": "hash",
+   "value": "59dc46a9dd432702cb85a440510790cd27710efd38327808e1fbd18172250fd5"
+  },
+  {
+   "denominator": null,
+   "field_id": "header.pipeline_version",
+   "label": "pipeline version",
+   "owner_entry": "DET-87",
+   "section": "header",
+   "source_path": "bundle/header/pipeline_version",
+   "unit": "literal",
+   "value": "0.1.0"
+  },
+  {
+   "denominator": null,
+   "field_id": "header.freeze_date",
+   "label": "freeze date",
+   "owner_entry": "DET-29",
+   "section": "header",
+   "source_path": "bundle/header/freeze_date",
+   "unit": "date",
+   "value": "2026-11-29"
+  },
+  {
+   "denominator": null,
+   "field_id": "header.tree_hash",
+   "label": "tree hash",
+   "owner_entry": "DET-84",
+   "section": "header",
+   "source_path": "tree/tree_hash",
+   "unit": "hash",
+   "value": "3eec33e5548138dca0c22ac3154a8c2045442b174a552f818e426fbb0d06dcc2"
+  },
+  {
+   "denominator": null,
+   "field_id": "header.stress_hash",
+   "label": "stress hash",
+   "owner_entry": "DET-84",
+   "section": "header",
+   "source_path": "stress/header/stress_hash",
+   "unit": "hash",
+   "value": "1d1bbd0e77d67923f4a2942540e7781c5be8e4d330ec7f44100c69d09b26ac59"
+  },
+  {
+   "denominator": null,
+   "field_id": "header.archetype",
+   "label": "archetype",
+   "owner_entry": "DET-83",
+   "section": "header",
+   "source_path": "wording/reserve/archetype_name",
+   "unit": "literal",
+   "value": "reserve-backed stablecoin, attestation-verified (archetype #3)"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.as_of",
+   "label": "examination as of",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/as_of",
+   "unit": "literal",
+   "value": "2026-09-30T23:59:59Z"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.signed",
+   "label": "examination signed",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/signed",
+   "unit": "date",
+   "value": "2026-10-26"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.reserves_total",
+   "label": "examination reserves total",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/reserves_total",
+   "unit": "usd",
+   "value": "538401872"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.tokens_total",
+   "label": "examination tokens total",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/tokens_total",
+   "unit": "token_units",
+   "value": "537487768"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.tokens_ethereum",
+   "label": "examination tokens ethereum",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/tokens_ethereum",
+   "unit": "token_units",
+   "value": "496571142"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.tokens_solana",
+   "label": "examination tokens solana",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/tokens_solana",
+   "unit": "token_units",
+   "value": "40916626"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.line_cash",
+   "label": "examination line cash",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/line_cash",
+   "unit": "usd",
+   "value": "5705161"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.cash_uninsured",
+   "label": "examination cash uninsured",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/cash_uninsured",
+   "unit": "usd",
+   "value": "5455161"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.line_buidl",
+   "label": "examination line buidl",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/line_buidl",
+   "unit": "usd",
+   "value": "532696711"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.surplus",
+   "label": "examination surplus",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/surplus",
+   "unit": "usd",
+   "value": "914104"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.buidl_solana",
+   "label": "examination buidl solana",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/buidl_solana",
+   "unit": "usd",
+   "value": "231923254"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.buidl_bsc",
+   "label": "examination buidl bsc",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/buidl_bsc",
+   "unit": "usd",
+   "value": "111424958"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.buidl_avalanche",
+   "label": "examination buidl avalanche",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/buidl_avalanche",
+   "unit": "usd",
+   "value": "43837472"
+  },
+  {
+   "denominator": null,
+   "field_id": "exam.buidl_aptos",
+   "label": "examination buidl aptos",
+   "owner_entry": "DET-74",
+   "section": "verifiability",
+   "source_path": "mirror/examination/buidl_aptos",
+   "unit": "usd",
+   "value": "145511027"
+  },
+  {
+   "denominator": "redeemable_tokens",
+   "field_id": "exam.reserve_ratio",
+   "label": "reserves / redeemable tokens, same examination",
+   "owner_entry": "DET-61",
+   "section": "mechanism state",
+   "source_path": "stress/reserve/inputs/reserve_ratio",
+   "unit": "ratio",
+   "value": "1.001700697307775755745198652"
+  },
+  {
+   "denominator": "redeemable_tokens",
+   "field_id": "exam.near_bound_floor",
+   "label": "reserve ratio notice floor (T-07 below it)",
+   "owner_entry": "DET-61",
+   "section": "mechanism state",
+   "source_path": "gate/DET-61/reserve_ratio_bound",
+   "unit": "ratio",
+   "value": "1.001"
+  },
+  {
+   "denominator": null,
+   "field_id": "asof.block",
+   "label": "as-of block",
+   "owner_entry": "DET-92",
+   "section": "supply",
+   "source_path": "bundle/reserve/as_of/block",
+   "unit": "block",
+   "value": 26093737
+  },
+  {
+   "denominator": null,
+   "field_id": "asof.block_timestamp",
+   "label": "as-of block timestamp",
+   "owner_entry": "DET-92",
+   "section": "supply",
+   "source_path": "bundle/reserve/as_of/block_timestamp",
+   "unit": "unix_s",
+   "value": 1790812799
+  },
+  {
+   "denominator": null,
+   "field_id": "asof.next_block_timestamp",
+   "label": "as-of next block timestamp",
+   "owner_entry": "DET-92",
+   "section": "supply",
+   "source_path": "bundle/reserve/as_of/next_block_timestamp",
+   "unit": "unix_s",
+   "value": 1790812811
+  },
+  {
+   "denominator": null,
+   "field_id": "asof.as_of_second",
+   "label": "as-of as of second",
+   "owner_entry": "DET-92",
+   "section": "supply",
+   "source_path": "bundle/reserve/as_of/as_of_second",
+   "unit": "unix_s",
+   "value": 1790812799
+  },
+  {
+   "denominator": null,
+   "field_id": "asof.total_supply",
+   "label": "totalSupply() at the as-of block",
+   "owner_entry": "DET-92",
+   "section": "supply",
+   "source_path": "bundle/reserve/as_of/total_supply",
+   "unit": "base_units",
+   "value": 496571141846182572000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "asof.gap_tokens",
+   "label": "as-of supply less examined Ethereum tokens",
+   "owner_entry": "DET-92",
+   "section": "supply",
+   "source_path": "tree/reserve/as_of_gap_tokens",
+   "unit": "token_units",
+   "value": "-0.153817428"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.bar.terminal",
+   "label": "bar 1: terminal",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/bars/[name=terminal]/share",
+   "unit": "ratio",
+   "value": "0"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.bar.terminal_other_layer",
+   "label": "bar 2: terminal_other_layer",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/bars/[name=terminal_other_layer]/share",
+   "unit": "ratio",
+   "value": "0"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.bar.disclosure_dependent",
+   "label": "bar 3: disclosure_dependent",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/bars/[name=disclosure_dependent]/share",
+   "unit": "ratio",
+   "value": "1.000000000000000000000000000"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.truncated_share",
+   "label": "depth-truncated share of bar 3",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/truncated_share",
+   "unit": "ratio",
+   "value": "0.9894035268138889383356378820"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.truncated.tokenized_fund_shares_buidl.share",
+   "label": "truncated: Tokenized fund shares (BUIDL)",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/truncated_nodes/[category=Tokenized fund shares (BUIDL)]/share",
+   "unit": "ratio",
+   "value": "0.9894035268138889383356378820"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.truncated.tokenized_fund_shares_buidl.reason",
+   "label": "truncated reason: Tokenized fund shares (BUIDL)",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/truncated_nodes/[category=Tokenized fund shares (BUIDL)]/reason",
+   "unit": "literal",
+   "value": "the fund's off-chain holdings, not analyzed"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.unlisted_share",
+   "label": "unclassified — pending intake (U)",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/shares/unlisted",
+   "unit": "ratio",
+   "value": "0"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.unclassified_literal",
+   "label": "unclassified literal",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/unclassified_literal",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.staleness.weighted_days",
+   "label": "staleness weighted days",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/weighted_days",
+   "unit": "days",
+   "value": "6E+1"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.staleness.status",
+   "label": "staleness status",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/status",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.staleness.companion",
+   "label": "staleness companion",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/companion",
+   "unit": "literal",
+   "value": "98.9% of backing depth-truncated — staleness not assessed"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.staleness.worst.symbol",
+   "label": "worst node symbol",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/worst/symbol",
+   "unit": "literal",
+   "value": "Cash (demand deposits)"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.staleness.worst.days",
+   "label": "worst node days",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/worst/days",
+   "unit": "days",
+   "value": 60
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.staleness.worst.share",
+   "label": "worst node share",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/worst/share",
+   "unit": "ratio",
+   "value": "0.01059647318611106166436211797"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.staleness.cash_demand_deposits.last_disclosure_date",
+   "label": "Cash (demand deposits) last disclosure date",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/D/[category=Cash (demand deposits)]/last_disclosure_date",
+   "unit": "date",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.staleness.cash_demand_deposits.staleness_days",
+   "label": "Cash (demand deposits) staleness days",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/D/[category=Cash (demand deposits)]/staleness_days",
+   "unit": "days",
+   "value": 60
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "verif.staleness.cash_demand_deposits.share",
+   "label": "Cash (demand deposits) share",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/staleness/D/[category=Cash (demand deposits)]/share",
+   "unit": "ratio",
+   "value": "0.01059647318611106166436211797"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.t29.0.category",
+   "label": "disclosure cadence category",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/reserve/t29/0/category",
+   "unit": "literal",
+   "value": "Cash (demand deposits)"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.t29.0.cadence",
+   "label": "disclosure cadence cadence",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/reserve/t29/0/cadence",
+   "unit": "literal",
+   "value": "monthly"
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.t29.0.age_days",
+   "label": "disclosure cadence age days",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/reserve/t29/0/age_days",
+   "unit": "days",
+   "value": 60
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.t29.0.overdue",
+   "label": "disclosure cadence overdue",
+   "owner_entry": "DET-18",
+   "section": "verifiability",
+   "source_path": "tree/reserve/t29/0/overdue",
+   "unit": "boolean",
+   "value": false
+  },
+  {
+   "denominator": null,
+   "field_id": "verif.banner",
+   "label": "admin qualifier banner",
+   "owner_entry": "DET-70",
+   "section": "verifiability",
+   "source_path": "tree/banner",
+   "unit": "literal",
+   "value": "Verifiability conditional on: mint — eoa + none; seize — eoa + none; upgrade — eoa + none; set_parameters — eoa + none. Backing held off-chain by the issuer; no reserve asset is readable on Ethereum; on-chain keys shown below."
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.tokenized_fund_shares_buidl.symbol",
+   "label": "reserve asset line",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Tokenized fund shares (BUIDL)]/symbol",
+   "unit": "literal",
+   "value": "Tokenized fund shares (BUIDL)"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.tokenized_fund_shares_buidl.label",
+   "label": "node label",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Tokenized fund shares (BUIDL)]/label",
+   "unit": "literal",
+   "value": "recurses_truncated"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.tokenized_fund_shares_buidl.bar",
+   "label": "backing class of the node",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "wording/tree/node_bar/recurses_truncated",
+   "unit": "literal",
+   "value": "disclosure_dependent"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "tree.node.tokenized_fund_shares_buidl.share",
+   "label": "Tokenized fund shares (BUIDL) share of backing",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Tokenized fund shares (BUIDL)]/share",
+   "unit": "ratio",
+   "value": "0.9894035268138889383356378820"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.tokenized_fund_shares_buidl.usd",
+   "label": "Tokenized fund shares (BUIDL) examined value",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "bundle/reserve/lines/buidl",
+   "unit": "usd",
+   "value": 532696711
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.cash_demand_deposits.symbol",
+   "label": "reserve asset line",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Cash (demand deposits)]/symbol",
+   "unit": "literal",
+   "value": "Cash (demand deposits)"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.cash_demand_deposits.label",
+   "label": "node label",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Cash (demand deposits)]/label",
+   "unit": "literal",
+   "value": "recurses"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.cash_demand_deposits.bar",
+   "label": "backing class of the node",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "wording/tree/node_bar/recurses",
+   "unit": "literal",
+   "value": "disclosure_dependent"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "tree.node.cash_demand_deposits.share",
+   "label": "Cash (demand deposits) share of backing",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Cash (demand deposits)]/share",
+   "unit": "ratio",
+   "value": "0.01059647318611106166436211797"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.cash_demand_deposits.usd",
+   "label": "Cash (demand deposits) examined value",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "bundle/reserve/lines/cash",
+   "unit": "usd",
+   "value": 5705161
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.bars",
+   "label": "denominator of bars",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/bars",
+   "unit": "denominator",
+   "value": "backing_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.concentration.share_of_exit_depth",
+   "label": "denominator of concentration.share_of_exit_depth",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/concentration.share_of_exit_depth",
+   "unit": "denominator",
+   "value": "frozen_set_freeze_tvl"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.root.backed_supply",
+   "label": "denominator of root.backed_supply",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/root.backed_supply",
+   "unit": "denominator",
+   "value": "amount"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.root.backing_value",
+   "label": "denominator of root.backing_value",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/root.backing_value",
+   "unit": "denominator",
+   "value": "amount"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.root.residual",
+   "label": "denominator of root.residual",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/root.residual",
+   "unit": "denominator",
+   "value": "amount"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.root.stabilizer_debt",
+   "label": "denominator of root.stabilizer_debt",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/root.stabilizer_debt",
+   "unit": "denominator",
+   "value": "amount"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.root.supply_ruled",
+   "label": "denominator of root.supply_ruled",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/root.supply_ruled",
+   "unit": "denominator",
+   "value": "amount"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.shares",
+   "label": "denominator of shares",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/shares",
+   "unit": "denominator",
+   "value": "backing_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.stabilizer_slice.ceiling_aggregate",
+   "label": "denominator of stabilizer_slice.ceiling_aggregate",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/stabilizer_slice.ceiling_aggregate",
+   "unit": "denominator",
+   "value": "amount"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.stabilizer_slice.ceiling_share_of_supply_ruled",
+   "label": "denominator of stabilizer_slice.ceiling_share_of_supply_ruled",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/stabilizer_slice.ceiling_share_of_supply_ruled",
+   "unit": "denominator",
+   "value": "supply_ruled"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.stabilizer_slice.debt",
+   "label": "denominator of stabilizer_slice.debt",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/stabilizer_slice.debt",
+   "unit": "denominator",
+   "value": "amount"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.staleness.D.share",
+   "label": "denominator of staleness.D.share",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/staleness.D.share",
+   "unit": "denominator",
+   "value": "backing_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.truncated_nodes.share",
+   "label": "denominator of truncated_nodes.share",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/truncated_nodes.share",
+   "unit": "denominator",
+   "value": "backing_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "denominator.truncated_share",
+   "label": "denominator of truncated_share",
+   "owner_entry": "DET-19",
+   "section": "verifiability",
+   "source_path": "tree/denominators/truncated_share",
+   "unit": "denominator",
+   "value": "backing_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "supply.total_supply",
+   "label": "total supply",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "bundle/supply/total_supply",
+   "unit": "base_units",
+   "value": 310224883656182572000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "supply.supply_ruled",
+   "label": "supply ruled",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "bundle/supply/supply_ruled",
+   "unit": "base_units",
+   "value": 310224883656182572000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "supply.origination_sum",
+   "label": "origination sum",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "bundle/supply/origination_sum",
+   "unit": "base_units",
+   "value": 310224883656182572000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "supply.residual",
+   "label": "residual",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "bundle/supply/residual",
+   "unit": "base_units",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "supply.residual_unexplained",
+   "label": "residual unexplained",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "bundle/supply/residual_unexplained",
+   "unit": "base_units",
+   "value": 0
+  },
+  {
+   "denominator": "supply_ruled",
+   "field_id": "supply.stabilizer_over_supply",
+   "label": "stabilizer debt / supply_ruled",
+   "owner_entry": "DET-16",
+   "section": "supply",
+   "source_path": "bundle/supply/stabilizer_over_supply",
+   "unit": "ratio",
+   "value": "0"
+  },
+  {
+   "denominator": null,
+   "field_id": "supply.bridge_escrow",
+   "label": "bridge adapter escrow",
+   "owner_entry": "DET-33",
+   "section": "supply",
+   "source_path": "bundle/supply/bridges/0/amount",
+   "unit": "base_units",
+   "value": 230929415000000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "supply.bridge_disclosure",
+   "label": "bridge line",
+   "owner_entry": "DET-33",
+   "section": "supply",
+   "source_path": "bundle/supply/bridge_disclosure",
+   "unit": "literal",
+   "value": "one lock_and_mint escrow, the LayerZero adapter, holds 230929415000000000000 USDtb inside totalSupply; issuance on Solana is native, not bridged, and is not read"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.root.backing_value",
+   "label": "backing value",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "tree/root/backing_value",
+   "unit": "usd",
+   "value": 538401872
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.root.value_scale",
+   "label": "value scale",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "tree/root/value_scale",
+   "unit": "count",
+   "value": 1
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.root.backed_supply",
+   "label": "backed supply",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "tree/root/backed_supply",
+   "unit": "base_units",
+   "value": 310224883656182572000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.root.perimeter",
+   "label": "perimeter",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "tree/root/perimeter",
+   "unit": "literal",
+   "value": "USDtb is minted only by the token's mint-burn role; its backing is the asset lines of the issuer's latest independent examination, all chains pooled (memo #3 §2)"
+  },
+  {
+   "denominator": null,
+   "field_id": "stabilizer.slice.debt",
+   "label": "protocol stabilizer debt",
+   "owner_entry": "DET-22",
+   "section": "supply",
+   "source_path": "tree/stabilizer_slice/debt",
+   "unit": "base_units",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "stabilizer.slice.ceiling_aggregate",
+   "label": "stabilizer ceiling aggregate",
+   "owner_entry": "DET-22",
+   "section": "supply",
+   "source_path": "tree/stabilizer_slice/ceiling_aggregate",
+   "unit": "base_units",
+   "value": 0
+  },
+  {
+   "denominator": "supply_ruled",
+   "field_id": "stabilizer.slice.ceiling_share",
+   "label": "stabilizer ceiling aggregate / supply_ruled",
+   "owner_entry": "DET-22",
+   "section": "supply",
+   "source_path": "tree/stabilizer_slice/ceiling_share_of_supply_ruled",
+   "unit": "ratio",
+   "value": "0"
+  },
+  {
+   "denominator": null,
+   "field_id": "holdings.ethena.total",
+   "label": "held at Ethena's listed addresses",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "bundle/reserve/reads/FR-T15/value/total",
+   "unit": "base_units",
+   "value": 43077302912650634360664838
+  },
+  {
+   "denominator": "supply_ruled",
+   "field_id": "holdings.ethena.share",
+   "label": "held at Ethena's addresses / supply",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "tree/reserve/ethena_share",
+   "unit": "ratio",
+   "value": "0.1388583095106985073223885460"
+  },
+  {
+   "denominator": null,
+   "field_id": "holdings.ethena.count",
+   "label": "Ethena addresses read",
+   "owner_entry": "DET-15",
+   "section": "supply",
+   "source_path": "tree/reserve/ethena_address_count",
+   "unit": "count",
+   "value": 14
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blocked.blocked",
+   "label": "blocklist blocked",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/reserve/reads/FR-T06/value/blocked",
+   "unit": "count",
+   "value": 207
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blocked.candidates",
+   "label": "blocklist candidates",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/reserve/reads/FR-T06/value/candidates",
+   "unit": "count",
+   "value": 255
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.paused",
+   "label": "token paused()",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/reserve/reads/FR-T05/value",
+   "unit": "boolean",
+   "value": false
+  },
+  {
+   "denominator": null,
+   "field_id": "disclosure.old_minting_has_role",
+   "label": "retired minting contract holds the mint role",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/reserve/reads/FR-T08/value",
+   "unit": "boolean",
+   "value": false
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.input.free_float",
+   "label": "stress input free float",
+   "owner_entry": "DET-57",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/free_float",
+   "unit": "token_units",
+   "value": "310224652.726767572"
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.input.bridge_escrow",
+   "label": "stress input bridge escrow",
+   "owner_entry": "DET-57",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/bridge_escrow",
+   "unit": "token_units",
+   "value": "230.929415"
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.input.total_supply",
+   "label": "stress input total supply",
+   "owner_entry": "DET-57",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/total_supply",
+   "unit": "token_units",
+   "value": "310224883.656182572"
+  },
+  {
+   "denominator": "line_buidl",
+   "field_id": "stress.input.break_even_haircut",
+   "label": "stress input break even haircut",
+   "owner_entry": "DET-57",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/break_even_haircut",
+   "unit": "ratio",
+   "value": "0.001715993324389044331831814145"
+  },
+  {
+   "denominator": "supply_at_window_start",
+   "field_id": "stress.refpoint.fall",
+   "label": "largest 7-day supply fall fall",
+   "owner_entry": "DET-48",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/reference_point/fall",
+   "unit": "ratio",
+   "value": "0.5130676164640844"
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.refpoint.from_block",
+   "label": "largest 7-day supply fall from block",
+   "owner_entry": "DET-48",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/reference_point/from_block",
+   "unit": "block",
+   "value": 25525070
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.refpoint.to_block",
+   "label": "largest 7-day supply fall to block",
+   "owner_entry": "DET-48",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/reference_point/to_block",
+   "unit": "block",
+   "value": 25575470
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.refpoint.from_supply",
+   "label": "largest 7-day supply fall from supply",
+   "owner_entry": "DET-48",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/reference_point/from_supply",
+   "unit": "base_units",
+   "value": 727186727436182572000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.refpoint.to_supply",
+   "label": "largest 7-day supply fall to supply",
+   "owner_entry": "DET-48",
+   "section": "stress",
+   "source_path": "stress/reserve/inputs/reference_point/to_supply",
+   "unit": "base_units",
+   "value": 354090766466182572000000000
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.headline.row1",
+   "label": "headline cell, row1",
+   "owner_entry": "DET-38",
+   "section": "stress",
+   "source_path": "stress/reserve/headlines/row1",
+   "unit": "literal",
+   "value": "S1-x25-f0"
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.headline.row2",
+   "label": "headline cell, row2",
+   "owner_entry": "DET-38",
+   "section": "stress",
+   "source_path": "stress/reserve/headlines/row2",
+   "unit": "literal",
+   "value": "S2-bank"
+  },
+  {
+   "denominator": null,
+   "field_id": "stress.headline.row3",
+   "label": "headline cell, row3",
+   "owner_entry": "DET-38",
+   "section": "stress",
+   "source_path": "stress/reserve/headlines/row3",
+   "unit": "literal",
+   "value": "S3-h100"
+  },
+  {
+   "denominator": "free_float",
+   "field_id": "cell.S1-x25-f0.X",
+   "label": "S1-x25-f0 X",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/X",
+   "unit": "ratio",
+   "value": "0.25"
+  },
+  {
+   "denominator": "lp_supply",
+   "field_id": "cell.S1-x25-f0.lp_flight",
+   "label": "S1-x25-f0 lp flight",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/lp_flight",
+   "unit": "ratio",
+   "value": "0"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.exit_demand",
+   "label": "S1-x25-f0 exit demand",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/exit_demand",
+   "unit": "token_units",
+   "value": "77556163.18169189300"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.exit_depth_2pct",
+   "label": "S1-x25-f0 exit depth 2pct",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/exit_depth_2pct",
+   "unit": "token_units",
+   "value": "8111407.842728325962771322"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.depeg_pressure_ratio",
+   "label": "S1-x25-f0 depeg pressure ratio",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/depeg_pressure_ratio",
+   "unit": "ratio",
+   "value": "9.561368961519923010386976281"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.cf.cf.issuer_redeems_at_par.literal",
+   "label": "S1-x25-f0 counterfactual",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/literal",
+   "unit": "literal",
+   "value": "the issuer redeems at par throughout; capacity unpublished, unquantified"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.cf.cf.issuer_redeems_at_par.value_counterfactual",
+   "label": "S1-x25-f0 counterfactual value",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/value_counterfactual",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.K80.depth_at_2pct",
+   "label": "K-subset 80% depth",
+   "owner_entry": "DET-30",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/k_rows/[k=80]/depth_at_2pct",
+   "unit": "usd",
+   "value": "8111407.842728325962771322"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.K80.ratio",
+   "label": "K-subset 80% depeg-pressure ratio",
+   "owner_entry": "DET-30",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/k_rows/[k=80]/ratio",
+   "unit": "ratio",
+   "value": "9.561368961519923010386976281"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.K90.depth_at_2pct",
+   "label": "K-subset 90% depth",
+   "owner_entry": "DET-30",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/k_rows/[k=90]/depth_at_2pct",
+   "unit": "usd",
+   "value": "8111407.842728325962771322"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.K90.ratio",
+   "label": "K-subset 90% depeg-pressure ratio",
+   "owner_entry": "DET-30",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/k_rows/[k=90]/ratio",
+   "unit": "ratio",
+   "value": "9.561368961519923010386976281"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.K95.depth_at_2pct",
+   "label": "K-subset 95% depth",
+   "owner_entry": "DET-30",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/k_rows/[k=95]/depth_at_2pct",
+   "unit": "usd",
+   "value": "8111407.842728325962771322"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f0.K95.ratio",
+   "label": "K-subset 95% depeg-pressure ratio",
+   "owner_entry": "DET-30",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f0]/k_rows/[k=95]/ratio",
+   "unit": "ratio",
+   "value": "9.561368961519923010386976281"
+  },
+  {
+   "denominator": "free_float",
+   "field_id": "cell.S1-x25-f30.X",
+   "label": "S1-x25-f30 X",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f30]/X",
+   "unit": "ratio",
+   "value": "0.25"
+  },
+  {
+   "denominator": "lp_supply",
+   "field_id": "cell.S1-x25-f30.lp_flight",
+   "label": "S1-x25-f30 lp flight",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f30]/lp_flight",
+   "unit": "ratio",
+   "value": "0.30"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f30.exit_demand",
+   "label": "S1-x25-f30 exit demand",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f30]/exit_demand",
+   "unit": "token_units",
+   "value": "77556163.18169189300"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f30.exit_depth_2pct",
+   "label": "S1-x25-f30 exit depth 2pct",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f30]/exit_depth_2pct",
+   "unit": "token_units",
+   "value": "2602688.687092971138703152"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f30.depeg_pressure_ratio",
+   "label": "S1-x25-f30 depeg pressure ratio",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f30]/depeg_pressure_ratio",
+   "unit": "ratio",
+   "value": "29.79847861417376442133770352"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f30.cf.cf.issuer_redeems_at_par.literal",
+   "label": "S1-x25-f30 counterfactual",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f30]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/literal",
+   "unit": "literal",
+   "value": "the issuer redeems at par throughout; capacity unpublished, unquantified"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f30.cf.cf.issuer_redeems_at_par.value_counterfactual",
+   "label": "S1-x25-f30 counterfactual value",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f30]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/value_counterfactual",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": "free_float",
+   "field_id": "cell.S1-x25-f60.X",
+   "label": "S1-x25-f60 X",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f60]/X",
+   "unit": "ratio",
+   "value": "0.25"
+  },
+  {
+   "denominator": "lp_supply",
+   "field_id": "cell.S1-x25-f60.lp_flight",
+   "label": "S1-x25-f60 lp flight",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f60]/lp_flight",
+   "unit": "ratio",
+   "value": "0.60"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f60.exit_demand",
+   "label": "S1-x25-f60 exit demand",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f60]/exit_demand",
+   "unit": "token_units",
+   "value": "77556163.18169189300"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f60.exit_depth_2pct",
+   "label": "S1-x25-f60 exit depth 2pct",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f60]/exit_depth_2pct",
+   "unit": "token_units",
+   "value": "0"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f60.depeg_pressure_ratio",
+   "label": "S1-x25-f60 depeg pressure ratio",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f60]/depeg_pressure_ratio",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f60.cf.cf.issuer_redeems_at_par.literal",
+   "label": "S1-x25-f60 counterfactual",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f60]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/literal",
+   "unit": "literal",
+   "value": "the issuer redeems at par throughout; capacity unpublished, unquantified"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x25-f60.cf.cf.issuer_redeems_at_par.value_counterfactual",
+   "label": "S1-x25-f60 counterfactual value",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x25-f60]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/value_counterfactual",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": "free_float",
+   "field_id": "cell.S1-x50-f0.X",
+   "label": "S1-x50-f0 X",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f0]/X",
+   "unit": "ratio",
+   "value": "0.50"
+  },
+  {
+   "denominator": "lp_supply",
+   "field_id": "cell.S1-x50-f0.lp_flight",
+   "label": "S1-x50-f0 lp flight",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f0]/lp_flight",
+   "unit": "ratio",
+   "value": "0"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f0.exit_demand",
+   "label": "S1-x50-f0 exit demand",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f0]/exit_demand",
+   "unit": "token_units",
+   "value": "155112326.36338378600"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f0.exit_depth_2pct",
+   "label": "S1-x50-f0 exit depth 2pct",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f0]/exit_depth_2pct",
+   "unit": "token_units",
+   "value": "8111407.842728325962771322"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f0.depeg_pressure_ratio",
+   "label": "S1-x50-f0 depeg pressure ratio",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f0]/depeg_pressure_ratio",
+   "unit": "ratio",
+   "value": "19.12273792303984602077395256"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f0.cf.cf.issuer_redeems_at_par.literal",
+   "label": "S1-x50-f0 counterfactual",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f0]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/literal",
+   "unit": "literal",
+   "value": "the issuer redeems at par throughout; capacity unpublished, unquantified"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f0.cf.cf.issuer_redeems_at_par.value_counterfactual",
+   "label": "S1-x50-f0 counterfactual value",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f0]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/value_counterfactual",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": "free_float",
+   "field_id": "cell.S1-x50-f30.X",
+   "label": "S1-x50-f30 X",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f30]/X",
+   "unit": "ratio",
+   "value": "0.50"
+  },
+  {
+   "denominator": "lp_supply",
+   "field_id": "cell.S1-x50-f30.lp_flight",
+   "label": "S1-x50-f30 lp flight",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f30]/lp_flight",
+   "unit": "ratio",
+   "value": "0.30"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f30.exit_demand",
+   "label": "S1-x50-f30 exit demand",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f30]/exit_demand",
+   "unit": "token_units",
+   "value": "155112326.36338378600"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f30.exit_depth_2pct",
+   "label": "S1-x50-f30 exit depth 2pct",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f30]/exit_depth_2pct",
+   "unit": "token_units",
+   "value": "2602688.687092971138703152"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f30.depeg_pressure_ratio",
+   "label": "S1-x50-f30 depeg pressure ratio",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f30]/depeg_pressure_ratio",
+   "unit": "ratio",
+   "value": "59.59695722834752884267540704"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f30.cf.cf.issuer_redeems_at_par.literal",
+   "label": "S1-x50-f30 counterfactual",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f30]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/literal",
+   "unit": "literal",
+   "value": "the issuer redeems at par throughout; capacity unpublished, unquantified"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f30.cf.cf.issuer_redeems_at_par.value_counterfactual",
+   "label": "S1-x50-f30 counterfactual value",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f30]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/value_counterfactual",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": "free_float",
+   "field_id": "cell.S1-x50-f60.X",
+   "label": "S1-x50-f60 X",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f60]/X",
+   "unit": "ratio",
+   "value": "0.50"
+  },
+  {
+   "denominator": "lp_supply",
+   "field_id": "cell.S1-x50-f60.lp_flight",
+   "label": "S1-x50-f60 lp flight",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f60]/lp_flight",
+   "unit": "ratio",
+   "value": "0.60"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f60.exit_demand",
+   "label": "S1-x50-f60 exit demand",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f60]/exit_demand",
+   "unit": "token_units",
+   "value": "155112326.36338378600"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f60.exit_depth_2pct",
+   "label": "S1-x50-f60 exit depth 2pct",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f60]/exit_depth_2pct",
+   "unit": "token_units",
+   "value": "0"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f60.depeg_pressure_ratio",
+   "label": "S1-x50-f60 depeg pressure ratio",
+   "owner_entry": "DET-41",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f60]/depeg_pressure_ratio",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f60.cf.cf.issuer_redeems_at_par.literal",
+   "label": "S1-x50-f60 counterfactual",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f60]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/literal",
+   "unit": "literal",
+   "value": "the issuer redeems at par throughout; capacity unpublished, unquantified"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S1-x50-f60.cf.cf.issuer_redeems_at_par.value_counterfactual",
+   "label": "S1-x50-f60 counterfactual value",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S1-x50-f60]/counterfactual_lines/[id=cf.issuer_redeems_at_par]/value_counterfactual",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S2-bank.loss",
+   "label": "S2-bank loss",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S2-bank]/loss",
+   "unit": "usd",
+   "value": "5455161"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S2-bank.post_loss_backing",
+   "label": "S2-bank post loss backing",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S2-bank]/post_loss_backing",
+   "unit": "usd",
+   "value": "532946711"
+  },
+  {
+   "denominator": "redeemable_tokens",
+   "field_id": "cell.S2-bank.post_loss_ratio",
+   "label": "S2-bank post loss ratio",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S2-bank]/post_loss_ratio",
+   "unit": "ratio",
+   "value": "0.9915513295923043219841237392"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S2-bank.cf.cf.deposits_recovered.literal",
+   "label": "S2-bank counterfactual",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S2-bank]/counterfactual_lines/[id=cf.deposits_recovered]/literal",
+   "unit": "literal",
+   "value": "insured and uninsured deposits both recovered (resolution), ratio unchanged"
+  },
+  {
+   "denominator": "redeemable_tokens",
+   "field_id": "cell.S2-bank.cf.cf.deposits_recovered.value_counterfactual",
+   "label": "S2-bank counterfactual value",
+   "owner_entry": "DET-44",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S2-bank]/counterfactual_lines/[id=cf.deposits_recovered]/value_counterfactual",
+   "unit": "ratio",
+   "value": "1.001700697307775755745198652"
+  },
+  {
+   "denominator": "line_buidl",
+   "field_id": "cell.S3-h050.haircut",
+   "label": "S3-h050 haircut",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h050]/haircut",
+   "unit": "ratio",
+   "value": "0.005"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S3-h050.loss",
+   "label": "S3-h050 loss",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h050]/loss",
+   "unit": "usd",
+   "value": "2663483.555"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S3-h050.post_loss_backing",
+   "label": "S3-h050 post loss backing",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h050]/post_loss_backing",
+   "unit": "usd",
+   "value": "535738388.445"
+  },
+  {
+   "denominator": "redeemable_tokens",
+   "field_id": "cell.S3-h050.post_loss_ratio",
+   "label": "S3-h050 post loss ratio",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h050]/post_loss_ratio",
+   "unit": "ratio",
+   "value": "0.9967452662941345299601311113"
+  },
+  {
+   "denominator": "line_buidl",
+   "field_id": "cell.S3-h100.haircut",
+   "label": "S3-h100 haircut",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h100]/haircut",
+   "unit": "ratio",
+   "value": "0.01"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S3-h100.loss",
+   "label": "S3-h100 loss",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h100]/loss",
+   "unit": "usd",
+   "value": "5326967.11"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S3-h100.post_loss_backing",
+   "label": "S3-h100 post loss backing",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h100]/post_loss_backing",
+   "unit": "usd",
+   "value": "533074904.89"
+  },
+  {
+   "denominator": "redeemable_tokens",
+   "field_id": "cell.S3-h100.post_loss_ratio",
+   "label": "S3-h100 post loss ratio",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h100]/post_loss_ratio",
+   "unit": "ratio",
+   "value": "0.9917898352804933041750635709"
+  },
+  {
+   "denominator": "line_buidl",
+   "field_id": "cell.S3-h300.haircut",
+   "label": "S3-h300 haircut",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h300]/haircut",
+   "unit": "ratio",
+   "value": "0.03"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S3-h300.loss",
+   "label": "S3-h300 loss",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h300]/loss",
+   "unit": "usd",
+   "value": "15980901.33"
+  },
+  {
+   "denominator": null,
+   "field_id": "cell.S3-h300.post_loss_backing",
+   "label": "S3-h300 post loss backing",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h300]/post_loss_backing",
+   "unit": "usd",
+   "value": "522420970.67"
+  },
+  {
+   "denominator": "redeemable_tokens",
+   "field_id": "cell.S3-h300.post_loss_ratio",
+   "label": "S3-h300 post loss ratio",
+   "owner_entry": "DET-39",
+   "section": "stress",
+   "source_path": "stress/reserve/cells/[id=S3-h300]/post_loss_ratio",
+   "unit": "ratio",
+   "value": "0.9719681112259284010347934095"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.bank_loss",
+   "label": "assumption: bank_loss",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/bank_loss",
+   "unit": "literal",
+   "value": "the examined uninsured cash is lost in full"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.freeze_reference",
+   "label": "assumption: freeze_reference",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/freeze_reference",
+   "unit": "literal",
+   "value": "the frozen set at its freeze block"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.fund_haircut",
+   "label": "assumption: fund_haircut",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/fund_haircut",
+   "unit": "literal",
+   "value": "fund NAV falls by h in {0.5%, 1%, 3%}"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.lp_grid",
+   "label": "assumption: lp_grid",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/lp_grid",
+   "unit": "literal",
+   "value": "LP flight 0% / 30% / 60%, assumed scenario modifier, not data-derived"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.observation",
+   "label": "assumption: observation",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/observation",
+   "unit": "literal",
+   "value": "attested value as of the examination's as-of second (memo #3 §7)"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.par_numeraire",
+   "label": "assumption: par_numeraire",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/par_numeraire",
+   "unit": "literal",
+   "value": "paired assets counted at 1.00 for depth"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.redemption_fraction",
+   "label": "assumption: redemption_fraction",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/redemption_fraction",
+   "unit": "literal",
+   "value": "X of mainnet free float in 7 days, X in {25%, 50%}, issuer capacity zero"
+  },
+  {
+   "denominator": null,
+   "field_id": "assumption.stock_only",
+   "label": "assumption: stock_only",
+   "owner_entry": "DET-57",
+   "section": "assumptions",
+   "source_path": "stress/reserve/assumptions/stock_only",
+   "unit": "literal",
+   "value": "memo #1 §7.1; per-row direction in the bias table"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.sensitivity.K80.depth",
+   "label": "K-subset 80% depth at s = 2%",
+   "owner_entry": "DET-30",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/sensitivity_rows/[k=80]/depth_at_2pct",
+   "unit": "base_units",
+   "value": 8111407842728325962771322
+  },
+  {
+   "denominator": "frozen_set_tvl",
+   "field_id": "exit.sensitivity.K80.share_of_F",
+   "label": "K-subset 80% share of F",
+   "owner_entry": "DET-30",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/sensitivity_rows/[k=80]/share_of_F",
+   "unit": "ratio",
+   "value": "1"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.sensitivity.K90.depth",
+   "label": "K-subset 90% depth at s = 2%",
+   "owner_entry": "DET-30",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/sensitivity_rows/[k=90]/depth_at_2pct",
+   "unit": "base_units",
+   "value": 8111407842728325962771322
+  },
+  {
+   "denominator": "frozen_set_tvl",
+   "field_id": "exit.sensitivity.K90.share_of_F",
+   "label": "K-subset 90% share of F",
+   "owner_entry": "DET-30",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/sensitivity_rows/[k=90]/share_of_F",
+   "unit": "ratio",
+   "value": "1"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.sensitivity.K95.depth",
+   "label": "K-subset 95% depth at s = 2%",
+   "owner_entry": "DET-30",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/sensitivity_rows/[k=95]/depth_at_2pct",
+   "unit": "base_units",
+   "value": 8111407842728325962771322
+  },
+  {
+   "denominator": "frozen_set_tvl",
+   "field_id": "exit.sensitivity.K95.share_of_F",
+   "label": "K-subset 95% share of F",
+   "owner_entry": "DET-30",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/sensitivity_rows/[k=95]/share_of_F",
+   "unit": "ratio",
+   "value": "1"
+  },
+  {
+   "denominator": "price_impact",
+   "field_id": "exit.curve.s0.005.s",
+   "label": "depth curve price impact 0.005",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.005]/s",
+   "unit": "ratio",
+   "value": "0.005"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.curve.s0.005.total",
+   "label": "depth curve s = 0.005 total",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.005]/total",
+   "unit": "base_units",
+   "value": 6319812444218831964686105
+  },
+  {
+   "denominator": "price_impact",
+   "field_id": "exit.curve.s0.01.s",
+   "label": "depth curve price impact 0.01",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.01]/s",
+   "unit": "ratio",
+   "value": "0.01"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.curve.s0.01.total",
+   "label": "depth curve s = 0.01 total",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.01]/total",
+   "unit": "base_units",
+   "value": 7368587470897779775757286
+  },
+  {
+   "denominator": "price_impact",
+   "field_id": "exit.curve.s0.02.s",
+   "label": "depth curve price impact 0.02",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.02]/s",
+   "unit": "ratio",
+   "value": "0.02"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.curve.s0.02.total",
+   "label": "depth curve s = 0.02 total",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.02]/total",
+   "unit": "base_units",
+   "value": 8111407842728325962771322
+  },
+  {
+   "denominator": "price_impact",
+   "field_id": "exit.curve.s0.05.s",
+   "label": "depth curve price impact 0.05",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.05]/s",
+   "unit": "ratio",
+   "value": "0.05"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.curve.s0.05.total",
+   "label": "depth curve s = 0.05 total",
+   "owner_entry": "DET-31",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/depth_curve/[s=0.05]/total",
+   "unit": "base_units",
+   "value": 8792783566256336717365170
+  },
+  {
+   "denominator": "discovered_on_curve",
+   "field_id": "exit.freeze_coverage",
+   "label": "frozen set's coverage at freeze",
+   "owner_entry": "DET-29",
+   "section": "exit liquidity",
+   "source_path": "bundle/reserve/reads/FR-T13/value/frozen_set/freeze_coverage",
+   "unit": "ratio",
+   "value": "1.0000"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.lp_flight_literal",
+   "label": "LP-flight assumption line",
+   "owner_entry": "DET-36",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/lp_flight_literal",
+   "unit": "literal",
+   "value": "LP capital assumed sticky; haircut grid 0% / 30% / 60% - assumed scenario modifier, not data-derived; LP flight modeled as single-sided withdrawal of the paired asset."
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.concentration.largest_paired_asset",
+   "label": "concentration largest paired asset",
+   "owner_entry": "DET-11",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/concentration/largest_paired_asset",
+   "unit": "address",
+   "value": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "denominator": "exit_depth",
+   "field_id": "exit.concentration.share_of_exit_depth",
+   "label": "concentration share of exit depth",
+   "owner_entry": "DET-11",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/concentration/share_of_exit_depth",
+   "unit": "ratio",
+   "value": "1"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.concentration.label",
+   "label": "concentration label",
+   "owner_entry": "DET-11",
+   "section": "exit liquidity",
+   "source_path": "stress/exit_depth/concentration/label",
+   "unit": "literal",
+   "value": "recurses"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.pool.0xc2921134073151490193ac7369313c8e0b08e1e7.tvl",
+   "label": "frozen pool TVL at par",
+   "owner_entry": "DET-10",
+   "section": "exit liquidity",
+   "source_path": "bundle/pools/[address=0xc2921134073151490193ac7369313c8e0b08e1e7]/tvl_at_par",
+   "unit": "usd_whole",
+   "value": 20077755
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.offvenue.dex_liquidity_total_discovered",
+   "label": "off-venue dex liquidity total discovered",
+   "owner_entry": "DET-32",
+   "section": "exit liquidity",
+   "source_path": "bundle/offvenue_share/dex_liquidity_total_discovered",
+   "unit": "usd_whole",
+   "value": 20241458
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.offvenue.curve_mainnet_liquidity",
+   "label": "off-venue curve mainnet liquidity",
+   "owner_entry": "DET-32",
+   "section": "exit liquidity",
+   "source_path": "bundle/offvenue_share/curve_mainnet_liquidity",
+   "unit": "usd_whole",
+   "value": 20076573
+  },
+  {
+   "denominator": "dex_liquidity_total_discovered",
+   "field_id": "exit.offvenue.x",
+   "label": "off-venue x",
+   "owner_entry": "DET-32",
+   "section": "exit liquidity",
+   "source_path": "bundle/offvenue_share/x",
+   "unit": "ratio",
+   "value": "0.0081459052999047795865297846"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.offvenue.literal",
+   "label": "off-venue literal",
+   "owner_entry": "DET-32",
+   "section": "exit liquidity",
+   "source_path": "bundle/offvenue_share/literal",
+   "unit": "literal",
+   "value": "0.8% of discovered DEX liquidity lies outside modeled venues"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.offvenue.source",
+   "label": "off-venue source",
+   "owner_entry": "DET-32",
+   "section": "exit liquidity",
+   "source_path": "bundle/offvenue_share/source",
+   "unit": "literal",
+   "value": "https://yields.llama.fi/pools + https://api.llama.fi/protocols (category 'Dexs', Curve 'curve-dex')"
+  },
+  {
+   "denominator": null,
+   "field_id": "exit.offvenue.date",
+   "label": "off-venue date",
+   "owner_entry": "DET-32",
+   "section": "exit liquidity",
+   "source_path": "bundle/offvenue_share/date",
+   "unit": "date",
+   "value": "2026-11-29"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.0.direction",
+   "label": "bias direction",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/0/direction",
+   "unit": "literal",
+   "value": "overstates"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.0.mechanism",
+   "label": "bias mechanism",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/0/mechanism",
+   "unit": "literal",
+   "value": "Issuer redemption set to zero"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.0.tokens",
+   "label": "bias tokens",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/0/tokens",
+   "unit": "list",
+   "value": [
+    "USDtb"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.0.reason",
+   "label": "bias reason",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/0/reason",
+   "unit": "literal",
+   "value": "on-chain burns show the issuer has processed large redemptions"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.1.direction",
+   "label": "bias direction",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/1/direction",
+   "unit": "literal",
+   "value": "overstates"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.1.mechanism",
+   "label": "bias mechanism",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/1/mechanism",
+   "unit": "literal",
+   "value": "Whole exit assumed to hit mainnet Curve"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.1.tokens",
+   "label": "bias tokens",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/1/tokens",
+   "unit": "list",
+   "value": [
+    "USDtb"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.1.reason",
+   "label": "bias reason",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/1/reason",
+   "unit": "literal",
+   "value": "lending markets, other venues and over-the-counter exits are not modeled"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.2.direction",
+   "label": "bias direction",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/2/direction",
+   "unit": "literal",
+   "value": "understates"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.2.mechanism",
+   "label": "bias mechanism",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/2/mechanism",
+   "unit": "literal",
+   "value": "Supply on other chains left out of the exit"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.2.tokens",
+   "label": "bias tokens",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/2/tokens",
+   "unit": "list",
+   "value": [
+    "USDtb"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.2.reason",
+   "label": "bias reason",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/2/reason",
+   "unit": "literal",
+   "value": "its holders draw on the same reserve and issuer"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.3.direction",
+   "label": "bias direction",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/3/direction",
+   "unit": "literal",
+   "value": "n/a"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.3.mechanism",
+   "label": "bias mechanism",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/3/mechanism",
+   "unit": "literal",
+   "value": "Bank loss"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.3.tokens",
+   "label": "bias tokens",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/3/tokens",
+   "unit": "list",
+   "value": [
+    "USDtb"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.3.reason",
+   "label": "bias reason",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/3/reason",
+   "unit": "literal",
+   "value": "a balance-sheet write-down"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.4.direction",
+   "label": "bias direction",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/4/direction",
+   "unit": "literal",
+   "value": "n/a"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.4.mechanism",
+   "label": "bias mechanism",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/4/mechanism",
+   "unit": "literal",
+   "value": "Fund NAV loss"
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.4.tokens",
+   "label": "bias tokens",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/4/tokens",
+   "unit": "list",
+   "value": [
+    "USDtb"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "bias.4.reason",
+   "label": "bias reason",
+   "owner_entry": "DET-53",
+   "section": "stress",
+   "source_path": "mirror/bias_table/4/reason",
+   "unit": "literal",
+   "value": "a balance-sheet write-down"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r1_path",
+   "label": "redemption R1",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r1_path",
+   "unit": "literal",
+   "value": "issuer_offchain"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r2_who",
+   "label": "redemption R2",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r2_who",
+   "unit": "literal",
+   "value": "whitelisted"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r3_received",
+   "label": "redemption R3",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r3_received",
+   "unit": "literal",
+   "value": "US dollars"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r4_rate",
+   "label": "redemption R4",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r4_rate",
+   "unit": "literal",
+   "value": "face_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r5_minimum",
+   "label": "redemption R5",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r5_minimum",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r7_capacity",
+   "label": "redemption R7",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r7_capacity",
+   "unit": "literal",
+   "value": "unbounded"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r8",
+   "label": "redemption R8",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r8",
+   "unit": "literal",
+   "value": "discretionary"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r9_legal_claim",
+   "label": "redemption R9",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r9_legal_claim",
+   "unit": "literal",
+   "value": "disclaimed"
+  },
+  {
+   "denominator": null,
+   "field_id": "redemption.r6.0",
+   "label": "redemption R6 gate",
+   "owner_entry": "DET-66",
+   "section": "redemption",
+   "source_path": "bundle/redemption_paths/0/r6_gates/0/kind",
+   "unit": "literal",
+   "value": "pausable"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.cash_demand_deposits.assumption_applied",
+   "label": "Cash (demand deposits) oracle row assumption applied",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Cash (demand deposits)/assumption_applied",
+   "unit": "literal",
+   "value": "attested_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.cash_demand_deposits.counterfactual_ref",
+   "label": "Cash (demand deposits) oracle row counterfactual ref",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Cash (demand deposits)/counterfactual_ref",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.cash_demand_deposits.literal",
+   "label": "Cash (demand deposits) oracle row literal",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Cash (demand deposits)/literal",
+   "unit": "literal",
+   "value": "no on-chain price source; attested value"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.cash_demand_deposits.staleness_check",
+   "label": "Cash (demand deposits) oracle row staleness check",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Cash (demand deposits)/staleness_check",
+   "unit": "literal",
+   "value": "not_applicable_attested"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.cash_demand_deposits.update_condition_type",
+   "label": "Cash (demand deposits) oracle row update condition type",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Cash (demand deposits)/update_condition_type",
+   "unit": "literal",
+   "value": "attested"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.tokenized_fund_shares_buidl.assumption_applied",
+   "label": "Tokenized fund shares (BUIDL) oracle row assumption applied",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Tokenized fund shares (BUIDL)/assumption_applied",
+   "unit": "literal",
+   "value": "attested_value"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.tokenized_fund_shares_buidl.counterfactual_ref",
+   "label": "Tokenized fund shares (BUIDL) oracle row counterfactual ref",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Tokenized fund shares (BUIDL)/counterfactual_ref",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.tokenized_fund_shares_buidl.literal",
+   "label": "Tokenized fund shares (BUIDL) oracle row literal",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Tokenized fund shares (BUIDL)/literal",
+   "unit": "literal",
+   "value": "no on-chain price source; attested value"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.tokenized_fund_shares_buidl.staleness_check",
+   "label": "Tokenized fund shares (BUIDL) oracle row staleness check",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Tokenized fund shares (BUIDL)/staleness_check",
+   "unit": "literal",
+   "value": "not_applicable_attested"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.attested.tokenized_fund_shares_buidl.update_condition_type",
+   "label": "Tokenized fund shares (BUIDL) oracle row update condition type",
+   "owner_entry": "DET-55",
+   "section": "oracle table",
+   "source_path": "tree/reserve/attested_rows/Tokenized fund shares (BUIDL)/update_condition_type",
+   "unit": "literal",
+   "value": "attested"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.feed.USDtb.feed",
+   "label": "market reference feed feed",
+   "owner_entry": "DET-54",
+   "section": "oracle table",
+   "source_path": "bundle/reserve/reads/FR-T10/value/feed",
+   "unit": "address",
+   "value": "0x66704dad467a7ca508b3be15865d9b9f3e186c90"
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.feed.USDtb.answer",
+   "label": "market reference feed answer",
+   "owner_entry": "DET-54",
+   "section": "oracle table",
+   "source_path": "bundle/reserve/reads/FR-T10/value/answer",
+   "unit": "decimal8",
+   "value": 99957112
+  },
+  {
+   "denominator": null,
+   "field_id": "oracle.feed.USDtb.updated_at",
+   "label": "market reference feed updated at",
+   "owner_entry": "DET-54",
+   "section": "oracle table",
+   "source_path": "bundle/reserve/reads/FR-T10/value/updated_at",
+   "unit": "unix_s",
+   "value": 1795898039
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.holder_address",
+   "label": "mint A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/holder_address",
+   "unit": "address",
+   "value": "0x364366a7164fb518eafaa42af0c86eddab78e6f3"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.holder_type",
+   "label": "mint A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/holder_type",
+   "unit": "literal",
+   "value": "eoa"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.delay_seconds",
+   "label": "mint A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.delay_bucket",
+   "label": "mint A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.veto_address",
+   "label": "mint A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.upgradeability",
+   "label": "mint A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.scope",
+   "label": "mint A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/scope",
+   "unit": "list",
+   "value": [
+    "0xc139190f447e929f090edeb554d95abb8b18ac1c"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.A8",
+   "label": "mint A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/provenance/kind",
+   "unit": "literal",
+   "value": "contract_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.mint.0x364366a7164fb518eafaa42af0c86eddab78e6f3.A8.function",
+   "label": "mint A8 function",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=mint]/provenance/function",
+   "unit": "literal",
+   "value": "hasRole(bytes32,address)"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.holder_address",
+   "label": "seize A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/holder_address",
+   "unit": "address",
+   "value": "0x364366a7164fb518eafaa42af0c86eddab78e6f3"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.holder_type",
+   "label": "seize A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/holder_type",
+   "unit": "literal",
+   "value": "eoa"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.delay_seconds",
+   "label": "seize A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.delay_bucket",
+   "label": "seize A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.veto_address",
+   "label": "seize A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.upgradeability",
+   "label": "seize A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.scope",
+   "label": "seize A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/scope",
+   "unit": "list",
+   "value": [
+    "0xc139190f447e929f090edeb554d95abb8b18ac1c"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.A8",
+   "label": "seize A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/provenance/kind",
+   "unit": "literal",
+   "value": "contract_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.seize.0x364366a7164fb518eafaa42af0c86eddab78e6f3.A8.function",
+   "label": "seize A8 function",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=seize]/provenance/function",
+   "unit": "literal",
+   "value": "hasRole(bytes32,address)"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.holder_address",
+   "label": "upgrade A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/holder_address",
+   "unit": "address",
+   "value": "0xd93826bb299765c87d13aeba2a7e5d9b27a03956"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.holder_type",
+   "label": "upgrade A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/holder_type",
+   "unit": "literal",
+   "value": "eoa"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.delay_seconds",
+   "label": "upgrade A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.delay_bucket",
+   "label": "upgrade A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.veto_address",
+   "label": "upgrade A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.upgradeability",
+   "label": "upgrade A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.scope",
+   "label": "upgrade A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/scope",
+   "unit": "list",
+   "value": [
+    "0xc139190f447e929f090edeb554d95abb8b18ac1c"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.A8",
+   "label": "upgrade A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/provenance/kind",
+   "unit": "literal",
+   "value": "contract_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.upgrade.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.A8.function",
+   "label": "upgrade A8 function",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=upgrade]/provenance/function",
+   "unit": "literal",
+   "value": "owner()"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.holder_address",
+   "label": "set_parameters A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/holder_address",
+   "unit": "address",
+   "value": "0xd93826bb299765c87d13aeba2a7e5d9b27a03956"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.holder_type",
+   "label": "set_parameters A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/holder_type",
+   "unit": "literal",
+   "value": "eoa"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.delay_seconds",
+   "label": "set_parameters A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.delay_bucket",
+   "label": "set_parameters A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.veto_address",
+   "label": "set_parameters A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.upgradeability",
+   "label": "set_parameters A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.scope",
+   "label": "set_parameters A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/scope",
+   "unit": "list",
+   "value": [
+    "0xc139190f447e929f090edeb554d95abb8b18ac1c"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.A8",
+   "label": "set_parameters A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/provenance/kind",
+   "unit": "literal",
+   "value": "contract_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_parameters.0xd93826bb299765c87d13aeba2a7e5d9b27a03956.A8.function",
+   "label": "set_parameters A8 function",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_parameters]/provenance/function",
+   "unit": "literal",
+   "value": "hasRole(bytes32,address)"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.holder_address",
+   "label": "pause A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/holder_address",
+   "unit": "address",
+   "value": "0xc2a24919afb2328bab581dd7748e94906e480812"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.holder_type",
+   "label": "pause A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/holder_type",
+   "unit": "literal",
+   "value": "eoa"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.delay_seconds",
+   "label": "pause A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.delay_bucket",
+   "label": "pause A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.veto_address",
+   "label": "pause A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.upgradeability",
+   "label": "pause A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.scope",
+   "label": "pause A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/scope",
+   "unit": "list",
+   "value": [
+    "0xc139190f447e929f090edeb554d95abb8b18ac1c"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.A8",
+   "label": "pause A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/provenance/kind",
+   "unit": "literal",
+   "value": "contract_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.pause.0xc2a24919afb2328bab581dd7748e94906e480812.A8.function",
+   "label": "pause A8 function",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=pause]/provenance/function",
+   "unit": "literal",
+   "value": "hasRole(bytes32,address)"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.holder_address",
+   "label": "blacklist_address A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/holder_address",
+   "unit": "address",
+   "value": "0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.holder_type",
+   "label": "blacklist_address A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/holder_type",
+   "unit": "literal",
+   "value": "eoa"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.delay_seconds",
+   "label": "blacklist_address A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.delay_bucket",
+   "label": "blacklist_address A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.veto_address",
+   "label": "blacklist_address A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.upgradeability",
+   "label": "blacklist_address A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.scope",
+   "label": "blacklist_address A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/scope",
+   "unit": "list",
+   "value": [
+    "0xc139190f447e929f090edeb554d95abb8b18ac1c"
+   ]
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.A8",
+   "label": "blacklist_address A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/provenance/kind",
+   "unit": "literal",
+   "value": "contract_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.blacklist_address.0x8875b3fc7a66d48cdc1cba611a66b3a5ecd75d23.A8.function",
+   "label": "blacklist_address A8 function",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=blacklist_address]/provenance/function",
+   "unit": "literal",
+   "value": "hasRole(bytes32,address)"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.holder_address",
+   "label": "set_ceiling A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/holder_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.holder_type",
+   "label": "set_ceiling A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/holder_type",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.delay_seconds",
+   "label": "set_ceiling A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.delay_bucket",
+   "label": "set_ceiling A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.veto_address",
+   "label": "set_ceiling A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.upgradeability",
+   "label": "set_ceiling A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.scope",
+   "label": "set_ceiling A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/scope",
+   "unit": "list",
+   "value": []
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_ceiling.None.A8",
+   "label": "set_ceiling A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_ceiling]/provenance/kind",
+   "unit": "literal",
+   "value": "absence_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.holder_address",
+   "label": "set_oracle A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/holder_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.holder_type",
+   "label": "set_oracle A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/holder_type",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.delay_seconds",
+   "label": "set_oracle A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.delay_bucket",
+   "label": "set_oracle A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.veto_address",
+   "label": "set_oracle A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.upgradeability",
+   "label": "set_oracle A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.scope",
+   "label": "set_oracle A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/scope",
+   "unit": "list",
+   "value": []
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.set_oracle.None.A8",
+   "label": "set_oracle A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=set_oracle]/provenance/kind",
+   "unit": "literal",
+   "value": "absence_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.holder_address",
+   "label": "freeze_asset A2 holder",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/holder_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.holder_type",
+   "label": "freeze_asset A2 type",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/holder_type",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.delay_seconds",
+   "label": "freeze_asset A4 delay",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/delay_seconds",
+   "unit": "seconds",
+   "value": 0
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.delay_bucket",
+   "label": "freeze_asset A4 bucket",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/delay_bucket",
+   "unit": "literal",
+   "value": "none"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.veto_address",
+   "label": "freeze_asset A5 veto",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/veto_address",
+   "unit": "null",
+   "value": null
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.upgradeability",
+   "label": "freeze_asset A6",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/upgradeability",
+   "unit": "literal",
+   "value": "proxy_upgradeable"
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.scope",
+   "label": "freeze_asset A7 scope",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/scope",
+   "unit": "list",
+   "value": []
+  },
+  {
+   "denominator": null,
+   "field_id": "admin.freeze_asset.None.A8",
+   "label": "freeze_asset A8 provenance",
+   "owner_entry": "DET-68",
+   "section": "admin surface",
+   "source_path": "bundle/admin_surface/[power=freeze_asset]/provenance/kind",
+   "unit": "literal",
+   "value": "absence_read"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.0.firm",
+   "label": "audit firm",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/0/firm",
+   "unit": "literal",
+   "value": "Pashov"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.0.date",
+   "label": "audit date",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/0/date",
+   "unit": "date",
+   "value": "2024-10-20"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.0.scope",
+   "label": "audit scope",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/0/scope",
+   "unit": "literal",
+   "value": "2024 Ethena UStb token and minting code"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.1.firm",
+   "label": "audit firm",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/1/firm",
+   "unit": "literal",
+   "value": "Quantstamp"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.1.date",
+   "label": "audit date",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/1/date",
+   "unit": "date",
+   "value": "2024-10-25"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.1.scope",
+   "label": "audit scope",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/1/scope",
+   "unit": "literal",
+   "value": "2024 Ethena UStb token and minting code"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.2.firm",
+   "label": "audit firm",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/2/firm",
+   "unit": "literal",
+   "value": "Cyfrin"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.2.date",
+   "label": "audit date",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/2/date",
+   "unit": "date",
+   "value": "2024-10-31"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.2.scope",
+   "label": "audit scope",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/2/scope",
+   "unit": "literal",
+   "value": "2024 Ethena UStb token and minting code"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.3.firm",
+   "label": "audit firm",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/3/firm",
+   "unit": "literal",
+   "value": "Code4rena"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.3.date",
+   "label": "audit date",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/3/date",
+   "unit": "date",
+   "value": "2024-12-02"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.3.scope",
+   "label": "audit scope",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/audits/3/scope",
+   "unit": "literal",
+   "value": "2024 Ethena UStb contest (public)"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.bug_bounty.platform",
+   "label": "bug bounty platform",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/bug_bounty/platform",
+   "unit": "literal",
+   "value": "Immunefi (Ethena's program, which lists the token)"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.bug_bounty.max",
+   "label": "bug bounty max",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/bug_bounty/max",
+   "unit": "literal",
+   "value": "USD 3,000,000"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.last_material_change_audited",
+   "label": "last material change audited",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/last_material_change_audited",
+   "unit": "literal",
+   "value": "no"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.staleness_date",
+   "label": "staleness date",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/staleness_date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.counterparties",
+   "label": "counterparties",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "bundle/static_metadata/counterparties",
+   "unit": "literal",
+   "value": "memo #3 §14, amounts from the 2026-09-30 examination — Anchorage Digital Bank N.A. (issuer, trustee of the reserve trust, self-custodian of the BUIDL position, $532,696,711); BlackRock USD Institutional Digital Liquidity Fund (BUIDL, $532,696,711 at fair value); Securitize, LLC (the fund's transfer agent); unnamed FDIC-insured banks (cash $5,705,161, of which uninsured $5,455,161)."
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.tag_date.audits",
+   "label": "audits analyst-supplied date",
+   "owner_entry": "DET-74",
+   "section": "audit",
+   "source_path": "mirror/audit_tag_date/audits",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.tag_date.bug_bounty",
+   "label": "bug_bounty analyst-supplied date",
+   "owner_entry": "DET-74",
+   "section": "audit",
+   "source_path": "mirror/audit_tag_date/bug_bounty",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.tag_date.last_material_change_audited",
+   "label": "last_material_change_audited analyst-supplied date",
+   "owner_entry": "DET-74",
+   "section": "audit",
+   "source_path": "mirror/audit_tag_date/last_material_change_audited",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.tag_agent.audits",
+   "label": "audits agent-supplied date",
+   "owner_entry": "DET-74",
+   "section": "audit",
+   "source_path": "mirror/audit_tag_agent/audits",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.tag_agent.bug_bounty",
+   "label": "bug_bounty agent-supplied date",
+   "owner_entry": "DET-74",
+   "section": "audit",
+   "source_path": "mirror/audit_tag_agent/bug_bounty",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "audit.tag_agent.last_material_change_audited",
+   "label": "last_material_change_audited agent-supplied date",
+   "owner_entry": "DET-74",
+   "section": "audit",
+   "source_path": "mirror/audit_tag_agent/last_material_change_audited",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.0.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/0/id",
+   "unit": "literal",
+   "value": "C1"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.0.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/0/docs",
+   "unit": "literal",
+   "value": "The project site offers a direct on-chain mint and redeem mechanism available around the clock, managed by Ethena Labs."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.0.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/0/docs_url",
+   "unit": "literal",
+   "value": "https://usdtb.money/"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.0.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/0/source",
+   "unit": "literal",
+   "value": "Only a MINTER_BURNER_ROLE holder mints and burns; the old minting contract holds no such role."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.0.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/0/source_url",
+   "unit": "literal",
+   "value": "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.0.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/0/follows",
+   "unit": "literal",
+   "value": "the code"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.1.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/1/id",
+   "unit": "literal",
+   "value": "C2"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.1.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/1/docs",
+   "unit": "literal",
+   "value": "The older minting documentation describes per-block mint and redeem limits."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.1.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/1/docs_url",
+   "unit": "literal",
+   "value": "https://web.archive.org/web/20251007144642id_/https://docs.usdtb.money/usdtb-minting"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.1.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/1/source",
+   "unit": "literal",
+   "value": "The deployed token's `mint` has no limit of any kind."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.1.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/1/source_url",
+   "unit": "literal",
+   "value": "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.1.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/1/follows",
+   "unit": "literal",
+   "value": "the code"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.2.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/2/id",
+   "unit": "literal",
+   "value": "C3"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.2.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/2/docs",
+   "unit": "literal",
+   "value": "The bounty scope lists USDtbMinting.sol as an asset in scope."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.2.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/2/docs_url",
+   "unit": "literal",
+   "value": "https://immunefi.com/bug-bounty/ethena/scope/"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.2.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/2/source",
+   "unit": "literal",
+   "value": "That contract does not hold MINTER_BURNER_ROLE."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.2.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/2/source_url",
+   "unit": "literal",
+   "value": "https://ethereum-rpc.publicnode.com"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.2.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/2/follows",
+   "unit": "literal",
+   "value": "the chain"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.3.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/3/id",
+   "unit": "literal",
+   "value": "C4"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.3.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/3/docs",
+   "unit": "literal",
+   "value": "The terms describe freezing or seizing where legal process requires or the issuer determines a violation."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.3.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/3/docs_url",
+   "unit": "literal",
+   "value": "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.3.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/3/source",
+   "unit": "literal",
+   "value": "`burn(from, amount)` carries no condition: the role holder can destroy any address's balance without its approval."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.3.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/3/source_url",
+   "unit": "literal",
+   "value": "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.3.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/3/follows",
+   "unit": "literal",
+   "value": "the code"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.4.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/4/id",
+   "unit": "literal",
+   "value": "C5"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.4.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/4/docs",
+   "unit": "literal",
+   "value": "Bridged versions are not authorised or supported and cannot be redeemed."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.4.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/4/docs_url",
+   "unit": "literal",
+   "value": "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.4.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/4/source",
+   "unit": "literal",
+   "value": "A LayerZero adapter on Ethereum is deployed and holds USDtb."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.4.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/4/source_url",
+   "unit": "literal",
+   "value": "https://ethereum-rpc.publicnode.com"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.4.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/4/follows",
+   "unit": "literal",
+   "value": "the chain"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.5.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/5/id",
+   "unit": "literal",
+   "value": "C6"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.5.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/5/docs",
+   "unit": "literal",
+   "value": "The protocol documentation lists a BUIDL custody address on Ethereum and Polygon."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.5.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/5/docs_url",
+   "unit": "literal",
+   "value": "https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.5.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/5/source",
+   "unit": "literal",
+   "value": "The 30 September examination reports BUIDL on Solana, BSC, Avalanche and Aptos only."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.5.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/5/source_url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.5.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/5/follows",
+   "unit": "literal",
+   "value": "the examination"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.6.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/6/id",
+   "unit": "literal",
+   "value": "C7"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.6.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/6/docs",
+   "unit": "literal",
+   "value": "The protocol documentation says the backing is held alongside a stablecoin reserve."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.6.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/6/docs_url",
+   "unit": "literal",
+   "value": "https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.6.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/6/source",
+   "unit": "literal",
+   "value": "The 30 September examination shows cash and BUIDL only."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.6.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/6/source_url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.6.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/6/follows",
+   "unit": "literal",
+   "value": "the examination"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.7.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/7/id",
+   "unit": "literal",
+   "value": "C8"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.7.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/7/docs",
+   "unit": "literal",
+   "value": "LayerZero metadata and the older documentation give one Solana token address."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.7.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/7/docs_url",
+   "unit": "literal",
+   "value": "https://metadata.layerzero-api.com/v1/metadata/experiment/ofts/list?symbols=USDtb"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.7.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/7/source",
+   "unit": "literal",
+   "value": "The examination's supply schedule names a different Solana token address."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.7.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/7/source_url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.7.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/7/follows",
+   "unit": "literal",
+   "value": "the examination"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.8.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/8/id",
+   "unit": "literal",
+   "value": "C9"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.8.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/8/docs",
+   "unit": "literal",
+   "value": "The documentation cites three private audits and a contest of USDtb's code."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.8.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/8/docs_url",
+   "unit": "literal",
+   "value": "https://web.archive.org/web/20260807153412id_/https://docs.usdtb.money/llms-full.txt"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.8.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/8/source",
+   "unit": "literal",
+   "value": "The deployed implementation is a different contract, AnchorageTokenUSDtb, installed 2025-10-13."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.8.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/8/source_url",
+   "unit": "literal",
+   "value": "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.8.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/8/follows",
+   "unit": "literal",
+   "value": "the code"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.9.id",
+   "label": "source conflict id",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/9/id",
+   "unit": "literal",
+   "value": "C11"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.9.docs",
+   "label": "source conflict docs",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/9/docs",
+   "unit": "literal",
+   "value": "The project site's live feed shows the BUIDL position at one address and no bank cash."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.9.docs_url",
+   "label": "source conflict docs url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/9/docs_url",
+   "unit": "literal",
+   "value": "https://usdtb.money/api/transparency/backing-and-supply/current"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.9.source",
+   "label": "source conflict source",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/9/source",
+   "unit": "literal",
+   "value": "The 30 September examination shows bank cash, and BUIDL on four chains."
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.9.source_url",
+   "label": "source conflict source url",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/9/source_url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "conflict.9.follows",
+   "label": "source conflict follows",
+   "owner_entry": "DET-73",
+   "section": "static metadata",
+   "source_path": "mirror/source_conflict/9/follows",
+   "unit": "literal",
+   "value": "the examination"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.0.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/0/id",
+   "unit": "literal",
+   "value": "S01"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.0.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/0/value",
+   "unit": "literal",
+   "value": "ethereum OFT_ADAPTER 0xc708b6887db46005da033501f8aebee72d191a5d (inner 0xc139190f447e929f090edeb554d95abb8b18ac1c)"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.0.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/0/url",
+   "unit": "literal",
+   "value": "https://metadata.layerzero-api.com/v1/metadata/experiment/ofts/list?symbols=USDtb"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.0.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/0/asof",
+   "unit": "literal",
+   "value": "NOT-STATED"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.0.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/0/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.1.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/1/id",
+   "unit": "literal",
+   "value": "S02"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.1.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/1/value",
+   "unit": "literal",
+   "value": "\"Deloitte & Touche LLP\"; examination under attestation standards established by the AICPA; criteria \"2025 Criteria for Stablecoin Reporting: Specific to Asset-Backed Fiat-Pegged Tokens\""
+  },
+  {
+   "denominator": null,
+   "field_id": "source.1.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/1/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.1.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/1/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.1.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/1/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.2.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/2/id",
+   "unit": "literal",
+   "value": "S03"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.2.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/2/value",
+   "unit": "literal",
+   "value": "\"as of September 30, 2026, at 11:59:59 PM Coordinated Universal Time\""
+  },
+  {
+   "denominator": null,
+   "field_id": "source.2.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/2/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.2.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/2/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.2.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/2/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.3.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/3/id",
+   "unit": "literal",
+   "value": "S04"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.3.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/3/value",
+   "unit": "literal",
+   "value": "accountant report and CEO, CFO, Head of Accounting signatures dated October 26, 2026"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.3.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/3/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.3.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/3/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.3.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/3/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.4.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/4/id",
+   "unit": "literal",
+   "value": "S05"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.4.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/4/value",
+   "unit": "literal",
+   "value": "redeemable tokens outstanding, Ethereum 496,571,142"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.4.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/4/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.4.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/4/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.4.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/4/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.5.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/5/id",
+   "unit": "literal",
+   "value": "S06"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.5.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/5/value",
+   "unit": "literal",
+   "value": "redeemable tokens outstanding, Solana 40,916,626"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.5.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/5/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.5.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/5/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.5.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/5/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.6.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/6/id",
+   "unit": "literal",
+   "value": "S07"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.6.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/6/value",
+   "unit": "literal",
+   "value": "redeemable tokens outstanding 537,487,768; nonredeemable \"-\""
+  },
+  {
+   "denominator": null,
+   "field_id": "source.6.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/6/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.6.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/6/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.6.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/6/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.7.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/7/id",
+   "unit": "literal",
+   "value": "S08"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.7.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/7/value",
+   "unit": "literal",
+   "value": "Cash $5,705,161 (demand deposits at FDIC-insured institutions, United States)"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.7.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/7/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.7.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/7/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.7.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/7/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.8.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/8/id",
+   "unit": "literal",
+   "value": "S09"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.8.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/8/value",
+   "unit": "literal",
+   "value": "uninsured $5,455,161"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.8.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/8/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.8.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/8/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.8.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/8/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.9.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/9/id",
+   "unit": "literal",
+   "value": "S10"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.9.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/9/value",
+   "unit": "literal",
+   "value": "BUIDL, at fair value $532,696,711; no other asset line"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.9.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/9/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.9.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/9/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.9.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/9/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.10.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/10/id",
+   "unit": "literal",
+   "value": "S11"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.10.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/10/value",
+   "unit": "literal",
+   "value": "total reserves $538,401,872"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.10.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/10/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.10.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/10/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.10.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/10/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.11.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/11/id",
+   "unit": "literal",
+   "value": "S12"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.11.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/11/value",
+   "unit": "literal",
+   "value": "Surplus (Deficit) $914,104"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.11.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/11/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.11.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/11/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.11.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/11/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.12.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/12/id",
+   "unit": "literal",
+   "value": "S13"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.12.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/12/value",
+   "unit": "literal",
+   "value": "BUIDL on Solana $231,923,254"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.12.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/12/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.12.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/12/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.12.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/12/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.13.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/13/id",
+   "unit": "literal",
+   "value": "S14"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.13.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/13/value",
+   "unit": "literal",
+   "value": "BUIDL on BSC $111,424,958"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.13.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/13/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.13.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/13/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.13.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/13/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.14.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/14/id",
+   "unit": "literal",
+   "value": "S15"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.14.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/14/value",
+   "unit": "literal",
+   "value": "BUIDL on Avalanche $43,837,472"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.14.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/14/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.14.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/14/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.14.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/14/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.15.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/15/id",
+   "unit": "literal",
+   "value": "S16"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.15.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/15/value",
+   "unit": "literal",
+   "value": "BUIDL on Aptos $145,511,027; no Ethereum BUIDL line"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.15.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/15/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.15.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/15/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.15.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/15/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.16.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/16/id",
+   "unit": "literal",
+   "value": "S17"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.16.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/16/value",
+   "unit": "literal",
+   "value": "examination as of 2026-09-30, signed 2026-10-26"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.16.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/16/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.16.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/16/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.16.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/16/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.17.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/17/id",
+   "unit": "literal",
+   "value": "S18"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.17.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/17/value",
+   "unit": "literal",
+   "value": "\"BlackRock USD Institutional Digital Liquidity Fund (BUIDL)\", fair value based on the daily fund NAV, redeemable at NAV through Securitize daily"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.17.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/17/url",
+   "unit": "literal",
+   "value": "https://learn.anchorage.com/09.30.26_USDtb-Stablecoin-Attestation-Report-signed.pdf"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.17.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/17/asof",
+   "unit": "literal",
+   "value": "2026-09-30"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.17.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/17/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.18.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/18/id",
+   "unit": "literal",
+   "value": "S19"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.18.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/18/value",
+   "unit": "literal",
+   "value": "price feed USDtb / USD, proxy 0x66704DAD467A7cA508B3be15865D9B9F3E186c90; no Proof of Reserve feed matched"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.18.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/18/url",
+   "unit": "literal",
+   "value": "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.18.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/18/asof",
+   "unit": "literal",
+   "value": "NOT-STATED"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.18.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/18/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.19.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/19/id",
+   "unit": "literal",
+   "value": "S20"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.19.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/19/value",
+   "unit": "literal",
+   "value": "legacy minter-contract, blacklist-manager, whitelist roles and transfer state marked DEPRECATED"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.19.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/19/url",
+   "unit": "literal",
+   "value": "https://eth.blockscout.com/api/v2/smart-contracts/0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.19.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/19/asof",
+   "unit": "literal",
+   "value": "NOT-STATED"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.19.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/19/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.20.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/20/id",
+   "unit": "literal",
+   "value": "S21"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.20.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/20/value",
+   "unit": "literal",
+   "value": "\"ADB redeems Covered Stablecoins exclusively from Clients. ADB does not redeem Covered Stablecoins from Non-Clients.\""
+  },
+  {
+   "denominator": null,
+   "field_id": "source.20.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/20/url",
+   "unit": "literal",
+   "value": "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.20.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/20/asof",
+   "unit": "literal",
+   "value": "2025-10-13"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.20.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/20/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.21.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/21/id",
+   "unit": "literal",
+   "value": "S22"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.21.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/21/value",
+   "unit": "literal",
+   "value": "\"No Covered Stablecoin Service Fees are charged in connection with USDtb.\""
+  },
+  {
+   "denominator": null,
+   "field_id": "source.21.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/21/url",
+   "unit": "literal",
+   "value": "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-service-fee-schedule"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.21.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/21/asof",
+   "unit": "literal",
+   "value": "2026-08-25"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.21.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/21/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.22.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/22/id",
+   "unit": "literal",
+   "value": "S23"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.22.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/22/value",
+   "unit": "literal",
+   "value": "\"ADB may refuse, suspend, or limit any redemption request in its discretion\""
+  },
+  {
+   "denominator": null,
+   "field_id": "source.22.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/22/url",
+   "unit": "literal",
+   "value": "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.22.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/22/asof",
+   "unit": "literal",
+   "value": "2025-10-13"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.22.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/22/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.23.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/23/id",
+   "unit": "literal",
+   "value": "S24"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.23.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/23/value",
+   "unit": "literal",
+   "value": "\"Non-Clients have no contractual relationship with ADB under these Terms and no enforceable rights against ADB in respect of Covered Stablecoins, except as may arise under applicable law.\""
+  },
+  {
+   "denominator": null,
+   "field_id": "source.23.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/23/url",
+   "unit": "literal",
+   "value": "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.23.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/23/asof",
+   "unit": "literal",
+   "value": "2025-10-13"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.23.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/23/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.24.id",
+   "label": "agent-supplied source id",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/24/id",
+   "unit": "literal",
+   "value": "S25"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.24.value",
+   "label": "agent-supplied source value",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/24/value",
+   "unit": "literal",
+   "value": "terms effective 2025-10-13"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.24.url",
+   "label": "agent-supplied source url",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/24/url",
+   "unit": "literal",
+   "value": "https://www.anchorage.com/anchorage-digital-bank-n-a-covered-stablecoin-terms"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.24.asof",
+   "label": "agent-supplied source asof",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/24/asof",
+   "unit": "literal",
+   "value": "2025-10-13"
+  },
+  {
+   "denominator": null,
+   "field_id": "source.24.date",
+   "label": "agent-supplied source date",
+   "owner_entry": "DET-74",
+   "section": "static metadata",
+   "source_path": "mirror/agent_source/24/date",
+   "unit": "date",
+   "value": "2026-11-28"
+  }
+ ],
+ "run_block": 26519713,
+ "table_hash": "36050a8870c2057c816b210cf5fcd564cbf8459e368897dc85be336cc0bba0d8",
+ "token": "USDtb"
+}

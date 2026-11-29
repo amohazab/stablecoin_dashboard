@@ -54,3 +54,10 @@ archetype = "synthetic"
 [[prose_slots]]
 id = "flag_explanations"
 archetype = "synthetic"
+
+[[prose_slots]]
+id = "structural_summary"
+archetype = "reserve"
+[[prose_slots]]
+id = "flag_explanations"
+archetype = "reserve"

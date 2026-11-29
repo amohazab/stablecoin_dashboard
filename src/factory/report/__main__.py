@@ -50,7 +50,8 @@ from factory.validate.harness import CHECKS, evaluate_harness, run_report_checks
 
 # Q28 (P-10.02): the stamped sheet and memo each token's S3 rows read, per token and
 # per archetype; a token not listed reads the CDP set.
-MEMO_FILE = {"cdp": "archetype-memo-1-cdp.md", "synthetic": "archetype-memo-2-synthetic.md"}
+MEMO_FILE = {"cdp": "archetype-memo-1-cdp.md", "synthetic": "archetype-memo-2-synthetic.md",
+             "reserve": "archetype-memo-3-reserve.md"}
 
 JINJA_BLOCK = re.compile(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", re.S)
 
@@ -344,7 +345,13 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
     tree_j, stress_j = json.loads(serialise_tree(t)), json.loads(serialise_stress(s))
     mirror_j = json.loads(json.dumps(cfg.sheet, default=str))
     template_j = tomllib.loads((repo / "templates/wording.toml").read_text(encoding="utf-8"))
-    if b.synthetic is not None:              # archetype #2 (P-10.10)
+    if b.reserve is not None:                # archetype #3 (Step 12)
+        from factory.report import reserve_table
+        from factory.validate.harness import RESERVE_RATIO_MIN
+        gate = {"DET-61": {"reserve_ratio_bound": str(RESERVE_RATIO_MIN)}}
+        rows = reserve_table.build_rows(bundle_j, tree_j, stress_j, mirror_j, template_j,
+                                        gate)
+    elif b.synthetic is not None:            # archetype #2 (P-10.10)
         from factory.report import synthetic_table
         from factory.validate.harness import det61_figures, det90_figures
         g90 = det90_figures(b, harness_ctx(repo, cfg, b, token))
@@ -377,8 +384,8 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
     arch = archetype(token)
     declared = llm.declared_slots(mf, arch)                       # A-31, A-62
     # P-10.10: an archetype's slot file names the wording tables its inputs read
-    ov = tomllib.loads((repo / "templates/prompts/slots_synthetic.toml").read_text(
-        encoding="utf-8")).get("wording_overlay") if arch == "synthetic" else None
+    ov = tomllib.loads((repo / f"templates/prompts/slots_{arch}.toml").read_text(
+        encoding="utf-8")).get("wording_overlay") if arch != "cdp" else None
     if ov:
         wording = {**wording, "powers": {**wording["powers"], **wording[ov]["powers"]},
                    "labels": {**wording["labels"], **wording[ov]["labels"]}}
@@ -476,7 +483,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         return settle(prose, judge_state, instability)
 
     def settle(prose: dict, judge_state: dict, instability: bool):
-        from factory.report.render import render_synthetic, render_token
+        from factory.report.render import render_reserve, render_synthetic, render_token
         nonlocal s3, planned, evidence, gate
         s3, seen = [], None
         for _loop in range(4):
@@ -498,8 +505,9 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
                 shutil.rmtree(stage)
             pre = {"triggers": rec_triggers, "log": log_view(after, token, ttable, wording),
                    "prose": prose, "slots_missing": slots_missing(prose)}
-            pages = (render_synthetic if b.synthetic is not None else render_token)(
-                repo, token, doc, grid, man, pre, b, s, stage)
+            render = (render_reserve if b.reserve is not None
+                      else render_synthetic if b.synthetic is not None else render_token)
+            pages = render(repo, token, doc, grid, man, pre, b, s, stage)
             index_html = pages["index"].read_text(encoding="utf-8")
             if client is not None and not judge_state.get("sections") \
                     and not judge_state.get("withdrawn"):

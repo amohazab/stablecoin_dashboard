@@ -1,0 +1,15 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ token }}: verify this report{% endblock %}
+{% block heading %}{{ token }}: verify{% endblock %}
+{% block body %}
+<p class="prose">Two kinds of figure appear in this report. Balance and state reads are from Ethereum at block {{ v('header.run_block') }}, except one: totalSupply() at block {{ v('asof.block') }}, the examination's as-of block. The 7-day supply fall is replayed from mint and burn events, and the exit pool set was fixed at its freeze block. Repeat any call the run sheet lists on your own node at the block it names. Reserve figures come from the issuer's examined report and can be re-checked only against that document, whose address and sha256 the signed intake sheet records.</p>
+{% if vrow %}
+<p class="banner">Hand-verified by the analyst on {{ vrow.date }}: {{ vrow.method }} (stress artifact <code>{{ vrow.artifact_hash[:8] }}</code>).</p>
+{% else %}
+<p class="banner">This stress artifact carries no analyst verification row.</p>
+{% endif %}
+<h2>Run sheet: pinned reads</h2>
+<pre class="sheet">{{ sheet }}</pre>
+<h2>Stress sheet</h2>
+<pre class="sheet">{{ stress_sheet }}</pre>
+{% endblock %}

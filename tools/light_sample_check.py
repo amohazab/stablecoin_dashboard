@@ -5,6 +5,7 @@ B-11d: the sheets and blocks are read from the newest stress-<run_block>.md file
 Run from the repo root (reads ETH_RPC_URL from .env or the environment):
     python tools/light_sample_check.py
     python tools/light_sample_check.py --usde 26285908     (USDe, P-10.16)
+    python tools/light_sample_check.py --usdtb 26519713    (USDtb, Step 12)
 
 Parses the first get_dy line of §4 in each new spot-check sheet, calls get_dy(i, j, dx)
 at run_block with the block pinned in the JSON-RPC body, decodes the first 32-byte word
@@ -110,8 +111,43 @@ def usde_check(url: str, block: int) -> bool:
     return ok_all
 
 
+def usdtb_check(url: str, block: int) -> bool:
+    """Step 12: three pinned reads against the committed bundle and stress file - supply at
+    run_block, supply at the as-of block (the second pin, A-64) and the frozen pool's
+    get_dy at the exit-depth point."""
+    bundle = json.load(open(os.path.join("out", "bundles", "USDtb", f"{block}.json"),
+                            encoding="utf-8"))
+    stress = json.load(open(os.path.join("out", "stress", "USDtb", f"{block}.json"),
+                            encoding="utf-8"))
+    token = bundle["supply"]["reads"]["total_supply"]["source_contract"]
+    as_of = bundle["reserve"]["as_of"]
+    truth = stress["exit_depth"]["ground_truth"][0]
+    ij = stress["reserve"]["pool_indices"][truth["pool"]]
+    reads = [("totalSupply() at the report's block", token, "0x18160ddd", block,
+              int(bundle["supply"]["total_supply"])),
+             ("totalSupply() at the as-of block", token, "0x18160ddd", int(as_of["block"]),
+              int(as_of["total_supply"])),
+             (f"get_dy({ij['i']},{ij['j']},{truth['dx']}) on the frozen pool", truth["pool"],
+              "0x" + SELECTOR + int128_word(ij["i"]) + int128_word(ij["j"])
+              + int128_word(int(truth["dx"])), block, int(truth["onchain_dy_at_dx"]))]
+    ok_all = True
+    for name, to, data, blk, expected in reads:
+        got = int(eth_call(url, to, data, blk)[2:66], 16)
+        ok = got == expected
+        ok_all &= ok
+        print(f"USDtb @{blk} {to} {name}")
+        print(f"   artifact = {expected}")
+        print(f"   rpc      = {got}   [{'MATCH' if ok else 'MISMATCH'}]")
+    return ok_all
+
+
 def main():
     url = rpc_url()
+    if len(sys.argv) == 3 and sys.argv[1] == "--usdtb":
+        ok = usdtb_check(url, int(sys.argv[2]))
+        print("\nALL MATCHED to the unit" if ok else
+              "\nAt least one mismatch - do not confirm; paste this output to the design chat")
+        return
     if len(sys.argv) == 3 and sys.argv[1] == "--usde":
         ok = usde_check(url, int(sys.argv[2]))
         print("\nALL MATCHED to the unit" if ok else

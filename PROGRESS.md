@@ -11815,3 +11815,65 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `docs/context/rubic_v1.md`, `tests/test_usdtb_tree_stress.py` (new), `tests/test_disclosure_snapshot.py`,
   `PROGRESS.md`.
 - **Follow-ups spawned:** the report page, held under `held_first_publication`.
+
+## P-12.06 — USDtb's report stage; the page built and held for first publication
+
+- **Date:** 2026-11-29
+- **Type:** implementation + verification
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 5ab62c52d81a75850a037d796b53048a4e13e9b3608b85d23a632c1da16f2932
+- **Content:**
+  **P-12.05 APPENDED:** confirmed on `eeb8a63b`, slice `b3f840b2`, commit `ae5ff6f`, pushed; suite 513 last;
+  review calls 114,900 and 123,394 agent tokens.
+  **CODE:** `report/reserve_table.py` (538 rows, each copied from the bundle, tree, stress file, mirror or
+  wording), `render_reserve`, `index/appendix/verify_reserve.html.j2`, `[reserve]` in `wording.toml`,
+  `prompts/slots_reserve.toml` (two slots, the kickoff's maximum), archetype-#3 assumptions;
+  `tools/light_sample_check.py --usdtb`. The tree gained the as-of gap and the Ethena share, so tree and stress
+  were re-folded at the same block: tree `3eec33e5`, stress `1d1bbd0e` (cells unchanged), bundle `59dc46a9`.
+  **A-69** (rubric → `46b6017c`): archetype-#3 instances of DET-18, 36, 53, 54, 56, 57, 73, 80 and 84. DET-18's
+  closes P-12.05's owed T-29 limb (it reads the tree's `reserve.t29` rows).
+  **WRITER:** one dry run (hosted `qwen/qwen3.8-27b`): every deterministic row passed with both slots written.
+  **THE BUILDER'S READ** (kickoff §5; session log `62938183-005b-4483-abcb-d63bdfbbd094.jsonl` line 6): the
+  structural summary failed. "The examination covers Ethereum ($496.6M) and Solana ($40.9M)" prints token counts
+  with a dollar sign beside the reserve total, which reads as assets on those chains; it also printed cell ids
+  into reader prose and left out row 1's 25% and row 3's 1% (a prompt defect, queued for
+  `slots_reserve.toml`). **Withheld, not re-rolled.** The flag section's "No notices are open" is false on a page
+  carrying the A-25 notice: **withheld too.**
+  **FIXED SENTENCES** corrected (template wording, no figure moved), the Builder's read then review call 1: the
+  Ethena line read as Ethena's own sheet; three places said every figure or read was at one block (lede, check
+  section, verify page); "the bank"; whose hash; five inherited or empty tooltips (a 20–70% price grid, a
+  burn-bridge supply, "collateral", two empty fills) and two more reworded; "the fund that holds almost all the
+  reserve" was inverted; "This figure assumes nothing"; "the exit pools" for one pool; a raw 18-decimal escrow
+  figure; token counts with "$" on the 7-day line and the tree root; the tree caption's "backing collateral";
+  the specialist table and appendix now print ∞ for A-15's two cells. Memo §5.7's freeze literal stays verbatim
+  with one sentence after it: the set covered 100.0%. Kept: the A-25 notice wording, `eoa + none`, the
+  specialist tables' 1-dp rounding (0.2% for 0.17%; 99.2% for 99.16% and 99.18%).
+  **THE HELD PAGE** `out/rehearsal/USDtb/26519713/` (untracked) is a **dry** build, report `aace7209`: 64 pass,
+  6 not_evaluated (judge withdrawn), 1 fail (DET-80, the two withheld slots: T-28 Level 1, the page's one
+  notice); nothing under `out/site/`. Light sample: 3 of 3 match.
+  **LEVEL-2 EVENT, OPEN (gate (c)):** a non-dry rebuild, made while the Builder's edit had replaced DET-29(c)'s
+  verbatim §5.7 line, ended `blocked_S3` and logged **T-28 Level 2** for USDtb (log line 4; the committed record
+  `out/evaluation/USDtb/26519713.json` is that blocked run's). No page was published. The literal is restored.
+  The line is not edited. A green non-dry run would resolve it automatically, and none has been run: closing
+  it is Amin's (gate 11).
+  **REVIEWER DECISIONS, overrulable by Amin:** A-69 as one log entry with nine instances; the flag section withheld with the summary; the token-count
+  currency prefix fixed on the reserve page now, not queued; the signed banner sentence unchanged, put to Amin.
+  **PROOFS:** suite **517 passed** (513 + 4); ruff clean; the five other tokens' trees fold byte-identical,
+  their stored stress files re-serialise byte-identical and their mirrors regenerate unchanged; `git status`
+  shows no file of another token. Their pages were not rebuilt; `template_hash` moves for their next runs.
+  **AS-COUNTED.** Builder: the token-count compact form fed the writer the failing sentence; a first replay
+  reused no slot text; the first report rehearsal ran no page check (DET-84's gate source); the held page was
+  first built before A-69 landed; it inherited five CDP tooltips; four fixed sentences were wrong at the first
+  read and eleven more passed it; the first read-back named a gate file that did not exist and gave no source for
+  the kickoff quote; **a non-dry rebuild of an untested template edit wrote a Level-2 line to USDtb's log**
+  (template changes are to be tried with `--dry`), and that edit had replaced a rubric literal; a new
+  reserve tooltip then typed percentages into the shared wording file, which DET-89 reads as allowed on every
+  page (caught by `test_det89_reads_the_section3_literals_as_printed_text`; removed). Design layer: none.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T23:40:00Z`):
+  claude-opus-5-5: 146 msgs, input 308, output 142,619, cache write 678,057, cache read 8,396,273
+  claude-sonnet-5-5: 269 msgs, input 574, output 433,872, cache write 1,405,971, cache read 94,555,703
+- **Artifacts:** `src/factory/report/{reserve_table.py (new),__main__.py,assumptions.py,llm.py,render.py}`,
+  `src/factory/{reserve_tree.py,validate/harness.py}`, `templates/` (reserve pages, prompts, wording, manifest),
+  `tools/light_sample_check.py`, `tests/test_usdtb_report.py` (new), `docs/context/rubic_v1.md`,
+  `out/{trees,stress,report,evaluation}/USDtb/`, `out/logs/events_usdtb.jsonl`, `PROGRESS.md`.
+- **Follow-ups spawned:** gate 11 (the Level-2 entry and gate (d), with the T-29 date); the summary slot's prompt
+  (cell ids, row sizes); any compact token-count figure elsewhere on this page at its next monthly run.

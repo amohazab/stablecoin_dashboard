@@ -1,0 +1,33 @@
+# Step 12 (A-31, A-62's pattern; kickoff §5): archetype #3 declares two prose slots - the
+# rows each receives, by flat-table field_id prefix, plus the assumptions block; never the
+# bundle, tree or stress JSON. Same keys as slots.toml.
+max_entities_per_group = 8
+wording_overlay = "reserve"
+
+[slot.structural_summary]
+paragraphs = [1, 2]
+page_section = "finding"
+prefixes = ["header.archetype", "supply.supply_ruled", "exam.reserves_total", "exam.tokens_total", "exam.tokens_ethereum", "exam.tokens_solana", "exam.reserve_ratio", "exam.as_of", "exam.line_cash", "exam.line_buidl", "verif.bar.", "stress.headline.", "cell.S1-x25-f0.depeg_pressure_ratio", "cell.S2-bank.post_loss_ratio", "cell.S3-h100.post_loss_ratio", "stress.input.break_even_haircut"]
+obligations = """- The first paragraph states the single structural fact a reader must know: this token's backing is held off-chain by its issuer and can be checked only through the issuer's examined disclosures, so all of it sits in the disclosure-dependent class; present this as the design's finding, not as missing backing.
+- Never write "unbacked", "not backed" or "untraced"; the classes describe how backing can be checked, not whether it exists.
+- The reserve ratio compares reserves and redeemable tokens of one examination at its as-of time, across the chains that examination covers; never compare the examined reserves with the supply read at this report's block.
+- Then summarise what the three stress rows show, citing each row's headline cell, and say what each figure divides.
+- The row 1 figure is exit demand divided by exit liquidity with the issuer redeeming nothing; it is not a loss and not a price.
+- Write a ratio in words, "divided by"; never write a division sign.
+- State no conclusion the rows do not support; no grades, scores or verdicts.
+- One to two paragraphs."""
+
+[slot.flag_explanations]
+split = "flag"
+paragraphs = "per_flag"
+page_section = "oracle"
+prefixes = []
+owners_from_flags = true
+obligations = """- For every entry in `open_level1_flags`, explain what fired (using its literal), what the underlying rows show, and what a reader should take from it. Mention each entry id once.
+- `part.rule` is the archetype memo's sentence for the notice.
+- If there are no open flags, write one short paragraph saying no notices are open for this token this run.
+- One short paragraph per open flag."""
+
+[slot.flag_explanations.rules]
+T-29 = "Disclosure overdue — a disclosure-dependent node's latest examination is older than twice its monthly cadence — Level 1 (memo #3 §4)."
+T-07 = "Near bound — reserve ratio below 100.10% — Level 1 (memo #3 §8(d)); a bound in it is a floor."

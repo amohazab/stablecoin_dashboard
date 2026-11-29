@@ -102,8 +102,16 @@ def fold_reserve(b: Bundle, cfg: Config) -> VerifiabilityTree:
     qualifier, banner = qualifier_reserve(b)
     paired, concentration, pflags = _paired(b, cfg, {}, {})
     exam = cfg.sheet["examination"]
+    # the two figures the page derives from the bundle (the table computes none)
+    as_of_tokens = Decimal(b.reserve.as_of.total_supply) / Decimal(10) ** 18
+    ethena = b.reserve.reads["FR-T15"].value
     reserve = {
         "line_of": line_of,
+        "as_of_supply_tokens": str(as_of_tokens),
+        "as_of_gap_tokens": str(as_of_tokens - Decimal(exam["tokens_ethereum"])),
+        "ethena_held": str(ethena["total"]),
+        "ethena_share": str(Decimal(ethena["total"]) / Decimal(b.supply.total_supply)),
+        "ethena_address_count": len(ethena["balances"]),
         "examination": dict(exam),
         "attested_rows": {c: {k: v for k, v in row.items() if k != "key"}
                           for c, row in cfg.attested_rows.items()},
