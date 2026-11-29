@@ -523,6 +523,10 @@ def det_61(b: Bundle, ctx) -> tuple[str, int] | None:
     if b.synthetic is not None:                                       # A-37 (P-10.09)
         # `near_bound_threshold` does not apply to archetype #2's two instances
         return ("T-07", 1) if det61_figures(b)["fires"] else None
+    if getattr(b, "balance_sheet", None) is not None:                 # A-74 (memo #4 §8(d))
+        thr = Decimal(str(ctx["sheet"].get("near_bound_threshold", 0.80)))
+        return ("T-07", 1) if any(u >= thr for u in
+                                  balance_sheet_near_bound(b).values()) else None
     thr = Decimal(str(ctx["sheet"].get("near_bound_threshold", 0.80)))
     for op in b.stabilizer.operations:
         if op.utilization is not None and op.utilization >= thr:
@@ -530,6 +534,27 @@ def det_61(b: Bundle, ctx) -> tuple[str, int] | None:
     if any(u >= thr for _, u in near_bound_ratios(b)):
         return ("T-07", 1)
     return None
+
+
+def balance_sheet_near_bound(b: Bundle) -> dict[str, Decimal]:
+    """A-74 (memo #4 §8 (d); gate 12 question 15): the four instances, u = value / bound -
+    the swap module's and each allocator's debt over its auto-line `line`, lockstake debt
+    over `stUSDS.line()`, and the surplus buffer over `khump` (both negative). An instance
+    whose bound reads zero is not computed (no bound to be near)."""
+    r = {k: v.value for k, v in b.balance_sheet.reads.items()}
+    by = {i.ilk: i for i in b.balance_sheet.ilks}
+    out: dict[str, Decimal] = {}
+    for ilk, row in r["FR-U08"].items():
+        cls = by[ilk].registry_class if ilk in by else None
+        if cls in (5, 6) and row["line"]:
+            out[f"auto_line_{ilk}"] = Decimal(by[ilk].debt) / Decimal(row["line"])
+    st = r["FR-U10"]
+    if st["line_rad"] and st["ilk"] in by:
+        out["stusds_line"] = Decimal(by[st["ilk"]].debt) / Decimal(st["line_rad"])
+    buf = r["FR-U05"]
+    if buf["khump"] < 0 and buf["buffer"] < 0:
+        out["surplus_buffer"] = Decimal(buf["buffer"]) / Decimal(buf["khump"])
+    return out
 
 
 def near_bound_figures(b: Bundle, thr: Decimal = Decimal("0.80")) -> dict:
@@ -847,6 +872,8 @@ def det_55(b: Bundle, ctx) -> None:
     """Oracle-dependency table: a row per priced node, ema_window typed."""
     if getattr(b, "reserve", None) is not None:                       # A-67
         return _det_55_reserve(b, ctx)
+    if getattr(b, "balance_sheet", None) is not None:                 # A-74
+        return _det_55_balance_sheet(b, ctx)
     if b.synthetic is not None:                                       # A-35 (P-10.07)
         return _det_55_synthetic(b, ctx)
     priced = {n.address for n in b.nodes if n.value > 0}
@@ -887,6 +914,22 @@ def det_55(b: Bundle, ctx) -> None:
 A35_ATTESTED = {"update_condition_type": "attested",
                 "staleness_check": "not_applicable_attested",
                 "assumption_applied": "attested_value", "counterfactual_ref": None}
+
+
+def _det_55_balance_sheet(b: Bundle, ctx) -> None:
+    """A-73 / A-74 (memo #4 §7): every collateral and lockstake ilk with debt is priced by
+    its Spot `pip` (the OSM); the allocator and RWA sleeves carry the `debt_value` row
+    through their class nodes; the reference feeds are read at `run_block`."""
+    st = b.balance_sheet.reads["FR-U03"].value
+    unpriced = [i.ilk for i in b.balance_sheet.ilks
+                if i.debt and i.registry_class in DET95_CLASSES and not int(st[i.ilk]["pip"], 16)]
+    classes = {i.registry_class for i in b.balance_sheet.ilks if i.debt}
+    missing = sorted(c for c in classes & {3, 5} if c not in ctx["class_nodes"])
+    if unpriced or missing:
+        raise Level3(f"DET-55: no pip on {unpriced}; no debt_value class row for {missing}")
+    feed = b.balance_sheet.reads.get("FR-U17")
+    if feed is None or any(p.block != b.header.run_block for p in feed.provenance):
+        raise Level3("DET-55: the reference feed reads are absent or off run_block")
 
 
 def _det_55_reserve(b: Bundle, ctx) -> None:
@@ -1073,6 +1116,21 @@ def det_66(b: Bundle, ctx) -> None:
                 "unbounded", "disclaimed")
         if got != want:
             raise Level3(f"DET-66: USDtb's path {got} differs from the sheet's {want}")
+    elif token == "USDS":
+        # A-74 (memo #4 §12; gate 12 question 18): one swap-module path, open to anyone,
+        # paying the module's boxed gem at face value, pausable and capacity-limited, R9
+        # no_pure_protocol.
+        if len(paths) != 1 or paths[0].r1_path != "module_on_chain":
+            raise Level3("DET-66: USDS requires exactly one module_on_chain path; got "
+                         f"{[p.r1_path for p in paths]}")
+        p0 = paths[0]
+        gem = b.balance_sheet.reads["FR-U07"].value["gem"] if b.balance_sheet else None
+        got = (p0.r2_who, p0.r3_received, p0.r4_rate, p0.r5_minimum,
+               [g.get("kind") for g in p0.r6_gates], p0.r9_legal_claim)
+        want = ("anyone", [gem], "face_value", "none", ["pausable", "capacity_limited"],
+                "no_pure_protocol")
+        if got != want:
+            raise Level3(f"DET-66: USDS's path {got} differs from the sheet's {want}")
     elif token == "USDe":
         # A-39 (P-10.09): one `module_on_chain` path (EthenaMinting V2), R2 =
         # whitelisted, R6 = {capacity_limited, pausable}, R7 = globalMaxRedeemPerBlock

@@ -13,6 +13,7 @@ SIGNED = {"usds_implementation": "0xAb", "pause_delay": "172800", "dai_wards": [
 
 def bundle(**kw):
     base = dict(reads={}, vat_debt=110 * RAD, vice=10 * RAD, psm_tin=0, psm_tout=0,
+                psm_pocket_gem=0,
                 ilks=[LedgerIlk(ilk="ETH-A", registry_class=1, in_registry=True, debt=60 * RAD,
                                 clip_stopped=0),
                       LedgerIlk(ilk="LSE", registry_class=7, in_registry=True, debt=40 * RAD,
@@ -20,7 +21,8 @@ def bundle(**kw):
                 comparands={"usds_implementation": "0xab", "pause_delay": 172800,
                             "dai_wards": ["0x01"]})
     base.update(kw)
-    return types.SimpleNamespace(balance_sheet=BalanceSheetBlock(**base))
+    return types.SimpleNamespace(balance_sheet=BalanceSheetBlock(**base), reserve=None,
+                                 synthetic=None)
 
 
 def test_identity_holds_within_one_token_and_fails_closed_otherwise():
@@ -68,3 +70,51 @@ def test_an_unread_clipper_or_comparand_is_level_3():
     gone = {k: v for k, v in bundle().balance_sheet.comparands.items() if k != "dai_wards"}
     with pytest.raises(Level3, match="no read for signed comparands"):
         det_97(bundle(comparands=gone), {"sheet": {"comparands": SIGNED}})
+
+
+def test_the_usds_mirror_reproduces_and_its_comparands_parse():
+    import pathlib
+
+    from factory import mirror
+    from factory.config import load
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    sheet = repo / "docs/context/intake-sheet-usds.md"
+    have = (repo / "config/usds_sheet.toml").read_text(encoding="utf-8")
+    assert mirror.generate(sheet, "USDS") == have
+    cfg = load(repo / "config", "USDS")
+    assert cfg.sheet["comparands"]["dai_wards"] == ["MCD_JOIN_DAI"]
+    assert set(cfg.class_nodes) == {3, 5} and len(cfg.sheet["first_run_read"]) == 22
+    assert mirror.archetype("USDS") == "balance_sheet"
+
+
+def test_near_bound_instances_and_the_one_path():
+    from decimal import Decimal
+
+    from factory.provenance import AnalystSupplied
+    from factory.schema import RedemptionPath, SyntheticRead
+    from factory.validate.harness import balance_sheet_near_bound, det_61, det_66
+
+    def rd(tag, v):
+        return SyntheticRead(tag_id=tag, field_path="x", value=v, provenance=[])
+    reads = {"FR-U08": rd("FR-U08", {"PSM": {"line": 100 * RAD}}),
+             "FR-U10": rd("FR-U10", {"line_rad": 50 * RAD, "ilk": "LSE"}),
+             "FR-U05": rd("FR-U05", {"khump": -200 * RAD, "buffer": -40 * RAD}),
+             "FR-U07": rd("FR-U07", {"gem": "0x" + "a" * 40})}
+    psm = LedgerIlk(ilk="PSM", registry_class=6, in_registry=True, debt=30 * RAD)
+    b = bundle(reads=reads, ilks=bundle().balance_sheet.ilks + [psm])
+    u = balance_sheet_near_bound(b)
+    assert u == {"auto_line_PSM": Decimal("0.3"), "stusds_line": Decimal("0.8"),
+                 "surplus_buffer": Decimal("0.2")}
+    assert det_61(b, {"sheet": {}}) == ("T-07", 1)
+    path = RedemptionPath(r1_path="module_on_chain", r2_who="anyone",
+                          r3_received=["0x" + "a" * 40], r4_rate="face_value", r5_minimum="none",
+                          r6_gates=[{"kind": "pausable"}, {"kind": "capacity_limited"}],
+                          r7_capacity="balance_sheet.psm_pocket_gem", r8="x",
+                          r9_legal_claim="no_pure_protocol",
+                          r10_provenance=AnalystSupplied(source="s", date="2026-11-29"))
+    b.redemption_paths = [path]
+    b.header = types.SimpleNamespace(token="USDS")
+    det_66(b, {})
+    b.redemption_paths = [path.model_copy(update={"r2_who": "whitelisted"})]
+    with pytest.raises(Level3, match="differs from the sheet"):
+        det_66(b, {})

@@ -46,7 +46,7 @@ from factory.tree import analyzed_set  # noqa: E402
 
 ETH = "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
 LLAMA = "https://yields.llama.fi/pools"
-FACTORY_ROOTS = ("pool_factory_stable_ng", "pool_factory_old")
+FACTORY_ROOTS = ("pool_factory_stable_ng", "pool_factory_old", "pool_registry_main")
 
 
 class Row:                      # the three attributes `k_subsets` and the candidates read
@@ -61,16 +61,37 @@ def main() -> int:
     ap.add_argument("--classes", required=True, help="Curve registry classes in scope")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--source", help="the freeze event's source line (required with --write)")
+    # P-13.04: a token whose exit set is another root's pools (USDS: one exit set for both
+    # tokens, memo #4 §5 (1); the pools hold DAI) names that root as the numeraire
+    ap.add_argument("--numeraire-roots",
+                    help="comma-separated root ids of the numeraire tokens (one exit set)")
+    ap.add_argument("--self-referential-keys", default="",
+                    help="chainlog keys of the token's own wrappers (memo #4 §5 (3))")
+    ap.add_argument("--self-referential-roots", default="",
+                    help="root ids of the token's own wrappers")
     a = ap.parse_args()
     token, classes = a.token, a.classes.split(",")
     cfg = load(REPO / "config", token)
-    numeraire = _token_address(cfg, token).lower()
+    nums = ([cfg.root(r).address.lower() for r in a.numeraire_roots.split(",")]
+            if a.numeraire_roots else [_token_address(cfg, token).lower()])
+    numeraire = nums[0]
     rpc = RpcClient(env(REPO, "ETH_RPC_URL"))
     cands = fetch_candidates(catalog_get, classes)
-    eligible = {numeraire} | set(cfg.paired)
-    discovered = value_candidates(rpc, cands, numeraire, eligible)
+    eligible = set(nums) | set(cfg.paired)
+    discovered = list({p.address: p for num in nums
+                       for p in value_candidates(rpc, cands, num, eligible)}.values())
     volatile = {r.address for r in cfg.labels.values() if r.node_class == "volatile"} | {ETH}
-    excluded = classify_exclusions(discovered, volatile, set())
+    selfref = {cfg.root(r).address.lower() for r in a.self_referential_roots.split(",") if r}
+    if a.self_referential_keys:
+        cl = cfg.root("chainlog").address
+        for k in a.self_referential_keys.split(","):
+            got = rpc.read([Call(cl, "getAddress(bytes32)", ("address",),
+                                 (k.encode().ljust(32, b"\0"),))])[0]
+            selfref.add(got.one().lower())
+    print("self-referential", sorted(selfref))
+    excluded = classify_exclusions(discovered, volatile, selfref)
+    for e in excluded:
+        print("  excluded", e.address, e.exclusion_reason)
     gone = {e.address for e in excluded}
     in_scope = {p.address for p in discovered} - gone
 
@@ -83,7 +104,8 @@ def main() -> int:
     llama = requests.get(LLAMA, timeout=120).json()["data"]
     llama_rows = [p for p in llama if p.get("chain") == "Ethereum"
                   and p.get("project") == "curve-dex"
-                  and numeraire in [str(x).lower() for x in (p.get("underlyingTokens") or [])]]
+                  and set(nums) & {str(x).lower() for x in (p.get("underlyingTokens") or [])}
+                  and p.get("pool", "") != ""]
     legs = [SourceTotal("curve_api_usdTotal", api_total),
             SourceTotal("defillama_curve_dex", int(sum(p["tvlUsd"] for p in llama_rows))),
             SourceTotal("chain_par_at_run_block",

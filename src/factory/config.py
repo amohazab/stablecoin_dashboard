@@ -163,6 +163,9 @@ TOKEN_FILES: dict[str, dict[str, str]] = {
     # lands at its first freeze.
     "USDtb": {"roots": "usdtb_roots.toml", "labels": "usdtb_labels.toml",
               "sheet": "usdtb_sheet.toml", "frozen_set": "frozen_set_usdtb.json"},
+    # P-13.04: USDS / DAI (archetype #4); the frozen set lands at its first freeze.
+    "USDS": {"roots": "usds_roots.toml", "labels": "usds_labels.toml",
+             "sheet": "usds_sheet.toml", "frozen_set": "frozen_set_usds.json"},
 }
 
 
@@ -222,6 +225,10 @@ class Config:
     supply_classes: tuple[dict, ...] = ()
     pool_set: dict = field(default_factory=dict)
     attestation_wallets: dict = field(default_factory=dict)
+    # archetype #4 (P-13.04): sleeves labelled by registry class, and the two feed lists
+    class_nodes: dict[int, dict] = field(default_factory=dict)
+    usds_reference_feeds: tuple[dict, ...] = ()
+    usds_por_feeds: tuple[dict, ...] = ()
 
     def root(self, root_id: str) -> Root:
         if root_id not in self.roots:
@@ -502,6 +509,15 @@ def load(config_dir: Path, token: str) -> Config:
             paired[row.address] = PairedAsset(address=row.address, symbol=row.symbol,
                                               label=row.label, label_source=row.label_source,
                                               date=row.date)
+    # P-13.04 (P-10.09's form on an archetype-#4 `[[node]]`): a node row marked
+    # `pool_pair` is also a modeled pool's paired leg, par-eligible by that row (P-3.27)
+    for n in labels_raw.get("node", []):
+        if n.get("pool_pair") and "address" in n:
+            a = n["address"].lower()
+            if a in paired:
+                raise ValueError(f"duplicate paired-asset address: {a}")
+            paired[a] = PairedAsset(address=a, symbol=n["symbol"], label=n["label"],
+                                    label_source=n["label_source"], date=_date(n["date"]))
     disclosures = join_disclosures(labels, sheet_raw)
     if categories:
         disclosures.update(join_category_disclosures(categories, label_rows, sheet_raw))
@@ -513,6 +529,10 @@ def load(config_dir: Path, token: str) -> Config:
                   supply_classes=tuple(roots_raw.get("supply_class", [])),
                   pool_set=dict(roots_raw.get("pool_set", {})),
                   attestation_wallets=dict(roots_raw.get("attestation_wallets", {})),
+                  class_nodes={int(c["registry_class"]): dict(c)
+                               for c in labels_raw.get("class_node", [])},
+                  usds_reference_feeds=tuple(roots_raw.get("usds_reference_feed", [])),
+                  usds_por_feeds=tuple(roots_raw.get("usds_por_feed", [])),
                   sell_side=sell_side,
                   disclosures=disclosures,
                   oracle_feeds=feeds, audit_status=dict(sheet_raw.get("audit_status", {})),

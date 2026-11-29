@@ -1,0 +1,91 @@
+# USDS / DAI discovery roots - from the signed sheet (intake-sheet-usds.md), P-13.04.
+#
+# THE HARD GATE (memo #1 §9, memo #4 §9). Every other contract is resolved per run from the
+# chainlog by key or key pattern (`*_MOM`, `*_ESCROW`, `ALLOCATOR_*_VAULT`), and every ilk
+# from `ILK_REGISTRY.list()`; none appears here. A root is an address no getter reaches,
+# or the anchor.
+
+schema_version = 1
+
+# Archetype #4 has no lend markets. THIS KEY MUST PRECEDE EVERY `[[root]]` TABLE (P-4.16).
+lend_factory = []
+
+[[root]]
+id = "chainlog"
+address = "0xda0ab1e0017debcd72be8599041a2aa3ba7e740f"
+role = "ChainLog: every Sky contract by key (count(), get(i))"
+derivation_route = "analyst anchor"
+source = "intake-sheet-usds.md, Roots; FR-U01"
+date = 2026-11-29
+
+[[root]]
+id = "dai_token"
+address = "0x6b175474e89094c44da98b954eedeac495271d0f"
+role = "DAI; must equal CHANGELOG.getAddress(MCD_DAI)"
+derivation_route = "analyst anchor, confirmed by the chainlog each run"
+source = "intake-sheet-usds.md, Roots; the kickoff"
+date = 2026-11-29
+
+[[root]]
+id = "usds_token"
+address = "0xdc035d45d973e3ec169d2276ddab16f1e407384f"
+role = "USDS; must equal CHANGELOG.getAddress(USDS)"
+derivation_route = "analyst anchor, confirmed by the chainlog each run"
+source = "intake-sheet-usds.md, Roots; the kickoff"
+date = 2026-11-29
+
+[[root]]
+id = "sdai"
+address = "0x83f20f44975d03b1b09e64809b757c47f942beea"
+role = "sDAI; not in the chainlog; pot() = MCD_POT and dai() = DAI read each run"
+derivation_route = "dated analyst root (P-4.16)"
+source = "intake-sheet-usds.md, Roots (ANALYST-SUPPLIED 2026-11-29)"
+date = 2026-11-29
+
+# ---- Curve enumeration: PIN-ONLY REUSE, not a new discovery root (the P-10.06 form) ----
+[[root]]
+id = "pool_factory_stable_ng"
+address = "0x6a8cbed756804b16e05e741edabd5cb544ae21bf"
+role = "Curve pool enumeration (pool_count/pool_list) for the registry class factory-stable-ng"
+derivation_route = "pin-only reuse of a signed root"
+source = "config/discovery_roots.toml's `pool_factory_stable_ng` row (P-3.35), unchanged"
+date = 2026-11-29
+
+[[root]]
+id = "pool_registry_main"
+address = "0x90e00ace148ca3b23ac1bc8c240c2a7dd9c2d7f5"
+role = "Curve main registry enumeration (pool_count/pool_list) for the registry class main"
+derivation_route = "analyst root, closure by read: the Curve AddressProvider 0x0000000022d53366457f9d5e68ec105046fc4383 get_registry() returns it"
+closure_evidence = "pool_count 49 at block 26522676; 3pool 0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7 at index 0; remove_pool moves only the last pool into a freed slot"
+source = "intake-sheet-usds.md, Pool set (3pool, the main registry class); P-13.04"
+date = 2026-11-29
+
+# ---- the pool set (memo #4 §5) ------------------------------------------------------
+[pool_set]
+floor_usd = 500000
+member2_target = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+member2_note = "USDC, fixed at freeze (gate 12 question 12)"
+classes = ["main", "factory-stable-ng"]
+source = "memo #1 §5.5 dust floor; memo #4 §5; intake-sheet-usds.md, Pool set"
+
+# ---- reference feeds (reference only, never backing, never a stress input) ----------
+[[usds_reference_feed]]
+token = "USDS"
+address = "0xff30586cd0f29ed462364c7e81375fc0c71219b1"
+description = "USDS / USD"
+source = "intake-sheet-usds.md, Reference feeds; FR-U17"
+date = 2026-11-29
+
+[[usds_reference_feed]]
+token = "DAI"
+address = "0xaed0c38402a5d19df6e4c03f4e2dced6e29c1ee9"
+description = "DAI / USD"
+source = "intake-sheet-usds.md, Reference feeds; FR-U17"
+date = 2026-11-29
+
+# ---- the WBTC PoR feed (FR-U22; the crvUSD WBTC row's analyst-supplied feed) --------
+[[usds_por_feed]]
+symbol = "WBTC"
+address = "0xa81fe04086865e63e12dd3776978e49deea2ea4e"
+source = "intake-sheet-usds.md, Sleeves and backing nodes - WBTC (ANALYST-SUPPLIED 2026-09-13)"
+date = 2026-09-13

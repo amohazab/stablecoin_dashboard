@@ -18,6 +18,7 @@ from factory.adapters import bold as bold_adapter
 from factory.adapters import gho as gho_adapter
 from factory.adapters import lusd as lusd_adapter
 from factory.adapters import usde as usde_adapter
+from factory.adapters import usds as usds_adapter
 from factory.adapters import usdtb as usdtb_adapter
 from factory.adapters.crvusd import discover_lend_markets
 from factory.config import Config, load, sell_side_for
@@ -744,6 +745,7 @@ ASSEMBLIES = {"crvUSD": assemble, "GHO": gho_adapter.assemble,
               "LUSD": lusd_adapter.assemble,
               "USDe": usde_adapter.assemble,                    # P-10.06
               "USDtb": usdtb_adapter.assemble,                  # P-12.04
+              "USDS": usds_adapter.assemble,                    # P-13.04
               "BOLD": bold_adapter.assemble}                    # P-11.10
 # EMPTY at P-4.16: the three pilot adapters all exist. The dict stays because
 # the shape is the contract - a fourth token (USDe, Step 10) gets a row here
@@ -758,6 +760,7 @@ OWED: dict[str, str] = {}
 _TOKEN_ROOT = {"GHO": "gho_token", "LUSD": "lusd_token",
                "USDe": "usde_token",                     # P-10.05, with TOKEN_FILES["USDe"]
                "USDtb": "usdtb_token",                   # P-12.04
+               "USDS": "usds_token",                     # P-13.04
                "BOLD": "bold_token"}                     # P-11.10
 
 
@@ -799,6 +802,7 @@ def harness_ctx(repo: pathlib.Path, cfg: Config, bundle: Bundle, token: str) -> 
             # archetype #2 (P-10.07): DET-55's attested rows (A-35), DET-90's label rows
             "attested_rows": cfg.attested_rows, "label_rows": cfg.label_rows,
             "category_nodes": cfg.category_nodes,       # archetype #3: DET-08's node set
+            "class_nodes": cfg.class_nodes,             # archetype #4: DET-55's class rows
             "archetype_markers": read_archetype_markers(repo),                # A-48
            "sheet": cfg.sheet, "roots": cfg.roots,
            "today": __import__("datetime").date.today(),
@@ -881,6 +885,9 @@ def _promote(repo, cfg, token, bundle, extra, outcome, t0) -> dict:
     elif token == "USDtb":                             # P-12.04: archetype #3
         from factory.spotcheck import write_spotcheck_usdtb
         sheet_path = write_spotcheck_usdtb(stamped, repo / "out/spotcheck")
+    elif token == "USDS":                              # P-13.04: archetype #4
+        from factory.spotcheck import write_spotcheck_usds
+        sheet_path = write_spotcheck_usds(stamped, repo / "out/spotcheck")
     elif token == "BOLD":                              # P-11.10
         sheet_path = write_spotcheck_bold(stamped, repo / "out/spotcheck/BOLD",
                                           bold=cfg.root("bold_token").address,

@@ -12296,3 +12296,91 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   `tests/test_{archetype_marker,b10,b12,halt,s3}.py`, `PROGRESS.md`.
 - **Follow-ups spawned:** the config round (`mirror.ARCHETYPE["USDS"]`, `SHEET_FILE`, the three parser extensions,
   `config/usds_*`), with the per-entry instances amendment.
+
+## P-13.04 — USDS config, mirror and adapter; A-74; the rehearsal
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 09c0f90217a5bb8578b918cb4dc9f7438fb57c126f12a44e04c32ad81698283e (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.03 APPENDED:** confirmed on `445be6e3`, slice
+  `5e1c866794064d55105352ff66febe72ca65e88d42a825f1a23b6fa4f6a30e9a`, commit `e6fa7cb`, pushed; suite 526 last; ruff
+  clean.
+  **MIRROR / CONFIG:** `mirror` registers USDS (`ARCHETYPE` `balance_sheet`, `SHEET_FILE`, bias date,
+  `ATTRIBUTION_METHOD` `direct`, agent sources); `parse_comparands` gains the archetype-#4 line (DET-97's keys: USDS
+  implementation, pause delay, authority and proxy, DAI's ward set, the Mom authority and owner) and
+  `parse_source_conflicts` accepts an untagged chain side on archetype #4 (the S3 reviewer decision: a per-run read is
+  never a dated copy). `config/usds_sheet.toml` is the generator's output. `config/usds_roots.toml`: the four sheet
+  roots, the pin-only stable-ng factory, a new `pool_registry_main` root (Curve's main registry, closed by
+  `AddressProvider.get_registry()`; 3pool at index 0 of 49; the registry is not append-only, but `remove_pool` fills a
+  freed slot with the last pool, so index 0 moves only when 3pool itself is removed, which is DET-10(d)'s
+  disappearance event), `[pool_set]` (floor 500,000; `member2_target` USDC; classes `main`, `factory-stable-ng`), the
+  two reference feeds and the WBTC PoR feed. `config/usds_labels.toml`: five address nodes (WETH, wstETH, WBTC, SKY,
+  USDC; USDC marked `pool_pair`, entered into `cfg.paired` in P-10.09's per-address form, so par-eligible by its row,
+  P-3.27), two `[[class_node]]` rows (registry class 5 allocators, 3 RWA; never a vault list), USDT paired. `Config`
+  gains `class_nodes` and the two feed lists; USDS declared.
+  **ADAPTER** `src/factory/adapters/usds.py` (FR-U01..U22, all at `run_block`): every contract from the chainlog by
+  key or pattern (`*_MOM`, `*_ESCROW`, `ALLOCATOR_*_VAULT`, rate setters by `BEAM`/`_RATE_SETTER`), every ilk from
+  `ILK_REGISTRY.list()`; allocator spenders from each buffer's `Approval` logs and the lockstake urns from the
+  engine's `Open` logs as POINTER, state reads as VERDICT; `supply_ruled` = `vat.debt − vat.dai(vow)` (gate 12
+  question 4 A), its residual explained by the negative buffer; `offvenue_share` pooled over both tokens (the sheet's
+  FR-U19: components summed, x = 1 − Σcurve ÷ Σtotal, DET-32's formatter); one swap-module path; nine admin rows,
+  `blacklist_address` and `freeze_asset` `none` by a selector scan of DAI and the USDS implementation;
+  `BalanceSheetBlock.psm_pocket_gem` added for R7.
+  **A-74** (rubric → `6cee24d2`): archetype-#4 instances of DET-55 (OSM `pip` per collateral and lockstake ilk;
+  `debt_value` through the class nodes; feeds at `run_block`), DET-61 (four instances; an instance with a zero bound
+  is not computed) and DET-66 (the one path), with their code. DET-28's and DET-35's instances remain owed with the
+  depth solver.
+  **TOOL / DISCOVERY:** the exit set is DAI's and USDS's pools, one set (memo #4 §5 (1)), with pools paired with the
+  token's own wrappers excluded (§5 (3)): `tools/freeze_pools.py` takes `--numeraire-roots` (several) and the
+  self-referential set by chainlog key (`SUSDS`, `STUSDS`) and root (`sdai`); `build_pool_rows` accepts a tuple of
+  numeraires (a pool holding both valued once; one-numeraire callers unchanged); `pool_registry_main` joins the pin
+  roots.
+  **REHEARSAL** in throwaway copies with no `.env` (the keys as process variables; each copy deleted; no process
+  terminated): run 1 stopped at DET-77 (no logged `intake_trigger`); with a rehearsal intake line, run 2 stopped at
+  DET-10(a) (no frozen set), every other S0/S1 row passing, T-07 and T-36 firing as gate 12 recorded; T-02 routes at
+  S2, which this round does not reach (DET-32 run by hand on the bundle below: "T-02 (L1) off-venue share > 25%: X
+  0.587483 (161659623 / 391886238)"). The rehearsal bundle `out/rehearsal/USDS/26522784.json` (untracked; sha256
+  `8458daef8cdd2e07f01c4c26f994974dbdb659f0fd50b5ba5a94e3b691b77997`) and its sheet `spotcheck-26522784.md`: identity
+  residual 3e-18 DAI over 32 registry ilks; near bound lockstake 0.8366 (T-07), PSM 0.283, Spark 0.2593,
+  `ALLOCATOR-PRYSM-A` 0.2502, `ALLOCATOR-BLOOM-A` 0.2411, buffer 0.2153; clipper `stopped()` 3 on LSEV2-SKY-A (T-36;
+  DIRECT-AAVEV2-DAI's 3 is outside DET-95's classes); comparands equal the signed values; ten Moms; three rate
+  setters; six escrows; one pool above the floor (3pool) of 23 discovered; off-venue pooled 0.5874 in
+  `offvenue_share`, the field DET-32 reads. Lockstake (FR-U12, the ledger's figure): Σ ink 17,345,725,637.348 SKY over
+  7,129 urns, equal at block 26522784 to `LOCKSTAKE_SKY.totalSupply()`; `SKY.balanceOf(LOCKSTAKE_ENGINE)`
+  7,908,466,044.344 (Amin's hint, unverified; the ledger's figure decides, per the sheet). Row 3 waits for the
+  promoted bundle's spot-check. The rehearsal freeze (no `--write`) at 26522751 over `main` and `factory-stable-ng`:
+  23 candidates, 2 excluded as `self_referential_wrapper` (`0x6bfa…8570`, USDS/stUSDS `0x2c7c…78ae`), DET-09 M
+  0.008809, coverage 0.9995, 3pool frozen; it then stopped at the depth solver, which models two-coin pools only.
+  **NOT YET:** the 3pool depth port (its own implementation, verified against `get_dy` at s = 2%, R-17) and the first
+  freeze, with DET-10 and DET-29(a), in the freeze round; DET-28's and DET-35's instances there too. No bundle, tree
+  or stress file of USDS is promoted.
+  **IMPLEMENTER DEFAULTS:** the core-contract set whose pause-proxy wards are read is P-13.01's inventory set; log
+  walks start at block 20,000,000; own-held addresses counted once across vaults; the escrow amount is DAI + USDS
+  (sUSDS shares printed, not added); a comparand read as several values is joined, and DET-97 reads it as a move.
+  **PROOFS:** suite **528 passed** (526 + 2), run last; ruff clean on `src`, `tests` and the two tools; with and
+  without USDS declared the six other tokens' trees fold identically; their mirrors regenerate unchanged (the suite's
+  reproduce tests); `git status` shows no file under `out/`.
+  **REVIEWER DECISIONS, overrulable by Amin:** A-74's DET-55, DET-61 and DET-66 instances, a zero bound not computed;
+  the USDC par grant by P-10.09's per-address form on a `[[node]]` row; `pool_registry_main` as a new analyst root;
+  the three-coin depth port classed as implementation, owed in the freeze round with R-17 ground truth against
+  `get_dy` at s = 2% on 3pool and no tolerance set from the result.
+  **AS-COUNTED.** Builder: the DET-09 failure (M 0.156) was first "fixed" by granting par to every stable label node,
+  against P-3.27, and the first draft recorded that as a fix; the tool's numeraire was first narrowed to DAI against
+  memo #4 §5 (1), so the wrapper pool went undiscovered and unexcluded; the first draft's figures came from an unsaved
+  bundle, and it wrote "matching lsSKY supply" and "hint, read" with no recorded read (all found at review call 1);
+  `offvenue_share` was first built from DAI alone against the sheet's pooled FR-U19, so DET-32 would not have fired
+  T-02 (found at review call 2); two shell heredocs failed to parse and wrote nothing; two schema-literal errors in
+  the first adapter. Design layer: call 1 checked FR-U19's pooled value but not the share the bundle's
+  `offvenue_share` carries. Review call 2 asked for a third call on this fix; Amin's standing ruling (line 1914) caps
+  an entry at two, so the Builder applied the recorded sheet rule, verified DET-32 by hand as quoted above, and
+  committed (overrulable by Amin).
+  **TOKENS** (S5 review calls 81,733 and 44,802 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`,
+  read 18:48:17Z): claude-opus-5-5: 528 msgs, input 1,078, output 630,998, cache write 1,755,521, cache read
+  149,931,435 · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `config/usds_{roots,labels,sheet}.toml` (new), `src/factory/adapters/usds.py` (new),
+  `src/factory/{config,mirror,run,schema,spotcheck}.py`, `src/factory/validate/harness.py`,
+  `src/factory/discovery.py`, `tools/freeze_pools.py`, `tests/test_usds_checks.py`, `docs/context/rubic_v1.md`,
+  `PROGRESS.md`.
+- **Follow-ups spawned:** the freeze round: the 3pool depth port, the first freeze and its intake line, the tree, the
+  stress rows, the first promoted run.

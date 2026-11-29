@@ -742,6 +742,7 @@ class BalanceSheetBlock(BaseModel):
     ilks: list[LedgerIlk]
     psm_tin: int                                             # wad
     psm_tout: int                                            # wad
+    psm_pocket_gem: int                                      # the boxed gem, base units (R7)
     comparands: dict[str, Any]                               # DET-97's read side
 
 

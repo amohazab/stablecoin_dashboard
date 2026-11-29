@@ -1,0 +1,79 @@
+# USDS / DAI label config - from the signed sheet (intake-sheet-usds.md), P-13.04.
+#
+# `[[node]]`: the vault sleeve's collateral tokens and the swap module's boxed asset, by
+# address (memo #1 §4.5 rows; memo #4 §4). `[[class_node]]`: the sleeves whose nodes are
+# discovered per run (one per allocator vault, one per RWA vault), labelled by registry
+# class - never a list of vaults. A gem with no row here is an unlisted node (memo #1 §8.2).
+
+schema_version = 1
+
+[[node]]
+address = "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+symbol = "WETH"
+label = "terminal"
+node_class = "volatile"
+lst_discount_applies = false
+label_source = "memo 4.3 transparent wrapper -> ETH; memo 4.5 WETH row; intake-sheet-usds.md"
+date = 2026-11-29
+
+[[node]]
+address = "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+symbol = "wstETH"
+label = "terminal_other_layer"
+node_class = "volatile"
+lst_discount_applies = false
+label_source = "memo 4.4/4.5 LST row; no LST axis on archetype #4 (gate 12 question 14)"
+date = 2026-11-29
+
+[[node]]
+address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+symbol = "WBTC"
+label = "recurses"
+node_class = "volatile"
+lst_discount_applies = false
+label_source = "memo 4.4/4.5 WBTC row - custodian PoR; intake-sheet-usds.md"
+date = 2026-11-29
+
+[[node]]
+address = "0x56072c95faa701256059aa122697b133aded9279"
+symbol = "SKY"
+label = "terminal"
+node_class = "volatile"
+lst_discount_applies = false
+label_source = "memo 4.5 governance-token row; note: Sky's own governance token"
+date = 2026-11-29
+
+[[node]]
+address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+symbol = "USDC"
+label = "recurses"
+node_class = "stable"
+lst_discount_applies = false
+label_source = "memo 4.5 USDC row - Circle attestation; the swap module's boxed asset"
+# P-10.09's per-address form: also 3pool's paired leg, so par-eligible by this row (P-3.27)
+pool_pair = true
+date = 2026-11-29
+
+[[class_node]]
+registry_class = 5
+name = "Allocator vault"
+label = "recurses_truncated"
+reason = "allocator assets off Ethereum mainnet or at addresses this pipeline does not read; not analyzed"
+label_source = "memo #4 §4; intake-sheet-usds.md, Sleeves and backing nodes"
+date = 2026-11-29
+
+[[class_node]]
+registry_class = 3
+name = "RWA vault"
+label = "recurses_truncated"
+reason = "off-chain loan; the borrower's assets not analyzed"
+label_source = "memo #4 §4; intake-sheet-usds.md, Sleeves and backing nodes"
+date = 2026-11-29
+
+# ---- paired assets of modeled pools (DET-11) ----------------------------------
+[[paired_asset]]
+address = "0xdac17f958d2ee523a2206206994597c13d831ec7"
+symbol = "USDT"
+label = "recurses"
+label_source = "memo 4.5 USDT row - Tether attestation; same row config/labels.toml signed at P-3.24"
+date = 2026-11-29

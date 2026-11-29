@@ -242,13 +242,21 @@ def build_pool_rows(rpc, cfg, fs: dict, http_get, numeraire: str,
     fs_pools = {q["address"].lower(): q for q in fs["pools"]}
     fs_excluded = {q["address"].lower(): q["exclusion_reason"] for q in fs["excluded"]}
     fs_total = int(fs["freeze_discovery_total"])
-    eligible = set(cfg.paired) | {numeraire}
+    # P-13.04: archetype #4 has one exit set for two tokens (memo #4 §5 (1)), so the
+    # numeraire may be a tuple; one pool holding both is valued once
+    nums = (numeraire,) if isinstance(numeraire, str) else tuple(numeraire)
+    eligible = set(cfg.paired) | set(nums)
 
     # No try/except here any more: both callees already raise
     # `AssemblyStopFromDiscovery`, and `run.py`'s wrapper caught it only to
     # re-raise as `AssemblyStop`. Inside this module the raise IS the route.
     cands = fetch_candidates(http_get, fs['scope']['classes'])
-    discovered = value_candidates(rpc, cands, numeraire, eligible)
+    discovered, got = [], set()
+    for num in nums:
+        for d in value_candidates(rpc, cands, num, eligible):
+            if d.address not in got:
+                got.add(d.address)
+                discovered.append(d)
 
     pool_rows, below_floor_count = [], 0
     seen = set()

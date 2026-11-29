@@ -1,0 +1,419 @@
+# DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
+# Source of truth: docs/context/intake-sheet-usds.md, USDS section.
+# Derived from sheet version sha256_first8 = 05b2f9bd.
+# DET-77's sheet_hash check binds this mirror to that source; drift is caught
+# mechanically, never trusted away. Regenerated, never hand-patched.
+schema_version = 1
+sheet_hash = "05b2f9bd"
+
+near_bound_threshold = 0.80
+counterparties = "memo #4 §14 — each allocator by its on-chain name and vault (Spark; Grove, two vaults; Obex; Prysm; Nova; Pattern; Interval), each RWA vault with debt by its registry name, and Circle (issuer of the swap module's boxed USDC); unnamed parties printed as unnamed."
+attribution_method = "direct"
+# member2_target - not mirrored: DET-50's owner is the set file (R-B3.6, P-7.01 R8).
+
+# m4_fields[] - not applicable to archetype #2 (Q19, Q28).
+# bias_table[] date - the P-6.07 signed edit's; the sheet table has no date column (P-7.01 R8).
+bias_table_date = 2026-11-29
+
+# disclosure[] - DET-76(e), 2 node-table rows; owner: the sheet (C-8).
+
+[[disclosure]]
+row_key = "WBTC"
+memo_row = "WBTC"
+disclosure_cadence = "continuous — Chainlink WBTC PoR feed (Ethereum) + BitGo transparency dashboard"
+last_disclosure_date = "per-run read of the WBTC PoR feed `updatedAt`"
+source = "ANALYST-SUPPLIED 2026-09-13: data.chain.link/feeds/ethereum/mainnet/wbtc-por; docs.chain.link/data-feeds/proof-of-reserve; feed 0xa81FE04086865e63E12dD3776978E49DEEa2ea4e, `description()` verified at B-9, heartbeat 86400"
+
+[[disclosure]]
+row_key = "USDC (swap module, class 6)"
+memo_row = "USDC"
+disclosure_cadence = "monthly third-party attestation (Deloitte), Circle transparency page"
+last_disclosure_date = "2026-10-30"
+source = "AGENT-SUPPLIED 2026-11-28: October 2026 examination report, report dates 2026-10-23 and 2026-10-30, Deloitte & Touche LLP; https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf; as-of 2026-10-30; sha256 b6af59ec5e8b83dff32fd37c3fb273d960bbc61105a1598921030c3776c2c833"
+
+# oracle_feed[] - DET-54/55, 0 signed rows (P-7.01 R21).
+
+# audit_status - DET-73's structured block, values as signed (P-7.04).
+[audit_status]
+last_material_change_audited = "yes"
+staleness_date = "2026-11-29"
+bug_bounty = { platform = "Immunefi", max = "USD 10,000,000" }
+audits = [
+  { firm = "ChainSecurity", date = "2024-09-30", scope = "USDS" },
+  { firm = "Cantina", date = "2024-09-26", scope = "USDS" },
+  { firm = "ChainSecurity", date = "2024-09-30", scope = "sUSDS" },
+  { firm = "Cantina", date = "2024-09-26", scope = "sUSDS" },
+  { firm = "ChainSecurity", date = "2024-07-04", scope = "LitePSM" },
+  { firm = "Cantina", date = "2024-06-26", scope = "LitePSM" },
+  { firm = "ChainSecurity", date = "2024-09-09", scope = "Allocator" },
+  { firm = "ChainSecurity", date = "2025-09-26", scope = "Lockstake" },
+  { firm = "Cantina", date = "2025-09-29", scope = "Lockstake" },
+  { firm = "ChainSecurity", date = "2026-04-10", scope = "stUSDS" },
+  { firm = "ChainSecurity", date = "2024-09-04", scope = "USDS Wrappers" },
+]
+
+# audit_tag_date - DET-74 class D: each §14 line's ANALYST-SUPPLIED date (B-11c′).
+[audit_tag_date]
+audits = "2026-11-29"
+bug_bounty = "2026-11-29"
+last_material_change_audited = "2026-11-29"
+
+# node_note[] - DET-74 class D: node-table analyst notes, rendered on their rows (B-11d).
+[[node_note]]
+row_key = "sDAI"
+applies_to = ["sDAI"]
+date = "2026-11-29"
+note = "sDAI 0x83f20f44975d03b1b09e64809b757c47f942beea; confirmed by `pot()` = MCD_POT and `dai()` = DAI at block 26520893 (P-13.01); note only"
+
+
+# audit_tag_agent - the audit lines an agent supplied (A-58, A-59).
+[audit_tag_agent]
+audits = "2026-11-29"
+bug_bounty = "2026-11-29"
+last_material_change_audited = "2026-11-29"
+
+[[agent_source]]
+id = "S01"
+value = "Ethereum adapter 0x1e1D42781FC170EF9da004Fb735f56F0276d01B8 locks USDS and the Solana OFT mints; Avalanche deployed in the April 9, 2026 Executive Vote"
+url = "https://developers.skyeco.com/guides/skylink/usds-ethereum-solana-bridge/"
+asof = "NOT-STATED"
+date = "2026-11-29"
+sha256 = "5fdcdeb3ead9bfffaaba0945570c7c8104411c13e26cfd33bdc7e05c6b1c35f9"
+
+[[agent_source]]
+id = "S02"
+value = "October 2026 examination report, report dates 2026-10-23 and 2026-10-30, Deloitte & Touche LLP"
+url = "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf"
+asof = "2026-10-30"
+date = "2026-11-28"
+sha256 = "b6af59ec5e8b83dff32fd37c3fb273d960bbc61105a1598921030c3776c2c833"
+
+[[agent_source]]
+id = "S03"
+value = "USDS / USD on Ethereum: proxy 0xfF30586cD0F29eD462364C7e81375FC0C71219b1, heartbeat 82800 s, deviation threshold 0.3 %, decimals 8"
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-11-29"
+sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+
+[[agent_source]]
+id = "S04"
+value = "DAI / USD on Ethereum: proxy 0xAed0c38402a5d19df6E4c03F4E2DceD6e29c1ee9, heartbeat 3600 s, deviation threshold 0.25 %, decimals 8"
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-11-29"
+sha256 = "00566b28c0be010b5f9d7e1d87f3ee83a343075ecda332e280405cb74aa7a93c"
+
+[[agent_source]]
+id = "S05"
+value = "converter \"Converts DAI to USDS at a fixed ratio of 1:1 and vice versa. No fees assessed. Fees cannot be enabled on this route in the future.\""
+url = "https://developers.skyeco.com/quick-start/protocol/token-routes/"
+asof = "NOT-STATED"
+date = "2026-11-29"
+sha256 = "9fe1fe77fe0318b1d1a2a1d55cfee81f2e3c31b1ed892e03603b54ee609e4e27"
+
+[[agent_source]]
+id = "S06"
+value = "\"stUSDS lends USDS against SKY collateral, and you bear the first loss.\""
+url = "https://docs.sky.money/legal/skybase-international/user-risks.md"
+asof = "2026-11-19"
+date = "2026-11-29"
+sha256 = "ef94b735e6941771ea6e082f89d3eca923dddf0b00f187d3dd8afa2231cbde2c"
+
+[[agent_source]]
+id = "S07"
+value = "\"Skybase International Terms of Use\", Version 2.0; no redemption right or reserve claim on USDS/DAI is granted; \"Skybase International does not control or operate any version of the Sky Protocol\""
+url = "https://docs.sky.money/legal/skybase-international/terms-of-use.md"
+asof = "2026-09-01"
+date = "2026-11-29"
+sha256 = "8d0e17f965523bebbf8993480635f1d797abe98ad9d4a283eb2f42915c8b1e35"
+
+[[agent_source]]
+id = "S08"
+value = "\"Fees have not been activated for DAI -> USDC and USDC -> DAI. Fees could change in the future.\""
+url = "https://developers.skyeco.com/protocol/liquidity/litepsm/"
+asof = "NOT-STATED"
+date = "2026-11-29"
+sha256 = "38961e1229cc74eabf8652cf25893c12748ea8bb6ebd2c393e8ed779d6ecdbc1"
+
+# comparands - DET-97's keys, from the USDS sheet's signed line (A-72).
+[comparands]
+usds_implementation = "0x1923dfee706a8e78157416c29cbccfde7cdf4102"
+pause_delay = "172800"
+pause_authority = "0x929d9a1435662357f54adcf64dcee4d6b867a6f9"
+pause_proxy = "0xbe8e3e3618f7474f8cb1d074a26affef007e98fb"
+dai_wards = ["MCD_JOIN_DAI"]
+mom_authority = "0x929d9a1435662357f54adcf64dcee4d6b867a6f9"
+mom_owner = "0xbe8e3e3618f7474f8cb1d074a26affef007e98fb"
+
+# source_conflict[] - P-11.08's standing rule, printed on the page (DET-73).
+[[source_conflict]]
+id = "C1"
+docs = "A governance security delay of 24 hours."
+docs_url = "https://developers.skyeco.com/guides/skylink/usds-ethereum-solana-bridge/"
+docs_sha256 = "5fdcdeb3ead9bfffaaba0945570c7c8104411c13e26cfd33bdc7e05c6b1c35f9"
+source = "`MCD_PAUSE.delay()` is 172,800 s, 48 hours (read per run; the Atlas agrees)."
+source_url = "per-run read"
+source_sha256 = ""
+follows = "the chain"
+
+[[source_conflict]]
+id = "C2"
+docs = "The protocol will automatically generate and sell SKY to recapitalize the system."
+docs_url = "https://github.com/sky-ecosystem/next-gen-atlas/blob/9c21ea8841c8e80d082a62f021707ee4117216a4/A.3%20-%20The%20Stability%20Scope.md"
+docs_sha256 = "af1face18189d759f6f87092b9181e20263aa3fd8866004b4f1a095f01e2d390"
+source = "`vow.sump` equals `hump` (unreachable) and the flop's `gem` is MKR: no debt auction can start (read per run)."
+source_url = "per-run read"
+source_sha256 = ""
+follows = "the chain"
+
+[[source_conflict]]
+id = "C3"
+docs = "The Vow page describes MKR debt auctions."
+docs_url = "https://developers.skyeco.com/protocol/core/vow/"
+docs_sha256 = "c45604990e278e4647ba468b93f48da75453d4a15137b53459a71784aafcd3cc"
+source = "No debt auction can start (as C2)."
+source_url = "per-run read"
+source_sha256 = ""
+follows = "the chain"
+
+[[source_conflict]]
+id = "C4"
+docs = "No current active Arrangers."
+docs_url = "https://github.com/sky-ecosystem/next-gen-atlas/blob/9c21ea8841c8e80d082a62f021707ee4117216a4/A.3%20-%20The%20Stability%20Scope.md"
+docs_sha256 = "af1face18189d759f6f87092b9181e20263aa3fd8866004b4f1a095f01e2d390"
+source = "RWA vaults with debt and open ceilings remain in the registry (read per run)."
+source_url = "per-run read"
+source_sha256 = ""
+follows = "the chain"
+
+[[source_conflict]]
+id = "C5"
+docs = "The Emergency Shutdown Module is deprecated or disabled."
+docs_url = "https://developers.skyeco.com/archive/shutdown/emergency-shutdown/"
+docs_sha256 = "cb394353796f5e3d111b4ec02bee195f6c833d804f00452b40b2bb8da90ba031"
+source = "The ESM is still a ward of the Vat, End and Vow, with an unreachable threshold (read per run)."
+source_url = "per-run read"
+source_sha256 = ""
+follows = "the chain"
+
+[[source_conflict]]
+id = "C6"
+docs = "Control of the LitePSM is being transitioned to Grove."
+docs_url = "https://github.com/sky-ecosystem/next-gen-atlas/blob/9c21ea8841c8e80d082a62f021707ee4117216a4/A.3%20-%20The%20Stability%20Scope.md"
+docs_sha256 = "af1face18189d759f6f87092b9181e20263aa3fd8866004b4f1a095f01e2d390"
+source = "The module's ward is the pause proxy (read per run)."
+source_url = "per-run read"
+source_sha256 = ""
+follows = "the chain"
+
+
+# first_run_reads[] - 22 rows mirrored from the stamped sheet.
+# status stays "open" until a stamped sheet edit retires the prose tag (P-3.14).
+
+[[first_run_read]]
+tag_id = "FR-U01"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.chainlog[]"
+read_spec = "CL.count(), CL.get(i) for every i"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U02"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.ilks[]"
+read_spec = "ILK_REGISTRY.list(), class(), gem(), join()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U03"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.ilk_state[]"
+read_spec = "vat.ilks(), dog.ilks(), spot.ilks(), clip.stopped() per ilk"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U04"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.identity"
+read_spec = "vat.debt(), vat.vice(), Σ Art × rate"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U05"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.buffer"
+read_spec = "vat.dai(vow), vat.sin(vow), kick.khump(), vow.sump(), vow.hump(), flop.gem()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U06"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "supply.lines[]"
+read_spec = "DAI.totalSupply(), USDS.totalSupply(), Pot.Pie() × Pot.chi()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U07"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.psm"
+read_spec = "psm.tin(), tout(), buf(), pocket(), USDC.balanceOf(pocket), DAI.balanceOf(psm)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U08"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.auto_line[]"
+read_spec = "MCD_IAM_AUTO_LINE.ilks(ilk)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U09"
+sheet_location = "USDS § Own-held units"
+bundle_field_path = "balance_sheet.own_held[]"
+read_spec = "buffer Approval logs (POINTER), balances and convertToAssets (VERDICT), ALLOCATOR_ROLES.ilkAdmins()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U10"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "balance_sheet.stusds"
+read_spec = "stUSDS.line(), cap(), totalAssets(), ilk()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U11"
+sheet_location = "USDS § Bridged supply"
+bundle_field_path = "supply.bridges[]"
+read_spec = "DAI, USDS, sUSDS balanceOf(escrow) per *_ESCROW and USDS_OFT"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U12"
+sheet_location = "USDS § Lockstake collateral"
+bundle_field_path = "balance_sheet.lockstake_ink"
+read_spec = "engine Open logs (POINTER), Σ vat.urns(LSEV2-SKY-A, urn).ink (VERDICT)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U13"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "admin.pause"
+read_spec = "MCD_PAUSE.delay(), authority(), proxy()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U14"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "admin.usds_impl"
+read_spec = "USDS ERC-1967 implementation slot"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U15"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "admin.moms[]"
+read_spec = "authority(), owner() per Mom contract"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U16"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "admin.rate_setters[]"
+read_spec = "tau(); Kiss/Diss logs (POINTER), buds() (VERDICT); eth_getCode per bud"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U17"
+sheet_location = "USDS § Reference feeds"
+bundle_field_path = "balance_sheet.reference_feeds[]"
+read_spec = "latestRoundData() on the two signed feeds"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U18"
+sheet_location = "USDS § Pool set"
+bundle_field_path = "pools[]"
+read_spec = "pool discovery, memo #1 §5"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U19"
+sheet_location = "USDS § Pool set — off-venue"
+bundle_field_path = "offvenue_share"
+read_spec = "DET-32, both tokens pooled"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U20"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "admin.wards[]"
+read_spec = "wards(PAUSE_PROXY) per core contract; DAI and USDS wards(join, converter, module)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U21"
+sheet_location = "USDS § Reads per run"
+bundle_field_path = "admin.shutdown"
+read_spec = "MCD_ESM.min(), Sum(); MCD_END.live()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-U22"
+sheet_location = "USDS § Sleeves and backing nodes — WBTC"
+bundle_field_path = "balance_sheet.disclosures[]"
+read_spec = "latestRoundData().updatedAt on the WBTC PoR feed"
+status = "open"
+
+# bias_table[] - DET-53, 7 rows mirrored from the stamped sheet; no mandatory rows on an archetype-#2 sheet (A-32).
+
+[[bias_table]]
+mechanism = "Allocator loss on net exposure only"
+tokens = ["USDS"]
+direction = "understates"
+reason = "an allocator's own holdings are netted, not shocked"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Unborrowed spUSDS and spDAI counted as lent"
+tokens = ["USDS"]
+direction = "understates"
+reason = "the idle part of the receipt is the token's own units sitting in the market, not a claim on its borrowers"
+mandatory = false
+
+[[bias_table]]
+mechanism = "No allocator capital ahead of the ledger"
+tokens = ["USDS"]
+direction = "overstates"
+reason = "Stars may hold first-loss capital this pipeline does not read"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Inflow to the ceiling headroom only"
+tokens = ["USDS"]
+direction = "understates"
+reason = "the auto-line raises the ceiling by its gap every ttl"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Ilk-level coverage"
+tokens = ["USDS"]
+direction = "understates"
+reason = "urns below their ilk's average ratio are not resolved"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Liquidation capacity zero"
+tokens = ["USDS"]
+direction = "overstates"
+reason = "live clippers recover collateral"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Pocket treated as instantly available"
+tokens = ["USDS"]
+direction = "overstates"
+reason = "the whole pocket is redeemable in the window"
+mandatory = false
+
+# sell_side_capacity - DET-52, per volatile node, signed at P-6.07.

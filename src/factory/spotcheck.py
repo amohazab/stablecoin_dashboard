@@ -1293,3 +1293,38 @@ def write_stress_reserve(bundle, report, repo: pathlib.Path) -> pathlib.Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(stress_sheet_text_reserve(bundle, report), encoding="utf-8")
     return path
+
+
+def spotcheck_usds_text(bundle) -> str:
+    """P-13.04 (R17): archetype #4's bundle sheet - the pinned reads a hand check
+    reproduces at `run_block` (old Vyper returns are not involved here)."""
+    bs, rb = bundle.balance_sheet, bundle.header.run_block
+    r = {k: v.value for k, v in bs.reads.items()}
+    out = [f"# Spot-check - USDS bundle at run_block {rb}", "",
+           "Every read below is an eth_call at block " + str(rb) + "; decode the first word.", ""]
+    out += [f"1. `MCD_VAT.debt()` = {bs.vat_debt} (rad); `vice()` = {bs.vice}.",
+            f"2. `DAI.totalSupply()` = {r['FR-U06']['dai']}; `USDS.totalSupply()` = "
+            f"{r['FR-U06']['usds']}.",
+            f"3. `vat.dai(MCD_VOW)` = {r['FR-U05']['vow_dai']}; `vat.sin(MCD_VOW)` = "
+            f"{r['FR-U05']['vow_sin']}.",
+            f"4. LitePSM `tin()` = {bs.psm_tin}, `tout()` = {bs.psm_tout}; pocket gem balance "
+            f"{r['FR-U07']['pocket_gem']}.",
+            f"5. `MCD_PAUSE.delay()` = {r['FR-U13']['delay']}; USDS implementation "
+            f"{r['FR-U14']}."]
+    for i, ilk in enumerate(sorted(bs.ilks, key=lambda x: -x.debt)[:5], 6):
+        out.append(f"{i}. `vat.ilks({ilk.ilk})`: Art × rate = {ilk.debt} (rad).")
+    ls = r["FR-U12"]
+    out += [f"11. Lockstake collateral (FR-U12, the ledger's own figure): Σ ink = {ls.get('ink')} "
+            f"over {ls.get('urns')} urns; largest urn {ls.get('largest_urn')}: "
+            f"`MCD_VAT.urns({ls.get('ilk')}, urn)` ink = {ls.get('largest_urn_ink')}.",
+            f"12. Comparands at {rb}: `LOCKSTAKE_SKY.totalSupply()` = "
+            f"{ls.get('lssky_total_supply')}; `SKY.balanceOf(LOCKSTAKE_ENGINE)` = "
+            f"{ls.get('sky_held_by_engine')}."]
+    return "\n".join(out) + "\n"
+
+
+def write_spotcheck_usds(bundle, out_dir: pathlib.Path) -> pathlib.Path:
+    path = out_dir / "USDS" / f"{bundle.header.run_block}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(spotcheck_usds_text(bundle), encoding="utf-8")
+    return path
