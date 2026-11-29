@@ -65,7 +65,10 @@ Status: Step 10 COMPLETE — 2026-10-27 (opened 2026-10-25, P-10.01; closed P-10
 Status: OPEN (opened 2026-11-28, P-11.01; Phase A closed P-11.01, Phase B built)
 
 ## Step 12 — USDtb; archetype #3 (reserve-backed, attestation-verified)
-Status: OPEN (opened 2026-11-29, P-12.01)
+Status: DONE (opened 2026-11-29, P-12.01; closed P-12.08)
+
+## Step 13 — USDS / DAI (Sky)
+Status: OPEN (opened 2026-11-29, P-13.01)
 
 ## P-3.01 — Block 0.1 anomaly dispositions; Python stack ruling; checksum task
 - **Date:** 2026-09-03
@@ -12072,3 +12075,83 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `out/logs/events_usde.jsonl`; `PROGRESS.md`.
 - **Follow-ups spawned:** the October reports for PYUSD, USDG and USDtb (before 12-04) and Anchorage's
   examination (before 12-06), if published; the CDP sheet's USDT rows before GHO's January run.
+
+## P-13.01 — Step 13 opened: USDS and DAI (Sky) as one report; the Inventory
+
+- **Date:** 2026-11-29
+- **Type:** verification
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on <sha256>
+- **Content:**
+  **AMIN (kickoff; session log `dc55d062-ae7d-4d89-9cb8-983c023ef7f4.jsonl` line 15):** "NEW TOKEN: Sky's USDS and
+  DAI, one report, through the /round loop, the way USDtb went (P-12.01 to its close)." One page titled USDS, DAI on
+  it with its own supply line; Ethereum only; roots the chainlog and the two tokens; start from archetype #1, "Propose
+  a new archetype instead only if the inventory shows most of the backing has no on-chain liquidation path";
+  "PROGRESS: open Step 13 (P-13.01 onward)". Opened at `d54b92f`: suite 520, ruff clean, tree clean.
+  **AMIN (S1 ruling after the third REVISE; same log, line 955):** "S1: A. The script must print every figure used in
+  the S1 entry, the gate 12 file and the memo draft; none typed by hand."
+  **INVENTORY** `out/reports/step13-S1-readback.md`; researcher `out/reports/step11-research-usds-inv-1.md`
+  (`02744ee6…`); evidence under `out/research/USDS/` (gitignored), every chain fact at block **26520893**. Every
+  figure below is printed from that evidence by the figures script (`figures-26520893.json`, `e9d76e1066904980`;
+  rounded once, half-up) and rendered by `tools/render_figures.py`.
+  **ROOTS:** ChainLog `0xdA0A…740F` (1.20.23, 506 entries); its `MCD_DAI` and `USDS` equal the kickoff's addresses.
+  sDAI `0x83f2…beea` is not in the chainlog (`pot()` and `dai()` read). The registry's 33 ilks close `vat.debt()`
+  8,362.97M = Σ ilk debt 7,586.41M + `vice` 776.56M (residual 3e-18).
+  **DEBT BY CLASS:** LitePSM 37.30% (2,830.10M) · allocator vaults 54.85% (Spark 2,592.96M, Bloom 1,205.60M, Obex
+  207.25M, Grove 130.00M, Prysm 25.02M) · collateral vaults 4.86% (368.59M, clippers live, every `line` 0) · lockstake
+  2.10% (158.95M; `LOCKSTAKE_CLIP.stopped()` = 3) · RWA 0.90% (67.94M). A working on-chain liquidation path covers
+  4.86%; allocators and RWA, with none and no boxed asset, 55.74%.
+  **SUPPLY:** DAI 4,336.32M + USDS 3,110.16M = 7,446.47M; Pot DAI outside both 182.36M (sDAI 157.43M of it). Holder
+  claims, all internal DAI outside the Vow, 7,629.35M = Σ ilk debt + 42.94M; DAI + USDS + Pot make 7,628.83M, and
+  0.52M sits at other addresses.
+  **Surplus buffer** `vat.dai(vow) − vat.sin(vow)` = **−42.94M** (fees and savings accrued since each last on-chain
+  update are not in these ledger figures); `MCD_KICK.khump` −200M; `vow.sump` unreachable and the flop's `gem` is MKR,
+  so no debt auction can start. The PSM holds 808.64M DAI it pre-minted (pocket USDC 2,021.46M); Spark's ALM proxy
+  holds 434.50M sUSDS shares.
+  **ALLOCATORS ONE LAYER DOWN:** 1,631.29M of Spark's debt is SparkLend aTokens (1,145.51M) and sUSDS (485.78M) on
+  mainnet; Obex 208.66M USDC in Maple syrupUSDC; Bloom's (Grove) proxy holds JAAA and STAC shares (NAV not read);
+  Grove's holds 60 USDC.
+  **ADMIN:** pause delay 48 h, authority the Chief (SKY); the pause proxy is a ward of every core contract read except
+  DAI, and of USDS, which is UUPS-upgradeable (`USDS_IMP` `0x1923…4102`); DAI's only ward among those read is
+  `MCD_JOIN_DAI`. No-delay powers: the Chief's Mom contracts (stop oracles or liquidations, wipe ceilings, halt the
+  PSM) and emergency spells; 3 bounded rate setters (1 bud with no code); ESM `min` 1.158e59 MKR.
+  **LIQUIDITY:** 1 Curve pool clears the floor, 3pool (DAI 25.93M, TVL $160.04M); off-venue (DET-32's code) DAI 14.9%,
+  USDS 99.3%, both 58.7%; the LitePSM's 2,021.46M USDC at fee 0. Bridges: escrows on 5 L2s and a LayerZero adapter
+  (USDS 4.03M); 427.00M sUSDS shares sit in the Arbitrum escrow.
+  **TERMS AND AUDITS:** Skybase International's terms (v2.0, 2026-09-01) grant no redemption right and no claim on
+  reserves; audit listings saved, PDFs not read; `USDS_IMP` was created at block 20663729 (2024-09-02), before both
+  USDS audits; byte identity not checked.
+  **CONFLICTS** (P-11.08): 8, read-back §9; chief: the Atlas's automatic SKY backstop against a disabled MKR flop.
+  **OPEN FOR GATE (a):** kickoff §1's condition is met: 95.14% of Σ ilk debt has no working liquidation path; 57.84%
+  of Σ ilk debt outside the PSM's 37.30% (92.25% of the non-PSM debt); the rest of gate (a)'s list is round S2's file.
+  DET-32 counts 3pool's whole 160.17M for DAI against 25.93M on its token side (code unchanged).
+  **IMPLEMENTER DEFAULTS:** inventory reads are not a pipeline run; ALM proxies by `Approval` logs (pointer) then
+  balances (verdict); debt shares over Σ ilk debt; the report keeps its `step11-` name (P-12.01); the renderer fails
+  on a figure typed outside a placeholder.
+  **REVIEWER DECISIONS, overrulable by Amin:** this append rewrites Step 12's status line to "Status: DONE (opened
+  2026-11-29, P-12.01; closed P-12.08)" (P-10.16's form; status lines are not entries); Step 11's stays.
+  **AS-COUNTED.** Builder: P-12.08 closed Step 12 without rewriting its status line (P-10.16's form); the first
+  read-back cited the kickoff without its log line, gave "58.0%" for 57.84% and left out terms and audits; one script
+  called `eth_getLogs` over a range the RPC refuses (switched to the pointer), one stopped on a missing `SDAI` key;
+  drafts gave 55.75% for 55.74%, 37.31% for 37.30%, "four" escrows for 5, 426.99M for 427.00M, and JAAA and STAC to
+  "Grove's two vaults"; every figure was typed by hand, so call 3 was a third REVISE and the round stopped (the /round
+  rule) until the ruling above; ADMIN once widened the ward findings; holder claims went out without their definition,
+  "others about 0.5" read only the enumerated addresses (0.52M is unattributed), and the buffer without its
+  accrued-fees caveat (Amin's S2 items 2 and 5 found both; S1 printed the same figures); the first renderer let count
+  words and bare integers through, so call 4 was REVISE with "every figure is printed by the script" untrue. Design
+  layer: the P-12.08 review passed the unchanged status line; call 1 passed 55.75%; calls 1 and 2 passed 37.31%, the
+  escrow count, 426.99M and the attribution; calls 1–3 passed holder claims without their definition and the buffer
+  without its caveat, and checked typed figures singly without asking for a script, so the template defect behind the
+  third REVISE is partly the design layer's.
+  **PROOFS:** suite **520 passed** (section 0; the only tracked change since is the new `tools/render_figures.py`; the
+  run after the append goes in P-13.02's APPENDED line, P-12.09's form); ruff clean; `git status --short -- out/
+  config/ docs/ src/ templates/` empty: stored bundles, trees, stress files and the other tokens' mirrors
+  byte-identical.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read 16:27:01Z): claude-opus-5-5: 189 msgs,
+  input 378, output 298,945, cache write 841,040, cache read 36,986,409 · claude-sonnet-5-5: 78 msgs, input 158,
+  output 68,785, cache write 257,236, cache read 11,499,801. Researcher 259,856; review calls 57,525, 37,187, 45,772
+  and 64,538.
+- **Artifacts:** `PROGRESS.md` (the `## Step 13` heading, Step 12's status line, and this entry);
+  `tools/render_figures.py` (new). Untracked: the Inventory read-back, the research report, `out/research/USDS/`.
+- **Follow-ups spawned:** the archetype draft and gate (a) (round S2); GHO's DAI, USDS and sDAI nodes link to this
+  tree after first publication (Q37 pattern), at GHO's next monthly run; memo #1 §4.5's DAI/USDS note is out of date
+  (allocators 54.85%), for gate (a).
