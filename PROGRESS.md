@@ -11877,3 +11877,62 @@ Status: OPEN (opened 2026-11-29, P-12.01)
   `out/{trees,stress,report,evaluation}/USDtb/`, `out/logs/events_usdtb.jsonl`, `PROGRESS.md`.
 - **Follow-ups spawned:** gate 11 (the Level-2 entry and gate (d), with the T-29 date); the summary slot's prompt
   (cell ids, row sizes); any compact token-count figure elsewhere on this page at its next monthly run.
+
+## P-12.07 — Gate 11: the held page revised (dry builds only); five chains rehearsed
+
+- **Date:** 2026-11-29
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on f6699dac06da9f93ed966255be4b3f8e735d0381654f143d0bc458099e1aaa94
+- **Content:**
+  **P-12.06 APPENDED:** confirmed on `5ab62c52`, slice `fe52c145`, commit `56a67fc`, pushed; suite 517 last;
+  review calls 88,892 and 104,949 agent tokens.
+  **AMIN, GATE 11** (verbatim at the end of `out/reports/step11-gate-11.md`; session log line 3205): "gate 11: 1 A;
+  2 B. No figure changes; wording, labels, layout and charts only. Dry runs only until the publish run. Before
+  editing any sentence, check whether the rubric fixes it word for word; if it does, leave it and list it for
+  me." Then (i) a signed sheet edit of the banner sentence, (ii)-(xiii), "Wait for my \"publish\"", the T-29
+  re-run if it is 30 November UTC by then, and a rehearsal of the other tokens' chains reporting only failures.
+  **DONE** (USDtb's templates, wording, prompt file and table units; no stored bundle, tree or stress moved):
+  the tree box carries the examination's own pair and today's supply prints apart, in USDtb; "BUIDL fund
+  shares"; pills read the examination's age and "Issuer keys can act with no delay"; "Supply cap: none exists";
+  reader labels and plain-form times in the specialist tables; one two-decimal rounding for ratios; "∞ — no exit
+  liquidity left" and units on row 1; a note on the C10 gap; the exit chart in row 1 and a new row 3 line chart
+  (`svg.sensitivity_line`; the 14 existing drawing functions are unchanged); two new formatter units that print
+  token counts without a currency sign.
+  **SUMMARY, one generation** (hosted writer, dry): all sentences supported by their rows, so kept; the flag
+  sentence "No notices are open" is true of that page, so kept. Row per figure:
+  `out/reports/step12-U8-for-amin.md` §1.
+  **LEFT AS THE RUBRIC FIXES IT, for Amin:** the tree banner's tail (A-68; so (i)'s sentence stands only under
+  "Who can change the rules" and the page shows both wordings; a proposed A-70 is offered, not applied); the
+  "Verifiability conditional on" form (DET-70); the stabilizer and ceiling rows (DET-22); no age on the BUIDL
+  line (DET-18, **in conflict with memo #3 §4.5's staleness column**, flagged); 1-dp bar shares (DET-14(d),
+  DET-18); the ∞ sign (A-15, A-68); assumption IDs (DET-57); §5.7's freeze sentence (DET-29(c)).
+  **SIGNED SHEET EDIT (i) NOT YET APPLIED to the sheet file:** its hash would fail DET-77 on the held data and
+  force a new run. Proposed: publish block 26519713, apply the edit (sheet, checksum, mirror, intake line) in
+  the publish commit; after 30 November, apply first and re-run.
+  **PIPELINE FIX:** `eventlog.plan_quarantine` names every Level-1 resolution `data_correction`; with the
+  sections filled on unchanged data DET-87 failed (dry: T-23 Level 2). `report.level1_cause` renames it to the
+  first evidence field that did change, **only when `bundle_hash` did not move**.
+  The publish run reuses this build's recorded slot texts; it generates nothing. **IMPLEMENTER DEFAULTS:** the
+  C10 note, the reader labels, the row 3 chart's note, `exam.full_cover` = 1 as the 100% line's row; the cash
+  row keeps the ISO date beside the plain one because DET-18's check reads it.
+  **DRY RESULT:** 65 pass, 0 fail, 6 not_evaluated; event log byte-unchanged; out/report restored.
+  **REHEARSAL** (throwaway copies, no `.env`, deleted; the Webacy fetch left out): crvUSD, GHO, LUSD, USDe and
+  BOLD each ran run, tree, stress, report with the writer, and site: **no failure**, all five `published` in the
+  copies, Level-1 notices only (GHO's configured flag-section omission among them).
+  **REVIEWER DECISIONS, overrulable by Amin:** `level1_cause` with its narrow condition (DET-87 unchanged; the code had named a cause its own evidence
+  contradicted); the sheet edit (i) is held to the publish commit and lands only together with A-70, else goes
+  back to Amin (the wording's banner line already carries the signed text; the published record would carry
+  `f0c3ec04`); DET-18's four-figure sentence moved from the pill to the reserve-lines table.
+  **PROOFS:** suite **518 passed** (517 + 1); ruff clean (src, tests); the five other tokens' trees, stored
+  stress files and mirrors byte-identical. Their pages were not rebuilt.
+  **AS-COUNTED.** Builder: P-12.06's closing message counted four other tokens where there are five; removing the
+  currency sign left one exit-liquidity line without a unit (review call 1, fixed); a renderer
+  helper reused a local variable's name and a printed-ID requirement was dropped once (both caught by the dry
+  run). Design layer: none.
+  **TOKENS** (`tools/session_tokens.py --since 2026-11-28T23:40:00Z`):
+  claude-opus-5-5: 194 msgs, input 406, output 180,030, cache write 896,754, cache read 11,638,771
+  claude-sonnet-5-5: 314 msgs, input 686, output 514,340, cache write 1,555,467, cache read 132,466,540
+- **Artifacts:** `src/factory/report/{__main__,llm,render,reserve_table,svg}.py`,
+  `templates/{index,appendix}_reserve.html.j2`, `templates/prompts/slots_reserve.toml`, `templates/wording.toml`,
+  `tests/test_usdtb_report.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** wait for "publish"; Amin's word on A-70 and on DET-18 against memo #3 §4.5.

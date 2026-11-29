@@ -608,6 +608,8 @@ def slot_input(slot: str, spec: dict, doc: dict, displays: dict, flags: list[dic
     fam = _family_labels(doc, wording.get("residual_families", {}))
 
     def label(r: dict) -> str:
+        if r["field_id"] in spec.get("row_labels", {}):          # gate 11 (xiii)
+            return spec["row_labels"][r["field_id"]]
         # defect 3: both value rows of a counterfactual line name its measured quantity
         m = re.fullmatch(r"headline\.cf\.([^.]+)\.value_(?:primary|counterfactual)", r["field_id"])
         if m and m[1] in wording.get("counterfactual_value", {}):
@@ -660,6 +662,11 @@ def slot_input(slot: str, spec: dict, doc: dict, displays: dict, flags: list[dic
             seen.add(fig) if fig is not None else None
             kept.append(r)
         rows = kept
+    if spec.get("two_decimal_ratios"):      # gate 11 (ix): the one rounding the page prints
+        for r in rows:
+            if r["unit"] == "ratio" and not r["field_id"].startswith("verif.bar."):
+                two = [f for f in r["printed"] if re.search(r"\.\d{2}%?$", f)]
+                r["printed"] = two or r["printed"]
     admin_words(rows, wording)
     # P-10.10: a printed form carrying a delay-bucket code ("1–7d") also stands in the
     # bucket's printed label ("1–7 days", manifest `display_rule.buckets`)

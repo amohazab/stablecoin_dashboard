@@ -6,16 +6,36 @@ wording_overlay = "reserve"
 
 [slot.structural_summary]
 paragraphs = [1, 2]
+two_decimal_ratios = true
 page_section = "finding"
-prefixes = ["header.archetype", "supply.supply_ruled", "exam.reserves_total", "exam.tokens_total", "exam.tokens_ethereum", "exam.tokens_solana", "exam.reserve_ratio", "exam.as_of", "exam.line_cash", "exam.line_buidl", "verif.bar.", "stress.headline.", "cell.S1-x25-f0.depeg_pressure_ratio", "cell.S2-bank.post_loss_ratio", "cell.S3-h100.post_loss_ratio", "stress.input.break_even_haircut"]
-obligations = """- The first paragraph states the single structural fact a reader must know: this token's backing is held off-chain by its issuer and can be checked only through the issuer's examined disclosures, so all of it sits in the disclosure-dependent class; present this as the design's finding, not as missing backing.
+prefixes = ["header.archetype", "supply.supply_ruled", "exam.as_of", "exam.reserves_total", "exam.tokens_total", "exam.tokens_ethereum", "exam.tokens_solana", "exam.reserve_ratio", "exam.line_cash", "exam.line_buidl", "verif.bar.", "cell.S1-x25-f0.X", "cell.S1-x25-f0.depeg_pressure_ratio", "cell.S2-bank.post_loss_ratio", "cell.S3-h100.haircut", "cell.S3-h100.post_loss_ratio", "stress.input.break_even_haircut"]
+obligations = """- The first paragraph states the single structural fact a reader must know: this token's backing is held by its issuer outside Ethereum and can be checked only through the issuer's examined disclosures, so all of it sits in the disclosure-dependent class; present this as the design's finding, not as missing backing.
 - Never write "unbacked", "not backed" or "untraced"; the classes describe how backing can be checked, not whether it exists.
-- The reserve ratio compares reserves and redeemable tokens of one examination at its as-of time, across the chains that examination covers; never compare the examined reserves with the supply read at this report's block.
-- Then summarise what the three stress rows show, citing each row's headline cell, and say what each figure divides.
-- The row 1 figure is exit demand divided by exit liquidity with the issuer redeeming nothing; it is not a loss and not a price.
+- Reserves are dollars. Redeemable tokens are a count of tokens, never dollars. The two token counts by chain are counts of redeemable tokens issued on that chain; they say nothing about where any reserve asset is. No reserve asset is on Ethereum: never say or imply that reserves or backing sit on Ethereum or on Solana as the two token counts are split.
+- The reserve ratio compares reserves and redeemable tokens of one examination at its as-of time, across the chains that examination covers. Today's Ethereum supply is a different figure at a different time: never compare it with the examined reserves.
+- Then give the three stress scenarios, each with its own size: redemption closed, with the share of free float leaving (given) and no liquidity-provider flight; bank loss, with all uninsured cash lost; fund loss, with the fall in the fund's value (given).
+- The redemption-closed figure is exit demand divided by exit liquidity with the issuer redeeming nothing; it is not a loss and not a price. The other two figures are reserves divided by redeemable tokens after the loss.
+- Never write a field id, a cell code or a word with a hyphenated code such as a scenario identifier.
 - Write a ratio in words, "divided by"; never write a division sign.
 - State no conclusion the rows do not support; no grades, scores or verdicts.
 - One to two paragraphs."""
+
+[slot.structural_summary.row_labels]
+"supply.supply_ruled" = "USDtb supply on Ethereum at this report's block, in tokens"
+"exam.as_of" = "as-of time of the latest examination"
+"exam.reserves_total" = "examined total reserves, in US dollars, all chains"
+"exam.tokens_total" = "examined redeemable tokens, a token count, all chains"
+"exam.tokens_ethereum" = "examined redeemable tokens issued on Ethereum, a token count"
+"exam.tokens_solana" = "examined redeemable tokens issued on Solana, a token count"
+"exam.reserve_ratio" = "examined reserves divided by examined redeemable tokens"
+"exam.line_cash" = "examined cash in bank deposits, in US dollars"
+"exam.line_buidl" = "examined fund shares (BUIDL), in US dollars"
+"cell.S1-x25-f0.X" = "redemption closed: share of Ethereum free float leaving"
+"cell.S1-x25-f0.depeg_pressure_ratio" = "redemption closed: exit demand divided by exit liquidity"
+"cell.S2-bank.post_loss_ratio" = "bank loss, all uninsured cash lost: reserves divided by redeemable tokens"
+"cell.S3-h100.haircut" = "fund loss: fall in the fund's value"
+"cell.S3-h100.post_loss_ratio" = "fund loss: reserves divided by redeemable tokens"
+"stress.input.break_even_haircut" = "fall in the fund's value at which reserves stop covering redeemable tokens"
 
 [slot.flag_explanations]
 split = "flag"

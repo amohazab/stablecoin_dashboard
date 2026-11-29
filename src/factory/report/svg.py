@@ -191,6 +191,49 @@ def stacked_columns(points: list[tuple[str, Decimal, Decimal, str]], title: str,
     return _svg(w, h, body, title)
 
 
+def sensitivity_line(points: list[tuple[Decimal, Decimal, str, str]],
+                     reference: tuple[Decimal, str], breakeven: tuple[Decimal, str],
+                     title: str, x_title: str, y_title: str) -> str:
+    """Gate 11 (xii): one line over a numeric x (a loss size) and y (a cover ratio), a
+    dashed horizontal reference line and a marked break-even x. `points` =
+    [(x, y, x_label, y_label)]; every label arrives formatted by the page's `fmt`."""
+    w, h, left, top, pw, ph = 1000, 360, 90, 64, 860, 220
+    ys = [p[1] for p in points] + [reference[0]]
+    pad = (max(ys) - min(ys)) / 8
+    lo, hi = min(ys) - pad, max(ys) + pad
+    xmax = max(p[0] for p in points)
+
+    def px(x):
+        return left + Decimal(pw) * x / xmax
+
+    def py(y):
+        return top + ph - Decimal(ph) * (y - lo) / (hi - lo)
+
+    body = [_text(20, 22, title, size=15, weight="600"),
+            f'<line x1="{left}" y1="{top + ph}" x2="{left + pw}" y2="{top + ph}" '
+            f'stroke="{MUTED}"/>',
+            f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + ph}" stroke="{MUTED}"/>',
+            _text(left, top - 14, y_title, size=12, fill=MUTED),
+            f'<line x1="{left}" y1="{_r(py(reference[0]))}" x2="{left + pw}" '
+            f'y2="{_r(py(reference[0]))}" stroke="{WARN}" stroke-dasharray="6 4"/>',
+            _text(left + pw, py(reference[0]) - 8, reference[1], anchor="end", size=12,
+                  fill="#7a5418"),
+            f'<line x1="{_r(px(breakeven[0]))}" y1="{top}" x2="{_r(px(breakeven[0]))}" '
+            f'y2="{top + ph}" stroke="{WARN}" stroke-dasharray="2 4"/>',
+            _text(px(breakeven[0]) + 6, top + ph - 10, breakeven[1], size=12, fill="#7a5418"),
+            '<polyline points="'
+            + " ".join(f"{_r(px(x))},{_r(py(y))}" for x, y, _a, _b in points)
+            + f'" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>']
+    for i, (x, y, xl, yl) in enumerate(points):
+        end = i == len(points) - 1
+        body.append(f'<circle cx="{_r(px(x))}" cy="{_r(py(y))}" r="5" fill="{ACCENT}"/>')
+        body.append(_text(px(x) + (-6 if end else 8), py(y) - 10, yl,
+                          anchor="end" if end else "start", size=12))
+        body.append(_text(px(x), top + ph + 22, xl, anchor="end" if end else "middle", size=13))
+    body.append(_text(left + pw / 2, h - 12, x_title, anchor="middle", size=12, fill=MUTED))
+    return _svg(w, h, body, title)
+
+
 def two_bars(a: tuple[str, Decimal, str], b: tuple[str, Decimal, str], title: str) -> str:
     """The GHO Member-2 collapse: two bars on ONE linear axis, so the sliver is
     the finding (inventory §I.4). Each = (caption, value, value_label)."""

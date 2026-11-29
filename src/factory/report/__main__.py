@@ -200,6 +200,27 @@ def plan_resolutions(entries: list, token: str, date: str, hashes: dict[int, dic
     return lines
 
 
+def level1_cause(lines: list, hashes: dict[int, dict], current: dict) -> list:
+    """Step 12: `eventlog.plan_quarantine` names every Level-1 resolution
+    `data_correction`, which DET-87 accepts only if `bundle_hash` moved. Where the data
+    did NOT move between the fire run and this one (a withheld section filled in on the
+    same bundle), the line takes the first evidence field that did differ, in
+    `EVIDENCE_ORDER` - the rule `plan_resolutions` applies to Level 2/3. A line whose
+    bundle moved, or with no differing field, is left as planned."""
+    out = []
+    for ln in lines:
+        fire_blk = (_fire_run(hashes, ln.date) if ln.type == "quarantine" and ln.level == 1
+                    and ln.resolution_type == "data_correction" else None)
+        fire = hashes.get(fire_blk) if fire_blk is not None else None
+        if fire and fire.get("bundle_hash") == current.get("bundle_hash"):
+            hit = next((rtype for field, rtype in EVIDENCE_ORDER if fire.get(field)
+                        and current.get(field) and fire[field] != current[field]), None)
+            if hit:
+                ln = ln.model_copy(update={"resolution_type": hit})
+        out.append(ln)
+    return out
+
+
 HALT_KEY_FLOOR = 10 ** 13      # A-63: a halt's key is its run stamp (YYYYMMDDHHMMSS)
 REVIEW_RUNS = 4      # DET-59: "Under review" at this many consecutive quarantined runs
 
@@ -489,8 +510,9 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         for _loop in range(4):
             gate = gates([*prior, *s3], instability)
             rec_triggers = [*fired_checks, *record.triggers_of(s3), *gate]
-            planned = [*settled, *eventlog.plan_quarantine(
-                entries, token, date, [(x["trigger"], x["level"]) for x in rec_triggers])]
+            planned = [*settled, *level1_cause(eventlog.plan_quarantine(
+                entries, token, date, [(x["trigger"], x["level"]) for x in rec_triggers]),
+                hashes, current)]
             # A-25: a Level-1 failure (DET-80) neither blocks nor stops the resolutions
             # A-24: `not_evaluated` rows are not failures here either (P-8.10 replay finding)
             green = seen is None or not {x for x in seen if x[0] not in LEVEL1_CHECKS

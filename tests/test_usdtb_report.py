@@ -48,3 +48,18 @@ def test_det_18_fires_t29_from_the_reserve_trees_rows(monkeypatch):
     assert det_18(NS(), tree, None, {}).startswith("T-29 (L1): disclosure overdue on Cash")
     row["overdue"] = False
     assert det_18(NS(), tree, None, {}) == "D = 1 node(s)"
+
+
+def test_a_level_1_resolution_on_unchanged_data_names_what_did_change():
+    from factory import eventlog
+    from factory.report.__main__ import level1_cause
+    line = eventlog.QuarantineEvent(date="2026-11-29", token="USDtb", trigger="T-28", level=1,
+                                    resolution_type="data_correction",
+                                    resolution_date="2026-11-29")
+    fire = {7: {"date": "2026-11-29", "bundle_hash": "b", "template_hash": "t1"}}
+    same_data = {"bundle_hash": "b", "template_hash": "t2"}
+    assert level1_cause([line], fire, same_data)[0].resolution_type == "template_change"
+    moved = {"bundle_hash": "c", "template_hash": "t2"}
+    assert level1_cause([line], fire, moved)[0].resolution_type == "data_correction"
+    nothing = {"bundle_hash": "b", "template_hash": "t1"}
+    assert level1_cause([line], fire, nothing)[0].resolution_type == "data_correction"

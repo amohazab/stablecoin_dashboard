@@ -38,9 +38,12 @@ from factory.report.table import COUNT_LEAVES
 
 E18 = Decimal(10) ** 18
 NUMERIC = {"base_units", "value_scale_units", "token_units", "usd_whole", "ratio", "bps",
-           "seconds", "days", "count", "usd"}
+           "seconds", "days", "count", "usd", "tokens", "tokens_base"}
 # P-10.10: `usd` - an attested or derived USD figure as a decimal string (archetype #2)
 AMOUNTS = {"base_units", "value_scale_units", "token_units", "usd_whole", "usd"}
+# Step 12 (gate 11): a count of tokens never prints a currency sign, in either form -
+# `tokens` is whole tokens, `tokens_base` 18-decimal base units. Archetype #3 only.
+TOKEN_UNITS = {"tokens": Decimal(1), "tokens_base": E18}
 QUALIFYING = ("mint", "upgrade", "set_oracle", "seize")          # DET-70 (tree.QUALIFYING)
 
 
@@ -98,6 +101,16 @@ class Formatter:
                             if compact and unit in AMOUNTS else self.rule["zero"])
             except ArithmeticError:
                 return str(value)
+        if unit in TOKEN_UNITS:
+            amt = Decimal(str(value)) / TOKEN_UNITS[unit]
+            return (self._compact_amount(amt).replace(self.c["currency_prefix"], "", 1)
+                    if compact else self._full_amount(amt))
+        if unit in ("utc_second", "plain_date"):   # gate 11 (viii): a time in plain form
+            when = (_dt.datetime.fromtimestamp(int(value), _dt.UTC)
+                    if str(value).isdigit() else
+                    _dt.datetime.fromisoformat(str(value).replace("Z", "+00:00")))
+            day = f"{when.day} {when:%B %Y}"
+            return day if unit == "plain_date" else f"{day}, {when:%H:%M:%S} UTC"
         if unit in AMOUNTS:
             if unit == "usd_whole" and not compact:
                 return f"{int(value):,}"
@@ -797,6 +810,18 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     def ids(prefix: str) -> list[str]:
         return [f for f in rows if f.startswith(prefix)]
 
+    def shown(fid: str) -> str:
+        """Gate 11 (ix): one rounding per figure - a ratio prints in the two-decimal form
+        everywhere, except the bar and node shares, whose one-decimal form DET-14(d) and
+        DET-18 fix."""
+        if rows[fid]["unit"] == "ratio" and not fid.startswith(
+                ("tree.node.", "verif.bar.", "verif.truncated", "verif.staleness")):
+            return c(fid)
+        return v(fid)
+
+    def label(fid: str) -> str:
+        return sw["row_labels"].get(fid, rows[fid]["label"])
+
     def ratio1(cid: str) -> str:
         """A-15: a row-1 cell at zero depth is rendered as infinity, with its literal."""
         fid = f"cell.{cid}.depeg_pressure_ratio"
@@ -807,9 +832,11 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     tnames = {k: (x["name"], x["section"]) for k, x in trigger_table(rubric).items()}
     log = rec.get("log") or {"flags": {}, "banner": None}
 
-    # token counts print without a currency sign beside the reserve's dollar figure
-    root_lines = [f"{w['labels'].get('supply', 'supply')} {v('supply.supply_ruled')} {token}",
-                  f"examined reserves {c('tree.root.backing_value')}"]
+    # gate 11 (ii): the box carries the examination's own pair; the live supply is apart
+    day = fmt(rows["exam.as_of"]["value"], "plain_date")
+    root_lines = [sw["tree_exam_1"].format(reserves=c("tree.root.backing_value")),
+                  sw["tree_exam_2"].format(tokens=c("exam.tokens_total")),
+                  sw["tree_exam_3"].format(date=day)]
     node_bar = w["tree"]["node_bar"]
     bars, columns = [], []
     for name in w["tree"]["bars"]:
@@ -828,9 +855,11 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
                 d = f"verif.staleness.{s}.staleness_days"
                 pill = (w["tree"]["days_pill_zero"] if Decimal(str(raw(d))) == 0
                         else w["tree"]["days_pill"].format(days=v(d)))
-            col.append((raw(f"tree.node.{s}.symbol"), v(f"tree.node.{s}.share"), pill))
+            name_ = raw(f"tree.node.{s}.symbol")             # gate 11 (iii)
+            col.append((sw["node_display"].get(name_, name_), v(f"tree.node.{s}.share"), pill))
         columns.append(col)
-    tree_svg = svg.tree_diagram(root_lines, None, bars, columns, sw["tree_caption"])
+    tree_svg = svg.tree_diagram(root_lines, None, bars, columns, sw["tree_caption"],
+                                per_column=max(len(x) for x in columns))   # no empty rows
 
     def tip(key: str) -> Markup:
         text = sw["tips"].get(key, w["tips"].get(key, "")).format(
@@ -839,12 +868,12 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
                       '<span class="tip-text" role="tooltip">{}</span></span>').format(
                           escape(text), escape(text))
 
-    curve = [(v(f"exit.curve.s{p}.s"), Decimal(raw(f"exit.curve.s{p}.total")), Decimal(0),
+    curve = [(c(f"exit.curve.s{p}.s"), Decimal(raw(f"exit.curve.s{p}.total")), Decimal(0),
               c(f"exit.curve.s{p}.total")) for p in ("0.005", "0.01", "0.02", "0.05")]
     chart_b = svg.stacked_columns(curve, w["charts"]["b_title"],
                                   (w["charts"]["b_pool"], w["charts"]["b_gsm"]),
-                                  w["charts"]["b_x"], w["charts"]["b_y"],
-                                  [(Decimal(0), fmt(0, "base_units", compact=True)),
+                                  w["charts"]["b_x"], sw["exit_y"],
+                                  [(Decimal(0), fmt(0, "tokens_base", compact=True)),
                                    (Decimal(raw("exit.curve.s0.05.total")),
                                     c("exit.curve.s0.05.total"))])
     prose = rec.get("prose") or {}
@@ -868,10 +897,27 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     shortest = next((b for b in ("none", "<24h", "1–7d", ">7d")
                      if b in {a["bucket"] or "none" for a in held}), None)
     pl = pills(rows, rec, tnames, w, v)
-    if shortest:
+    if shortest:                                             # gate 11 (iv), (v)
         pl[1] = ("red" if shortest in ("none", "<24h") else "amber",
+                 sw["governance_pill"] if shortest == "none" else
                  w["pills"]["governance"].format(delay=w["delay_short"][shortest]))
-    ctx = dict(token=token, rows=rows, v=v, c=c, raw=raw, ids=ids, ratio1=ratio1, grid=grid,
+    if "verif.staleness.worst.days" in rows:
+        pl[0] = (pl[0][0], sw["exam_pill"].format(date=day, age=v("verif.staleness.worst.days")))
+    # gate 11 (xii): row 3's line, from the examination's ratio and the three cells
+    sens_points = [(Decimal(0), Decimal(raw("exam.reserve_ratio")), fmt(0, "ratio"),
+                    c("exam.reserve_ratio"))]
+    sens_points += [(Decimal(raw(f"cell.{x}.haircut")), Decimal(raw(f"cell.{x}.post_loss_ratio")),
+                     c(f"cell.{x}.haircut"), c(f"cell.{x}.post_loss_ratio"))
+                    for x in ("S3-h050", "S3-h100", "S3-h300")]
+    sens_chart = svg.sensitivity_line(
+        sens_points,
+        (Decimal(raw("exam.full_cover")),
+         sw["sens_ref"].format(level=c("exam.full_cover"))),
+        (Decimal(raw("stress.input.break_even_haircut")),
+         sw["sens_breakeven"].format(fall=c("stress.input.break_even_haircut"))),
+        sw["sens_title"], sw["sens_x"], sw["sens_y"])
+    ctx = dict(token=token, rows=rows, v=v, c=c, d=shown, label=label, day=day,
+               sens_chart=sens_chart, raw=raw, ids=ids, ratio1=ratio1, grid=grid,
                doc=doc, man=man, rec=rec, w=w, sw=sw, tnames=tnames, log=log,
                tree_svg=tree_svg, chart_b=chart_b, fmt=fmt, pills=pl,
                admin_list=admin_rows(rows), qualifying=qualifying, tip=tip, slot=slot,

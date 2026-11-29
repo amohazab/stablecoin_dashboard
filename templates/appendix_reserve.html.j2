@@ -7,7 +7,7 @@
 <h2>Every stress cell</h2>
 <div class="scroll">
 <table class="striped"><tr><th>cell</th><th>figure</th><th class="num">value</th></tr>
-{% for f in ids('cell.') %}<tr><td><code>{{ f.split('.')[1] }}</code></td><td>{{ f.split('.', 2)[2] }}</td><td class="num">{{ '∞' if (f.endswith('.depeg_pressure_ratio') and raw(f) is none) else v(f) }}</td></tr>
+{% for f in ids('cell.') %}<tr><td><code>{{ f.split('.')[1] }}</code></td><td>{{ f.split('.', 2)[2] }}</td><td class="num">{{ sw.row1_infinity if (f.endswith('.depeg_pressure_ratio') and raw(f) is none) else d(f) }}</td></tr>
 {% endfor %}</table>
 </div>
 

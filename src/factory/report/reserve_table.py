@@ -13,9 +13,9 @@ from factory.report.table import TableBuilder
 SR = "stress/reserve"
 READS = "bundle/reserve/reads"
 # the sheet's keyed examination values and the unit each prints in
-EXAMINATION = (("as_of", "literal"), ("signed", "date"), ("reserves_total", "usd"),
-               ("tokens_total", "token_units"), ("tokens_ethereum", "token_units"),
-               ("tokens_solana", "token_units"),
+EXAMINATION = (("as_of", "utc_second"), ("signed", "plain_date"), ("reserves_total", "usd"),
+               ("tokens_total", "tokens"), ("tokens_ethereum", "tokens"),
+               ("tokens_solana", "tokens"),
                ("line_cash", "usd"), ("cash_uninsured", "usd"), ("line_buidl", "usd"),
                ("surplus", "usd"), ("buidl_solana", "usd"), ("buidl_bsc", "usd"),
                ("buidl_avalanche", "usd"), ("buidl_aptos", "usd"))
@@ -46,19 +46,22 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
     t.add("exam.reserve_ratio", "reserves / redeemable tokens, same examination",
           f"{SR}/inputs/reserve_ratio", "ratio", "mechanism state", "DET-61",
           "redeemable_tokens")
+    t.add("exam.full_cover", "reserves equal to redeemable tokens",
+          "wording/reserve/full_cover", "ratio", "stress", "DET-39", "redeemable_tokens")
     t.add("exam.near_bound_floor", "reserve ratio notice floor (T-07 below it)",
           "gate/DET-61/reserve_ratio_bound", "ratio", "mechanism state", "DET-61",
           "redeemable_tokens")
 
     # ---- the as-of supply check (A-64) ----------------------------------------------
     a = "bundle/reserve/as_of"
-    for k, u in (("block", "block"), ("block_timestamp", "unix_s"),
-                 ("next_block_timestamp", "unix_s"), ("as_of_second", "unix_s")):
+    for k, u in (("block", "block"), ("block_timestamp", "utc_second"),
+                 ("next_block_timestamp", "utc_second"),
+                 ("as_of_second", "utc_second")):
         t.add(f"asof.{k}", f"as-of {k.replace('_', ' ')}", f"{a}/{k}", u, "supply", "DET-92")
     t.add("asof.total_supply", "totalSupply() at the as-of block", f"{a}/total_supply",
-          "base_units", "supply", "DET-92")
+          "tokens_base", "supply", "DET-92")
     t.add("asof.gap_tokens", "as-of supply less examined Ethereum tokens",
-          "tree/reserve/as_of_gap_tokens", "token_units", "supply", "DET-92")
+          "tree/reserve/as_of_gap_tokens", "tokens", "supply", "DET-92")
 
     # ---- verifiability: 0 / 0 / 100 over the two reserve lines -------------------------
     for i, bar in enumerate(tree["bars"]):
@@ -118,12 +121,12 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
     # ---- supply (DET-15 / 16 / 33) ------------------------------------------------------
     for k in ("total_supply", "supply_ruled", "origination_sum", "residual",
               "residual_unexplained"):
-        t.add(f"supply.{k}", k.replace("_", " "), f"bundle/supply/{k}", "base_units", "supply",
-              "DET-15")
+        t.add(f"supply.{k}", k.replace("_", " "), f"bundle/supply/{k}", "tokens_base",
+              "supply", "DET-15")
     t.add("supply.stabilizer_over_supply", "stabilizer debt / supply_ruled",
           "bundle/supply/stabilizer_over_supply", "ratio", "supply", "DET-16", "supply_ruled")
     t.add("supply.bridge_escrow", "bridge adapter escrow", "bundle/supply/bridges/0/amount",
-          "base_units", "supply", "DET-33")
+          "tokens_base", "supply", "DET-33")
     t.add("supply.bridge_disclosure", "bridge line", "bundle/supply/bridge_disclosure",
           "literal", "supply", "DET-33")
     for k, u in (("backing_value", "usd"), ("value_scale", "count"),
@@ -137,7 +140,7 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
           "tree/stabilizer_slice/ceiling_share_of_supply_ruled", "ratio", "supply", "DET-22",
           "supply_ruled")
     t.add("holdings.ethena.total", "held at Ethena's listed addresses",
-          f"{READS}/FR-T15/value/total", "base_units", "supply", "DET-15")
+          f"{READS}/FR-T15/value/total", "tokens_base", "supply", "DET-15")
     t.add("holdings.ethena.share", "held at Ethena's addresses / supply",
           "tree/reserve/ethena_share", "ratio", "supply", "DET-15", "supply_ruled")
     t.add("holdings.ethena.count", "Ethena addresses read", "tree/reserve/ethena_address_count",
@@ -151,8 +154,8 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
           f"{READS}/FR-T08/value", "boolean", "admin surface", "DET-68")
 
     # ---- stress: memo #3 §6's ten cells -----------------------------------------------
-    for k, u in (("free_float", "token_units"), ("bridge_escrow", "token_units"),
-                 ("total_supply", "token_units"),
+    for k, u in (("free_float", "tokens"), ("bridge_escrow", "tokens"),
+                 ("total_supply", "tokens"),
                  ("reserve_ratio", None), ("break_even_haircut", "ratio")):
         if u:
             t.add(f"stress.input.{k}", f"stress input {k.replace('_', ' ')}",
@@ -160,15 +163,15 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
                   "line_buidl" if k == "break_even_haircut" else None)
     ref = f"{SR}/inputs/reference_point"
     for k, u in (("fall", "ratio"), ("from_block", "block"), ("to_block", "block"),
-                 ("from_supply", "base_units"), ("to_supply", "base_units")):
+                 ("from_supply", "tokens_base"), ("to_supply", "tokens_base")):
         t.add(f"stress.refpoint.{k}", f"largest 7-day supply fall {k.replace('_', ' ')}",
               f"{ref}/{k}", u, "stress", "DET-48",
               "supply_at_window_start" if k == "fall" else None)
     for k in ("row1", "row2", "row3"):
         t.add(f"stress.headline.{k}", f"headline cell, {k}", f"{SR}/headlines/{k}", "literal",
               "stress", "DET-38")
-    units = {"X": "ratio", "lp_flight": "ratio", "exit_demand": "token_units",
-             "exit_depth_2pct": "token_units",
+    units = {"X": "ratio", "lp_flight": "ratio", "exit_demand": "tokens",
+             "exit_depth_2pct": "tokens",
              "depeg_pressure_ratio": "ratio", "haircut": "ratio", "loss": "usd",
              "post_loss_backing": "usd", "post_loss_ratio": "ratio"}
     dens = {"X": "free_float", "lp_flight": "lp_supply", "haircut": "line_buidl",
@@ -212,7 +215,8 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
               f"{ed}/depth_curve/[s={p['s']}]/s", "ratio", "exit liquidity", "DET-31",
               "price_impact")
         t.add(f"exit.curve.s{p['s']}.total", f"depth curve s = {p['s']} total",
-              f"{ed}/depth_curve/[s={p['s']}]/total", "base_units", "exit liquidity", "DET-31")
+              f"{ed}/depth_curve/[s={p['s']}]/total", "tokens_base", "exit liquidity",
+              "DET-31")
     t.add("exit.freeze_coverage", "frozen set's coverage at freeze",
           f"{READS}/FR-T13/value/frozen_set/freeze_coverage", "ratio", "exit liquidity",
           "DET-29", "discovered_on_curve")

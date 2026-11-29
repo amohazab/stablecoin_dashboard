@@ -19,9 +19,9 @@
 {{ flags('finding') }}
 {{ slot('structural_summary') }}
 <div class="cards">
-  <div class="card"><div class="card-label">{{ w.labels.supply_card }} {{ tip('supply') }}</div><div class="card-value" title="supply.supply_ruled">{{ c('supply.supply_ruled') }}</div></div>
+  <div class="card"><div class="card-label">{{ sw.supply_card_label }} {{ tip('supply') }}</div><div class="card-value" title="supply.supply_ruled">{{ c('supply.supply_ruled') }} USDtb</div></div>
   <div class="card"><div class="card-label">{{ sw.headline_ratio_label }}</div><div class="card-value" title="exam.reserve_ratio">{{ c('exam.reserve_ratio') }}</div><div class="card-note">{{ sw.headline_ratio_note.format(as_of=v('exam.as_of')) }}</div></div>
-  <div class="card"><div class="card-label">{{ w.labels.exit_card }} {{ tip('exit_card') }}</div><div class="card-value" title="exit.curve.s0.02.total">{{ c('exit.curve.s0.02.total') }}</div></div>
+  <div class="card"><div class="card-label">{{ w.labels.exit_card }} {{ tip('exit_card') }}</div><div class="card-value" title="exit.curve.s0.02.total">{{ c('exit.curve.s0.02.total') }} USDtb</div></div>
 </div>
 </section>
 
@@ -30,6 +30,7 @@
 {{ flags('backing') }}
 <p class="prose">{{ sw.backing_lead }}</p>
 <figure class="wide tree">{{ tree_svg | safe }}</figure>
+<p class="prose" title="supply.supply_ruled">{{ sw.supply_separate.format(supply=v('supply.supply_ruled')) }}</p>
 <p class="prose" title="exam.reserves_total exam.tokens_total exam.surplus">Examined at {{ v('exam.as_of') }}: reserves {{ v('exam.reserves_total') }} US dollars against {{ v('exam.tokens_total') }} redeemable tokens; surplus {{ v('exam.surplus') }} US dollars.</p>
 <p class="prose" title="exam.tokens_ethereum exam.tokens_solana">{{ sw.chain_note.format(eth=v('exam.tokens_ethereum'), sol=v('exam.tokens_solana')) }}</p>
 <p class="prose">{{ sw.ratio_note }}</p>
@@ -49,12 +50,14 @@
 
 <h3>{{ sw.row1_title }}</h3>
 <p class="prose">{{ sw.row1_why }}</p>
-<p class="prose" title="cell.S1-x25-f0.depeg_pressure_ratio">{{ sw.row1_sentence.format(X=v('cell.S1-x25-f0.X'), demand=v('cell.S1-x25-f0.exit_demand'), depth=v('cell.S1-x25-f0.exit_depth_2pct'), ratio=ratio1('S1-x25-f0')) }} ({{ sw.headline_mark }})</p>
-<table class="striped"><tr><th>share of free float leaving</th><th>liquidity-provider flight</th><th class="num">exit demand</th><th class="num">exit liquidity at 2%</th><th class="num">demand ÷ liquidity</th></tr>
-{% for cid in ('S1-x25-f0', 'S1-x25-f30', 'S1-x25-f60', 'S1-x50-f0', 'S1-x50-f30', 'S1-x50-f60') %}<tr><td title="cell.{{ cid }}.X">{{ v('cell.' ~ cid ~ '.X') }}</td><td title="cell.{{ cid }}.lp_flight">{{ v('cell.' ~ cid ~ '.lp_flight') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.exit_demand') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.exit_depth_2pct') }}</td><td class="num" title="cell.{{ cid }}.depeg_pressure_ratio">{{ ratio1(cid) }}</td></tr>
+<p class="prose" title="cell.S1-x25-f0.depeg_pressure_ratio">{{ sw.row1_sentence.format(X=d('cell.S1-x25-f0.X'), demand=v('cell.S1-x25-f0.exit_demand'), depth=v('cell.S1-x25-f0.exit_depth_2pct'), ratio=ratio1('S1-x25-f0')) }} ({{ sw.headline_mark }})</p>
+<table class="striped"><tr><th>share of free float leaving (%)</th><th>liquidity-provider flight (% of the pool)</th><th class="num">exit demand (USDtb)</th><th class="num">exit liquidity at a 2% price impact (USDtb)</th><th class="num">exit demand ÷ exit liquidity (times)</th></tr>
+{% for cid in ('S1-x25-f0', 'S1-x25-f30', 'S1-x25-f60', 'S1-x50-f0', 'S1-x50-f30', 'S1-x50-f60') %}<tr><td title="cell.{{ cid }}.X">{{ d('cell.' ~ cid ~ '.X') }}</td><td title="cell.{{ cid }}.lp_flight">{{ d('cell.' ~ cid ~ '.lp_flight') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.exit_demand') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.exit_depth_2pct') }}</td><td class="num" title="cell.{{ cid }}.depeg_pressure_ratio">{{ ratio1(cid) }}</td></tr>
 {% endfor %}</table>
-<p class="meta" title="exit.curve.s0.02.total exit.lp_flight_literal">Exit liquidity at a 2% price impact with no liquidity-provider flight: {{ c('exit.curve.s0.02.total') }}. {{ v('exit.lp_flight_literal') }}</p>
+<p class="meta" title="exit.curve.s0.02.total exit.lp_flight_literal">Exit liquidity at a 2% price impact with no liquidity-provider flight: {{ c('exit.curve.s0.02.total') }} USDtb. {{ v('exit.lp_flight_literal') }}</p>
 <p class="prose" title="stress.refpoint.fall">{{ sw.row1_reference.format(fall=c('stress.refpoint.fall'), from_supply=v('stress.refpoint.from_supply'), to_supply=v('stress.refpoint.to_supply'), from_block=v('stress.refpoint.from_block'), to_block=v('stress.refpoint.to_block')) }}</p>
+
+<figure class="wide">{{ chart_b | safe }}<figcaption>{{ sw.exit_chart_note }}</figcaption></figure>
 
 <h3>{{ sw.row2_title }}</h3>
 <p class="prose">{{ sw.row2_why }}</p>
@@ -62,11 +65,12 @@
 
 <h3>{{ sw.row3_title }}</h3>
 <p class="prose">{{ sw.row3_why }}</p>
-<p class="prose" title="cell.S3-h100.haircut cell.S3-h100.post_loss_ratio">{{ sw.row3_sentence.format(h=v('cell.S3-h100.haircut'), ratio=c('cell.S3-h100.post_loss_ratio')) }} ({{ sw.headline_mark }})</p>
+<p class="prose" title="cell.S3-h100.haircut cell.S3-h100.post_loss_ratio">{{ sw.row3_sentence.format(h=d('cell.S3-h100.haircut'), ratio=c('cell.S3-h100.post_loss_ratio')) }} ({{ sw.headline_mark }})</p>
 <table class="striped"><tr><th>fall in the fund's value</th><th class="num">loss (US dollars)</th><th class="num">reserves after (US dollars)</th><th class="num">reserves ÷ redeemable tokens</th></tr>
-{% for cid in ('S3-h050', 'S3-h100', 'S3-h300') %}<tr><td title="cell.{{ cid }}.haircut">{{ v('cell.' ~ cid ~ '.haircut') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.loss') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.post_loss_backing') }}</td><td class="num" title="cell.{{ cid }}.post_loss_ratio">{{ c('cell.' ~ cid ~ '.post_loss_ratio') }}</td></tr>
+{% for cid in ('S3-h050', 'S3-h100', 'S3-h300') %}<tr><td title="cell.{{ cid }}.haircut">{{ d('cell.' ~ cid ~ '.haircut') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.loss') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.post_loss_backing') }}</td><td class="num" title="cell.{{ cid }}.post_loss_ratio">{{ c('cell.' ~ cid ~ '.post_loss_ratio') }}</td></tr>
 {% endfor %}</table>
 <p class="prose" title="stress.input.break_even_haircut">{{ sw.break_even_line.format(haircut=c('stress.input.break_even_haircut')) }}</p>
+<figure class="wide" title="exam.reserve_ratio exam.full_cover stress.input.break_even_haircut">{{ sens_chart | safe }}<figcaption>{{ sw.sens_note }}</figcaption></figure>
 
 <h3>{{ sw.cf_title }}</h3>
 <ul class="plain">
@@ -78,7 +82,7 @@
 <section id="rules">
 <h2>Who can change the rules {{ tip('rules') }}</h2>
 <p class="prose">{{ sw.banner_line[0] | upper }}{{ sw.banner_line[1:] }}.</p>
-<ul class="plain">{% for a in admin_list %}<li>{{ w.powers[a.power] | capitalize }}: {% if a.holder_type == 'none' %}no holder.{% else %}<code>{{ v(a.prefix ~ '.holder_address') }}</code>, {{ sw.holder_note }}, {{ w.delays[a.bucket or 'none'] }}.{% endif %}</li>
+<ul class="plain">{% for a in admin_list %}<li>{% if a.power == 'set_ceiling' and a.holder_type == 'none' %}{{ sw.no_cap_line }}{% else %}{{ w.powers[a.power] | capitalize }}: {% endif %}{% if a.holder_type == 'none' %}{% if a.power != 'set_ceiling' %}no holder.{% endif %}{% else %}<code>{{ v(a.prefix ~ '.holder_address') }}</code>, {{ sw.holder_note }}, {{ w.delays[a.bucket or 'none'] }}.{% endif %}</li>
 {% endfor %}</ul>
 <p class="meta" title="admin.blocked.blocked admin.blocked.candidates">{{ sw.blocked_line.format(blocked=v('admin.blocked.blocked'), candidates=v('admin.blocked.candidates')) }} Paused: {{ v('admin.paused') }}.</p>
 <h3>{{ sw.redemption_title }}</h3>
@@ -104,18 +108,18 @@
 <details id="examination"><summary>{{ sw.summaries.exam }}</summary>
 <p class="meta">{{ sw.examiner_line.format(signed=v('exam.signed')) }}</p>
 <table class="striped"><tr><th>figure</th><th class="num">value</th></tr>
-{% for f in ids('exam.') %}<tr><td title="{{ f }}">{{ rows[f].label }}</td><td class="num">{{ c(f) if f in ('exam.reserve_ratio', 'exam.near_bound_floor') else v(f) }}</td></tr>
+{% for f in ids('exam.') %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ d(f) }}</td></tr>
 {% endfor %}</table>
 <table class="striped"><tr><th>as-of check</th><th class="num">value</th></tr>
-{% for f in ids('asof.') %}<tr><td title="{{ f }}">{{ rows[f].label }}</td><td class="num">{{ v(f) }}</td></tr>
+{% for f in ids('asof.') %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ d(f) }}</td></tr>
 {% endfor %}</table>
 </details>
 
 <details id="tree-nodes"><summary>{{ sw.summaries.categories }}</summary>
 <table class="striped"><tr><th>reserve line</th><th>label</th><th class="num">examined value</th><th class="num">share of backing</th><th>examined at</th><th class="num">days old</th></tr>
 {% for f in ids('tree.node.') if f.endswith('.symbol') %}{% set s = f.split('.')[2] %}
-<tr><td>{{ v(f) }}</td><td>{{ v('tree.node.' ~ s ~ '.label') | replace('_', ' ') }}</td><td class="num" title="tree.node.{{ s }}.usd">{{ v('tree.node.' ~ s ~ '.usd') }}</td><td class="num" title="tree.node.{{ s }}.share">{{ v('tree.node.' ~ s ~ '.share') }}</td>
-<td>{% if ('verif.staleness.' ~ s ~ '.last_disclosure_date') in rows %}{{ v('verif.staleness.' ~ s ~ '.last_disclosure_date') }}{% else %}—{% endif %}</td><td class="num">{% if ('verif.staleness.' ~ s ~ '.staleness_days') in rows %}{{ v('verif.staleness.' ~ s ~ '.staleness_days') }}{% else %}{{ w.tree.truncated_pill }}{% endif %}</td></tr>
+<tr><td>{{ v(f) }}</td><td>{{ sw.node_labels[raw('tree.node.' ~ s ~ '.label')] }}</td><td class="num" title="tree.node.{{ s }}.usd">{{ v('tree.node.' ~ s ~ '.usd') }}</td><td class="num" title="tree.node.{{ s }}.share">{{ v('tree.node.' ~ s ~ '.share') }}</td>
+<td>{% if ('verif.staleness.' ~ s ~ '.last_disclosure_date') in rows %}{{ day }} ({{ v('verif.staleness.' ~ s ~ '.last_disclosure_date') }}){% else %}{{ day }}{% endif %}</td><td class="num">{% if ('verif.staleness.' ~ s ~ '.staleness_days') in rows %}{{ v('verif.staleness.' ~ s ~ '.staleness_days') }}{% else %}{{ w.tree.truncated_pill }}{% endif %}</td></tr>
 {% endfor %}</table>
 {% if ids('verif.truncated.') %}
 <table class="striped"><tr><th>depth-truncated line</th><th>reason</th><th class="num">share of backing</th></tr>
@@ -126,6 +130,7 @@
 <table class="striped"><tr><th>line</th><th>disclosure cadence</th><th class="num">age</th><th>overdue</th></tr>
 {% for f in ids('verif.t29.') if f.endswith('.category') %}{% set p = f[:-9] %}<tr><td>{{ v(f) }}</td><td>{{ v(p ~ '.cadence') }}</td><td class="num">{{ v(p ~ '.age_days') }}</td><td>{{ v(p ~ '.overdue') }}</td></tr>
 {% endfor %}</table>
+{% if 'verif.staleness.worst.days' in rows %}<p class="meta">{{ sw.staleness_line.format(weighted=v('verif.staleness.weighted_days'), worst=v('verif.staleness.worst.symbol'), days=v('verif.staleness.worst.days'), share=v('verif.staleness.worst.share')) }}</p>{% endif %}
 {% if raw('verif.staleness.companion') %}<p class="meta">{{ v('verif.staleness.companion') }}</p>{% endif %}
 </details>
 
@@ -145,21 +150,21 @@
 
 <details id="headline"><summary>{{ sw.summaries.stress }}</summary>
 <table class="striped"><tr><th>input</th><th class="num">value</th></tr>
-{% for f in ids('stress.input.') %}<tr><td title="{{ f }}">{{ rows[f].label[13:] }}</td><td class="num">{{ v(f) }}</td></tr>{% endfor %}
-{% for f in ids('stress.refpoint.') %}<tr><td title="{{ f }}">{{ rows[f].label }}</td><td class="num">{{ v(f) }}</td></tr>{% endfor %}
+{% for f in ids('stress.input.') %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ d(f) }}</td></tr>{% endfor %}
+{% for f in ids('stress.refpoint.') %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ d(f) }}</td></tr>{% endfor %}
 </table>
-<table class="striped"><tr><th>cell</th><th>figure</th><th class="num">value</th></tr>
-{% for f in ids('cell.') if '.cf.' not in f and '.K' not in f %}<tr><td><code>{{ f.split('.')[1] }}</code></td><td>{{ f.split('.')[2] | replace('_', ' ') }}</td><td class="num" title="{{ f }}">{{ '∞' if (f.endswith('.depeg_pressure_ratio') and raw(f) is none) else v(f) }}</td></tr>
+<table class="striped"><tr><th>scenario</th><th>figure</th><th class="num">value</th></tr>
+{% for f in ids('cell.') if '.cf.' not in f and '.K' not in f %}{% set cid = f.split('.')[1] %}<tr><td>{% if cid.startswith('S1') %}{{ sw.row1_title }}: {{ d('cell.' ~ cid ~ '.X') }} {{ sw.leaving_word }}, {% if raw('cell.' ~ cid ~ '.lp_flight') == '0' %}{{ sw.no_flight }}{% else %}{{ d('cell.' ~ cid ~ '.lp_flight') }} {{ sw.flight_word }}{% endif %}{% elif cid.startswith('S2') %}{{ sw.row2_title }}{% else %}{{ sw.row3_title }}: {{ d('cell.' ~ cid ~ '.haircut') }}{% endif %}</td><td>{{ sw.figure_names[f.split('.')[2]] }}</td><td class="num" title="{{ f }}">{{ sw.row1_infinity if (f.endswith('.depeg_pressure_ratio') and raw(f) is none) else d(f) }}</td></tr>
 {% endfor %}</table>
-<table class="striped"><tr><th>subset of the frozen set</th><th class="num">exit liquidity at 2%</th><th class="num">row 1 headline ratio</th></tr>
-{% for f in ids('cell.S1-x25-f0.K') if f.endswith('.ratio') %}{% set p = f[:-6] %}<tr><td>K = {{ p.split('.K')[1] }}%</td><td class="num">{{ v(p ~ '.depth_at_2pct') }}</td><td class="num" title="{{ f }}">{{ v(f) }}</td></tr>
+<table class="striped"><tr><th>pools covering this share of the frozen set</th><th class="num">exit liquidity at a 2% price impact (USDtb)</th><th class="num">row 1 headline: exit demand ÷ exit liquidity (times)</th></tr>
+{% for f in ids('cell.S1-x25-f0.K') if f.endswith('.ratio') %}{% set p = f[:-6] %}<tr><td>K = {{ p.split('.K')[1] }}%</td><td class="num">{{ v(p ~ '.depth_at_2pct') }}</td><td class="num" title="{{ f }}">{{ d(f) }}</td></tr>
 {% endfor %}</table>
 <p class="meta">{{ sw.k_rows_line }}</p>
 </details>
 
 <details id="counterfactuals"><summary>{{ w.summaries.counterfactuals }}</summary>
-<table class="striped"><tr><th>cell</th><th>counterfactual</th><th>figure</th><th class="num">value</th></tr>
-{% for f in ids('cell.') if '.cf.' in f %}<tr><td><code>{{ f.split('.')[1] }}</code></td><td>{{ f.split('.cf.')[1].rsplit('.', 1)[0] }}</td><td>{{ f.rsplit('.', 1)[1] | replace('_', ' ') }}</td><td class="num" title="{{ f }}">{{ v(f) }}</td></tr>
+<table class="striped"><tr><th>scenario</th><th>counterfactual</th><th>figure</th><th class="num">value</th></tr>
+{% for f in ids('cell.') if '.cf.' in f %}{% set cid = f.split('.')[1] %}<tr><td>{% if cid.startswith('S1') %}{{ sw.row1_title }}: {{ d('cell.' ~ cid ~ '.X') }} {{ sw.leaving_word }}, {% if raw('cell.' ~ cid ~ '.lp_flight') == '0' %}{{ sw.no_flight }}{% else %}{{ d('cell.' ~ cid ~ '.lp_flight') }} {{ sw.flight_word }}{% endif %}{% else %}{{ sw.row2_title }}{% endif %}</td><td>{{ sw.cf_names[f.split('.cf.')[1].rsplit('.', 1)[0]] }}</td><td>{{ sw.figure_names[f.rsplit('.', 1)[1]] }}</td><td class="num" title="{{ f }}">{{ d(f) }}</td></tr>
 {% endfor %}</table>
 </details>
 
@@ -174,9 +179,9 @@
 <details id="assumptions"><summary>{{ sw.summaries.assumptions }}</summary>
 <table class="striped"><tr><th>assumption</th><th>what it means</th><th>data</th><th>source</th></tr>
 {% for a in doc.assumptions %}
-<tr><td><code>{{ a.id }}</code></td>
+<tr><td>{{ sw.assumption_names.get(a.id, a.id) }} <code>{{ a.id }}</code></td>
 <td>{{ sw.assumption[a.id] if a.id in sw.assumption else w.assumption.additional }}</td>
-<td>{% if a.data_ref %}{% for f in a.data_ref[:4] %}<span title="{{ f }}">{{ rows[f].label | replace('_', ' ') }}: {{ v(f) }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}{% if a.data_ref | length > 4 %}<br>… {{ a.data_ref | length - 4 }} more in table.json{% endif %}{% else %}—{% endif %}</td>
+<td>{% if a.data_ref %}{% for f in a.data_ref[:4] %}<span title="{{ f }}">{{ label(f) | replace('assumption: ', '') | replace('_', ' ') }}: {{ d(f) | replace('_', ' ') }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}{% if a.data_ref | length > 4 %}<br>… {{ a.data_ref | length - 4 }} more in table.json{% endif %}{% else %}—{% endif %}</td>
 <td>{{ a.rule_ref or '—' }}</td></tr>
 {% endfor %}
 </table>
@@ -195,7 +200,7 @@
 <table class="striped"><tr><th>power</th><th>holder</th><th>type</th><th>delay</th><th>veto</th><th>upgradeable</th><th>scope</th><th>evidence</th></tr>
 {% for f in ids('admin.') if f.endswith('.holder_type') %}{% set p = f[:-12] %}
 <tr><td>{{ w.powers[f.split('.')[1]] }}</td><td><code>{{ v(p ~ '.holder_address') }}</code></td><td>{{ sw.holder_note if raw(f) == 'eoa' else (w.holders[raw(f)] if raw(f) != 'none' else 'none') }}</td>
-<td>{{ v(p ~ '.delay_bucket') }}</td><td>{{ v(p ~ '.veto_address') }}</td><td>{{ v(p ~ '.upgradeability') }}</td>
+<td>{{ v(p ~ '.delay_bucket') }}</td><td>{{ v(p ~ '.veto_address') }}</td><td>{{ sw.upgrade_words.get(raw(p ~ '.upgradeability'), v(p ~ '.upgradeability')) }}</td>
 <td>{% for a in raw(p ~ '.scope') or [] %}<code>{{ a | fmt('address') }}</code> {% endfor %}</td>
 <td>{{ v(p ~ '.A8') | replace('_', ' ') }}{% if (p ~ '.A8.function') in rows %}: {{ v(p ~ '.A8.function') }}{% endif %}</td></tr>
 {% endfor %}</table>
@@ -217,6 +222,7 @@
 <table class="striped"><tr><th>id</th><th>documents say</th><th>code, chain or examination says</th><th>model follows</th></tr>
 {% for f in ids('conflict.') if f.endswith('.id') %}{% set p = f[:-3] %}<tr><td>{{ v(f) }}</td><td>{{ v(p ~ '.docs') }} <a href="{{ raw(p ~ '.docs_url') }}">source</a></td><td>{{ v(p ~ '.source') }} <a href="{{ raw(p ~ '.source_url') }}">source</a></td><td>{{ v(p ~ '.follows') }}</td></tr>
 {% endfor %}</table>
+<p class="meta">{{ sw.c10_note }}</p>
 </details>
 
 <details id="audits"><summary>{{ sw.summaries.audits }}</summary>
