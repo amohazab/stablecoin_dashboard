@@ -186,3 +186,48 @@ def test_the_promoted_stress_file_carries_memo_4s_nineteen_cells():
     assert Decimal(head["post_loss_coverage"]) == (Decimal(t.root.backing_value)
                                                    - Decimal(head["loss"])) / net
     assert all(r_.result == "pass" for r_ in r.checks)
+
+
+def test_the_report_table_resolves_from_the_promoted_chain():
+    """P-13.09 (A-77): the archetype-#4 flat table resolves every row from the bundle, tree,
+    stress file, mirror and wording at 26523310, and the assumptions block carries the ten
+    required IDs."""
+    import json
+    import pathlib
+    import tomllib
+
+    from factory.report import assumptions, balance_table
+    from factory.schema import Bundle
+    from factory.validate.harness import balance_sheet_near_bound
+    repo = pathlib.Path(__file__).resolve().parents[1]
+
+    def j(p):
+        return json.loads((repo / p).read_text("utf-8"))
+    b = Bundle.model_validate_json((repo / "out/bundles/USDS/26523310.json").read_text("utf-8"))
+    mirror = json.loads(json.dumps(tomllib.loads((repo / "config/usds_sheet.toml").read_text(
+        "utf-8")), default=str))
+    wording = tomllib.loads((repo / "templates/wording.toml").read_text("utf-8"))
+    gate = {"DET-61": {k: str(x) for k, x in balance_sheet_near_bound(b).items()}}
+    rows = balance_table.build_rows(j("out/bundles/USDS/26523310.json"),
+                                    j("out/trees/USDS/26523310.json"),
+                                    j("out/stress/USDS/26523310.json"), mirror, wording, gate)
+    ids = {r["field_id"] for r in rows}
+    assert {"coverage.ledger", "net.net", "cell.S1-h05.post_loss_coverage",
+            "exit.curve.s0.02.total", "mech.stopped.lsev2_sky_a"} <= ids
+    got = {a["id"] for a in assumptions.build("USDS", rows) if a["required"]}
+    assert got == set(assumptions.REQUIRED_BALANCE) and len(got) == 10
+
+
+def test_the_backstop_line_stops_when_its_state_moves():
+    """P-13.09 (reviewer decision): the backstop line is bound to FR-U05's reads."""
+    import pytest
+
+    from factory.report.render import MAX_UINT, BackstopStop, backstop_holds
+    mkr = "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2"
+
+    def rows(sump):
+        vals = {"sump": sump, "hump": MAX_UINT, "flop_gem": mkr, "mkr": mkr}
+        return {f"ledger.buffer.{k}": {"value": x} for k, x in vals.items()}
+    backstop_holds(rows(MAX_UINT))
+    with pytest.raises(BackstopStop):
+        backstop_holds(rows(50_000 * 10 ** 45))

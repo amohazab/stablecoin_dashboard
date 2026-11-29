@@ -69,9 +69,14 @@ CARD_ROWS_SYNTHETIC = (("supply_card", "supply.supply_ruled"),
 CARD_ROWS_RESERVE = (("supply_card", "supply.supply_ruled"),
                      ("ratio_card", "exam.reserve_ratio"),
                      ("exit_card", "exit.curve.s0.02.total"))
-CARDS = {"cdp": CARD_ROWS, "synthetic": CARD_ROWS_SYNTHETIC, "reserve": CARD_ROWS_RESERVE}
+# Step 13: archetype #4's three stat cards (index_balance_sheet.html.j2's `card-value` titles)
+CARD_ROWS_BALANCE = (("supply_card", "net.net"), ("ratio_card", "coverage.ledger"),
+                     ("exit_card", "exit.curve.s0.02.total"))
+CARDS = {"cdp": CARD_ROWS, "synthetic": CARD_ROWS_SYNTHETIC, "reserve": CARD_ROWS_RESERVE,
+         "balance_sheet": CARD_ROWS_BALANCE}
 TEMPLATES = {"cdp": "index.html.j2", "synthetic": "index_synthetic.html.j2",
-             "reserve": "index_reserve.html.j2"}
+             "reserve": "index_reserve.html.j2", "balance_sheet": "index_balance_sheet.html.j2"}
+CARD_UNIT = {"balance_sheet": "DAI"}          # the card's symbol where the token is two
 SLOT = re.compile(r'<div class="prose-slot" data-slot="structural_summary">(.*?)</div>', re.S)
 PILLS = re.compile(r'<div class="pills">\n?(.*?)\n?</div>', re.S)
 PILL = re.compile(r'<span class="pill [a-z]+">[^<]*</span>')
@@ -297,12 +302,16 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
         r = rows[fid]
         text = fmt(r["value"], r["unit"], r["denominator"], compact=True)
         if r["unit"] in TOKEN_UNITS:             # archetype #3 prints the token's symbol
-            text = f"{text} {token}"
+            text = f"{text} {CARD_UNIT.get(arch, token)}"
         card = re.search(rf'<div class="card-value" title="{re.escape(fid)}">([^<]*)</div>', page)
         if card is None or _html.unescape(card.group(1)) != text:
             raise SiteStop(f"{token}: card {fid} reads {card and card.group(1)!r}, "
                            f"table gives {text!r}")
-        label = (w["reserve"]["headline_ratio_label"] if key == "ratio_card"
+        label = (w["balance_sheet"]["ledger_label"] if (arch, key) == ("balance_sheet",
+                                                                       "ratio_card")
+                 else w["balance_sheet"]["supply_card_label"]
+                 if (arch, key) == ("balance_sheet", "supply_card")
+                 else w["reserve"]["headline_ratio_label"] if key == "ratio_card"
                  else w["reserve"]["supply_card_label"]
                  if (arch, key) == ("reserve", "supply_card") else w["labels"][key])
         figures.append(f"{label} {text}, structurally zero"

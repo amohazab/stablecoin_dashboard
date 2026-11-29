@@ -432,6 +432,7 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
                                    for a_, t, q in above],
                    "frozen_set": ({"pools": [z["address"] for z in fs["pools"]],
                                    "freeze_block": fs["freeze_block"],
+                                   "freeze_coverage": fs["freeze_coverage"],   # DET-29(c)
                                    "set_file_hash": fs_hash} if fs else None)},
         [_cr(a_, "balances(uint256)", rb) for a_, _, _ in above] or [_cr(dai, "totalSupply()", rb)])
     off_dai, off_usds = read_share(dai), read_share(usds)
@@ -505,6 +506,7 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
         residual_unexplained=residual - explained, stabilizer_over_supply=0,
         reads={"total_supply": s[0].provenance, "dai_total_supply": s[0].provenance,
                "usds_total_supply": s[1].provenance,
+               "decimals": s[4].provenance, "usds_decimals": s[5].provenance,   # DET-89 (ii)
                "pot": s[2].provenance, "vat_debt": c[0].provenance,
                "vow_dai": c[2].provenance})
     redemption = RedemptionPath(

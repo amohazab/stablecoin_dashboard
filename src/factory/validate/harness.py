@@ -3060,6 +3060,8 @@ def det_84(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
         sources["gate"] = {"DET-61": near_bound_figures(b)}
     if b.reserve is not None:            # A-69: DET-61's bound, from its owner
         sources["gate"] = {"DET-61": {"reserve_ratio_bound": str(RESERVE_RATIO_MIN)}}
+    if b.balance_sheet is not None:      # A-77: DET-61's four instances, from their owner
+        sources["gate"] = {"DET-61": {k: str(x) for k, x in balance_sheet_near_bound(b).items()}}
     if b.synthetic is not None:          # P-10.10: DET-90's figures, replayed by their owner
         sources["gate"] = _json.loads(_json.dumps(
             {"DET-90": det90_figures(b, {"label_rows": page["label_rows"]}),
@@ -3324,7 +3326,7 @@ def det_18(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     nodes (A-28), on an archetype-#1 bundle from its nodes (A-57)."""
     scope = _det_18_pair(b, t, r, page)
     keyed = (t.synthetic if t.synthetic is not None
-             else getattr(t, "reserve", None))                        # A-69: category nodes
+             else getattr(t, "reserve", None) or getattr(t, "balance_sheet", None))  # A-77
     overdue = ([x["category"] for x in (keyed.get("t29") or []) if x["overdue"]]
                if keyed is not None else t29_overdue_cdp(b))
     if overdue:
@@ -3339,7 +3341,8 @@ def _det_18_pair(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -
     truncated share > 0. Read in one element."""
     s = _s3(page)
     st = t.staleness
-    if t.synthetic is not None or t.reserve is not None:   # category nodes (A-44, A-69)
+    if (t.synthetic is not None or t.reserve is not None          # category nodes (A-44,
+            or t.balance_sheet is not None):                        # A-69, A-77)
         from factory.report.synthetic_table import slug
         D = {slug(n.category) for n in t.nodes if n.label == "recurses"}
         rows_d = {f.split(".")[2] for f in s["rows"]
@@ -3448,7 +3451,8 @@ def det_36(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     scenario modifier, not data-derived"; "single-sided withdrawal of the paired
     asset" once."""
     els = _report_elements(page)
-    depth = _figures(page, "exit.curve.s0.02.total" if t.reserve is not None   # A-69
+    depth = _figures(page, "exit.curve.s0.02.total"                  # A-69, A-77
+                     if t.reserve is not None or t.balance_sheet is not None
                      else "headline.m3.exit_depth")
     if not any("LP capital assumed sticky" in e and any(f in e for f in depth) for e in els):
         raise Level3('DET-36: the headline exit-depth line lacks "LP capital assumed sticky"')
@@ -3481,7 +3485,8 @@ def det_53(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     if not bias:
         raise Level3("DET-53: no bias rows")
     got = []
-    synthetic = t.synthetic is not None or t.reserve is not None  # A-32, A-69: no ★ rows
+    synthetic = (t.synthetic is not None or t.reserve is not None    # A-32, A-69, A-73:
+                 or t.balance_sheet is not None)                     # no ★ rows
     enum = ("overstates", "understates", "both", *(("n/a",) if synthetic else ()))
     for i in bias:
         mech = s["rows"][f"bias.{i}.mechanism"]["value"]
@@ -3511,6 +3516,10 @@ def det_54(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     s = _s3(page)
     txt = _report_text(page)
     rows = s["rows"]
+    if t.balance_sheet is not None:                                   # A-77
+        if A77_OBSERVATION not in txt:
+            raise Level3(f"DET-54: archetype-#4 literal not printed: {A77_OBSERVATION!r}")
+        return "OSM for vaults; debt value for allocator and RWA nodes"
     if t.reserve is not None:                                         # A-69
         if A69_ATTESTED not in txt:
             raise Level3(f"DET-54: archetype-#3 literal not printed: {A69_ATTESTED!r}")
@@ -3558,6 +3567,11 @@ def det_56(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     """Failure-mode scope-out sentences, S3."""
     s = _s3(page)
     txt = _report_text(page)
+    if t.balance_sheet is not None:                                   # A-77
+        missing = [x for x in A77_SENTENCES if x not in txt]
+        if missing:
+            raise Level3(f"DET-56: not printed: {missing}")
+        return "archetype-#4 scope-out sentences printed"
     if t.reserve is not None:                                         # A-69
         missing = [x for x in A69_SENTENCES if x not in txt]
         if missing:
@@ -3602,6 +3616,19 @@ A69_SENTENCES = ("oracle manipulation out of scope — no oracle prices backing;
                  "not read (memo #3 §7)",
                  "sequencer/infra risk n/a — mainnet only")
 
+# A-77: archetype #4's printed literals, composed on memo #4 §7 and memo #2 §7.3 (A-69's form)
+A77_OBSERVATION = ("OSM observation — vault nodes are priced through the OSM, one hour behind "
+                   "the market; allocator and RWA nodes are held at debt value (memo #4 §7)")
+A77_SENTENCES = ("oracle manipulation out of scope — feed control reported under the "
+                 "admin-power surface",
+                 "each allocator's own sub-protocol risk beyond one layer is not analyzed "
+                 "(memo #4 §7)",
+                 "allocator and RWA nodes are held at debt value; no on-chain price source "
+                 "(memo #4 §7)",
+                 "oracle failure/staleness out of scope — vault prices through the OSM "
+                 "(memo #1 §7.2)",
+                 "sequencer/infra risk n/a — mainnet only")
+
 DET57_REQUIRED = ("stock_only", "observation", "lp_sticky", "lp_grid", "sell_side_bound",
                   "par_numeraire", "shock_grid_fixed", "member2_target", "freeze_reference")
 
@@ -3614,10 +3641,17 @@ def det_57(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     s = _s3(page)
     doc = page["table"]
     token = doc["token"]
-    if t.synthetic is not None or t.reserve is not None:              # A-36, A-69
-        from factory.report.assumptions import REQUIRED_RESERVE, REQUIRED_SYNTHETIC
+    if (t.synthetic is not None or t.reserve is not None             # A-36, A-69, A-77
+            or t.balance_sheet is not None):
+        from factory.report.assumptions import (
+            REQUIRED_BALANCE,
+            REQUIRED_RESERVE,
+            REQUIRED_SYNTHETIC,
+        )
         if t.reserve is not None:
             REQUIRED_SYNTHETIC = REQUIRED_RESERVE
+        if t.balance_sheet is not None:
+            REQUIRED_SYNTHETIC = REQUIRED_BALANCE
         got = {a["id"]: a for a in doc["assumptions"]}
         missing = [x for x in REQUIRED_SYNTHETIC if x not in got]
         empty = [x for x in REQUIRED_SYNTHETIC if x in got
@@ -3690,7 +3724,8 @@ def det_73(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     if lin:
         raise Level3(f"DET-73: audit_* in lineage {lin[:3]}")
     cp = rows["audit.counterparties"]["value"]
-    if t.synthetic is not None or t.reserve is not None:              # A-30, A-69
+    if (t.synthetic is not None or t.reserve is not None             # A-30, A-69, A-73
+            or t.balance_sheet is not None):
         sheet = page["mirror"].get("counterparties")
         if not cp or cp != sheet:
             raise Level3("DET-73: archetype-#2 counterparty enumeration absent or not "

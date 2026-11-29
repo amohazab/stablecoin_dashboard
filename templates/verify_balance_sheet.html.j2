@@ -1,0 +1,15 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ token }}: verify this report{% endblock %}
+{% block heading %}{{ token }}: verify{% endblock %}
+{% block body %}
+<p class="prose">Every figure in this report is read from Ethereum at block {{ v('header.run_block') }}, except the exit pool set, fixed at its freeze block. Repeat any call the sheets list on your own node at the block they name.</p>
+{% if vrow %}
+<p class="banner">Hand-verified by the analyst on {{ vrow.date }}: {{ vrow.method }} (stress artifact <code>{{ vrow.artifact_hash[:8] }}</code>).</p>
+{% else %}
+<p class="banner">This stress artifact carries no analyst verification row.</p>
+{% endif %}
+<h2>Run sheet: pinned reads</h2>
+<pre class="sheet">{{ sheet }}</pre>
+<h2>Stress sheet</h2>
+<pre class="sheet">{{ stress_sheet }}</pre>
+{% endblock %}

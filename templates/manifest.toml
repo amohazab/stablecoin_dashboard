@@ -61,3 +61,10 @@ archetype = "reserve"
 [[prose_slots]]
 id = "flag_explanations"
 archetype = "reserve"
+
+[[prose_slots]]
+id = "structural_summary"
+archetype = "balance_sheet"
+[[prose_slots]]
+id = "flag_explanations"
+archetype = "balance_sheet"

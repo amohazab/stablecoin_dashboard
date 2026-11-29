@@ -1330,7 +1330,7 @@ def write_spotcheck_usds(bundle, out_dir: pathlib.Path) -> pathlib.Path:
     return path
 
 
-def write_stress_balance(bundle, tree, report, repo: pathlib.Path) -> pathlib.Path:
+def stress_sheet_text_balance(bundle, tree, report) -> str:
     """P-13.07 (R17): archetype #4's stress sheet - the tree's node values and the pinned
     reads behind them (FR-U07, FR-U12, FR-U23, FR-U24), the headline cells, at `run_block`."""
     rb = bundle.header.run_block
@@ -1361,7 +1361,11 @@ def write_stress_balance(bundle, tree, report, repo: pathlib.Path) -> pathlib.Pa
         c = next(x for x in st["cells"] if x["id"] == cid)
         out.append(f"- {cid}: loss {c['loss']}, post-loss coverage {c['post_loss_coverage']}, "
                    f"depeg-pressure ratio {c.get('depeg_pressure_ratio')}.")
-    path = repo / "out/spotcheck/USDS" / f"stress-{rb}.md"
+    return "\n".join(out) + "\n"
+
+
+def write_stress_balance(bundle, tree, report, repo: pathlib.Path) -> pathlib.Path:
+    path = repo / "out/spotcheck/USDS" / f"stress-{bundle.header.run_block}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    path.write_text(stress_sheet_text_balance(bundle, tree, report), encoding="utf-8")
     return path

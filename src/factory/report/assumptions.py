@@ -21,6 +21,9 @@ REQUIRED_SYNTHETIC = ("stock_only", "observation", "par_numeraire", "funding_rev
 # A-69: archetype #3's required IDs
 REQUIRED_RESERVE = ("stock_only", "observation", "par_numeraire", "redemption_fraction",
                     "lp_grid", "bank_loss", "fund_haircut", "freeze_reference")
+# A-77: archetype #4's required IDs (memo #4 §2, §3, §6, §7; memo #1 §5.7, §6.2.5)
+REQUIRED_BALANCE = ("stock_only", "observation", "par_numeraire", "perimeter", "buffer",
+                    "lp_grid", "liquidation", "exit_run", "member2_target", "freeze_reference")
 
 
 class AssumptionsIncomplete(ValueError):
@@ -50,6 +53,8 @@ def build(token: str, rows: list[dict]) -> list[dict]:
         return _synthetic(token, rows, add, out)
     if archetype(token) == "reserve":
         return _reserve(token, rows, add, out)
+    if archetype(token) == "balance_sheet":
+        return _balance(token, rows, add, out)
     add("stock_only", _ids(rows, "bias."), "memo §7.1")
     if token == "crvUSD":
         add("observation", [f for f in _ids(rows, "oracle.") if f.endswith(".ema_window_s")],
@@ -102,6 +107,27 @@ def _synthetic(token: str, rows: list[dict], add, out: list[dict]) -> list[dict]
     if got != set(REQUIRED_SYNTHETIC):
         diff = sorted(set(REQUIRED_SYNTHETIC) ^ got)
         raise AssumptionsIncomplete(f"{token}: required IDs {diff}")
+    return out
+
+
+def _balance(token: str, rows: list[dict], add, out: list[dict]) -> list[dict]:
+    """A-77: the nine archetype-#4 IDs; the stress artifact's own assumption rows are the
+    data_ref of the ID they name."""
+    add("stock_only", _ids(rows, "bias.") + ["assumption.stock_only"], "memo #1 §7.1")
+    add("observation", ["oracle.observation", *_ids(rows, "oracle.pip."),
+                        *_ids(rows, "oracle.debt_value.")], "memo #4 §7")
+    add("par_numeraire", ["exit.par_literal"], "memo #1 §6.1.3")
+    add("perimeter", ["coverage.sentence", "assumption.perimeter"], "memo #4 §2")
+    add("buffer", ["ledger.buffer.caveat", "assumption.buffer"], "memo #4 §3")
+    add("lp_grid", ["assumption.lp_grid"], "memo #1 §6.1.4")    # DET-36: the line prints once
+    add("liquidation", ["mech.row3_condition", "assumption.liquidation"], "memo #4 §6 row 3")
+    add("exit_run", ["assumption.exit_run"], "memo #4 §6 row 4")
+    add("member2_target", ["exit.member2_target"], "memo #4 §5 (4)")
+    add("freeze_reference", ["header.freeze_date", "exit.freeze_coverage"], "memo #1 §5.7")
+    got = {a["id"] for a in out if a["required"]}
+    if got != set(REQUIRED_BALANCE):
+        raise AssumptionsIncomplete(f"{token}: required IDs "
+                                    f"{sorted(set(REQUIRED_BALANCE) ^ got)}")
     return out
 
 

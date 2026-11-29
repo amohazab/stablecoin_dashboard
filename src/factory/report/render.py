@@ -38,12 +38,13 @@ from factory.report.table import COUNT_LEAVES
 
 E18 = Decimal(10) ** 18
 NUMERIC = {"base_units", "value_scale_units", "token_units", "usd_whole", "ratio", "bps",
-           "seconds", "days", "count", "usd", "tokens", "tokens_base"}
+           "seconds", "days", "count", "usd", "tokens", "tokens_base", "rad", "wad"}
 # P-10.10: `usd` - an attested or derived USD figure as a decimal string (archetype #2)
 AMOUNTS = {"base_units", "value_scale_units", "token_units", "usd_whole", "usd"}
 # Step 12 (gate 11): a count of tokens never prints a currency sign, in either form -
 # `tokens` is whole tokens, `tokens_base` 18-decimal base units. Archetype #3 only.
-TOKEN_UNITS = {"tokens": Decimal(1), "tokens_base": E18}
+TOKEN_UNITS = {"tokens": Decimal(1), "tokens_base": E18,
+               "rad": Decimal(10) ** 45, "wad": E18}      # rad / wad: archetype #4's Vat units
 QUALIFYING = ("mint", "upgrade", "set_oracle", "seize")          # DET-70 (tree.QUALIFYING)
 
 
@@ -936,6 +937,162 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     html = env.get_template("verify_reserve.html.j2").render(
         **ctx, sheet=spotcheck_usdtb_text(bundle),
         stress_sheet=stress_sheet_text_reserve(bundle, stress), vrow=vrow)
+    (out / "verify.html").write_text(html, encoding="utf-8", newline="")
+    files["verify"] = out / "verify.html"
+    blk = doc["run_block"]
+    for nm, obj in (("table.json", doc), ("grid.json", grid), ("manifest.json", man),
+                    (f"evaluation-{blk}.json", rec)):
+        (out / "data" / nm).write_text(json.dumps(obj, sort_keys=True, indent=1,
+                                                  ensure_ascii=False) + "\n",
+                                       encoding="utf-8", newline="")
+    return files
+
+
+MAX_UINT = 2 ** 256 - 1
+
+
+class BackstopStop(Exception):
+    """The sheet's backstop state (intake-sheet-usds.md line 74) no longer holds."""
+
+
+def backstop_holds(rows: dict) -> None:
+    """P-13.09 (reviewer decision): the backstop line prints only while the reads give its
+    state - no debt auction can start (`sump == hump == 2^256 - 1`) and the debt auction's
+    gem is the chainlog's MKR; otherwise the report stage stops before rendering."""
+    val = {k: rows[f"ledger.buffer.{k}"]["value"] for k in ("sump", "hump", "flop_gem", "mkr")}
+    if not (int(val["sump"]) == int(val["hump"]) == MAX_UINT
+            and str(val["flop_gem"]).lower() == str(val["mkr"]).lower()):
+        raise BackstopStop(f"the backstop's state moved: {val}")
+
+
+def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: dict,
+                   rec: dict, bundle, stress, out: pathlib.Path) -> dict:
+    """Step 13: the archetype-#4 page set (memo #4) - the same two layers, the same formatter
+    and the same tree diagram; the stress section is memo #4 §6's four rows, row 3 printed
+    as the sheet's literal until FR-U12's hand check (P-13.07's reviewer decision)."""
+    tpl = repo / "templates"
+    mf = tomllib.loads((tpl / "manifest.toml").read_text(encoding="utf-8"))
+    w = tomllib.loads((tpl / "wording.toml").read_text(encoding="utf-8"))
+    sw = w["balance_sheet"]
+    rows = {r["field_id"]: r for r in doc["rows"]}
+    backstop_holds(rows)
+    fmt = Formatter(mf["display_rule"], mf["compact"],
+                    int(rows["tree.root.value_scale"]["value"]))
+
+    def v(fid: str) -> str:
+        r = rows[fid]
+        return fmt(r["value"], r["unit"], r["denominator"])
+
+    def c(fid: str) -> str:
+        r = rows[fid]
+        return fmt(r["value"], r["unit"], r["denominator"], compact=True)
+
+    def raw(fid: str) -> Any:
+        return rows[fid]["value"] if fid in rows else None
+
+    def ids(prefix: str) -> list[str]:
+        return [f for f in rows if f.startswith(prefix)]
+
+    def shown(fid: str) -> str:
+        if rows[fid]["unit"] == "ratio" and not fid.startswith(
+                ("tree.node.", "verif.bar.", "verif.truncated", "verif.staleness")):
+            return c(fid)
+        return v(fid)
+
+    def label(fid: str) -> str:
+        return rows[fid]["label"]
+
+    def ratio(cid: str) -> str:
+        fid = f"cell.{cid}.depeg_pressure_ratio"
+        return "∞" if raw(fid) is None else c(fid)
+
+    rubric = (repo / "docs/context/rubic_v1.md").read_bytes().replace(b"\r\n", b"\n").decode()
+    from factory.rubric import trigger_table
+    tnames = {k: (x["name"], x["section"]) for k, x in trigger_table(rubric).items()}
+    log = rec.get("log") or {"flags": {}, "banner": None}
+    day = fmt(rows["header.block_timestamp"]["value"], "plain_date")
+    root_lines = [sw["tree_root_1"].format(backing=c("tree.root.backing_value")),
+                  sw["tree_root_2"].format(net=c("net.net")),
+                  sw["tree_root_3"].format(cov=c("coverage.ledger"))]
+    node_bar = w["tree"]["node_bar"]
+    bars, columns = [], []
+    for name in w["tree"]["bars"]:
+        labels = tuple(k for k, x in node_bar.items() if x == name)
+        bars.append((w["tree"]["bars"][name], Decimal(str(raw(f"verif.bar.{name}"))),
+                     v(f"verif.bar.{name}")))
+        col = []
+        for f in ids("tree.node."):
+            if not f.endswith(".label") or raw(f) not in labels:
+                continue
+            s = f.split(".")[2]
+            pill = None
+            if raw(f) == "recurses_truncated":
+                pill = w["tree"]["truncated_pill"]
+            elif f"verif.staleness.{s}.staleness_days" in rows:
+                d = f"verif.staleness.{s}.staleness_days"
+                pill = (w["tree"]["days_pill_zero"] if Decimal(str(raw(d))) == 0
+                        else w["tree"]["days_pill"].format(days=v(d)))
+            col.append((raw(f"tree.node.{s}.symbol"), v(f"tree.node.{s}.share"), pill))
+        columns.append(col)
+    tree_svg = svg.tree_diagram(root_lines, None, bars, columns, sw["tree_caption"],
+                                per_column=max(len(x) for x in columns))
+
+    def tip(key: str) -> Markup:
+        text = sw["tips"].get(key, w["tips"].get(key, "")).format(
+            token=token, block=v("header.run_block"), scope="")
+        return Markup('<span class="tip" tabindex="0" role="button" aria-label="{}">?'
+                      '<span class="tip-text" role="tooltip">{}</span></span>').format(
+                          escape(text), escape(text))
+
+    curve = [(c(f"exit.curve.s{p}.s"), Decimal(raw(f"exit.curve.s{p}.pool_depth")),
+              Decimal(raw(f"exit.curve.s{p}.gsm_contribution")), c(f"exit.curve.s{p}.total"))
+             for p in ("0.005", "0.01", "0.02", "0.05")]
+    chart_b = svg.stacked_columns(curve, w["charts"]["b_title"],
+                                  (w["charts"]["b_pool"], w["charts"]["b_gsm"]),
+                                  w["charts"]["b_x"], sw["exit_y"],
+                                  [(Decimal(0), fmt(0, "tokens_base", compact=True)),
+                                   (Decimal(raw("exit.curve.s0.05.total")),
+                                    c("exit.curve.s0.05.total"))])
+    prose = rec.get("prose") or {}
+
+    def slot(name: str) -> Markup:
+        text = (prose.get(name) or "").strip()
+        if not text and name in (rec.get("slots_missing") or []):        # A-25
+            return Markup('<div class="slot-missing" data-slot="{}"><p>{}</p></div>').format(
+                name, w["slot_missing"])
+        if not text:
+            return Markup('<div class="slot">{}</div>').format(f"[slot: {name} — pending B-13]")
+        paras = [x.strip() for x in re.split(r"\n\s*\n", text) if x.strip()]
+        return Markup('<div class="prose-slot" data-slot="{}">{}</div>').format(
+            name, Markup("").join(Markup("<p>{}</p>").format(x) for x in paras))
+
+    # memo #4 §2: the difference prints only when it is not zero at the page's precision
+    diff = v("coverage.reconciliation.difference")
+    diff_line = (sw["difference_line"].format(diff=diff)
+                 if Decimal(diff.replace(",", "")) != 0 else None)
+    env = environment(tpl)
+    env.filters["fmt"] = fmt
+    ctx = dict(token=token, rows=rows, v=v, c=c, d=shown, label=label, day=day, raw=raw,
+               ids=ids, ratio=ratio, grid=grid, doc=doc, man=man, rec=rec, w=w, sw=sw,
+               tnames=tnames, log=log, tree_svg=tree_svg, chart_b=chart_b, fmt=fmt,
+               pills=pills(rows, rec, tnames, w, v), admin_list=admin_rows(rows),
+               qualifying=QUALIFYING, tip=tip, slot=slot, diff_line=diff_line,
+               row3_run=False, provenance=lambda s: provenance_form(s, w))
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(tpl / "style.css", out.parent / "style.css")
+    files = {}
+    for name in ("index", "appendix"):
+        html = env.get_template(f"{name}_balance_sheet.html.j2").render(**ctx)
+        (out / f"{name}.html").write_text(html, encoding="utf-8", newline="")
+        files[name] = out / f"{name}.html"
+    from factory.spotcheck import spotcheck_usds_text, stress_sheet_text_balance
+    from factory.tree import latest_tree
+    ver = tomllib.loads((repo / "config/verifications.toml").read_text(encoding="utf-8"))
+    vrow = next((x for x in ver.get("verification", [])
+                 if x["artifact_hash"] == stress.header.stress_hash), None)
+    html = env.get_template("verify_balance_sheet.html.j2").render(
+        **ctx, sheet=spotcheck_usds_text(bundle), vrow=vrow,
+        stress_sheet=stress_sheet_text_balance(bundle, latest_tree(repo, token), stress))
     (out / "verify.html").write_text(html, encoding="utf-8", newline="")
     files["verify"] = out / "verify.html"
     blk = doc["run_block"]

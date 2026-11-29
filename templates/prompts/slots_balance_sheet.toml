@@ -1,0 +1,60 @@
+# Step 13 (A-77; the kickoff's two-slot ruling, A-69's form): archetype #4 declares two
+# prose slots - the rows each receives, by flat-table field_id prefix, plus the assumptions
+# block; never the bundle, tree or stress JSON. Same keys as slots.toml.
+max_entities_per_group = 8
+wording_overlay = "balance_sheet"
+
+[slot.structural_summary]
+paragraphs = [1, 2]
+two_decimal_ratios = true
+page_section = "finding"
+prefixes = ["header.archetype", "net.net", "net.gross", "coverage.ledger", "coverage.sentence", "coverage.reconciliation.gap", "ledger.buffer.buffer", "verif.bar.", "stress.input.net_allocator_exposure", "stress.input.pocket", "cell.S1-h05.h", "cell.S1-h05.loss", "cell.S1-h05.post_loss_coverage", "cell.S1-max.star", "cell.S1-max.post_loss_coverage", "cell.S2-p93-f0.price", "cell.S2-p93-f0.post_loss_coverage", "cell.S2-p93-f0.depeg_pressure_ratio", "cell.S4-x25.X", "cell.S4-x25.depeg_pressure_ratio", "mech.row3_condition"]
+obligations = """- The first paragraph states the single structural fact a reader must know: DAI and USDS are the debt of one on-chain ledger, and most of that debt is credit to allocators and loans to off-chain borrowers, which can be checked on-chain only one layer down or not at all; present this as the design's finding, not as missing backing.
+- Never write "unbacked", "not backed" or "untraced"; the classes describe how backing can be checked, not whether it exists.
+- Call coverage "ledger coverage" every time: capped backing divided by net supply, with allocator and RWA positions counted at the debt they owe. It is not a market value of what the allocators hold.
+- The surplus buffer is negative: it is holder claims above ledger debt and absorbs nothing; never call it a cushion or a reserve.
+- Then give the stress scenarios with their own sizes: allocator loss (the share of net exposure lost, given), the largest allocator lost in full, a USDC depeg in the swap module (the price, given), and a run on the swap module (the share of free float leaving, given). Row 3 is not run: say so with its literal, and give no figure for it.
+- The depeg and run figures are a supply divided by exit liquidity; they are not a loss and not a price. The other figures are ledger coverage after the loss.
+- Never write a field id, a cell code or a word with a hyphenated code such as a scenario identifier.
+- Write a ratio in words, "divided by"; never write a division sign.
+- State no conclusion the rows do not support; no grades, scores or verdicts.
+- One to two paragraphs."""
+
+[slot.structural_summary.row_labels]
+"net.net" = "net supply, DAI and USDS together, in tokens"
+"net.gross" = "gross supply, all internal DAI outside the surplus buffer, in tokens"
+"coverage.ledger" = "ledger coverage: capped backing divided by net supply"
+"coverage.sentence" = "how ledger coverage counts positions"
+"coverage.reconciliation.gap" = "net supply less capped backing, in tokens"
+"ledger.buffer.buffer" = "surplus buffer (negative), in DAI"
+"stress.input.net_allocator_exposure" = "allocators' net exposure, in DAI"
+"stress.input.pocket" = "USDC in the swap module's pocket, in DAI"
+"cell.S1-h05.h" = "allocator loss: share of net exposure lost"
+"cell.S1-h05.loss" = "allocator loss: loss in DAI"
+"cell.S1-h05.post_loss_coverage" = "allocator loss: ledger coverage after"
+"cell.S1-max.star" = "the largest allocator"
+"cell.S1-max.post_loss_coverage" = "largest allocator lost in full: ledger coverage after"
+"cell.S2-p93-f0.price" = "USDC depeg: USDC price"
+"cell.S2-p93-f0.post_loss_coverage" = "USDC depeg: ledger coverage after"
+"cell.S2-p93-f0.depeg_pressure_ratio" = "USDC depeg: module-backed supply divided by pool exit liquidity"
+"cell.S4-x25.X" = "run on the swap module: share of free float leaving"
+"cell.S4-x25.depeg_pressure_ratio" = "run on the swap module: what the pocket cannot redeem divided by pool exit liquidity"
+"mech.row3_condition" = "vault collateral crash: why it is not run"
+
+[slot.flag_explanations]
+split = "flag"
+paragraphs = "per_flag"
+page_section = "oracle"
+prefixes = []
+owners_from_flags = true
+obligations = """- For every entry in `open_level1_flags`, explain what fired (using its literal), what the underlying rows show, and what a reader should take from it. Mention each entry id once.
+- `part.rule` is the archetype memo's sentence for the notice.
+- If there are no open flags, write one short paragraph saying no notices are open for this token this run.
+- One short paragraph per open flag."""
+
+[slot.flag_explanations.rules]
+T-02 = "Off-venue share above 25% — most discovered DEX liquidity lies outside the modelled venues — Level 1 (memo #1 §5.1)."
+T-07 = "Near bound — a ceiling, line or payout floor at or above 80% of its bound — Level 1 (memo #4 §8 (d))."
+T-29 = "Disclosure overdue — a disclosure-dependent node's latest disclosure is older than its cadence allows — Level 1 (A-28, A-57)."
+T-36 = "Liquidations switched off — a vault clipper's stopped() is above zero — Level 1 (memo #4 §8 (e))."
+T-37 = "Swap module halted — a swap fee at or above 2% — Level 1 (memo #4 §8 (f))."

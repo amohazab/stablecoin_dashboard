@@ -51,7 +51,8 @@ from factory.validate.harness import CHECKS, evaluate_harness, run_report_checks
 # Q28 (P-10.02): the stamped sheet and memo each token's S3 rows read, per token and
 # per archetype; a token not listed reads the CDP set.
 MEMO_FILE = {"cdp": "archetype-memo-1-cdp.md", "synthetic": "archetype-memo-2-synthetic.md",
-             "reserve": "archetype-memo-3-reserve.md"}
+             "reserve": "archetype-memo-3-reserve.md",
+             "balance_sheet": "archetype-memo-4-balance-sheet.md"}
 
 JINJA_BLOCK = re.compile(r"\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", re.S)
 
@@ -374,6 +375,12 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         gate = {"DET-61": {"reserve_ratio_bound": str(RESERVE_RATIO_MIN)}}
         rows = reserve_table.build_rows(bundle_j, tree_j, stress_j, mirror_j, template_j,
                                         gate)
+    elif b.balance_sheet is not None:        # archetype #4 (Step 13)
+        from factory.report import balance_table
+        from factory.validate.harness import balance_sheet_near_bound
+        gate = {"DET-61": {k: str(x) for k, x in balance_sheet_near_bound(b).items()}}
+        rows = balance_table.build_rows(bundle_j, tree_j, stress_j, mirror_j, template_j,
+                                        gate)
     elif b.synthetic is not None:            # archetype #2 (P-10.10)
         from factory.report import synthetic_table
         from factory.validate.harness import det61_figures, det90_figures
@@ -506,7 +513,12 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
         return settle(prose, judge_state, instability)
 
     def settle(prose: dict, judge_state: dict, instability: bool):
-        from factory.report.render import render_reserve, render_synthetic, render_token
+        from factory.report.render import (
+            render_balance,
+            render_reserve,
+            render_synthetic,
+            render_token,
+        )
         nonlocal s3, planned, evidence, gate
         s3, seen = [], None
         for _loop in range(4):
@@ -530,6 +542,7 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
             pre = {"triggers": rec_triggers, "log": log_view(after, token, ttable, wording),
                    "prose": prose, "slots_missing": slots_missing(prose)}
             render = (render_reserve if b.reserve is not None
+                      else render_balance if b.balance_sheet is not None
                       else render_synthetic if b.synthetic is not None else render_token)
             pages = render(repo, token, doc, grid, man, pre, b, s, stage)
             index_html = pages["index"].read_text(encoding="utf-8")

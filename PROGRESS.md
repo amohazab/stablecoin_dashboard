@@ -12631,3 +12631,81 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   `out/logs/events_usds.jsonl`, `src/factory/stress.py`, `PROGRESS.md`.
 - **Follow-ups spawned:** the Tether 2026-09-30 refresh of the CDP sheet's two USDT rows (P-13.06 follow-up; CDP
   outputs re-run in that round); the report stage and the held page (gate (d)).
+
+## P-13.09 — USDS: the report stage for archetype #4 (table, page, two slots), A-77 and the chain re-run
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on df46aa60f7d54512726bbaa7268a8acaa9605006a140a2ebc4189bcc75c81b0a (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.08 APPENDED:** confirmed on `eba8e97c`, slice
+  `5226c265c23786271b46b288c1388c895cb12c08d7ec59a67cd8f7b13e002642`, commit `64d19df`, pushed; suite 531 last; ruff
+  clean.
+  **TABLE** `src/factory/report/balance_table.py` (new): the flat table on `table.build_rows`'s rule, every row
+  resolved from its `source_path` in the bundle, tree, stress file, mirror, wording or `gate`: the ledger (FR-U04
+  identity, FR-U05 buffer with `khump` and the debt auction's gem, FR-U06's four supply lines, the six escrows), net
+  supply with each Star's own-held units, ledger coverage with memo #4 §2's sentence and the reconciliation, the
+  tree's nodes with their sleeve and counted value, staleness and T-29 rows, DET-61's instances, the stopped clippers
+  (DET-95's scope: classes 1 and 7 with debt), the module's fees, the lockstake ledger read, the 19 cells, the depth
+  curve, the oracle rows (Spot `pip` per priced ilk; A-73's `debt_value` row per allocator and RWA ilk), bias,
+  redemption, admin, audit, conflicts and sources. Units `rad` and `wad` join the formatter's token units.
+  **PAGE** `render_balance` with `index_` / `appendix_` / `verify_balance_sheet.html.j2` (new) and a `[balance_sheet]`
+  wording section: the cards net supply, ledger coverage and exit liquidity at 2%; memo #4 §2's coverage sentence and
+  the reconciliation sentence as Amin ruled at gate 12 (the difference printed only when it is not zero at the page's
+  precision); the buffer with its payout floor, the backstop's state and memo #4 §3's caveat; baseline ledger coverage
+  before the four rows, each row's post-loss coverage; row 3 prints the sheet's literal "not run: lockstake collateral
+  not yet read from the ledger" (P-13.07's reviewer decision) and neither its cells nor its counterfactual line; the
+  verify page carries the bundle sheet and the stress sheet (`stress_sheet_text_balance`, split out of
+  `write_stress_balance`, its bytes unchanged).
+  **SLOTS** `templates/prompts/slots_balance_sheet.toml` (new) and two manifest rows: `structural_summary` and
+  `flag_explanations` (the kickoff's two-slot ruling), each with its rows and obligations; the flag rules for T-02,
+  T-07, T-29, T-36, T-37. **SITE:** archetype #4's three cards, in DAI.
+  **A-77** (rubric `fd8afbe2` → `bc79af50`): the archetype-#4 instances of DET-18, DET-29(c), DET-36, DET-54, DET-56,
+  DET-57, DET-73, DET-80, DET-84 and DET-89, with their code; DET-57's ten required IDs; the DET-54 literal and the
+  five DET-56 sentences, composed on memo #4 §7 and memo #2 §7.3 (A-69's form). After review call 1: the backstop line
+  is bound to FR-U05's reads (`backstop_holds`: `sump == hump == 2^256 − 1` and the debt auction's gem the chainlog's
+  MKR, else a stop before rendering); the freeze sentence names the frozen set's pools from FR-U18 instead of a typed
+  count.
+  **ADAPTER:** `supply.reads` records DAI's and USDS's `decimals()` (the adapter's existing fail-closed read; DET-89
+  (ii)); FR-U18's frozen set carries `freeze_coverage` from the frozen-set file (FR-T13's form; DET-29(c)'s sentence).
+  **REHEARSALS** in throwaway copies with no `.env` (deleted; no process terminated): the first report rehearsal
+  stopped before S3 on DET-84 (the `gate` source not wired for archetype #4); the next ran S3 with ten rows failing
+  (the A-77 instances above); the chain rehearsed at 26523294 with the adapter change (24 of 24, 11 of 11, 8 of 8);
+  the last report rehearsal, on the committed chain, fails only DET-79, DET-80 and DET-85, the three rows the empty
+  slots of a no-model rehearsal fail by construction.
+  **THE CHAIN, re-run for the page:** run at 26523310, bundle `out/bundles/USDS/26523310.json` (`3ca261f4`; sha256
+  `433f67b4…4fb9`), 24 of 24, T-07 and T-36 at Level 1; tree `out/trees/USDS/26523310.json` (`ebb5b893`; sha256
+  `bc6d592a…03d5`), 11 of 11, ledger coverage 0.993065, net supply 6,212.34M; stress `out/stress/USDS/26523310.json`
+  (`20a1287d`; sha256 `6c3ffd08…491f`), 8 of 8, S1-h05 loss 176.55M, coverage 0.9646; S2-p93-f0 ratio 26.75; S4-x50
+  10.04; exit liquidity at 2% 2,146.96M.
+  **REVIEWER DECISIONS, overrulable by Amin:** A-77 accepted as the archetype-#4 extension in A-69's form; DET-56 on
+  archetype #4 carries DET-56's base oracle-manipulation sentence (memo #2 §7.3's premise fails on the OSM-priced
+  vault nodes); DET-57 without `shock_grid_fixed` and `lp_sticky`, `shock_grid_fixed` joining in the round that first
+  prints row 3; the backstop line printed only while the reads give its state.
+  **IMPLEMENTER DEFAULTS:** the page's copy (`[balance_sheet]` wording) is the Builder's, every figure from the table;
+  the cards' symbol DAI for the two-token report; the near-bound rows printed by their instance keys.
+  **PROOFS:** suite **533 passed** (531 + 2), run last; ruff clean; the page's figures
+  `out/reports/step13-S9b-figures.json` (sha256 `526cde5b…3e5f`, the rehearsal's `table.json`) and text
+  `out/reports/step13-S9b-page.txt` (sha256 `a950f7f4…758f`); the six other tokens' report and site byte identity is
+  owed at gate (d)'s six rehearsals.
+  **AS-COUNTED.** Builder: DET-84's `gate` source, ten S3 instances, the LP-flight literal printed twice, ratios
+  printed as bare decimals and two `capitalize` filters lowercasing "MKR" and "M", all found at rehearsal; DET-18's
+  attribute access broke a stub test, found by the suite; the page's figures not kept as a file, the backstop state
+  unbound to its reads, the pool count typed in wording, memo #2 §7.3's oracle-manipulation scope-out dropped, the
+  DET-54/56 literals described as verbatim memo text, no byte-identity proof for the six (found at review call 1).
+  Design layer: review call 1's REVISE 2 asked for the frozen set's pool count in the freeze sentence, a number with
+  no table row of its own (DET-89); the Builder printed the pools from `exit.frozen_pools` (FR-U18) instead, accepted
+  at review call 2.
+  **TOKENS** (S9b review call 1: 78,007 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  20:56:45Z): claude-opus-5-5: 886 msgs, input 1,814, output 971,053, cache write 2,767,254, cache read 270,392,178 ·
+  claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `src/factory/report/balance_table.py`, `templates/{index,appendix,verify}_balance_sheet.html.j2`,
+  `templates/prompts/slots_balance_sheet.toml` (new), `out/bundles/USDS/26523310.json`,
+  `out/trees/USDS/26523310.json`, `out/stress/USDS/26523310.json` (new),
+  `src/factory/report/{__main__,assumptions,render}.py`, `src/factory/{site,spotcheck}.py`,
+  `src/factory/adapters/usds.py`, `src/factory/validate/harness.py`, `templates/{manifest,wording}.toml`,
+  `tests/test_usds_checks.py`, `docs/context/rubic_v1.md`, `out/reports/step13-S9b-{figures.json,page.txt}`
+  (gitignored), `PROGRESS.md`.
+- **Follow-ups spawned:** gate (d): the dry build with the two slots generated once each and withheld rather than
+  regenerated, the held page, the second USDS rehearsal and the six other tokens' rehearsals; row 3 on the page after
+  FR-U12's hand check; the CDP sheet's USDT rows (P-13.08).
