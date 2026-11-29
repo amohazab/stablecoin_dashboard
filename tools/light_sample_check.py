@@ -6,6 +6,7 @@ Run from the repo root (reads ETH_RPC_URL from .env or the environment):
     python tools/light_sample_check.py
     python tools/light_sample_check.py --usde 26285908     (USDe, P-10.16)
     python tools/light_sample_check.py --usdtb 26519713    (USDtb, Step 12)
+    python tools/light_sample_check.py --usds 26523310     (USDS, Step 13)
 
 Parses the first get_dy line of §4 in each new spot-check sheet, calls get_dy(i, j, dx)
 at run_block with the block pinned in the JSON-RPC body, decodes the first 32-byte word
@@ -141,8 +142,47 @@ def usdtb_check(url: str, block: int) -> bool:
     return ok_all
 
 
+def usds_check(url: str, block: int) -> bool:
+    """Step 13: three pinned reads against the committed bundle - the ledger's total debt
+    (FR-U04), DAI's totalSupply (FR-U06) and the swap module pocket's USDC balance (FR-U07),
+    all at run_block."""
+    bundle = json.load(open(os.path.join("out", "bundles", "USDS", f"{block}.json"),
+                            encoding="utf-8"))
+    r = bundle["balance_sheet"]["reads"]
+
+    def prov(fr, fn):
+        return next(p for p in r[fr]["provenance"] if p.get("function") == fn)
+
+    debt = prov("FR-U04", "debt()")
+    dai = bundle["supply"]["reads"]["dai_total_supply"]
+    gem = r["FR-U07"]["value"]["gem"].lower()
+    pocket = next(p for p in r["FR-U07"]["provenance"]
+                  if p.get("function") == "balanceOf(address)" and p["source_contract"] == gem)
+    who = pocket["args"][0].lower().removeprefix("0x").rjust(64, "0")
+    reads = [("vat.debt()", debt["source_contract"], "0x0dca59c1",
+              int(r["FR-U04"]["value"]["vat_debt"])),
+             ("DAI.totalSupply()", dai["source_contract"], "0x18160ddd",
+              int(r["FR-U06"]["value"]["dai"])),
+             ("USDC.balanceOf(pocket)", pocket["source_contract"], "0x70a08231" + who,
+              int(r["FR-U07"]["value"]["pocket_gem"]))]
+    ok_all = True
+    for name, to, data, expected in reads:
+        got = int(eth_call(url, to, data, block)[2:66], 16)
+        ok = got == expected
+        ok_all &= ok
+        print(f"USDS @{block} {to} {name}")
+        print(f"   artifact = {expected}")
+        print(f"   rpc      = {got}   [{'MATCH' if ok else 'MISMATCH'}]")
+    return ok_all
+
+
 def main():
     url = rpc_url()
+    if len(sys.argv) == 3 and sys.argv[1] == "--usds":
+        ok = usds_check(url, int(sys.argv[2]))
+        print("\nALL MATCHED to the unit" if ok else
+              "\nAt least one mismatch - do not confirm; paste this output to the design chat")
+        return
     if len(sys.argv) == 3 and sys.argv[1] == "--usdtb":
         ok = usdtb_check(url, int(sys.argv[2]))
         print("\nALL MATCHED to the unit" if ok else

@@ -12709,3 +12709,59 @@ Status: OPEN (opened 2026-11-29, P-13.01)
 - **Follow-ups spawned:** gate (d): the dry build with the two slots generated once each and withheld rather than
   regenerated, the held page, the second USDS rehearsal and the six other tokens' rehearsals; row 3 on the page after
   FR-U12's hand check; the CDP sheet's USDT rows (P-13.08).
+
+## P-13.10 — Gate (d): the USDS page held for Amin's read (dry builds only); seven chains rehearsed
+
+- **Date:** 2026-11-29
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 68a25d70ad08a3ae010c389ddd733632e1763715941f59358ff9b302f7f4e536
+- **Content:**
+  **P-13.09 APPENDED:** confirmed on `df46aa60`, slice
+  `31d595274387ad9c7eb2bc66782c07ee04d9dba9d23fb09876e7102d02a83661`, commit `7f3c0f1`, pushed; suite 533 last; ruff
+  clean. FLAG (as-counted): its Content block measured 61 lines, one over convention 3's flag line, after review call
+  2's design-layer sentence; it is named in the gate file for Amin.
+  **DRY BUILD** (the kickoff's gate (d) list: dry runs only; each slot generated once): `factory.report USDS --llm
+  --dry` at 26523310 (hosted writer, 825 s) generated `structural_summary` and `flag_explanations` once each (one
+  pass; the guard's re-asks inside it), 66 pass of 72 (the six judge rows not evaluated, A-24); then `--from-record
+  26523310 --withhold structural_summary,flag_explanations --dry` from that run's record, no model call: report
+  `1dcdca38`, 65 pass, 6 not evaluated, DET-80 failing at Level 1 for the withheld slots. The held page is
+  `out/rehearsal/USDS/26523310/index.html`; its table `out/report/USDS/26523310/table.json`.
+  **WITHHELD, not regenerated:** the summary wrote that 91.5% of backing "is checked through an issuer's or
+  custodian's published disclosures", but 53.6% of backing is depth-truncated (not analyzed); 91.5% is the class that
+  depends on disclosures. **WITHHELD** too (review call 1): the flag explanations, whose figures match their rows but
+  whose paragraph 3 names USDS:7 for the liquidations notice; on the held page USDS:7 is the gate failure the
+  summary's withholding added, liquidations USDS:8; paragraphs 1 and 2 name no entry id.
+  **LIGHT SAMPLE** `tools/light_sample_check.py --usds 26523310` (new form): `vat.debt()`, `DAI.totalSupply()` and the
+  pocket's USDC `balanceOf` at 26523310, all three matched to the unit.
+  **REHEARSALS** in throwaway copies with no `.env` (deleted; no process terminated): the six other chains at their
+  own blocks — crvUSD 26/26 · 14/14 · 26/26, GHO 26/26 · 14/14 · 26/26, LUSD 26/26 · 14/14 · 26/26, USDe 21/21 · 11/11
+  · 7/7, BOLD 26/26 · 14/14 · 26/26, USDtb 23/23 · 11/11 · 7/7 — and a second USDS chain at 26523561 (24/24 · 11/11 ·
+  8/8; its report rehearsal failing only DET-79, DET-80 and DET-85, the empty slots); logs
+  `out/reports/step13-gate-d-{six,usds2}.log`.
+  **BYTE PROOF** (P-13.09's owed item; `out/reports/step13-gate-d-bytes.log`): each of the six tokens' offline report
+  built from `git archive` copies at `64d19df` and at HEAD gives a byte-identical `table.json`; index, appendix and
+  verify differ only in embedded hashes (the template hash moves with the shared `wording.toml`); result counts
+  unchanged. Five of the six stored bundles predate their sheet stamps (P-6.01 R3 stops their offline report until the
+  next scheduled run), so the comparison ran with that stop allowed in-process, for the comparison only.
+  **GATE FILE** `out/reports/step13-gate-d.md`: the open command, nine headline figures with their rows, the light
+  sample, the two slots, row 3's hand-check figures, the six tokens, the FLAG, the answer forms A / "B <changes>" / "C
+  <sections>".
+  **REVIEWER DECISIONS, overrulable by Amin:** `flag_explanations` withheld as well, A becoming publish with both
+  slots withheld; the guard's re-asks inside one pass count as generated once; the byte comparison under R3's stop
+  allowed in-process, for the comparison only; flag-slot ids shifting under a later withholding a recorded follow-up,
+  not fixed here.
+  **PROOFS:** suite **533 passed**, run last; ruff clean.
+  **AS-COUNTED.** Builder: the first byte comparisons ran without `out/raw` and without the stale-sheet allowance;
+  `flag_explanations` kept although it names USDS:7 for a notice the held page numbers USDS:8; the gate file listed
+  liquidations as USDS:7 and one obligation shortfall where there are three; the byte log held BOLD only and the
+  second USDS rehearsal had no log; the read-back's sources unnamed (found at review call 1). Design layer: P-13.09
+  was confirmed at 61 Content lines without FLAG at its review call 2, which added the sentence that took it over 60.
+  **TOKENS** (S10 review call 1: 61,059 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  21:34:56Z): claude-opus-5-5: 930 msgs, input 1,912, output 1,011,699, cache write 2,874,582, cache read 281,718,624
+  · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `tools/light_sample_check.py`, `out/report/USDS/26523310/{grid,manifest,table}.json` (new),
+  `out/reports/step13-gate-d.md` and its logs (gitignored), `PROGRESS.md`.
+- **Follow-ups spawned:** Amin's answer at gate (d); after A: publish, one Webacy fetch, site build, the day-7 task
+  XML and the printed `schtasks /create`, the close entry; row 3 after FR-U12's hand check; GHO's DAI, USDS and sDAI
+  nodes linking to the USDS tree; the CDP sheet's USDT rows; flag-slot entry ids shift when a later withholding adds
+  T-28 — fix in generation order or a prose-id guard, never the report.
