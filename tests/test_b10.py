@@ -37,7 +37,7 @@ def built(tmp_path_factory):
 
 
 def test_registry_carries_det84_at_the_report_stage():
-    assert len(CHECKS) == 100          # B-11b +15, B-12 +6, B-13 +8, P-10.07 +1, A-66 +3
+    assert len(CHECKS) == 104          # B-11b +15, B-12 +6, B-13 +8, P-10.07 +1, A-66 +3, A-72 +4
     (c,) = [c for c in CHECKS if c.entry_id == "DET-84"]
     assert (c.stage, c.consumer) == ("S2", "report")
 

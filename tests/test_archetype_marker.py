@@ -22,19 +22,23 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 def test_markers_name_29_cdp_rows_and_det_90():
     m = read_archetype_markers(REPO)
     cdp = sorted(k for k, v in m.items() if v == {"cdp"})
-    assert cdp == sorted(CDP_ONLY - {"DET-36"}) and len(cdp) == 28
-    assert m["DET-36"] == {"cdp", "reserve"}                         # A-65
+    assert cdp == sorted(CDP_ONLY - {"DET-36", "DET-28", "DET-35"}) and len(cdp) == 26
+    assert m["DET-36"] == {"cdp", "reserve", "balance_sheet"}        # A-65, A-71
+    assert m["DET-28"] == m["DET-35"] == {"cdp", "balance_sheet"}    # A-71
     assert m["DET-90"] == {"synthetic"}
     reserve = {"DET-91", "DET-92", "DET-93"}                         # A-66
     assert all(m[k] == {"reserve"} for k in reserve)
+    sheet = {"DET-94", "DET-95", "DET-96", "DET-97"}                 # A-72
+    assert all(m[k] == {"balance_sheet"} for k in sheet)
+    assert m["DET-22"] == {"cdp", "synthetic", "reserve"}            # A-71
     assert all(v == ARCHETYPES for k, v in m.items()
-               if k not in CDP_ONLY | {"DET-90"} | reserve)
+               if k not in CDP_ONLY | {"DET-90", "DET-22"} | reserve | sheet)
 
 
 def test_registry_sets_equal_the_markers_and_det_12_holds_them():
     m = read_archetype_markers(REPO)
     assert all(m.get(base_id(c.entry_id), ARCHETYPES) == c.archetypes for c in CHECKS)
-    assert len(CHECKS) == 100 and sum(1 for c in CHECKS if c.archetypes == {"cdp"}) == 28
+    assert len(CHECKS) == 104 and sum(1 for c in CHECKS if c.archetypes == {"cdp"}) == 26
     assert [c.entry_id for c in CHECKS if c.archetypes == {"synthetic"}] == ["DET-90"]
     ctx = {"printed_trigger_table": read_trigger_table(REPO), "archetype_markers": m}
     det_12(None, ctx)
@@ -56,7 +60,7 @@ def test_marker_parser_defaults_and_rejects():
 def test_runner_filter_by_token_archetype():
     det03 = next(c for c in CHECKS if c.entry_id == "DET-03")
     det12 = next(c for c in CHECKS if c.entry_id == "DET-12")
-    own = {"DET-90", "DET-91", "DET-92", "DET-93"}
+    own = {"DET-90", "DET-91", "DET-92", "DET-93", "DET-94", "DET-95", "DET-96", "DET-97"}
     assert all(applies(c, t) for c in CHECKS for t in ("crvUSD", "GHO", "LUSD")
                if c.entry_id not in own)
     assert applies(next(c for c in CHECKS if c.entry_id == "DET-36"), "USDtb")

@@ -89,7 +89,7 @@ def parse_sell_side(sheet_path: pathlib.Path, token: str) -> list[dict[str, str]
 # lives in (Q28: one sheet file per archetype-#2 token).
 ARCHETYPE = {"USDe": "synthetic", "USDtb": "reserve"}           # reserve: A-65
 ARCHETYPE_NUMBER = {"cdp": "archetype #1", "synthetic": "archetype #2",
-                    "reserve": "archetype #3"}
+                    "reserve": "archetype #3", "balance_sheet": "archetype #4"}
 SHEET_FILE = {"USDe": "intake-sheet-usde.md", "BOLD": "intake-sheet-bold.md",
               "USDtb": "intake-sheet-usdtb.md"}
 
@@ -102,7 +102,8 @@ def archetype(token: str) -> str:
 # scenario row whose loss is not a stock-only capacity.
 BIAS_DIRECTIONS = {"cdp": frozenset({"overstates", "understates", "both"}),
                    "synthetic": frozenset({"overstates", "understates", "both", "n/a"}),
-                   "reserve": frozenset({"overstates", "understates", "both", "n/a"})}
+                   "reserve": frozenset({"overstates", "understates", "both", "n/a"}),
+                   "balance_sheet": frozenset({"overstates", "understates", "both", "n/a"})}
 
 # DET-53's four memo-derived rows, mandatory as literals: (mechanism, direction).
 # The sheet marks them ★; the parse asserts the mark AND the direction, so a
@@ -117,6 +118,7 @@ BIAS_MANDATORY = {
     },
     "synthetic": {},
     "reserve": {},
+    "balance_sheet": {},                                     # A-73: A-32's form
 }
 
 # NAMED IMPLEMENTER DEFAULT (P-7.01 R8): DET-53 reads "`bias_table[]` (sheet

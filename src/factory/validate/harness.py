@@ -34,6 +34,7 @@ TRIGGER_TABLE: dict[str, int] = {
     "T-29": 1, "T-30": 1,           # A-28 (P-10.02): disclosure overdue; buffer reconciliation
     "T-31": 3,                      # A-63 (P-11.15): a run halted before its report stage
     "T-32": 1, "T-33": 3, "T-34": 2, "T-35": 1,   # A-66 (gate 10): archetype #3
+    "T-36": 1, "T-37": 1, "T-38": 3, "T-39": 1,   # A-72 (gate 12): archetype #4
 }
 
 # The printed table's `section` column (where a flag renders), mirrored for DET-12 S0
@@ -48,6 +49,7 @@ TRIGGER_SECTION: dict[str, str] = {
     "T-23": "—", "T-24": "—", "T-25": "—", "T-26": "oracle table", "T-27": "supply",
     "T-28": "—", "T-29": "verifiability", "T-30": "verifiability", "T-31": "—",
     "T-32": "supply", "T-33": "—", "T-34": "—", "T-35": "header",
+    "T-36": "mechanism state", "T-37": "exit liquidity", "T-38": "—", "T-39": "header",
 }
 
 STALENESS_LIMIT_DAYS = 92  # R-1
@@ -263,6 +265,65 @@ def det_93(b: Bundle, ctx) -> tuple[str, int] | None:
     moved = [role for role in ("default_admin", "minter_burner", "blocklister", "pauser")
              if [h.lower() for h in reserve.role_holders.get(role, [])] != [c[role]]]
     return ("T-35", 1) if moved else None
+
+
+def _balance_block(b: Bundle, entry: str):
+    """DET-94..97 need the archetype-#4 block; its absence is Level 3 (fail closed)."""
+    if getattr(b, "balance_sheet", None) is None:
+        raise Level3(f"{entry}: the bundle carries no balance_sheet block")
+    return b.balance_sheet
+
+
+RAD = 10 ** 45
+DET94_TOLERANCE_TOKENS = 1                                      # gate 12, question 3
+
+
+def det_94(b: Bundle, ctx) -> None:
+    """DET-94 (A-72; memo #4 §2, §8 (g)): vat.debt = Σ registry ilk debt + vice within 1
+    token, and no ilk with debt outside the registry. A failure is T-38, Level 3."""
+    bs = _balance_block(b, "DET-94")
+    outside = [i.ilk for i in bs.ilks if i.debt and not i.in_registry]
+    resid = abs(bs.vat_debt - sum(i.debt for i in bs.ilks if i.in_registry) - bs.vice)
+    if outside or resid > DET94_TOLERANCE_TOKENS * RAD:
+        raise Level3(f"DET-94: residual {Decimal(resid) / RAD} tokens; ilks outside the "
+                     f"registry {outside[:4]}", fired=[("T-38", 3)])
+
+
+def det_95(b: Bundle, ctx) -> tuple[str, int] | None:
+    """DET-95 (A-72; memo #4 §8 (e)): a collateral or lockstake ilk with debt whose clipper
+    reads stopped() > 0 fires T-36, Level 1."""
+    bs = _balance_block(b, "DET-95")
+    liq = [i for i in bs.ilks if i.registry_class in DET95_CLASSES and i.debt]
+    unread = [i.ilk for i in liq if i.clip_stopped is None]
+    if unread:
+        raise Level3(f"DET-95: no clipper read for {unread[:4]}")
+    return ("T-36", 1) if any(i.clip_stopped > 0 for i in liq) else None
+
+
+DET95_CLASSES = frozenset({1, 7})       # ILK_REGISTRY class: collateral vaults, lockstake
+DET96_HALT_FEE_WAD = 2 * 10 ** 16                               # 2% (memo #1 §5.10)
+
+
+def det_96(b: Bundle, ctx) -> tuple[str, int] | None:
+    """DET-96 (A-72; memo #4 §8 (f)): a swap-module fee at or above 2% fires T-37."""
+    bs = _balance_block(b, "DET-96")
+    return ("T-37", 1) if max(bs.psm_tin, bs.psm_tout) >= DET96_HALT_FEE_WAD else None
+
+
+def det_97(b: Bundle, ctx) -> tuple[str, int] | None:
+    """DET-97 (A-72; memo #4 §13): the read comparands against the sheet's signed ones;
+    any difference fires T-39, Level 1. Keys are the sheet's own (`parse_comparands`)."""
+    bs = _balance_block(b, "DET-97")
+    signed = ctx["sheet"]["comparands"]
+    unread = [k for k in signed if bs.comparands.get(k) is None]
+    if unread:
+        raise Level3(f"DET-97: no read for signed comparands {unread[:4]}")
+
+    def norm(v):
+        return sorted(x.lower() for x in v) if isinstance(v, list) else str(v).lower()
+
+    moved = [k for k in signed if norm(bs.comparands.get(k)) != norm(signed[k])]
+    return ("T-39", 1) if moved else None
 
 
 def det_77(b: Bundle, ctx) -> None:
@@ -4128,6 +4189,10 @@ CHECKS: list[Check] = [
     Check("DET-91", "S1", 3, det_91, archetypes=frozenset({"reserve"})),     # A-66
     Check("DET-92", "S1", 1, det_92, archetypes=frozenset({"reserve"})),     # A-66
     Check("DET-93", "S1", 2, det_93, archetypes=frozenset({"reserve"})),     # A-66
+    Check("DET-94", "S1", 3, det_94, archetypes=frozenset({"balance_sheet"})),   # A-72
+    Check("DET-95", "S1", 1, det_95, archetypes=frozenset({"balance_sheet"})),   # A-72
+    Check("DET-96", "S1", 1, det_96, archetypes=frozenset({"balance_sheet"})),   # A-72
+    Check("DET-97", "S1", 1, det_97, archetypes=frozenset({"balance_sheet"})),   # A-72
     Check("DET-52", "S1", 3, det_52),
     # S2 - the tree (P-5.01 R6); Level 2 = the report is not published.
     Check("DET-14", "S2", 2, det_14), Check("DET-19", "S2", 2, det_19),
@@ -4211,8 +4276,12 @@ CDP_ONLY = frozenset({
 for _c in CHECKS:
     if base_id(_c.entry_id) in CDP_ONLY:
         _c.archetypes = frozenset({"cdp"})
-    if base_id(_c.entry_id) == "DET-36":                    # A-65: memo #3 §6, row 1
-        _c.archetypes = frozenset({"cdp", "reserve"})
+    if base_id(_c.entry_id) == "DET-36":            # A-65 (memo #3 §6, row 1); A-71
+        _c.archetypes = frozenset({"cdp", "reserve", "balance_sheet"})
+    if base_id(_c.entry_id) in ("DET-28", "DET-35"):        # A-71: the LitePSM
+        _c.archetypes = frozenset({"cdp", "balance_sheet"})
+    if base_id(_c.entry_id) == "DET-22":                    # A-71: no §3 stabilizer on #4
+        _c.archetypes = frozenset({"cdp", "synthetic", "reserve"})
 
 def evaluate_harness(bundle: Bundle, ctx: dict) -> HarnessOutcome:
     """S0 then S1 for the gate-evaluation record (B-10): the same checks as

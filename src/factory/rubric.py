@@ -39,9 +39,9 @@ def trigger_table(rubric_text: str) -> dict[str, dict]:
     return out
 
 
-ARCHETYPES = frozenset({"cdp", "synthetic", "reserve"})        # A-65
+ARCHETYPES = frozenset({"cdp", "synthetic", "reserve", "balance_sheet"})   # A-65, A-71
 MARKER_ENTRY = re.compile(r"^\*\*((?:DET|LLM)-\d\d)\b.*$", re.M)
-MARKER = re.compile(r"\[archetypes: ([a-z, ]+)\]")
+MARKER = re.compile(r"\[archetypes: ([a-z_, ]+)\]")          # A-71: `balance_sheet`
 
 
 def base_id(entry_id: str) -> str:

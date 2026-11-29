@@ -719,6 +719,32 @@ class ReserveBlock(BaseModel):
     as_of: AsOfRead
 
 
+class LedgerIlk(BaseModel):
+    """One registry ilk of the Vat (archetype #4, Step 13). `debt` = Art × rate in rad
+    (integer, 1e45); `clip_stopped` is the clipper's `stopped()` (None: no clipper)."""
+
+    ilk: str
+    registry_class: int
+    in_registry: bool
+    debt: int
+    clip_stopped: int | None = None
+
+
+class BalanceSheetBlock(BaseModel):
+    """Archetype #4's reads (USDS / DAI, Step 13). `reads` holds the sheet registry's
+    FR-U rows by tag id; the typed fields are what DET-94..97 compare. Absent on every
+    other bundle and excluded from its serialisation when None."""
+
+    archetype: Literal["balance_sheet"] = "balance_sheet"
+    reads: dict[str, SyntheticRead]
+    vat_debt: int                                            # rad
+    vice: int                                                # rad
+    ilks: list[LedgerIlk]
+    psm_tin: int                                             # wad
+    psm_tout: int                                            # wad
+    comparands: dict[str, Any]                               # DET-97's read side
+
+
 class Branch(BaseModel):
     """One branch of a multi-branch trove protocol (BOLD, Step 11; BOLD sheet). Amounts are
     integer base units; `price` and `redemption_price` are 1e18-scaled USD from the
@@ -818,6 +844,7 @@ class Bundle(BaseModel):
     synthetic: SyntheticBlock | None = None                  # archetype #2 (P-10.06)
     branched: BranchedBlock | None = None                    # BOLD (P-11.10)
     reserve: ReserveBlock | None = None                      # archetype #3 (Step 12)
+    balance_sheet: BalanceSheetBlock | None = None           # archetype #4 (Step 13)
     # B-9 (P-7.05 S14): `gate_results` and `log_entries` REMOVED. The first was
     # stamped after `finalise()`, so no stored bundle replayed its own hash
     # (Step-3 as-counted); the gate record owns results (R13) and `eventlog.py`
@@ -1176,6 +1203,8 @@ def _bundle_exclude(bundle: Bundle, base: dict) -> dict:
         out["branched"] = True
     if bundle.reserve is None:                               # archetype #3 only
         out["reserve"] = True
+    if bundle.balance_sheet is None:                         # archetype #4 only
+        out["balance_sheet"] = True
     return out
 
 

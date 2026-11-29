@@ -12235,3 +12235,64 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   extends `parse_source_conflicts` (a per-run chain side) and `parse_comparands` (archetype-keyed), so the sheet
   parses whole; the lockstake collateral read before row 3; allocator role holders named in the adapter round; GHO's
   DAI, USDS and sDAI nodes link to this tree after first publication (Q37 pattern).
+
+## P-13.03 — Rubric: archetype `balance_sheet`, DET-94–97 and T-36–T-39; question 20's literals
+
+- **Date:** 2026-11-29
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 445be6e36c4064cf643f138bef1662b2ed35fb4ec451feb5c0745a618f3398fb (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.02 APPENDED:** confirmed on `a7c7bb38`, slice
+  `0c1325ef6b8fd26eaf394c15f46748b1b7ecd1c8654461cc83fa5839688fffd9`, commit `f15d983`, pushed; suite 520 last; ruff
+  clean.
+  **AMIN (session log `dc55d062-ae7d-4d89-9cb8-983c023ef7f4.jsonl` line 2677):** "Continue. Run S4 and every round
+  after it straight through to gate (d), the held page. Do not end your turn between rounds. Commit each round and go
+  on to the next. Stop only for a Level 2 or 3 quarantine, a session limit, or gate (d)."
+  **RUBRIC** (`a864d518` → `d868a220`; gate 12 is the authority for the rulings, the amendment text is the Builder's):
+  **A-71:** fourth archetype `balance_sheet` ("archetype #4"); no marker = all four; question 20 (i)'s per-row list in
+  A-33's form: DET-28 and DET-35 run on it (the LitePSM is memo #1 §5.10's object; memo #4 §5 applies memo #1 §5
+  whole) and DET-36 (memo #4 row 2's LP-flight axis); the other 26 `cdp` rows do not, each named with the object it
+  lacks (debt, positions, stabilizer, GSM freezer hooks, trove and LUSD control, cell grid); DET-90 and DET-91–93 do
+  not run on it; DET-22 reads `[archetypes: cdp, synthetic, reserve]` (question 20 (ii)). **A-72:** DET-94 (ledger
+  identity within 1 token and no debt outside the registry; T-38, L3), DET-95 (a collateral or lockstake ilk's clipper
+  with `stopped()` > 0; T-36, L1, `mechanism state`; no clipper read is L3), DET-96 (a swap-module fee at or above 2%;
+  T-37, L1, `exit liquidity`), DET-97 (the sheet's signed comparands; T-39, L1, `header`, defined on the USDS sheet's
+  comparands line; an unread comparand is L3), all S1 and `balance_sheet` only; trigger table 35 → 39 rows. **A-73:**
+  question 20 (iii)–(vi) and its verbatim line: DET-37 stays `cdp`, the 19-cell count is DET-44's instance; DET-53 in
+  A-32's form; DET-55's `debt_value` row for allocator and RWA nodes; DET-73's archetype-#1 literal stays scoped, memo
+  #4 §14 fills the field; DET-29(c)'s one-liner verbatim plus one sentence. The other per-entry archetype-#4 instances
+  — DET-61's four near-bound instances, DET-28's (the module by registry class) and DET-35's (the venue while both
+  fees are below 2%) — land with the code that implements them, before the first rehearsal's results are accepted.
+  **CODE:** `rubric.ARCHETYPES` gains `balance_sheet`, and `MARKER` accepts an underscore (the first run without it
+  failed DET-12 on DET-94–97); `det_94`–`det_97`, `len(CHECKS)` 100 → 104; `TRIGGER_TABLE`/`TRIGGER_SECTION` four
+  rows; DET-22's, DET-28's, DET-35's and DET-36's registry sets; `mirror.ARCHETYPE_NUMBER`, `BIAS_DIRECTIONS` and
+  `BIAS_MANDATORY` gain `balance_sheet` (A-32's form: no mandatory row); schema `LedgerIlk` and `BalanceSheetBlock`,
+  `Bundle.balance_sheet`, excluded from serialisation when None. `mirror.ARCHETYPE` gains `USDS` in the config round,
+  with the parser extensions.
+  **TESTS:** `tests/test_usds_checks.py` (6 cases): the identity within and beyond 1 token; debt outside the registry;
+  T-36 and T-37; T-39 on a moved comparand, case-blind; a bundle with no block is Level 3 in each check; an unread
+  clipper or comparand is Level 3. Count and marker tests updated to 104 checks, 39 triggers and 26 `cdp`-only rows.
+  **FUTURE RUNS OF THE OTHER SIX TOKENS:** their gate records' `not_applicable[]` gain DET-94–97 and their
+  `rubric_hash` moves; no stored record is rewritten. DET-22 still runs on all six.
+  **IMPLEMENTER DEFAULTS:** DET-94's tolerance compares rad integers (1 token = 1e45); DET-96's 2% bound in wad
+  (2e16); DET-97 compares the sheet's own comparand keys, lists as sorted sets, lower-cased.
+  **PROOFS:** suite **526 passed** (520 + 6), run after the last change; ruff clean; no config, template or output
+  file changed (`git status`: the rubric, four source files, six tests, `PROGRESS.md`), so stored bundles, trees,
+  stress files and the six other tokens' mirrors are byte-identical.
+  **REVIEWER DECISIONS, overrulable by Amin:** the per-row list for question 20 (i) (DET-28, DET-35, DET-36 run; 26 do
+  not, by object); the DET-28 and DET-35 archetype-#4 instances deferred to the config round; missing reads in DET-95
+  and DET-97 are Level 3; T-36 in `mechanism state`, T-37 in `exit liquidity`, T-39 in `header`.
+  **AS-COUNTED.** Builder: the first `MARKER` regex rejected `balance_sheet` (34 failures on the first suite run), and
+  a first `sed` edit of it did not apply; A-71 first gave a blanket "none" where question 20 (i) asked for a per-row
+  list, and left DET-36 off against A-65's own test; the read-back cited memo #4 §11 for swap-module rules it does not
+  hold; DET-95 and DET-97 first failed open on a missing read; the first PROOFS carried no count (all found at review
+  call 1); the read-back's stale rubric checksum `bcb1a534` and the PROOFS count of five source files (found at review
+  call 2). Design layer: none.
+  **TOKENS** (S4 review calls 80,443 and 27,365 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`,
+  read 17:54:56Z): claude-opus-5-5: 354 msgs, input 722, output 462,922, cache write 1,309,484, cache read 78,613,741
+  · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `docs/context/rubic_v1.md`, `src/factory/{rubric,mirror,schema}.py`,
+  `src/factory/validate/harness.py`, `tests/test_usds_checks.py` (new),
+  `tests/test_{archetype_marker,b10,b12,halt,s3}.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** the config round (`mirror.ARCHETYPE["USDS"]`, `SHEET_FILE`, the three parser extensions,
+  `config/usds_*`), with the per-entry instances amendment.
