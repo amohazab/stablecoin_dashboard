@@ -12900,3 +12900,69 @@ Status: OPEN (opened 2026-11-29, P-13.01)
 - **Follow-ups spawned:** Amin's "publish"; then publish, one Webacy fetch, site build, the day-7 task XML and the
   printed `schtasks /create`, the close entry; GHO's links to the USDS tree; the allocator role holders (sheet A3);
   the CDP sheet's USDT rows; the record's top-level `model` field reading the local constant (`llm.py:961`).
+
+## P-13.13 — USDS published on Amin's order, both written sections withheld; Step 13 closed
+
+- **Date:** 2026-11-30
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (publish order; standing /round ruling, P-11.04); reviewed by design-reviewer on 2f6f568bb385fa3b73e7e719353208558fcb24dcb94fc4caab3c04fa112a370e
+- **Content:**
+  **P-13.12 APPENDED:** confirmed on `31e55de4`, slice
+  `bbd9b71900ad520878b5e91177c97c9adc2bffe40383742ec776f1a826f7ddff`, commit `6e0a1dc`, pushed; suite 534 last; ruff
+  clean.
+  **AMIN, THE PUBLISH ORDER (2026-11-30; session log `dc55d062…jsonl` line 8909):** "publish, with both written
+  sections withheld." Summary withheld: "Within that last class, 53.55% is not analysed; nobody, this report included,
+  has looked through it." fails — 53.55% is a share of all backing, not of that class, and the report cannot say what
+  others have analysed; his earlier "keep" was given before he had read the first paragraph. The withholding notice's
+  title "written sections withheld" if the rubric does not fix it; if it does, publish as is and queue the amendment.
+  **THE TITLE IS FIXED:** T-28's name "gate failure" is the rubric's trigger table (§3, `docs/context/rubic_v1.md`
+  line 401), and DET-58 requires the trigger's literal on the flag; published as is, the amendment queued.
+  **PUBLISHED** 07:44 UTC: block 26524140, report `ff4d04a0`, template `e42754da`, `published`, 65 pass / 1 fail
+  (DET-80, both slots withheld, Level 1) / 6 not evaluated; from the run's dry record, no model call; the record names
+  the hosted writer. Log: T-28 opened at Level 1 beside T-02, T-07 and T-36, and the `published` line. Rehearsed first
+  in a throwaway copy (publish run and site build; deleted; no process terminated). A first publish at 07:28 (report
+  `29eba3bc`) was discarded uncommitted and re-run after the methodology fix below (P-12.08's form). The published
+  `index.html` is the publish run's page with the site stage's Webacy block in place of the two "behavioral tier:
+  pending" lines, nothing else (diff against `out/rehearsal/USDS/26524140/index.html`); against the held page Amin
+  read (`099c9fb2…`), overwritten there by the publish run, the only differences are his ordered withholding: the
+  summary becomes the A-61 notice, the T-28 row is added and the notice pill goes from 3 to 4.
+  **SITE AND SCHEDULE:** USDS seventh in `site.TOKEN_ORDER`, `behavioral.ROOTS`, `chain.TOKENS`, `docs/scheduler.md`
+  (day 7, 01:00); `[site].archetype` names archetype #4; the methodology page gains a figure-free fourth-family
+  section, its net-supply clause corrected at review call 1 to "the supply less the units the protocol holds itself,
+  an allocator's own units only up to the debt it owes" (memo #4 §2; Amin's S2 ruling); the shared pages said nothing
+  false otherwise. One Webacy fetch for USDS alone (3 requests, all 200, stamp `20261130T072843Z`), not repeated for
+  the re-run; `out/behavioral/status.json` stays as that fetch wrote it, without crvUSD's top30 note (no page reads
+  it; the 12-06 weekly run rewrites it). The site build changed only the front page, methodology, `site.json` and
+  `out/site/USDS/`; the six other tokens' pages are byte-identical. Task XML `out/reports/task_usds.xml` (gitignored:
+  account SID) is USDtb's with the name, day 7 and argument changed; Amin runs `schtasks /create /tn "stablecoin
+  monthly USDS" /xml "D:\projects\stable_dashboard\out\reports\task_usds.xml"`; no task was changed.
+  **TESTS:** four tests read the token set (a USDS behavioral fixture as USDtb's; the memo-4 link; the b13 copy list).
+  **QUEUE (not now):** the writer's input for the not-analysed share states its base ("of all backing"), with the rule
+  that the report says only what it did not analyse, never what others have or have not (Amin); a rubric amendment for
+  T-28's title on a withholding, "written sections withheld" (Amin); the record's top-level `model` field
+  (`llm.py:961`); GHO's DAI, USDS and sDAI nodes linking to the USDS tree; the allocator role holders (sheet A3); the
+  CDP sheet's two USDT rows.
+  **WITHHOLDING:** `chain.WITHHELD_SLOTS["USDS"] = ("structural_summary", "flag_explanations")`: the USDS monthly plan
+  reads `factory.report USDS --llm --withhold structural_summary,flag_explanations`; the six other tokens' plans
+  unchanged. From 12-07 each USDS run fails DET-80 and keeps T-28 open at Level 1 until the queued input fix lands.
+  **STEP 13 CLOSED:** archetype #4 open with one report (DAI and USDS) published; seven tokens on the site.
+  **REVIEWER DECISIONS, overrulable by Amin:** USDS's scheduled run withholds both written sections until the queued
+  writer-input fix lands (P-11.24); `status.json` left as the USDS-only fetch wrote it (P-3.03 rule 3); the
+  uncommitted publish discarded and re-run after the template fix, regeneration not a hand edit (P-12.08 decision 2;
+  P-3.38).
+  **PROOFS:** suite **534 passed**, run last; ruff clean; the six other tokens' site pages byte-identical (`git diff`
+  empty on their `out/site/` directories).
+  **AS-COUNTED.** Builder: the site builder had no archetype-#4 name (a `KeyError` at the rehearsal's site build,
+  before the real run); four tests listed six tokens; at review call 1: the methodology section's net-supply clause
+  contradicted memo #4 §2 and Amin's S2 ruling, the Amin quote cited no session-log line, and the open point was sent
+  to Amin when it belonged to the reviewer. Design layer: none.
+  **TOKENS** (S13 review call 1: 103,279 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  07:48:09Z): claude-opus-5-5: 1267 msgs, input 2,610, output 1,313,591, cache write 4,262,332, cache read 422,645,592
+  · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `out/site/` (front page, methodology, `site.json`, `USDS/`), `out/evaluation/USDS/26524140.json`,
+  `out/behavioral/USDS/`, `out/behavioral/status.json`, `out/logs/events_usds.jsonl`,
+  `out/report/USDS/26524140/manifest.json`, `src/factory/{behavioral,chain,site}.py` (`chain.WITHHELD_SLOTS`),
+  `templates/site/methodology.html.j2`, `templates/wording.toml`, `docs/scheduler.md`,
+  `tests/test_{b13,behavioral,site}.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** the queue above; Amin's `schtasks /create` for USDS; the post-commit `chain --monthly
+  --token USDS --dry-run` (the chain refuses an unclean tree), its result in the next entry's APPENDED line.

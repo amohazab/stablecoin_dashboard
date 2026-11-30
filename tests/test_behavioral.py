@@ -143,6 +143,12 @@ def usdtb_snapshot() -> dict:
                                None, [unit(fixture("hci.json"))])
 
 
+def usds_snapshot() -> dict:
+    """Step 13: USDS joins the behavioral roots; its fixture is assembled as USDtb's is."""
+    return behavioral.assemble("USDS", addresses()["USDS"], unit(fixture("LUSD_depeg.json")),
+                               None, [unit(fixture("hci.json"))])
+
+
 def tmp_repo(tmp_path: pathlib.Path, snapshots: dict[str, dict] | None = None) -> pathlib.Path:
     for sub in ("out/site", "out/evaluation", "out/logs", "docs/context", "templates", "config"):
         shutil.copytree(REPO / sub, tmp_path / sub)
@@ -266,7 +272,7 @@ def test_webacy_stale_flags_get_the_webacy_suffix():
 def test_the_block_lands_and_a_second_build_is_byte_identical(tmp_path):
     root = tmp_repo(tmp_path, {t: fixture_snapshot(t) for t in TOKENS}
                     | {"USDe": usde_snapshot(), "BOLD": bold_snapshot(),
-                       "USDtb": usdtb_snapshot()})
+                       "USDtb": usdtb_snapshot(), "USDS": usds_snapshot()})
     out = site.build(root, FETCHED)
     first = files(root)
     site.build(root, FETCHED)
@@ -701,7 +707,7 @@ def test_status_is_written_with_a_plain_reason(tmp_path):
 def test_a_failed_refresh_is_disclosed_on_every_page_and_absent_when_ok(tmp_path):
     root = tmp_repo(tmp_path, {t: fixture_snapshot(t) for t in TOKENS}
                     | {"USDe": usde_snapshot(), "BOLD": bold_snapshot(),
-                       "USDtb": usdtb_snapshot()})
+                       "USDtb": usdtb_snapshot(), "USDS": usds_snapshot()})
     behavioral.write_status(root, False, "holderConcentration.top30: Input should be a "
                             "valid dictionary", dt.datetime(2026, 10, 4, 7, tzinfo=dt.UTC))
     out = site.build(root, FETCHED)

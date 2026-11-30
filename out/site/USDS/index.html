@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDS: structural risk report</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="page">
+  <h1>USDS</h1>
+  <p class="lede">An automated structural risk report on Sky&#39;s DAI and USDS, one report for one ledger: every figure is read from Ethereum at block 26524140 (see the verify page).</p>
+<p class="meta">protocol balance-sheet stablecoin (archetype #4) · read at block 26524140, 29 November 2026</p>
+  <div class="meta">
+    read 2026-11-29 23:15 UTC · block 26524140 ·
+    report <code title="ff4d04a0bb71f95cbe283586c7f81cf99e1944ad5ddf2d357083c0621eef3f13">ff4d04a0</code> · intake sheet <code>3d51d247</code>
+  </div>
+  <nav class="links meta">
+    <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
+  </nav>
+</header>
+
+
+
+
+
+<div class="pills">
+<span class="pill amber">37.9% of backing has a disclosure age, 33.5 days on average (worst Spark: USDT lent in SparkLend, 60.0 days); 53.6% is not analysed</span><span class="pill red">Changes take 48 hours; emergency stops and allocator draws are immediate</span><span class="pill amber">4 notice(s): mechanism near bound, liquidations switched off on an ilk, off-venue share 58.7% and gate failure</span>
+</div>
+
+<section class="finding" id="finding">
+<h2>The finding <span class="tip" tabindex="0" role="button" aria-label="The structural finding for DAI and USDS, from the rows below, read at block 26524140.">?<span class="tip-text" role="tooltip">The structural finding for DAI and USDS, from the rows below, read at block 26524140.</span></span></h2>
+<p class="flag" data-section="—" data-entry="USDS:8">Notice: gate failure (entry USDS:8, first fired 2026-11-29)</p>
+
+<div class="slot-missing" data-slot="structural_summary"><p>No written summary for this section this run.</p></div>
+<div class="cards">
+  <div class="card"><div class="card-label">net supply (DAI + USDS)</div><div class="card-value" title="net.net">6.21B DAI</div></div>
+  <div class="card"><div class="card-label">ledger coverage</div><div class="card-value" title="coverage.ledger">99.31%</div><div class="card-note">allocator and RWA positions are counted at the debt they owe, not at the value of what they hold; vault collateral counts only up to its own debt.</div></div>
+  <div class="card"><div class="card-label">Allocators lose 5%: ledger coverage after</div><div class="card-value" title="cell.S1-h05.post_loss_coverage">96.46%</div></div>
+  <div class="card"><div class="card-label">Exit liquidity, headline scenario <span class="tip" tabindex="0" role="button" aria-label="DAI and USDS that could leave through the frozen pool and the swap module&#39;s pocket before the price falls 2%, at block 26524140.">?<span class="tip-text" role="tooltip">DAI and USDS that could leave through the frozen pool and the swap module&#39;s pocket before the price falls 2%, at block 26524140.</span></span></div><div class="card-value" title="exit.curve.s0.02.total">2.1B DAI</div></div>
+</div>
+</section>
+
+<section id="backing">
+<h2>Where the backing sits <span class="tip" tabindex="0" role="button" aria-label="The backing behind DAI and USDS, each sleeve counted up to its own debt, split by how far it can be checked on-chain, at block 26524140.">?<span class="tip-text" role="tooltip">The backing behind DAI and USDS, each sleeve counted up to its own debt, split by how far it can be checked on-chain, at block 26524140.</span></span></h2>
+
+<p class="prose">DAI and USDS are the debt of one on-chain ledger, the Vat. Most of that debt is credit to allocators and loans to off-chain borrowers, with no on-chain liquidation path; vaults with on-chain liquidation are a minority sleeve. Holders have no legal claim on anyone.</p>
+<figure class="wide tree"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 950" width="100%" role="img" aria-label="verifiability tree" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>verifiability tree</title><rect x="290" y="10" width="420" height="80" fill="#ffffff" rx="10" stroke="#1f5fa8" stroke-width="1.5"/><text x="500" y="34" font-size="16" text-anchor="middle" fill="#1b2430" font-weight="600">Capped backing 6.17B</text><text x="500" y="54" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">against net supply 6.21B</text><text x="500" y="74" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">gap 43.1M (the negative surplus buffer)</text><line x1="500" y1="90" x2="500" y2="120" stroke="#6b7886"/><rect x="20" y="120" width="80.3" height="36" fill="#1f5fa8"/><rect x="100.3" y="120" width="1.5" height="36" fill="#5f9ad6"/><rect x="101.8" y="120" width="878.2" height="36" fill="#c7a35a"/><rect x="20" y="168" width="14" height="14" fill="#1f5fa8" rx="3"/><text x="42" y="180" font-size="14" text-anchor="start" fill="#1b2430" font-weight="600">Checkable on-chain — 8.4%</text><rect x="20" y="214" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="30" y="233" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">WETH</text><text x="30" y="252" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">5.8%</text><rect x="20" y="268" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="30" y="287" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">SKY (lockstake): Sky&#x27;s own governance token</text><text x="30" y="306" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">2.6%</text><text x="90" y="306" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">liquidations switched off</text><rect x="340" y="168" width="14" height="14" fill="#5f9ad6" rx="3"/><text font-size="14" text-anchor="start" fill="#1b2430" font-weight="600"><tspan x="362" y="180">Verifiable on another layer,</tspan><tspan x="362" y="198">not verified here — 0.2%</tspan></text><rect x="340" y="214" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="350" y="233" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">wstETH</text><text x="350" y="252" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">0.2%</text><rect x="660" y="168" width="14" height="14" fill="#c7a35a" rx="3"/><text x="682" y="180" font-size="14" text-anchor="start" fill="#1b2430" font-weight="600">Depends on disclosures — 91.5%</text><rect x="660" y="214" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="233" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">USDC (swap module)</text><text x="670" y="252" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">33.1%</text><text x="730" y="252" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">30.0 days old</text><rect x="660" y="268" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="287" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Grove (Bloom vault): not read on mainnet</text><text x="670" y="306" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">19.1%</text><text x="730" y="306" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="322" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="341" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Spark: not read on mainnet</text><text x="670" y="360" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">14.7%</text><text x="730" y="360" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="376" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="395" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Spark: USDS lent in SparkLend</text><text x="670" y="414" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">9.5%</text><text x="730" y="414" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="430" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="449" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Spark: USDT lent in SparkLend</text><text x="670" y="468" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">4.5%</text><text x="730" y="468" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">60.0 days old</text><rect x="660" y="484" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="503" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Spark: DAI lent in SparkLend</text><text x="670" y="522" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">3.8%</text><text x="730" y="522" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="538" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="557" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Obex: Maple syrupUSDC</text><text x="670" y="576" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">2.9%</text><text x="730" y="576" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="592" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="611" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Grove: not read on mainnet</text><text x="670" y="630" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">2.1%</text><text x="730" y="630" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="646" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="665" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">RWA009-A</text><text x="670" y="684" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">0.8%</text><text x="730" y="684" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="700" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="719" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Spark: USDC lent in SparkLend</text><text x="670" y="738" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">0.3%</text><text x="730" y="738" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">30.0 days old</text><rect x="660" y="754" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="773" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">RWA002-A</text><text x="670" y="792" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">0.2%</text><text x="730" y="792" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="808" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="827" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">Prysm: not read on mainnet</text><text x="670" y="846" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">0.1%</text><text x="730" y="846" font-size="11" text-anchor="start" fill="#6b7886" font-weight="normal">truncated</text><rect x="660" y="862" width="304" height="46" fill="#f5f7fa" rx="6" stroke="#d9dee4"/><text x="670" y="881" font-size="12" text-anchor="start" fill="#1b2430" font-weight="600">smaller lines, each under 0.1%</text><text x="670" y="900" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">see the node table</text><text x="20" y="944" font-size="13" text-anchor="start" fill="#6b7886" font-weight="normal">Where the backing sits and how far it can be checked on-chain; shares are of capped backing.</text></svg></figure>
+<p class="prose" title="coverage.ledger coverage.sentence">Ledger coverage 99.31%: allocator and RWA positions are counted at the debt they owe, not at the value of what they hold; vault collateral counts only up to its own debt.</p>
+<p class="prose" title="coverage.reconciliation.gap">The gap between net supply and capped backing (43.1M) is the negative surplus buffer.</p>
+<p class="prose" title="ledger.buffer.buffer ledger.buffer.khump">Surplus buffer -43.1M DAI (negative: holder claims above ledger debt); payout floor -200.0M DAI. It absorbs nothing in any stress row. The deployed backstop: no debt auction can start, and the debt auction&#39;s gem is MKR; fees and savings accrued since each last on-chain update are not in the ledger figures.</p>
+<p class="prose" title="net.net net.gross net.module_dai net.own_out net.own_above_debt">Net supply 6.21B DAI: gross supply 7.6B less the swap module&#39;s pre-minted 786.5M and 602.5M own-held units up to each allocator&#39;s debt; 10.3M own-held units above an allocator&#39;s debt stay in net supply.</p>
+</section>
+
+<section id="break">
+<h2>What could break it <span class="tip" tabindex="0" role="button" aria-label="Four stress rows on the ledger, each with ledger coverage after the loss, at block 26524140.">?<span class="tip-text" role="tooltip">Four stress rows on the ledger, each with ledger coverage after the loss, at block 26524140.</span></span></h2>
+<p class="flag" data-section="exit liquidity" data-entry="USDS:6">Notice: off-venue share &gt; 25% (entry USDS:6, first fired 2026-11-29)</p>
+
+<p class="flag" data-section="mechanism state" data-entry="USDS:7">Notice: mechanism near bound (entry USDS:7, first fired 2026-11-29)</p>
+<p class="flag" data-section="mechanism state" data-entry="USDS:9">Notice: liquidations switched off on an ilk (entry USDS:9, first fired 2026-11-29)</p>
+
+<p class="prose">Four stress rows, each a different way this ledger can lose: an allocator&#39;s credit loss, a depeg of the USDC held in the swap module, a crash in vault collateral, and a run on the swap module. Every row prints post-loss ledger coverage on the same basis as the baseline. Results are not comparable with other report types.</p>
+<p class="prose" title="stress.input.baseline_coverage">Baseline ledger coverage before any stress: 99.31%.</p>
+
+<h3>Row 1 — allocator loss</h3>
+<p class="prose">Most of the debt is credit to allocators that deploy it; a credit loss there passes to the ledger.</p>
+<p class="prose" title="cell.S1-h05.post_loss_coverage">If 5.00% of every allocator&#39;s net exposure (3.5B DAI) were lost, the loss would be 176.5M DAI and ledger coverage would fall from 99.31% to 96.46%. (headline)</p>
+<p class="prose" title="cell.S1-max.post_loss_coverage">If the largest allocator, Spark, lost its whole net exposure (2.0B DAI), ledger coverage would be 66.68%.</p>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="100%" role="img" aria-label="Row 1: ledger coverage after an allocator loss" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Row 1: ledger coverage after an allocator loss</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Row 1: ledger coverage after an allocator loss</text><line x1="90" y1="284" x2="910" y2="284" stroke="#6b7886"/><text x="90" y="40" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">ledger coverage after</text><rect x="141.3" y="85.1" width="102.5" height="198.9" fill="#1f5fa8"/><text x="192.5" y="105.1" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="600">98.74%</text><text x="192.5" y="306" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">1.00%</text><rect x="346.3" y="89.7" width="102.5" height="194.3" fill="#1f5fa8"/><text x="397.5" y="109.7" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="600">96.46%</text><text x="397.5" y="306" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">5.00%</text><rect x="551.3" y="95.4" width="102.5" height="188.6" fill="#1f5fa8"/><text x="602.5" y="115.4" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="600">93.62%</text><text x="602.5" y="306" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">10.00%</text><rect x="756.3" y="149.7" width="102.5" height="134.3" fill="#b07a2a"/><text x="807.5" y="169.7" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="600">66.68%</text><text x="807.5" y="306" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">Spark lost in full</text><line x1="90" y1="84" x2="910" y2="84" stroke="#b07a2a" stroke-dasharray="6 4"/><text x="910" y="62" font-size="12" text-anchor="end" fill="#7a5418" font-weight="normal">baseline 99.31%</text></svg></figure>
+<table class="striped"><tr><th>share of net exposure lost</th><th class="num">loss (DAI)</th><th class="num">bad debt ÷ net supply</th><th class="num">ledger coverage after</th></tr>
+<tr><td>1.00%</td><td class="num">35,302,465.61</td><td class="num">0.57%</td><td class="num" title="cell.S1-h01.post_loss_coverage">98.74%</td></tr>
+<tr><td>5.00%</td><td class="num">176,512,328.06</td><td class="num">2.84%</td><td class="num" title="cell.S1-h05.post_loss_coverage">96.46%</td></tr>
+<tr><td>10.00%</td><td class="num">353,024,656.13</td><td class="num">5.68%</td><td class="num" title="cell.S1-h10.post_loss_coverage">93.62%</td></tr>
+<tr><td>Spark, all</td><td class="num">2,027,073,946.65</td><td class="num">32.63%</td><td class="num" title="cell.S1-max.post_loss_coverage">66.68%</td></tr>
+</table>
+
+<h3>Row 2 — USDC depeg in the swap module</h3>
+<p class="prose">The swap module holds USDC 1:1; a USDC depeg is the module&#39;s loss and closes its exit.</p>
+<p class="prose" title="cell.S2-p93-f0.depeg_pressure_ratio">At a USDC price of 0.93 with no liquidity-provider flight, the loss on the pocket and on the inflow up to the module&#39;s ceiling would be 194.8M DAI, ledger coverage 96.58%, and the module-backed supply divided by the pools&#39; exit liquidity at a 2% price impact 26.78. (headline)</p>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Row 2: ledger coverage after a USDC depeg in the swap module" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Row 2: ledger coverage after a USDC depeg in the swap module</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Row 2: ledger coverage after a USDC depeg in the swap module</text><line x1="90" y1="264" x2="910" y2="264" stroke="#6b7886"/><line x1="90" y1="64" x2="90" y2="264" stroke="#6b7886"/><text x="90" y="50" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">ledger coverage after</text><line x1="90" y1="89" x2="910" y2="89" stroke="#b07a2a" stroke-dasharray="6 4"/><text x="910" y="81" font-size="12" text-anchor="end" fill="#7a5418" font-weight="normal">baseline 99.31%</text><polyline points="120,124.7 457.8,175.5 880,239" fill="none" stroke="#1f5fa8" stroke-width="2.5"/><circle cx="120" cy="124.7" r="5" fill="#1f5fa8"/><text x="120" y="144.7" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">98.18%</text><text x="120" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.97</text><circle cx="457.8" cy="175.5" r="5" fill="#1f5fa8"/><text x="457.8" y="195.5" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">96.58%</text><text x="457.8" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.93</text><circle cx="880" cy="239" r="5" fill="#1f5fa8"/><text x="880" y="259" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">94.58%</text><text x="880" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.88</text><text x="500" y="328" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">USDC price</text></svg></figure>
+<p class="meta">Loss and ledger coverage by USDC price (the same at every liquidity-provider flight)</p>
+<table class="striped"><tr><th>USDC price</th><th class="num">loss (DAI)</th><th class="num">ledger coverage after</th></tr>
+<tr><td>0.97</td><td class="num">83,476,156.74</td><td class="num" title="cell.S2-p97-f0.post_loss_coverage">98.18%</td></tr>
+<tr><td>0.93</td><td class="num">194,777,699.07</td><td class="num" title="cell.S2-p93-f0.post_loss_coverage">96.58%</td></tr>
+<tr><td>0.88</td><td class="num">333,904,626.98</td><td class="num" title="cell.S2-p88-f0.post_loss_coverage">94.58%</td></tr>
+</table>
+<p class="meta">Module-backed supply ÷ pool exit liquidity (times), by USDC price and liquidity-provider flight</p>
+<table class="striped"><tr><th>USDC price</th><th class="num">no flight</th><th class="num">flight 30.00%</th><th class="num">flight 60.00%</th></tr>
+<tr><td>0.97</td><td class="num" title="cell.S2-p97-f0.depeg_pressure_ratio">26.78</td><td class="num" title="cell.S2-p97-f30.depeg_pressure_ratio">48.00</td><td class="num" title="cell.S2-p97-f60.depeg_pressure_ratio">239.78</td></tr>
+<tr><td>0.93</td><td class="num" title="cell.S2-p93-f0.depeg_pressure_ratio">26.78</td><td class="num" title="cell.S2-p93-f30.depeg_pressure_ratio">48.00</td><td class="num" title="cell.S2-p93-f60.depeg_pressure_ratio">239.78</td></tr>
+<tr><td>0.88</td><td class="num" title="cell.S2-p88-f0.depeg_pressure_ratio">26.78</td><td class="num" title="cell.S2-p88-f30.depeg_pressure_ratio">48.00</td><td class="num" title="cell.S2-p88-f60.depeg_pressure_ratio">239.78</td></tr>
+</table>
+<p class="meta" title="exit.curve.s0.02.total exit.curve.s0.02.pool_depth exit.lp_flight_literal">Exit liquidity at a 2% price impact with no liquidity-provider flight: 2.1B DAI, of which the pools 103.9M DAI and the swap module's pocket the rest; row 2 takes the module out. LP capital assumed sticky; haircut grid 0% / 30% / 60% - assumed scenario modifier, not data-derived; LP flight modeled as single-sided withdrawal of the paired asset.</p>
+
+<h3>Row 3 — vault collateral crash</h3>
+<p class="prose">Vaults with on-chain liquidation are the minority sleeve; each ilk&#39;s loss is covered only by its own collateral, with liquidation capacity zero.</p>
+<p class="prose" title="cell.S3-d50.bad_debt">At a collateral price change of -50.00%, no bad debt would arise: each ilk&#39;s collateral still covers its debt, and ledger coverage stays at 99.31%. (headline)</p>
+<p class="prose" title="mech.lockstake.ink mech.lockstake.lssky_total_supply mech.lockstake.sky_held_by_engine">Lockstake collateral read from the ledger: 17,345,712,167.50 SKY across the engine&#39;s urns; lsSKY totalSupply 17,345,712,167.50; SKY held by the engine 7,908,477,544.87. The engine itself holds 7.9B SKY; the rest of the collateral is held outside the engine; location not read.</p>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Row 3: ledger coverage after a vault collateral crash" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Row 3: ledger coverage after a vault collateral crash</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Row 3: ledger coverage after a vault collateral crash</text><line x1="90" y1="264" x2="910" y2="264" stroke="#6b7886"/><line x1="90" y1="64" x2="90" y2="264" stroke="#6b7886"/><text x="90" y="50" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">ledger coverage after</text><line x1="90" y1="89" x2="910" y2="89" stroke="#b07a2a" stroke-dasharray="6 4"/><text x="910" y="81" font-size="12" text-anchor="end" fill="#7a5418" font-weight="normal">baseline 99.31%</text><polyline points="120,89 348,89 576,89 880,239" fill="none" stroke="#1f5fa8" stroke-width="2.5"/><circle cx="120" cy="89" r="5" fill="#1f5fa8"/><text x="120" y="109" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">99.31%</text><text x="120" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-20.00%</text><circle cx="348" cy="89" r="5" fill="#1f5fa8"/><text x="348" y="109" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">99.31%</text><text x="348" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-35.00%</text><circle cx="576" cy="89" r="5" fill="#1f5fa8"/><text x="576" y="109" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">99.31%</text><text x="576" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-50.00%</text><circle cx="880" cy="239" r="5" fill="#1f5fa8"/><text x="880" y="259" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">98.25%</text><text x="880" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">-70.00%</text><text x="500" y="328" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">fall in collateral prices</text></svg></figure>
+<table class="striped"><tr><th>fall in collateral prices</th><th class="num">absorbed by stUSDS (DAI)</th><th class="num">bad debt (DAI)</th><th class="num">bad debt ÷ net supply</th><th class="num">ledger coverage after</th></tr>
+<tr><td>-20.00%</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num" title="cell.S3-d20.post_loss_coverage">99.31%</td></tr>
+<tr><td>-35.00%</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num" title="cell.S3-d35.post_loss_coverage">99.31%</td></tr>
+<tr><td>-50.00%</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num" title="cell.S3-d50.post_loss_coverage">99.31%</td></tr>
+<tr><td>-70.00%</td><td class="num">28,852,168.44</td><td class="num">65,802,267.35</td><td class="num">1.06%</td><td class="num" title="cell.S3-d70.post_loss_coverage">98.25%</td></tr>
+</table>
+
+<h3>Row 4 — run on the swap module</h3>
+<p class="prose">The swap module is the one holder exit at par; a run tests it with the pools.</p>
+<p class="prose" title="cell.S4-x25.depeg_pressure_ratio">If 25.00% of free float (1.5B DAI) left in seven days, the module&#39;s pocket (2.0B DAI) would redeem 1.5B DAI; the rest divided by the pools&#39; exit liquidity at a 2% price impact would be 0, and ledger coverage after the run 99.08%. (headline)</p>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Row 4: ledger coverage after a run on the swap module" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Row 4: ledger coverage after a run on the swap module</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Row 4: ledger coverage after a run on the swap module</text><line x1="90" y1="264" x2="910" y2="264" stroke="#6b7886"/><line x1="90" y1="64" x2="90" y2="264" stroke="#6b7886"/><text x="90" y="50" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">ledger coverage after</text><line x1="90" y1="89" x2="910" y2="89" stroke="#b07a2a" stroke-dasharray="6 4"/><text x="910" y="81" font-size="12" text-anchor="end" fill="#7a5418" font-weight="normal">baseline 99.31%</text><polyline points="120,190.2 880,239" fill="none" stroke="#1f5fa8" stroke-width="2.5"/><circle cx="120" cy="190.2" r="5" fill="#1f5fa8"/><text x="120" y="210.2" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">99.08%</text><text x="120" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">25.00%</text><circle cx="880" cy="239" r="5" fill="#1f5fa8"/><text x="880" y="259" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">98.97%</text><text x="880" y="286" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">50.00%</text><text x="500" y="328" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">share of free float leaving in seven days</text></svg></figure>
+<table class="striped"><tr><th>share of free float leaving</th><th class="num">exit demand (DAI)</th><th class="num">redeemed at the module (DAI)</th><th class="num">rest ÷ pool exit liquidity (times)</th><th class="num">ledger coverage after</th></tr>
+<tr><td>25.00%</td><td class="num">1,543,827,599.19</td><td class="num">1,543,827,599.19</td><td class="num" title="cell.S4-x25.depeg_pressure_ratio">0</td><td class="num">99.08%</td></tr>
+<tr><td>50.00%</td><td class="num">3,087,655,198.38</td><td class="num">2,043,613,316.92</td><td class="num" title="cell.S4-x50.depeg_pressure_ratio">10.05</td><td class="num">98.97%</td></tr>
+</table>
+
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Exit liquidity in the frozen pool, by the price impact sellers accept" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Exit liquidity in the frozen pool, by the price impact sellers accept</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Exit liquidity in the frozen pool, by the price impact sellers accept</text><line x1="90" y1="256" x2="960" y2="256" stroke="#6b7886"/><line x1="90" y1="56" x2="90" y2="256" stroke="#6b7886"/><line x1="85" y1="256" x2="960" y2="256" stroke="#d9dee4"/><text x="82" y="260" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">0</text><line x1="85" y1="56" x2="960" y2="56" stroke="#d9dee4"/><text x="82" y="60" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">106.1M</text><text x="90" y="44" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">exit liquidity (DAI)</text><rect x="144.4" y="70.8" width="108.8" height="185.2" fill="#1f5fa8"/><text x="198.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.50%</text><text x="198.8" y="62.8" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">98.2M</text><rect x="361.9" y="64.5" width="108.8" height="191.5" fill="#1f5fa8"/><text x="416.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">1.00%</text><text x="416.3" y="56.5" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">101.6M</text><rect x="579.4" y="60" width="108.8" height="196" fill="#1f5fa8"/><text x="633.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">2.00%</text><text x="633.8" y="52" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">103.9M</text><rect x="796.9" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="851.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">5.00%</text><text x="851.3" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">106.1M</text><text x="525" y="300" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">price impact sellers accept</text><rect x="90" y="316" width="12" height="12" fill="#1f5fa8"/><text x="108" y="326" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">pool liquidity</text></svg></figure>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="100%" role="img" aria-label="Exit liquidity at the swap module&#x27;s pocket, by the price impact sellers accept" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Exit liquidity at the swap module&#x27;s pocket, by the price impact sellers accept</title><text x="20" y="22" font-size="15" text-anchor="start" fill="#1b2430" font-weight="600">Exit liquidity at the swap module&#x27;s pocket, by the price impact sellers accept</text><line x1="90" y1="256" x2="960" y2="256" stroke="#6b7886"/><line x1="90" y1="56" x2="90" y2="256" stroke="#6b7886"/><line x1="85" y1="256" x2="960" y2="256" stroke="#d9dee4"/><text x="82" y="260" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">0</text><line x1="85" y1="56" x2="960" y2="56" stroke="#d9dee4"/><text x="82" y="60" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">2.0B</text><text x="90" y="44" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">exit liquidity (DAI)</text><rect x="144.4" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="198.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">0.50%</text><text x="198.8" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">2.0B</text><rect x="361.9" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="416.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">1.00%</text><text x="416.3" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">2.0B</text><rect x="579.4" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="633.8" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">2.00%</text><text x="633.8" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">2.0B</text><rect x="796.9" y="56" width="108.8" height="200" fill="#1f5fa8"/><text x="851.3" y="278" font-size="13" text-anchor="middle" fill="#1b2430" font-weight="normal">5.00%</text><text x="851.3" y="48" font-size="12" text-anchor="middle" fill="#1b2430" font-weight="normal">2.0B</text><text x="525" y="300" font-size="12" text-anchor="middle" fill="#6b7886" font-weight="normal">price impact sellers accept</text><rect x="90" y="316" width="12" height="12" fill="#1f5fa8"/><text x="108" y="326" font-size="12" text-anchor="start" fill="#1b2430" font-weight="normal">swap module pocket</text></svg><figcaption>Exit liquidity by the price impact sellers accept: the frozen pool and the swap module&#39;s pocket.</figcaption></figure>
+
+<h3>Counterfactual lines</h3>
+<ul class="plain">
+<li>Row 2: governance halts the module at t = 0: no inflow</li>
+<li>Row 3: clippers live and clear at the shocked price: bad debt 0 above 100% ilk coverage</li>
+<li>Row 4: governance halts the module: capacity 0</li>
+</ul>
+</section>
+
+<section id="rules">
+<h2>Who can change the rules <span class="tip" tabindex="0" role="button" aria-label="Who holds each administrative power over the protocol&#39;s contracts and how long a change takes to take effect, read at block 26524140.">?<span class="tip-text" role="tooltip">Who holds each administrative power over the protocol&#39;s contracts and how long a change takes to take effect, read at block 26524140.</span></span></h2>
+<p class="prose">Whether the backing holds depends on who can mint, upgrade, replace an oracle or seize collateral: the DAO, through the pause, after 48 hours; each allocator, drawing within its vault&#39;s ceiling, immediately.</p>
+<ul class="plain"><li>Minting: the DAO, through the pause, can mint against any ilk and change its ceilings after 48 hours (<code>0xbe8e3e…98fb</code>).</li>
+<li>Contract upgrades: the DAO, through the pause, can upgrade USDS&#39;s implementation after 48 hours (<code>0xbe8e3e…98fb</code>).</li>
+<li>Minting: Grove (Bloom vault) and Grove can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately (<code>0x1369f7…91ba</code>, Grove (Bloom vault) and Grove's SubProxy).</li>
+<li>Minting: Prysm can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately (<code>0x24fdcd…78d3</code>, Prysm's SubProxy).</li>
+<li>Minting: Spark can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately (<code>0x3300f1…f8c4</code>, Spark's SubProxy).</li>
+<li>Minting: Nova can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately (<code>0x355cd9…c310</code>, Nova's SubProxy).</li>
+<li>Minting: Interval can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately (<code>0x56a9ba…4f5b</code>, Interval's SubProxy).</li>
+<li>Minting: Obex can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately (<code>0x8be042…8071</code>, Obex's SubProxy).</li>
+<li>Minting: Pattern can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately (<code>0xbc8959…4736</code>, Pattern's SubProxy).</li>
+<li>Oracle settings: the DAO can stop an oracle immediately; replacing one takes 48 hours (<code>0x76416a…a14f</code>).</li>
+<li>Oracle settings: the DAO, through the pause, can install a new oracle after 48 hours (<code>0xbe8e3e…98fb</code>).</li>
+<li>Seizing assets: the DAO, through the pause, can take vault collateral after 48 hours (<code>0xbe8e3e…98fb</code>).</li>
+<li>Pausing: the DAO can halt the swap module and stop liquidations, immediately (<code>0x467b32…b425</code>).</li>
+<li>Debt ceilings: the DAO can cut a debt ceiling to zero, immediately (<code>0x9c257e…0c10</code>).</li>
+<li>Risk parameters: the rate setters can move rates within their bounds, after a cooldown (<code>0xc8b61d…49a9</code>).</li>
+<li>Blacklisting addresses: no holder.</li>
+<li>Freezing assets: no holder.</li>
+</ul>
+<p class="meta" title="mech.stopped.lsev2_sky_a">Liquidations switched off on LSEV2-SKY-A (its clipper&#39;s stopped() reads 3).</p>
+<p class="meta" title="mech.psm_tin mech.psm_tout">Swap fees at this block: 0 to enter, 0 to exit (fees could change).</p>
+<h3>Who can redeem</h3>
+<p class="prose" title="redemption.r8 mech.psm_pocket_gem">One path: the swap module, on-chain, open to anyone, paying USDC at face value with no minimum; it can be paused and is limited to the USDC in its pocket (2.0B USDC). Enforceability: enforceable on-chain unless governance pauses the module, and only up to the USDC in its pocket. The holder has no legal claim against any party. The converter between DAI and USDS, emergency shutdown and the allocators are disclosure lines, not paths.</p>
+</section>
+
+<!-- behavioral:begin -->
+<section class="behavioral" id="behavioral">
+<h2>How it trades <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s view of how this token trades, fetched at the time shown under the chart; not read at this report&#x27;s block and not verified by this pipeline.">?<span class="tip-text" role="tooltip">Webacy&#x27;s view of how this token trades, fetched at the time shown under the chart; not read at this report&#x27;s block and not verified by this pipeline.</span></span></h2>
+<div class="cards">
+  <div class="card"><div class="card-label">Peg price <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s latest price for the token, against its $1 peg.">?<span class="tip-text" role="tooltip">Webacy&#x27;s latest price for the token, against its $1 peg.</span></span></div><div class="card-value">1.0000</div></div>
+  <div class="card"><div class="card-label">Deviation from peg <span class="tip" tabindex="0" role="button" aria-label="How far that price sits from the peg, in basis points (100 bp = 1%).">?<span class="tip-text" role="tooltip">How far that price sits from the peg, in basis points (100 bp = 1%).</span></span></div><div class="card-value">+0.4 bp</div></div>
+  <div class="card"><div class="card-label">Webacy depeg score <span class="tip" tabindex="0" role="button" aria-label="Webacy&#x27;s 0–100 depeg risk score; higher is riskier. Its tiers: ok 0–24, watch 25–49, warning 50–69, critical 70–100.">?<span class="tip-text" role="tooltip">Webacy&#x27;s 0–100 depeg risk score; higher is riskier. Its tiers: ok 0–24, watch 25–49, warning 50–69, critical 70–100.</span></span></div><div class="card-value">2 of 100</div><div class="card-note">tier ok</div></div>
+  <div class="card"><div class="card-label">DEX liquidity <span class="tip" tabindex="0" role="button" aria-label="Liquidity Webacy counts for the token across decentralised-exchange pools, with its depth tier.">?<span class="tip-text" role="tooltip">Liquidity Webacy counts for the token across decentralised-exchange pools, with its depth tier.</span></span></div><div class="card-value">$209.0M</div><div class="card-note">depth deep</div></div>
+  <div class="card"><div class="card-label">Supply change, 7 days <span class="tip" tabindex="0" role="button" aria-label="Net tokens minted less burned over seven days, per Webacy.">?<span class="tip-text" role="tooltip">Net tokens minted less burned over seven days, per Webacy.</span></span></div><div class="card-value">not reported by Webacy</div></div>
+  <div class="card"><div class="card-label">Top-10 holder share <span class="tip" tabindex="0" role="button" aria-label="Share of supply held by the ten largest organic holders, with exchanges, bridges, pools and protocol contracts excluded, with Webacy&#x27;s risk band.">?<span class="tip-text" role="tooltip">Share of supply held by the ten largest organic holders, with exchanges, bridges, pools and protocol contracts excluded, with Webacy&#x27;s risk band.</span></span></div><div class="card-value">4.7%</div><div class="card-note">risk band low</div></div>
+</div>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="100%" role="img" aria-label="Peg deviation over seven days, in basis points" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Peg deviation over seven days, in basis points</title><text x="80" y="24" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">+2.3 bp</text><text x="80" y="99.6" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">0</text><text x="80" y="194" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">−2.9 bp</text><line x1="90" y1="95.6" x2="960" y2="95.6" stroke="#6b7886" stroke-dasharray="6 4"/><line x1="90" y1="20" x2="90" y2="190" stroke="#d9dee4"/><polyline points="90,114.2 91.7,115.2 93.5,68.7 95.2,69.7 96.9,75.5 98.6,79.3 100.4,65.1 102.1,85.9 103.9,90.8 105.6,87.3 107.3,86.1 109,140 110.8,87.2 112.5,114.6 114.2,111.9 116,108.7 117.7,106.2 119.4,82.7 121.2,65.6 122.9,94.1 124.6,105.4 126.3,124.7 128.1,108.6 129.8,86.4 131.6,73.5 133.3,116.7 135,100.5 136.7,75.7 138.4,94.7 140.1,63.1 141.9,70 143.6,85.3 145.4,90 147.1,86.9 148.8,86.1 150.6,88.9 152.4,80.8 154.1,89.7 155.8,68.9 157.5,85.4 159.2,75.6 161,95.6 162.7,82.2 164.4,74.1 166.1,71.8 167.9,91.2 169.6,74 171.3,112.7 173,82.3 174.8,127.8 176.5,127.8 178.2,122.3 179.9,127.8 181.7,132.1 183.4,120 185.1,120.8 186.9,117.6 188.6,112.7 190.3,111.9 192.1,105.5 193.8,121.6 195.5,118.4 197.3,114.3 199,120 200.7,64.7 202.4,111.1 204.1,74.7 205.9,72.2 207.6,127 209.4,64.3 211.1,111.7 212.9,99.1 214.6,77.9 216.3,87.1 218,117.6 221.4,70.5 223.2,109.5 224.9,112.2 226.6,111.1 228.4,125.6 230.1,116.7 231.9,107.8 233.6,107.9 235.3,90.6 237,115.1 238.8,128.8 240.5,123.2 242.3,120.8 243.9,111.9 245.7,117.6 247.4,127.2 249.1,111.1 250.8,119.2 252.6,82 254.4,84.5 256.1,106.1 257.8,124.8 259.5,114.3 261.2,156.4 263,144.8 264.7,145.8 266.5,156.1 268.2,130.4 269.9,135 271.6,125.1 273.4,112.6 275.1,97.4 276.8,97.7 278.5,99 280.3,120.3 282,134.5 283.7,139.8 285.5,106.3 287.2,111.6 288.9,84 290.6,119.2 292.4,81.1 294.1,127.2 295.9,113.9 297.6,149.8 299.3,101.4 301.1,132.7 302.8,104.3 304.5,125.7 306.2,116.9 307.9,111.9 309.7,117.6 311.4,111.7 313.1,137.6 314.9,82.5 316.6,126.5 318.3,125.9 320.1,121.6 321.8,127.8 323.5,86.8 325.2,86.7 326.9,136.3 328.7,127.8 330.4,127.8 332.2,127.8 333.9,138.1 335.6,139.4 337.3,88.6 339.1,123 340.8,114.4 342.5,117.1 344.3,126.5 346,124.5 347.7,98.1 349.4,146.6 351.2,134.8 352.9,114.2 354.6,121.6 356.4,149.7 358.1,112.8 359.8,102.2 361.6,124 363.3,149 365,127.4 366.8,132.1 368.5,122.8 370.2,117.8 371.9,169.8 373.7,167.4 375.4,142.6 377.1,140.5 378.9,163.5 380.6,140.2 382.4,132.1 384.1,128.1 385.8,125.9 387.5,135.2 389.2,134.3 391,133.2 392.7,136.1 394.5,138 396.2,146.6 398,132.8 399.6,108.7 401.4,150.9 403.1,149 404.9,137.7 406.5,129.1 408.3,125.6 410,124.8 411.7,147 413.4,164.1 415.2,144.1 416.9,183 418.6,134.2 420.4,186.8 422.1,173 423.8,185.9 425.5,167.4 427.3,164.8 429,174.6 430.8,160.9 432.5,122.6 434.3,144.2 436,120.2 437.7,138.7 439.4,141.7 441.2,110.1 442.9,160.3 444.7,115.6 446.3,151.4 448.1,162.7 449.8,140 451.5,95.6 453.3,91 454.9,138.5 456.6,128.9 458.4,83.4 460.1,79.4 461.9,70.7 463.6,111.4 465.3,69.7 467,62 468.9,61.9 470.5,61.4 472.3,76.9 474.1,69.3 475.7,124 477.5,71 479.2,124 480.9,67.9 482.7,63.6 484.4,71.2 486.1,79.6 487.8,115.9 489.5,128.8 491.3,111.1 493,77.6 494.7,64.2 496.5,83.5 498.2,85.6 499.9,69.3 501.7,77.8 503.4,133.7 505.2,99.3 506.9,154.7 508.6,88.4 510.3,90.1 512,115.2 513.8,80.7 515.5,93.3 517.3,134.5 519,112.1 520.7,97.7 522.5,121.6 524.2,81.7 525.9,85.5 527.6,123.2 529.3,80.8 531.1,123.2 532.9,70.8 534.5,81.8 536.2,74.4 538,83.4 539.7,81.5 541.4,70.2 543.2,82.8 545,80.5 546.6,62.9 548.4,81.3 550.1,87.9 551.8,90 553.5,88.2 555.3,92.7 557,89 558.7,83.7 560.5,76 562.2,68.1 563.9,70.3 565.7,69.5 567.4,73.6 569.1,70.7 570.8,71.3 572.6,94.8 574.3,76.3 576,69.3 577.7,80.4 579.5,60.4 581.2,70.4 582.9,70.9 584.6,67.7 586.4,64.8 588.1,73.4 589.9,109.6 591.6,67.5 593.3,58.1 595.1,104.7 596.9,58.2 598.5,37.7 600.2,105.5 601.9,44.5 603.7,51.8 605.4,52.4 607.2,68.9 608.9,61 610.6,111.7 612.4,61.1 614.1,57 615.8,118.9 617.5,111.7 619.3,90.2 621,101.4 622.7,86.9 624.5,77.2 626.2,79.4 627.9,100.6 629.7,127.8 631.4,71.6 633.1,52.2 634.8,93.3 636.6,79.4 638.3,100.6 640.2,97.3 641.7,78.8 643.5,114.9 645.2,91.7 647,91.7 648.7,92.5 650.4,96.5 652.1,95.6 653.9,95.6 655.6,102 657.4,144 659.1,75.7 660.7,69.2 662.5,87.6 664.3,103 666,141.6 667.7,73.5 669.4,112.6 671.2,115.1 672.9,97.3 674.6,144 676.3,94.9 678.1,77.2 679.8,84.4 681.5,110.2 683.3,62.4 685,65.1 686.8,127.8 688.5,65.4 690.2,96.1 691.9,63.5 693.7,65.2 695.4,66.2 697.1,79.6 698.8,47.4 700.6,89.3 702.3,112.7 704,107.8 705.7,52.7 707.5,90.9 709.2,74.1 710.9,131.2 712.7,108.6 714.4,127.8 716.1,111.7 717.9,97.3 719.6,92.5 721.3,126.3 723,127.4 724.8,126.3 726.6,126.3 728.3,133.9 730.1,122 731.7,117.3 733.5,111.3 735.2,114.8 736.9,118.4 738.6,128.7 740.3,133.8 742.1,123.1 743.8,128.9 745.6,104.5 747.3,80.4 749,74.8 750.7,77.6 752.5,73 754.2,85 755.9,81.7 757.6,81 759.4,86.4 761.2,80.6 762.9,83.1 764.6,82.6 766.3,117.4 768,82.5 769.7,110.2 771.5,80.5 773.2,69.6 774.9,75.4 776.6,76.3 778.4,115.8 780.1,73.1 781.9,95.7 783.6,51.2 785.3,75.1 787.1,77.5 788.8,96.5 790.5,77.7 792.3,83.6 793.9,106.9 795.7,72.2 797.5,79.6 799.1,70.8 800.9,89.9 802.6,91 804.3,90.2 806,82 807.8,75.2 809.5,71.6 811.2,90.9 813,79.8 814.7,78.1 816.4,86.3 818.2,88.3 819.9,90.2 821.7,85.7 823.3,75.6 825,77.5 826.8,90.3 828.5,82.9 830.2,83.4 832,90.2 833.7,90.7 835.5,121.5 837.2,79.8 838.9,79.9 840.6,124.7 842.4,125.5 844.1,88.3 845.8,79.8 847.5,73.9 849.3,110.2 851,73.3 852.8,79.6 854.5,77.1 856.2,69.5 857.9,108.6 859.7,73 861.4,69 863.1,68.6 864.9,68.4 866.6,61 868.3,68.5 870.1,63.9 871.8,66.2 873.5,80.8 875.3,74.6 877,64.1 878.7,52.2 880.4,75.9 882.2,68.7 883.9,74.3 885.6,103.8 887.3,111 889.1,169.8 890.8,52.2 892.5,57.3 894.2,56.6 896,190 897.7,58 899.5,111.8 901.2,64.9 902.9,112.6 904.6,62 906.4,73.2 908.1,49 910,52.5 911.6,48.2 913.3,131.2 915,136.8 916.8,105.4 918.5,115.9 920.2,42.8 922,59.5 923.7,142.5 925.4,56.5 927.1,20 928.9,64.4 930.6,61.1 932.3,37.7 934,128 935.8,56.2 937.5,130.4 939.3,65.6 941,46.8 942.7,123.2 944.4,129.6 946.2,71.2 947.9,72.3 949.6,70 951.3,71.6 953.1,125.6 954.8,63.1 956.5,115.9 958.3,80.6 960,83.1" fill="none" stroke="#1f5fa8" stroke-width="2"/><text x="90" y="214" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">11-23 07:37</text><text x="960" y="214" font-size="12" text-anchor="end" fill="#6b7886" font-weight="normal">11-30 07:17</text></svg><figcaption>7-day max |deviation|: 2.9 bp</figcaption></figure>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<figure style="flex:1 1 420px;min-width:0;margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 260" width="100%" role="img" aria-label="Liquidity by Ethereum DEX pool" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Liquidity by Ethereum DEX pool</title><path d="M130,20 A110,110 0 0 1 144.4,239.1 L138.6,195.4 A66,66 0 0 0 130,64 Z" fill="#1f5fa8" stroke="#ffffff" stroke-width="1.5"/><path d="M144.4,239.1 A110,110 0 0 1 22.1,151.2 L65.2,142.7 A66,66 0 0 0 138.6,195.4 Z" fill="#1e6b34" stroke="#ffffff" stroke-width="1.5"/><path d="M22.1,151.2 A110,110 0 0 1 101.6,23.7 L113,66.2 A66,66 0 0 0 65.2,142.7 Z" fill="#8a5a00" stroke="#ffffff" stroke-width="1.5"/><path d="M101.6,23.7 A110,110 0 0 1 126.6,20.1 L128,64 A66,66 0 0 0 113,66.2 Z" fill="#9b2c22" stroke="#ffffff" stroke-width="1.5"/><path d="M126.6,20.1 A110,110 0 0 1 127.5,20 L128.5,64 A66,66 0 0 0 128,64 Z" fill="#1b2430" stroke="#ffffff" stroke-width="1.5"/><path d="M127.5,20 A110,110 0 0 1 130,20 L130,64 A66,66 0 0 0 128.5,64 Z" fill="#5d6b79" stroke="#ffffff" stroke-width="1.5"/><rect x="262" y="29" width="12" height="12" fill="#1f5fa8" rx="2"/><text x="282" y="40" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">PYUSD/USDS</text><text x="282" y="55" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$100.1M · 47.9%</text><rect x="262" y="63" width="12" height="12" fill="#1e6b34" rx="2"/><text x="282" y="74" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">USDT/USDS</text><text x="282" y="89" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$50.1M · 24.0%</text><rect x="262" y="97" width="12" height="12" fill="#8a5a00" rx="2"/><text x="282" y="108" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">RLUSD/USDS</text><text x="282" y="123" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$50.0M · 23.9%</text><rect x="262" y="131" width="12" height="12" fill="#9b2c22" rx="2"/><text x="282" y="142" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">USDS/SKY</text><text x="282" y="157" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$7.6M · 3.7%</text><rect x="262" y="165" width="12" height="12" fill="#1b2430" rx="2"/><text x="282" y="176" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">SKY/USDS</text><text x="282" y="191" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$276.9k · 0.1%</text><rect x="262" y="199" width="12" height="12" fill="#5d6b79" rx="2"/><text x="282" y="210" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">other listed pools</text><text x="282" y="225" font-size="12" text-anchor="start" fill="#6b7886" font-weight="normal">$743.9k · 0.4%</text></svg><figcaption>Share of liquidity among the 10 Ethereum pools Webacy lists, $208.9M</figcaption></figure>
+</div>
+<figure class="wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 110" width="100%" role="img" aria-label="Share of supply by holder group" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"><title>Share of supply by holder group</title><rect x="20" y="16" width="44.6" height="34" fill="#1f5fa8"/><rect x="64.6" y="16" width="8.6" height="34" fill="#8a5a00"/><rect x="73.3" y="16" width="906.7" height="34" fill="#5d6b79"/><rect x="20" y="74" width="12" height="12" fill="#1f5fa8" rx="2"/><text x="38" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">top 10: 4.7%</text><rect x="340" y="74" width="12" height="12" fill="#8a5a00" rx="2"/><text x="358" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">holders 11–30: 0.9%</text><rect x="660" y="74" width="12" height="12" fill="#5d6b79" rx="2"/><text x="678" y="85" font-size="13" text-anchor="start" fill="#1b2430" font-weight="normal">all others: 94.5%</text></svg><figcaption>Share of supply held, 17,610 holders</figcaption></figure>
+<details class="markets"><summary>DEX pools, top 10 by liquidity</summary>
+<table class="striped"><tr><th class="num">#</th><th>DEX</th><th>pair</th><th class="num">liquidity</th><th class="num">24h volume</th><th>pool</th></tr>
+<tr><td class="num">1</td><td>Uniswap v4</td><td>PYUSD/USDS</td><td class="num">$100.1M</td><td class="num">$16.0M</td><td><code title="0xe63e32b2ae40601662f760d6bf5d771057324fbd97784fe1d3717069f7b75d45">0xe63e…5d45</code></td></tr>
+<tr><td class="num">2</td><td>Uniswap v4</td><td>USDT/USDS</td><td class="num">$50.1M</td><td class="num">$73.0M</td><td><code title="0x3b1b1f2e775a6db1664f8e7d59ad568605ea2406312c11aef03146c0cf89d5b9">0x3b1b…d5b9</code></td></tr>
+<tr><td class="num">3</td><td>Uniswap v4</td><td>RLUSD/USDS</td><td class="num">$50.0M</td><td class="num">$5.4M</td><td><code title="0x9035721b23481db3888fd201b9c2b26dbc3af60258bca65e669f2ed98dc8eb4f">0x9035…eb4f</code></td></tr>
+<tr><td class="num">4</td><td>uniswap_v2</td><td>USDS/SKY</td><td class="num">$7.6M</td><td class="num">$1.1M</td><td><code title="0x2621cc0b3f3c079c1db0e80794aa24976f0b9e3c">0x2621…9e3c</code></td></tr>
+<tr><td class="num">5</td><td>Uniswap v4</td><td>SKY/USDS</td><td class="num">$276.9k</td><td class="num">$46.0k</td><td><code title="0xb430025c83e20b33225d0b2ec6db4362756265ff3ea933530b119423df79e85d">0xb430…e85d</code></td></tr>
+<tr><td class="num">6</td><td>Curve</td><td>USDS/stUSDS</td><td class="num">$206.1k</td><td class="num">$497.5k</td><td><code title="0x2c7c98a3b1582d83c43987202aeff638312478ae">0x2c7c…78ae</code></td></tr>
+<tr><td class="num">7</td><td>Uniswap v4</td><td>USDR/USDS</td><td class="num">$198.2k</td><td class="num">$1.5k</td><td><code title="0x88918ae75c91ff4f647743c1ff4ecb2ceded279355e8ca9b392bc63f75f44d05">0x8891…4d05</code></td></tr>
+<tr><td class="num">8</td><td>Uniswap v3</td><td>stUSDS/USDS</td><td class="num">$158.2k</td><td class="num">$23.3k</td><td><code title="0x34cfc4f67be9c6b95567c80b94c2ec9477496443">0x34cf…6443</code></td></tr>
+<tr><td class="num">9</td><td>Uniswap v4</td><td>frxUSD/USDS</td><td class="num">$99.6k</td><td class="num">$1.1M</td><td><code title="0x9edf5d6cec09a3c4886993b7b341d1a0a82ac668a6dfbb097cbb19cf6652d9c4">0x9edf…d9c4</code></td></tr>
+<tr><td class="num">10</td><td>metric-ethereum</td><td>USDS/USDT</td><td class="num">$81.8k</td><td class="num">$1.7M</td><td><code title="0x1b3c6a93eb517a34bdba9ead799080c989e52cae">0x1b3c…2cae</code></td></tr>
+</table></details>
+<p class="meta attribution">Behavioral data: Webacy, fetched 2026-11-30 07:28 UTC. Fetched, not computed or verified by this pipeline.</p>
+</section>
+<!-- behavioral:end -->
+<section id="check">
+<h2>How to check this <span class="tip" tabindex="0" role="button" aria-label="Every figure is pinned to block 26524140; the verify page lists the calls that reproduce them.">?<span class="tip-text" role="tooltip">Every figure is pinned to block 26524140; the verify page lists the calls that reproduce them.</span></span></h2>
+<p class="prose">Every read for this report is pinned to its block. The ledger identity (total debt equals the ilks&#39; debt plus unbacked debt) is checked at every run and stops the pipeline if it does not close. <a href="verify.html">Verify page</a> · report fingerprint <code title="ff4d04a0bb71f95cbe283586c7f81cf99e1944ad5ddf2d357083c0621eef3f13">ff4d04a0bb71f95c</code></p>
+<p class="prose">The behavioral tier — how the token trades — is shown under "How it trades", from Webacy's data fetched at a timestamp rather than read at this report's block. This report is the structural tier only: what backs the token, how far that backing can be checked on-chain, and how it holds up under stress.</p>
+</section>
+
+
+<h2 class="specialists">Detail for specialists</h2>
+
+<details id="supply"><summary>The ledger: supply, own-held units and net supply</summary>
+<p class="meta" title="supply.supply_ruled supply.line.dai supply.line.usds supply.line.pot_rad supply.line.other_rad">Gross supply (all internal DAI outside the Vow) 7,601,252,465.54: DAI totalSupply 4,315,189,494.78, USDS totalSupply 3,103,227,994.96, the savings module 182,311,820.21, internal DAI at other addresses 523,155.59.</p>
+<table class="striped"><tr><th>figure</th><th class="num">value</th></tr>
+<tr><td title="ledger.vat_debt">total debt in the ledger</td><td class="num">8,334,872,410.22</td></tr>
+<tr><td title="ledger.vice">debt with no ilk behind it (unbacked)</td><td class="num">776,756,494.89</td></tr>
+<tr><td title="ledger.sum_ilk_debt">debt of all ilks</td><td class="num">7,558,115,915.33</td></tr>
+<tr><td title="ledger.residual">ledger identity residual</td><td class="num">0.0000</td></tr>
+<tr><td title="ledger.buffer.vow_dai">surplus held by the Vow</td><td class="num">733,619,944.67</td></tr>
+<tr><td title="ledger.buffer.vow_sin">bad debt queued at the Vow</td><td class="num">776,756,494.89</td></tr>
+<tr><td title="ledger.buffer.buffer">surplus buffer (surplus less bad debt)</td><td class="num">-43,136,550.22</td></tr>
+<tr><td title="ledger.buffer.khump">surplus buffer payout floor</td><td class="num">-200,000,000.00</td></tr>
+<tr><td title="supply.line.dai">DAI totalSupply</td><td class="num">4,315,189,494.78</td></tr>
+<tr><td title="supply.line.usds">USDS totalSupply</td><td class="num">3,103,227,994.96</td></tr>
+<tr><td title="supply.line.pot_rad">DAI in the savings module</td><td class="num">182,311,820.21</td></tr>
+<tr><td title="supply.line.other_rad">internal DAI at other addresses</td><td class="num">523,155.59</td></tr>
+<tr><td title="supply.total_supply">DAI and USDS totalSupply</td><td class="num">7,418,417,489.75</td></tr>
+<tr><td title="supply.supply_ruled">gross supply (all internal DAI outside the Vow)</td><td class="num">7,601,252,465.54</td></tr>
+<tr><td title="supply.origination_sum">debt of all ilks (originated supply)</td><td class="num">7,558,115,915.33</td></tr>
+<tr><td title="supply.residual">gross supply less ilk debt</td><td class="num">43,136,550.22</td></tr>
+<tr><td title="supply.residual_unexplained">of which unexplained</td><td class="num">0.0000</td></tr>
+<tr><td title="net.gross">gross supply</td><td class="num">7,601,252,465.54</td></tr>
+<tr><td title="net.module_dai">swap module&#39;s pre-minted DAI</td><td class="num">786,490,634.12</td></tr>
+<tr><td title="net.own_out">allocators&#39; own units, up to each one&#39;s debt</td><td class="num">602,496,801.06</td></tr>
+<tr><td title="net.own_above_debt">allocators&#39; own units above their debt (stay in net supply)</td><td class="num">10,325,330.51</td></tr>
+<tr><td title="net.net">net supply</td><td class="num">6,212,265,030.36</td></tr>
+<tr><td title="net.own.grove">own units held, Grove</td><td class="num">28,770,208.96</td></tr>
+<tr><td title="net.own.interval">own units held, Interval</td><td class="num">0</td></tr>
+<tr><td title="net.own.nova">own units held, Nova</td><td class="num">10,325,330.51</td></tr>
+<tr><td title="net.own.obex">own units held, Obex</td><td class="num">25,821,450.28</td></tr>
+<tr><td title="net.own.pattern">own units held, Pattern</td><td class="num">0</td></tr>
+<tr><td title="net.own.prysm">own units held, Prysm</td><td class="num">10,112,256.68</td></tr>
+<tr><td title="net.own.spark">own units held, Spark</td><td class="num">537,792,885.14</td></tr>
+<tr><td title="coverage.ledger">ledger coverage</td><td class="num">99.31%</td></tr>
+<tr><td title="coverage.reconciliation.gap">net supply less capped backing</td><td class="num">43,136,550.22</td></tr>
+<tr><td title="coverage.reconciliation.buffer_wad">surplus buffer</td><td class="num">-43,136,550.22</td></tr>
+<tr><td title="coverage.reconciliation.difference">difference between the two</td><td class="num">0.0000</td></tr>
+</table>
+<table class="striped"><tr><th>lock-and-mint escrow</th><th>chain</th><th class="num">DAI + USDS held</th></tr>
+<tr><td><code>0xa10c7c…9400</code></td><td>Arbitrum</td><td class="num" title="supply.bridge.0.amount">15,159,686.80</td></tr>
+<tr><td><code>0x7f311a…9ef3</code></td><td>Base</td><td class="num" title="supply.bridge.1.amount">4,075,101.08</td></tr>
+<tr><td><code>0x467194…6c65</code></td><td>Optimism</td><td class="num" title="supply.bridge.2.amount">13,424,404.89</td></tr>
+<tr><td><code>0x043746…585c</code></td><td>Starknet</td><td class="num" title="supply.bridge.3.amount">373,857.85</td></tr>
+<tr><td><code>0x1196f6…566a</code></td><td>Unichain</td><td class="num" title="supply.bridge.4.amount">10,179.19</td></tr>
+<tr><td><code>0x1e1d42…01b8</code></td><td>LayerZero OFT (other chains)</td><td class="num" title="supply.bridge.5.amount">3,911,403.81</td></tr>
+</table>
+<p class="meta">6 lock-and-mint escrows (every chainlog *_ESCROW and USDS_OFT) hold DAI and USDS inside totalSupply; sUSDS shares in the escrows are printed, not added</p>
+<table class="striped"><tr><th>lockstake (ledger read)</th><th class="num">value</th></tr>
+<tr><td title="mech.lockstake.ink">lockstake collateral in the ledger (SKY)</td><td class="num">17,345,712,167.50</td></tr>
+<tr><td title="mech.lockstake.urns">lockstake vaults (urns)</td><td class="num">7,130</td></tr>
+<tr><td title="mech.lockstake.lssky_total_supply">lsSKY totalSupply</td><td class="num">17,345,712,167.50</td></tr>
+<tr><td title="mech.lockstake.sky_held_by_engine">SKY held by the lockstake engine</td><td class="num">7,908,477,544.87</td></tr>
+</table>
+<p class="meta">Near-bound readings (value divided by bound; the notice fires at 0.80):</p>
+<table class="striped"><tr><th>instance</th><th class="num">value ÷ bound</th></tr>
+<tr><td title="mech.near.auto_line_allocator_bloom_a">Grove (Bloom vault) debt ÷ its auto-line ceiling</td><td class="num">0.24</td></tr>
+<tr><td title="mech.near.auto_line_allocator_grove_a">Grove debt ÷ its auto-line ceiling</td><td class="num">0.09</td></tr>
+<tr><td title="mech.near.auto_line_allocator_interval_a">Interval debt ÷ its auto-line ceiling</td><td class="num">0</td></tr>
+<tr><td title="mech.near.auto_line_allocator_obex_a">Obex debt ÷ its auto-line ceiling</td><td class="num">0.08</td></tr>
+<tr><td title="mech.near.auto_line_allocator_pattern_a">Pattern debt ÷ its auto-line ceiling</td><td class="num">0</td></tr>
+<tr><td title="mech.near.auto_line_allocator_prysm_a">Prysm debt ÷ its auto-line ceiling</td><td class="num">0.25</td></tr>
+<tr><td title="mech.near.auto_line_allocator_spark_a">Spark debt ÷ its auto-line ceiling</td><td class="num">0.26</td></tr>
+<tr><td title="mech.near.auto_line_lite_psm_usdc_a">swap module debt ÷ its auto-line ceiling</td><td class="num">0.28</td></tr>
+<tr><td title="mech.near.stusds_line">lockstake debt ÷ the ceiling stUSDS can set</td><td class="num">0.84</td></tr>
+<tr><td title="mech.near.surplus_buffer">surplus buffer ÷ its payout floor (both negative)</td><td class="num">0.22</td></tr>
+</table>
+</details>
+
+<details id="tree-nodes"><summary>Every node, its value and its label</summary>
+<table class="striped"><tr><th>node</th><th>sleeve</th><th>label</th><th>note</th><th class="num">counted value (DAI)</th><th class="num">share of backing</th></tr>
+
+<tr><td>USDC (swap module)</td><td>swap module</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.usdc_swap_module.value">2,043,613,276.84</td><td class="num" title="tree.node.usdc_swap_module.share">33.1%</td></tr>
+
+<tr><td>Grove (Bloom vault): not read on mainnet</td><td>allocator, unread remainder</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.allocator_bloom_a_vault_remainder.value">1,179,633,670.84</td><td class="num" title="tree.node.allocator_bloom_a_vault_remainder.share">19.1%</td></tr>
+
+<tr><td>Spark: not read on mainnet</td><td>allocator, unread remainder</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.allocator_spark_a_vault_remainder.value">908,810,188.18</td><td class="num" title="tree.node.allocator_spark_a_vault_remainder.share">14.7%</td></tr>
+
+<tr><td>Spark: USDS lent in SparkLend</td><td>allocator, one layer down</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.spusds_allocator_spark_a_vault.value">587,447,234.26</td><td class="num" title="tree.node.spusds_allocator_spark_a_vault.share">9.5%</td></tr>
+
+<tr><td>WETH</td><td>collateral vault</td><td>Checkable on-chain</td><td></td><td class="num" title="tree.node.weth.value">357,018,335.26</td><td class="num" title="tree.node.weth.share">5.8%</td></tr>
+
+<tr><td>Spark: USDT lent in SparkLend</td><td>allocator, one layer down</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.spusdt_allocator_spark_a_vault.value">276,999,731.11</td><td class="num" title="tree.node.spusdt_allocator_spark_a_vault.share">4.5%</td></tr>
+
+<tr><td>Spark: DAI lent in SparkLend</td><td>allocator, one layer down</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.spdai_allocator_spark_a_vault.value">236,427,145.94</td><td class="num" title="tree.node.spdai_allocator_spark_a_vault.share">3.8%</td></tr>
+
+<tr><td>Obex: Maple syrupUSDC</td><td>allocator, one layer down</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.syrupusdc_allocator_obex_a_vault.value">181,431,479.32</td><td class="num" title="tree.node.syrupusdc_allocator_obex_a_vault.share">2.9%</td></tr>
+
+<tr><td>SKY (lockstake): Sky&#39;s own governance token</td><td>lockstake vault</td><td>Checkable on-chain</td><td>Sky&#39;s own governance token; liquidations switched off</td><td class="num" title="tree.node.sky_lockstake.value">158,945,009.70</td><td class="num" title="tree.node.sky_lockstake.share">2.6%</td></tr>
+
+<tr><td>Grove: not read on mainnet</td><td>allocator, unread remainder</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.allocator_grove_a_vault_remainder.value">127,203,870.13</td><td class="num" title="tree.node.allocator_grove_a_vault_remainder.share">2.1%</td></tr>
+
+<tr><td>RWA009-A</td><td>RWA vault (off-chain loan)</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.rwa009_a.value">49,615,060.51</td><td class="num" title="tree.node.rwa009_a.share">0.8%</td></tr>
+
+<tr><td>Spark: USDC lent in SparkLend</td><td>allocator, one layer down</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.spusdc_allocator_spark_a_vault.value">17,389,647.16</td><td class="num" title="tree.node.spusdc_allocator_spark_a_vault.share">0.3%</td></tr>
+
+<tr><td>RWA002-A</td><td>RWA vault (off-chain loan)</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.rwa002_a.value">14,065,078.87</td><td class="num" title="tree.node.rwa002_a.share">0.2%</td></tr>
+
+<tr><td>wstETH</td><td>collateral vault</td><td>Verifiable on another layer, not verified here</td><td></td><td class="num" title="tree.node.wsteth.value">9,525,750.42</td><td class="num" title="tree.node.wsteth.share">0.2%</td></tr>
+
+<tr><td>Prysm: not read on mainnet</td><td>allocator, unread remainder</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.allocator_prysm_a_vault_remainder.value">8,782,623.37</td><td class="num" title="tree.node.allocator_prysm_a_vault_remainder.share">0.1%</td></tr>
+
+<tr><td>Prysm: ogusdcp vault</td><td>allocator, one layer down</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.ogusdcp_allocator_prysm_a_vault.value">6,120,970.98</td><td class="num" title="tree.node.ogusdcp_allocator_prysm_a_vault.share">0.1%</td></tr>
+
+<tr><td>RWA005-A</td><td>RWA vault (off-chain loan)</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.rwa005_a.value">2,792,008.04</td><td class="num" title="tree.node.rwa005_a.share">&lt; 0.1%</td></tr>
+
+<tr><td>WBTC</td><td>collateral vault</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.wbtc.value">1,839,212.47</td><td class="num" title="tree.node.wbtc.share">&lt; 0.1%</td></tr>
+
+<tr><td>RWA004-A</td><td>RWA vault (off-chain loan)</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.rwa004_a.value">1,468,186.75</td><td class="num" title="tree.node.rwa004_a.share">&lt; 0.1%</td></tr>
+
+<tr><td>Spark: Maple syrupUSDC</td><td>allocator, one layer down</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.syrupusdc_allocator_spark_a_vault.value">0.0000</td><td class="num" title="tree.node.syrupusdc_allocator_spark_a_vault.share">&lt; 0.1%</td></tr>
+
+<tr><td>Obex: not read on mainnet</td><td>allocator, unread remainder</td><td>Depends on disclosures</td><td></td><td class="num" title="tree.node.allocator_obex_a_vault_remainder.value">0</td><td class="num" title="tree.node.allocator_obex_a_vault_remainder.share">0</td></tr>
+</table>
+<table class="striped"><tr><th>depth-truncated node</th><th>reason</th></tr>
+<tr><td>Grove (Bloom vault): not read on mainnet</td><td>allocator assets off Ethereum mainnet or at addresses this pipeline does not read; not analyzed</td></tr>
+<tr><td>Grove: not read on mainnet</td><td>allocator assets off Ethereum mainnet or at addresses this pipeline does not read; not analyzed</td></tr>
+<tr><td>Obex: Maple syrupUSDC</td><td>the fund&#39;s loans, not analyzed</td></tr>
+<tr><td>Obex: not read on mainnet</td><td>allocator assets off Ethereum mainnet or at addresses this pipeline does not read; not analyzed</td></tr>
+<tr><td>Prysm: ogusdcp vault</td><td>the vault&#39;s loans, not analyzed</td></tr>
+<tr><td>Prysm: not read on mainnet</td><td>allocator assets off Ethereum mainnet or at addresses this pipeline does not read; not analyzed</td></tr>
+<tr><td>Spark: DAI lent in SparkLend</td><td>lent to SparkLend&#39;s borrowers; their collateral not analyzed</td></tr>
+<tr><td>Spark: USDS lent in SparkLend</td><td>lent to SparkLend&#39;s borrowers; their collateral not analyzed</td></tr>
+<tr><td>Spark: Maple syrupUSDC</td><td>the fund&#39;s loans, not analyzed</td></tr>
+<tr><td>Spark: not read on mainnet</td><td>allocator assets off Ethereum mainnet or at addresses this pipeline does not read; not analyzed</td></tr>
+<tr><td>RWA002-A</td><td>off-chain loan; the borrower&#39;s assets not analyzed</td></tr>
+<tr><td>RWA009-A</td><td>off-chain loan; the borrower&#39;s assets not analyzed</td></tr>
+<tr><td>RWA005-A</td><td>off-chain loan; the borrower&#39;s assets not analyzed</td></tr>
+<tr><td>RWA004-A</td><td>off-chain loan; the borrower&#39;s assets not analyzed</td></tr>
+</table>
+<table class="striped"><tr><th>node</th><th>disclosure cadence</th><th class="num">age</th><th>overdue</th></tr>
+<tr><td>USDC (swap module)</td><td>monthly third-party attestation (Deloitte), Circle transparency page</td><td class="num">30.0 days</td><td>no</td></tr>
+<tr><td>WBTC</td><td>continuous — Chainlink WBTC PoR feed (Ethereum) + BitGo transparency dashboard</td><td class="num">0</td><td>no</td></tr>
+<tr><td>Spark: USDC lent in SparkLend</td><td>monthly third-party attestation (Deloitte), Circle transparency page</td><td class="num">30.0 days</td><td>no</td></tr>
+<tr><td>Spark: USDT lent in SparkLend</td><td>quarterly BDO attestation</td><td class="num">60.0 days</td><td>no</td></tr>
+</table>
+<table class="striped"><tr><th>disclosure-dependent node</th><th>last disclosure</th><th class="num">days old</th><th class="num">share of backing</th></tr>
+<tr><td title="USDC (swap module)">USDC (swap module) (2026-10-30)</td><td>2026-10-30</td><td class="num">30.0 days</td><td class="num">33.1%</td></tr>
+<tr><td title="WBTC">WBTC (2026-11-29)</td><td>2026-11-29</td><td class="num">0</td><td class="num">&lt; 0.1%</td></tr>
+<tr><td title="spUSDC (ALLOCATOR_SPARK_A_VAULT)">Spark: USDC lent in SparkLend (2026-10-30)</td><td>2026-10-30</td><td class="num">30.0 days</td><td class="num">0.3%</td></tr>
+<tr><td title="spUSDT (ALLOCATOR_SPARK_A_VAULT)">Spark: USDT lent in SparkLend (2026-09-30)</td><td>2026-09-30</td><td class="num">60.0 days</td><td class="num">4.5%</td></tr>
+</table>
+<p class="meta">Disclosure age over the disclosure-dependent nodes: 33.5 days on average; worst Spark: USDT lent in SparkLend, 60.0 days old, 4.5% of backing.</p>
+<p class="meta">53.6% of backing depth-truncated — staleness not assessed</p>
+<p class="meta" title="tree.excess.allocator_obex_a_vault">Obex: readable holdings exceed the node by 27.2M DAI (scaled pro rata to the node; reviewer decision, gate 12 Q8).</p>
+</details>
+
+<details id="headline"><summary>Every stress cell</summary>
+<table class="striped"><tr><th>input</th><th class="num">value</th></tr>
+<tr><td title="stress.input.backing">capped backing</td><td class="num">6,169,128,480.14</td></tr><tr><td title="stress.input.net_supply">net supply</td><td class="num">6,212,265,030.36</td></tr><tr><td title="stress.input.baseline_coverage">baseline ledger coverage</td><td class="num">99.31%</td></tr><tr><td title="stress.input.pocket">USDC in the swap module&#39;s pocket</td><td class="num">2,043,613,316.92</td></tr><tr><td title="stress.input.module_headroom">swap module ceiling headroom</td><td class="num">738,925,241.21</td></tr><tr><td title="stress.input.stusds_total_assets">stUSDS assets (first loss on lockstake)</td><td class="num">159,111,191.33</td></tr><tr><td title="stress.input.escrowed">DAI and USDS in lock-and-mint escrows</td><td class="num">36,954,633.61</td></tr><tr><td title="stress.input.free_float">free float (net supply less escrowed)</td><td class="num">6,175,310,396.75</td></tr><tr><td title="stress.input.net_allocator_exposure">allocators&#39; net exposure</td><td class="num">3,530,246,561.29</td></tr>
+</table>
+<table class="striped"><tr><th>cell</th><th>figure</th><th class="num">value</th></tr>
+<tr><td><code>S1-h01</code></td><td>share of net exposure lost</td><td class="num" title="cell.S1-h01.h">1.00%</td></tr>
+<tr><td><code>S1-h01</code></td><td>loss (DAI)</td><td class="num" title="cell.S1-h01.loss">35,302,465.61</td></tr>
+<tr><td><code>S1-h01</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S1-h01.bad_debt">35,302,465.61</td></tr>
+<tr><td><code>S1-h01</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S1-h01.bad_debt_share_of_net_supply">0.57%</td></tr>
+<tr><td><code>S1-h01</code></td><td>ledger coverage after</td><td class="num" title="cell.S1-h01.post_loss_coverage">98.74%</td></tr>
+<tr><td><code>S1-h05</code></td><td>share of net exposure lost</td><td class="num" title="cell.S1-h05.h">5.00%</td></tr>
+<tr><td><code>S1-h05</code></td><td>loss (DAI)</td><td class="num" title="cell.S1-h05.loss">176,512,328.06</td></tr>
+<tr><td><code>S1-h05</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S1-h05.bad_debt">176,512,328.06</td></tr>
+<tr><td><code>S1-h05</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S1-h05.bad_debt_share_of_net_supply">2.84%</td></tr>
+<tr><td><code>S1-h05</code></td><td>ledger coverage after</td><td class="num" title="cell.S1-h05.post_loss_coverage">96.46%</td></tr>
+<tr><td><code>S1-h10</code></td><td>share of net exposure lost</td><td class="num" title="cell.S1-h10.h">10.00%</td></tr>
+<tr><td><code>S1-h10</code></td><td>loss (DAI)</td><td class="num" title="cell.S1-h10.loss">353,024,656.13</td></tr>
+<tr><td><code>S1-h10</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S1-h10.bad_debt">353,024,656.13</td></tr>
+<tr><td><code>S1-h10</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S1-h10.bad_debt_share_of_net_supply">5.68%</td></tr>
+<tr><td><code>S1-h10</code></td><td>ledger coverage after</td><td class="num" title="cell.S1-h10.post_loss_coverage">93.62%</td></tr>
+<tr><td><code>S1-max</code></td><td>loss (DAI)</td><td class="num" title="cell.S1-max.loss">2,027,073,946.65</td></tr>
+<tr><td><code>S1-max</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S1-max.bad_debt">2,027,073,946.65</td></tr>
+<tr><td><code>S1-max</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S1-max.bad_debt_share_of_net_supply">32.63%</td></tr>
+<tr><td><code>S1-max</code></td><td>ledger coverage after</td><td class="num" title="cell.S1-max.post_loss_coverage">66.68%</td></tr>
+<tr><td><code>S1-max</code></td><td>allocator</td><td class="num" title="cell.S1-max.star">Spark</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>USDC price</td><td class="num" title="cell.S2-p97-f0.price">0.97</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p97-f0.lp_flight">0</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p97-f0.loss">83,476,156.74</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p97-f0.bad_debt">83,476,156.74</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p97-f0.bad_debt_share_of_net_supply">1.20%</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p97-f0.post_loss_coverage">98.18%</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p97-f0.depeg_pressure_ratio">26.78</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p97-f0.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p97-f0.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p97-f0</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p97-f0.exit_depth_2pct_without_module">103,922,736.13</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>USDC price</td><td class="num" title="cell.S2-p97-f30.price">0.97</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p97-f30.lp_flight">30.00%</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p97-f30.loss">83,476,156.74</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p97-f30.bad_debt">83,476,156.74</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p97-f30.bad_debt_share_of_net_supply">1.20%</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p97-f30.post_loss_coverage">98.18%</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p97-f30.depeg_pressure_ratio">48.00</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p97-f30.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p97-f30.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p97-f30</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p97-f30.exit_depth_2pct_without_module">57,968,109.92</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>USDC price</td><td class="num" title="cell.S2-p97-f60.price">0.97</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p97-f60.lp_flight">60.00%</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p97-f60.loss">83,476,156.74</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p97-f60.bad_debt">83,476,156.74</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p97-f60.bad_debt_share_of_net_supply">1.20%</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p97-f60.post_loss_coverage">98.18%</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p97-f60.depeg_pressure_ratio">239.78</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p97-f60.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p97-f60.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p97-f60</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p97-f60.exit_depth_2pct_without_module">11,604,576.40</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>USDC price</td><td class="num" title="cell.S2-p93-f0.price">0.93</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p93-f0.lp_flight">0</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p93-f0.loss">194,777,699.07</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p93-f0.bad_debt">194,777,699.07</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p93-f0.bad_debt_share_of_net_supply">2.80%</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p93-f0.post_loss_coverage">96.58%</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p93-f0.depeg_pressure_ratio">26.78</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p93-f0.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p93-f0.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p93-f0</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p93-f0.exit_depth_2pct_without_module">103,922,736.13</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>USDC price</td><td class="num" title="cell.S2-p93-f30.price">0.93</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p93-f30.lp_flight">30.00%</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p93-f30.loss">194,777,699.07</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p93-f30.bad_debt">194,777,699.07</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p93-f30.bad_debt_share_of_net_supply">2.80%</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p93-f30.post_loss_coverage">96.58%</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p93-f30.depeg_pressure_ratio">48.00</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p93-f30.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p93-f30.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p93-f30</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p93-f30.exit_depth_2pct_without_module">57,968,109.92</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>USDC price</td><td class="num" title="cell.S2-p93-f60.price">0.93</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p93-f60.lp_flight">60.00%</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p93-f60.loss">194,777,699.07</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p93-f60.bad_debt">194,777,699.07</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p93-f60.bad_debt_share_of_net_supply">2.80%</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p93-f60.post_loss_coverage">96.58%</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p93-f60.depeg_pressure_ratio">239.78</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p93-f60.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p93-f60.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p93-f60</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p93-f60.exit_depth_2pct_without_module">11,604,576.40</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>USDC price</td><td class="num" title="cell.S2-p88-f0.price">0.88</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p88-f0.lp_flight">0</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p88-f0.loss">333,904,626.98</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p88-f0.bad_debt">333,904,626.98</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p88-f0.bad_debt_share_of_net_supply">4.80%</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p88-f0.post_loss_coverage">94.58%</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p88-f0.depeg_pressure_ratio">26.78</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p88-f0.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p88-f0.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p88-f0</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p88-f0.exit_depth_2pct_without_module">103,922,736.13</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>USDC price</td><td class="num" title="cell.S2-p88-f30.price">0.88</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p88-f30.lp_flight">30.00%</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p88-f30.loss">333,904,626.98</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p88-f30.bad_debt">333,904,626.98</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p88-f30.bad_debt_share_of_net_supply">4.80%</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p88-f30.post_loss_coverage">94.58%</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p88-f30.depeg_pressure_ratio">48.00</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p88-f30.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p88-f30.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p88-f30</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p88-f30.exit_depth_2pct_without_module">57,968,109.92</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>USDC price</td><td class="num" title="cell.S2-p88-f60.price">0.88</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>liquidity-provider flight</td><td class="num" title="cell.S2-p88-f60.lp_flight">60.00%</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>loss (DAI)</td><td class="num" title="cell.S2-p88-f60.loss">333,904,626.98</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S2-p88-f60.bad_debt">333,904,626.98</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S2-p88-f60.bad_debt_share_of_net_supply">4.80%</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>ledger coverage after</td><td class="num" title="cell.S2-p88-f60.post_loss_coverage">94.58%</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S2-p88-f60.depeg_pressure_ratio">239.78</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>inflow up to the ceiling (DAI)</td><td class="num" title="cell.S2-p88-f60.inflow">738,925,241.21</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>module-backed supply (DAI)</td><td class="num" title="cell.S2-p88-f60.forced_sell">2,782,538,558.13</td></tr>
+<tr><td><code>S2-p88-f60</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S2-p88-f60.exit_depth_2pct_without_module">11,604,576.40</td></tr>
+<tr><td><code>S3-d20</code></td><td>collateral price change</td><td class="num" title="cell.S3-d20.shock">-20.00%</td></tr>
+<tr><td><code>S3-d20</code></td><td>loss (DAI)</td><td class="num" title="cell.S3-d20.loss">0</td></tr>
+<tr><td><code>S3-d20</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S3-d20.bad_debt">0</td></tr>
+<tr><td><code>S3-d20</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S3-d20.bad_debt_share_of_net_supply">0</td></tr>
+<tr><td><code>S3-d20</code></td><td>ledger coverage after</td><td class="num" title="cell.S3-d20.post_loss_coverage">99.31%</td></tr>
+<tr><td><code>S3-d20</code></td><td>absorbed by stUSDS (DAI)</td><td class="num" title="cell.S3-d20.stusds_absorbed">0</td></tr>
+<tr><td><code>S3-d35</code></td><td>collateral price change</td><td class="num" title="cell.S3-d35.shock">-35.00%</td></tr>
+<tr><td><code>S3-d35</code></td><td>loss (DAI)</td><td class="num" title="cell.S3-d35.loss">0</td></tr>
+<tr><td><code>S3-d35</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S3-d35.bad_debt">0</td></tr>
+<tr><td><code>S3-d35</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S3-d35.bad_debt_share_of_net_supply">0</td></tr>
+<tr><td><code>S3-d35</code></td><td>ledger coverage after</td><td class="num" title="cell.S3-d35.post_loss_coverage">99.31%</td></tr>
+<tr><td><code>S3-d35</code></td><td>absorbed by stUSDS (DAI)</td><td class="num" title="cell.S3-d35.stusds_absorbed">0</td></tr>
+<tr><td><code>S3-d50</code></td><td>collateral price change</td><td class="num" title="cell.S3-d50.shock">-50.00%</td></tr>
+<tr><td><code>S3-d50</code></td><td>loss (DAI)</td><td class="num" title="cell.S3-d50.loss">0</td></tr>
+<tr><td><code>S3-d50</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S3-d50.bad_debt">0</td></tr>
+<tr><td><code>S3-d50</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S3-d50.bad_debt_share_of_net_supply">0</td></tr>
+<tr><td><code>S3-d50</code></td><td>ledger coverage after</td><td class="num" title="cell.S3-d50.post_loss_coverage">99.31%</td></tr>
+<tr><td><code>S3-d50</code></td><td>absorbed by stUSDS (DAI)</td><td class="num" title="cell.S3-d50.stusds_absorbed">0</td></tr>
+<tr><td><code>S3-d70</code></td><td>collateral price change</td><td class="num" title="cell.S3-d70.shock">-70.00%</td></tr>
+<tr><td><code>S3-d70</code></td><td>loss (DAI)</td><td class="num" title="cell.S3-d70.loss">65,802,267.35</td></tr>
+<tr><td><code>S3-d70</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S3-d70.bad_debt">65,802,267.35</td></tr>
+<tr><td><code>S3-d70</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S3-d70.bad_debt_share_of_net_supply">1.06%</td></tr>
+<tr><td><code>S3-d70</code></td><td>ledger coverage after</td><td class="num" title="cell.S3-d70.post_loss_coverage">98.25%</td></tr>
+<tr><td><code>S3-d70</code></td><td>absorbed by stUSDS (DAI)</td><td class="num" title="cell.S3-d70.stusds_absorbed">28,852,168.44</td></tr>
+<tr><td><code>S4-x25</code></td><td>share of free float leaving</td><td class="num" title="cell.S4-x25.X">25.00%</td></tr>
+<tr><td><code>S4-x25</code></td><td>loss (DAI)</td><td class="num" title="cell.S4-x25.loss">0</td></tr>
+<tr><td><code>S4-x25</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S4-x25.bad_debt">0</td></tr>
+<tr><td><code>S4-x25</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S4-x25.bad_debt_share_of_net_supply">0</td></tr>
+<tr><td><code>S4-x25</code></td><td>ledger coverage after</td><td class="num" title="cell.S4-x25.post_loss_coverage">99.08%</td></tr>
+<tr><td><code>S4-x25</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S4-x25.depeg_pressure_ratio">0</td></tr>
+<tr><td><code>S4-x25</code></td><td>exit demand (DAI)</td><td class="num" title="cell.S4-x25.exit_demand">1,543,827,599.19</td></tr>
+<tr><td><code>S4-x25</code></td><td>redeemed at the module (DAI)</td><td class="num" title="cell.S4-x25.redeemed_at_module">1,543,827,599.19</td></tr>
+<tr><td><code>S4-x25</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S4-x25.exit_depth_2pct_without_module">103,922,736.13</td></tr>
+<tr><td><code>S4-x50</code></td><td>share of free float leaving</td><td class="num" title="cell.S4-x50.X">50.00%</td></tr>
+<tr><td><code>S4-x50</code></td><td>loss (DAI)</td><td class="num" title="cell.S4-x50.loss">0</td></tr>
+<tr><td><code>S4-x50</code></td><td>bad debt (DAI)</td><td class="num" title="cell.S4-x50.bad_debt">0</td></tr>
+<tr><td><code>S4-x50</code></td><td>bad debt ÷ net supply</td><td class="num" title="cell.S4-x50.bad_debt_share_of_net_supply">0</td></tr>
+<tr><td><code>S4-x50</code></td><td>ledger coverage after</td><td class="num" title="cell.S4-x50.post_loss_coverage">98.97%</td></tr>
+<tr><td><code>S4-x50</code></td><td>supply ÷ exit liquidity (times)</td><td class="num" title="cell.S4-x50.depeg_pressure_ratio">10.05</td></tr>
+<tr><td><code>S4-x50</code></td><td>exit demand (DAI)</td><td class="num" title="cell.S4-x50.exit_demand">3,087,655,198.38</td></tr>
+<tr><td><code>S4-x50</code></td><td>redeemed at the module (DAI)</td><td class="num" title="cell.S4-x50.redeemed_at_module">2,043,613,316.92</td></tr>
+<tr><td><code>S4-x50</code></td><td>pool exit liquidity at 2%, module out (DAI)</td><td class="num" title="cell.S4-x50.exit_depth_2pct_without_module">103,922,736.13</td></tr>
+</table>
+</details>
+
+<details id="exit-liquidity"><summary>Exit liquidity at four price-impact levels</summary>
+
+<p class="meta">modeled pools: the largest pools covering 90% of the frozen set, which itself covered 95% of discovered on-Curve liquidity at freeze time (2026-11-29). K-subset share of the frozen set: 100.0%</p>
+<p class="meta" title="header.freeze_date exit.freeze_coverage">The line above names the floor the freeze had to reach; at the freeze on 2026-11-29 the set (0xbebc44…f1c7) covered 99.95% of discovered on-Curve liquidity.</p>
+<p class="meta">Paired assets counted at 1.00 for depth.</p>
+<p class="meta" title="exit.member2_target">Member 2 target: <code>0xa0b869…eb48</code> (USDC).</p>
+<p class="meta">58.7% of discovered DEX liquidity lies outside modeled venues</p>
+</details>
+
+<details id="assumptions"><summary>Assumptions</summary>
+<table class="striped"><tr><th>assumption</th><th>data</th><th>source</th></tr>
+
+<tr><td><code>stock_only</code></td>
+<td><span title="bias.0.direction">bias direction: understates</span><br><span title="bias.0.mechanism">bias mechanism: Allocator loss on net exposure only</span><br><span title="bias.0.tokens">bias tokens: USDS</span><br><span title="bias.0.reason">bias reason: an allocator&#39;s own holdings are netted, not shocked</span><br>… 29 more in table.json</td>
+<td>memo #1 §7.1</td></tr>
+
+<tr><td><code>observation</code></td>
+<td><span title="oracle.observation">observation line: OSM observation — vault nodes are priced through the OSM, one hour behind the market; allocator and RWA nodes are held at debt value (memo #4 §7)</span><br><span title="oracle.pip.eth_a">ETH-A price source (Spot pip, the OSM): 0x81fe72…5763</span><br><span title="oracle.pip.eth_b">ETH-B price source (Spot pip, the OSM): 0x81fe72…5763</span><br><span title="oracle.pip.eth_c">ETH-C price source (Spot pip, the OSM): 0x81fe72…5763</span><br>… 15 more in table.json</td>
+<td>memo #4 §7</td></tr>
+
+<tr><td><code>par_numeraire</code></td>
+<td><span title="exit.par_literal">par numeraire line: paired assets counted at 1.00 for depth</span></td>
+<td>memo #1 §6.1.3</td></tr>
+
+<tr><td><code>perimeter</code></td>
+<td><span title="coverage.sentence">ledger coverage sentence: allocator and RWA positions are counted at the debt they owe, not at the value of what they hold; vault collateral counts only up to its own debt.</span><br><span title="assumption.perimeter">perimeter: post-loss ledger coverage on the tree&#39;s perimeter (memo #4 §2)</span></td>
+<td>memo #4 §2</td></tr>
+
+<tr><td><code>buffer</code></td>
+<td><span title="ledger.buffer.caveat">buffer caveat line: fees and savings accrued since each last on-chain update are not in the ledger figures</span><br><span title="assumption.buffer">buffer: the surplus buffer absorbs nothing (memo #4 §3)</span></td>
+<td>memo #4 §3</td></tr>
+
+<tr><td><code>lp_grid</code></td>
+<td><span title="assumption.lp_grid">lp grid: LP flight 0% / 30% / 60%, assumed scenario modifier, not data-derived</span></td>
+<td>memo #1 §6.1.4</td></tr>
+
+<tr><td><code>liquidation</code></td>
+<td><span title="assumption.liquidation">liquidation: capacity zero on every vault ilk; stUSDS absorbs lockstake first</span></td>
+<td>memo #4 §6 row 3</td></tr>
+
+<tr><td><code>shock_grid_fixed</code></td>
+<td><span title="cell.S3-d20.shock">row 3 price change (S3-d20): -20.00%</span><br><span title="cell.S3-d35.shock">row 3 price change (S3-d35): -35.00%</span><br><span title="cell.S3-d50.shock">row 3 price change (S3-d50): -50.00%</span><br><span title="cell.S3-d70.shock">row 3 price change (S3-d70): -70.00%</span></td>
+<td>memo #4 §6 row 3; memo #1 §6.2.1</td></tr>
+
+<tr><td><code>exit_run</code></td>
+<td><span title="assumption.exit_run">exit run: X of free float in 7 days, capacity the module&#39;s pocket</span></td>
+<td>memo #4 §6 row 4</td></tr>
+
+<tr><td><code>member2_target</code></td>
+<td><span title="exit.member2_target">Member 2 target: 0xa0b869…eb48</span></td>
+<td>memo #4 §5 (4)</td></tr>
+
+<tr><td><code>freeze_reference</code></td>
+<td><span title="header.freeze_date">freeze date: 2026-11-29</span><br><span title="exit.freeze_coverage">frozen set&#39;s coverage at freeze: 99.95%</span></td>
+<td>memo #1 §5.7</td></tr>
+
+</table>
+<p class="meta">no collateral-sell-side bound — liquidation capacity is taken as zero (memo #4 §6 row 3)</p>
+</details>
+
+<details id="bias"><summary>Direction of error per mechanism</summary>
+<h3>stock-only capacity — direction of error per mechanism</h3>
+<table class="striped"><tr><th>mechanism</th><th>tokens</th><th>direction</th><th>reason</th></tr>
+
+<tr><td>Allocator loss on net exposure only</td><td>USDS</td><td>understates</td><td>an allocator&#39;s own holdings are netted, not shocked</td></tr>
+
+<tr><td>Unborrowed spUSDS and spDAI counted as lent</td><td>USDS</td><td>understates</td><td>the idle part of the receipt is the token&#39;s own units sitting in the market, not a claim on its borrowers</td></tr>
+
+<tr><td>No allocator capital ahead of the ledger</td><td>USDS</td><td>overstates</td><td>Stars may hold first-loss capital this pipeline does not read</td></tr>
+
+<tr><td>Inflow to the ceiling headroom only</td><td>USDS</td><td>understates</td><td>the auto-line raises the ceiling by its gap every ttl</td></tr>
+
+<tr><td>USDC-linked assets held by allocators are not shocked</td><td>USDS</td><td>understates</td><td>allocator holdings of USDC and USDC-backed receipts (spUSDC, syrupUSDC) lose value in the same depeg; row 2 shocks only the swap module&#39;s pocket and its inflow</td></tr>
+
+<tr><td>Ilk-level coverage</td><td>USDS</td><td>understates</td><td>urns below their ilk&#39;s average ratio are not resolved</td></tr>
+
+<tr><td>Liquidation capacity zero</td><td>USDS</td><td>overstates</td><td>live clippers recover collateral</td></tr>
+
+<tr><td>Pocket treated as instantly available</td><td>USDS</td><td>overstates</td><td>the whole pocket is redeemable in the window</td></tr>
+</table>
+</details>
+
+<details id="admin"><summary>Who holds each power</summary>
+<table class="striped"><tr><th>power</th><th>holder</th><th>who</th><th>what it can do</th><th>delay</th><th>upgradeable</th><th>scope</th><th>evidence</th></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0xbe8e3e…98fb</code></td><td>the DAO</td><td>the DAO, through the pause, can mint against any ilk and change its ceilings after 48 hours</td>
+<td>48 hours</td><td>proxy upgradeable</td>
+<td><code>0x35d1b3…492b</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>contract upgrades</td><td><code style="white-space:nowrap">0xbe8e3e…98fb</code></td><td>the DAO</td><td>the DAO, through the pause, can upgrade USDS&#39;s implementation after 48 hours</td>
+<td>48 hours</td><td>proxy upgradeable</td>
+<td><code>0xdc035d…384f</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0x1369f7…91ba</code></td><td>Grove (Bloom vault) and Grove&#39;s SubProxy</td><td>Grove (Bloom vault) and Grove can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0x26512a…5d43</code> <code>0xf739a3…f4eb</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0x24fdcd…78d3</code></td><td>Prysm&#39;s SubProxy</td><td>Prysm can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0x146181…3d1a</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0x3300f1…f8c4</code></td><td>Spark&#39;s SubProxy</td><td>Spark can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0x691a6c…16ba</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0x355cd9…c310</code></td><td>Nova&#39;s SubProxy</td><td>Nova can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0xe4470d…0e77</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0x56a9ba…4f5b</code></td><td>Interval&#39;s SubProxy</td><td>Interval can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0xdd3be7…2720</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0x8be042…8071</code></td><td>Obex&#39;s SubProxy</td><td>Obex can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0xf27511…2b29</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>minting</td><td><code style="white-space:nowrap">0xbc8959…4736</code></td><td>Pattern&#39;s SubProxy</td><td>Pattern can draw new DAI and USDS up to each of its vaults&#39; ceilings, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0xbd34fc…3b0e</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>oracle settings</td><td><code style="white-space:nowrap">0x76416a…a14f</code></td><td>the DAO</td><td>the DAO can stop an oracle immediately; replacing one takes 48 hours</td>
+<td>none</td><td>—</td>
+<td><code>0x76416a…a14f</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>oracle settings</td><td><code style="white-space:nowrap">0xbe8e3e…98fb</code></td><td>the DAO</td><td>the DAO, through the pause, can install a new oracle after 48 hours</td>
+<td>48 hours</td><td>—</td>
+<td><code>0x65c79f…34a3</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>seizing assets</td><td><code style="white-space:nowrap">0xbe8e3e…98fb</code></td><td>the DAO</td><td>the DAO, through the pause, can take vault collateral after 48 hours</td>
+<td>48 hours</td><td>—</td>
+<td><code>0x35d1b3…492b</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>pausing</td><td><code style="white-space:nowrap">0x467b32…b425</code></td><td>the DAO</td><td>the DAO can halt the swap module and stop liquidations, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0xf6e72d…3042</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>debt ceilings</td><td><code style="white-space:nowrap">0x9c257e…0c10</code></td><td>the DAO</td><td>the DAO can cut a debt ceiling to zero, immediately</td>
+<td>none</td><td>—</td>
+<td><code>0x35d1b3…492b</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>risk parameters</td><td><code style="white-space:nowrap">0xc8b61d…49a9</code></td><td>automated contracts</td><td>the rate setters can move rates within their bounds, after a cooldown</td>
+<td>none</td><td>—</td>
+<td><code>0xc8b61d…49a9</code> <code>0x36b072…2b22</code> <code>0x307846…f4c5</code> </td>
+<td>contract read</td></tr>
+
+<tr><td>blacklisting addresses</td><td><code style="white-space:nowrap">—</code></td><td>none</td><td></td>
+<td>none</td><td>—</td>
+<td></td>
+<td>absence read</td></tr>
+
+<tr><td>freezing assets</td><td><code style="white-space:nowrap">—</code></td><td>none</td><td></td>
+<td>none</td><td>—</td>
+<td></td>
+<td>absence read</td></tr>
+</table>
+</details>
+
+<details id="oracle"><summary>Price sources</summary>
+
+<table class="striped"><tr><th>ilk</th><th>price source</th></tr>
+<tr><td>ETH-A</td><td>Spot pip (the OSM) <code>0x81fe72…5763</code></td></tr>
+<tr><td>ETH-B</td><td>Spot pip (the OSM) <code>0x81fe72…5763</code></td></tr>
+<tr><td>ETH-C</td><td>Spot pip (the OSM) <code>0x81fe72…5763</code></td></tr>
+<tr><td>WBTC-A</td><td>Spot pip (the OSM) <code>0xf185d0…6c42</code></td></tr>
+<tr><td>WBTC-C</td><td>Spot pip (the OSM) <code>0xf185d0…6c42</code></td></tr>
+<tr><td>LSEV2-SKY-A</td><td>Spot pip (the OSM) <code>0x0c13ff…43fd</code></td></tr>
+<tr><td>WBTC-B</td><td>Spot pip (the OSM) <code>0xf185d0…6c42</code></td></tr>
+<tr><td>WSTETH-A</td><td>Spot pip (the OSM) <code>0xfe7a2a…043f</code></td></tr>
+<tr><td>WSTETH-B</td><td>Spot pip (the OSM) <code>0xfe7a2a…043f</code></td></tr>
+<tr><td>Spark</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>RWA002-A</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>Grove</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>Prysm</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>RWA009-A</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>Grove (Bloom vault)</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>RWA005-A</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>RWA004-A</td><td>no on-chain price source; debt value</td></tr>
+<tr><td>Obex</td><td>no on-chain price source; debt value</td></tr>
+</table>
+<p class="meta">OSM observation — vault nodes are priced through the OSM, one hour behind the market; allocator and RWA nodes are held at debt value (memo #4 §7).</p>
+<p class="meta">Market reference only, never backing and never a stress input: DAI / USD 0.99987281; USDS / USD 0.99988963 at this block.</p>
+<p class="meta">oracle manipulation out of scope — feed control reported under the admin-power surface (see Oracle settings above) · each allocator&#39;s own sub-protocol risk beyond one layer is not analyzed (memo #4 §7) · allocator and RWA nodes are held at debt value; no on-chain price source (memo #4 §7) · oracle failure/staleness out of scope — vault prices through the OSM (memo #1 §7.2) · sequencer/infra risk n/a — mainnet only</p>
+<div class="slot-missing" data-slot="flag_explanations"><p>No written summary for this section this run.</p></div>
+</details>
+
+<details id="conflicts"><summary>Where documents disagree with the code or the chain</summary>
+<table class="striped"><tr><th>id</th><th>documents say</th><th>code or chain says</th><th>model follows</th></tr>
+<tr><td>C1</td><td>A governance security delay of 24 hours. <a href="https://developers.skyeco.com/guides/skylink/usds-ethereum-solana-bridge/">source</a></td><td>`MCD_PAUSE.delay()` is 172,800 s, 48 hours (read per run; the Atlas agrees). <a href="per-run read">source</a></td><td>the chain</td></tr>
+<tr><td>C2</td><td>The protocol will automatically generate and sell SKY to recapitalize the system. <a href="https://github.com/sky-ecosystem/next-gen-atlas/blob/9c21ea8841c8e80d082a62f021707ee4117216a4/A.3%20-%20The%20Stability%20Scope.md">source</a></td><td>`vow.sump` equals `hump` (unreachable) and the flop&#39;s `gem` is MKR: no debt auction can start (read per run). <a href="per-run read">source</a></td><td>the chain</td></tr>
+<tr><td>C3</td><td>The Vow page describes MKR debt auctions. <a href="https://developers.skyeco.com/protocol/core/vow/">source</a></td><td>No debt auction can start (as C2). <a href="per-run read">source</a></td><td>the chain</td></tr>
+<tr><td>C4</td><td>No current active Arrangers. <a href="https://github.com/sky-ecosystem/next-gen-atlas/blob/9c21ea8841c8e80d082a62f021707ee4117216a4/A.3%20-%20The%20Stability%20Scope.md">source</a></td><td>RWA vaults with debt and open ceilings remain in the registry (read per run). <a href="per-run read">source</a></td><td>the chain</td></tr>
+<tr><td>C5</td><td>The Emergency Shutdown Module is deprecated or disabled. <a href="https://developers.skyeco.com/archive/shutdown/emergency-shutdown/">source</a></td><td>The ESM is still a ward of the Vat, End and Vow, with an unreachable threshold (read per run). <a href="per-run read">source</a></td><td>the chain</td></tr>
+<tr><td>C6</td><td>Control of the LitePSM is being transitioned to Grove. <a href="https://github.com/sky-ecosystem/next-gen-atlas/blob/9c21ea8841c8e80d082a62f021707ee4117216a4/A.3%20-%20The%20Stability%20Scope.md">source</a></td><td>The module&#39;s ward is the pause proxy (read per run). <a href="per-run read">source</a></td><td>the chain</td></tr>
+</table>
+</details>
+
+<details id="audits"><summary>Audits and counterparties</summary>
+<ul class="plain"><li>ChainSecurity 2024-09-30: USDS</li><li>Cantina 2024-09-26: USDS</li><li>ChainSecurity 2024-09-30: sUSDS</li><li>Cantina 2024-09-26: sUSDS</li><li>ChainSecurity 2024-07-04: LitePSM</li><li>Cantina 2024-06-26: LitePSM</li><li>ChainSecurity 2024-09-09: Allocator</li><li>ChainSecurity 2025-09-26: Lockstake</li><li>Cantina 2025-09-29: Lockstake</li><li>ChainSecurity 2026-04-10: stUSDS</li><li>ChainSecurity 2024-09-04: USDS Wrappers</li></ul>
+<p class="meta">Audit list: agent-supplied 2026-11-29.</p>
+<p class="meta">Bug bounty: Immunefi, max USD 10,000,000. Last material change audited: yes (recorded reading: both USDS audits are dated after the deployed implementation; byte identity against the audited commit not checked). Audit status as of 2026-11-29.</p>
+<p class="meta">Counterparties: memo #4 §14 — each allocator by its on-chain name and vault (Spark; Grove, two vaults; Obex; Prysm; Nova; Pattern; Interval), each RWA vault with debt by its registry name, and Circle (issuer of the swap module&#39;s boxed USDC); unnamed parties printed as unnamed.</p>
+</details>
+
+<details id="sources"><summary>Agent-supplied sources</summary>
+<table class="striped"><tr><th>id</th><th>value</th><th>source</th><th>as of</th><th>fetched</th></tr>
+<tr><td>S01</td><td>Ethereum adapter 0x1e1D42781FC170EF9da004Fb735f56F0276d01B8 locks USDS and the Solana OFT mints; Avalanche deployed in the April 9, 2026 Executive Vote</td><td><a href="https://developers.skyeco.com/guides/skylink/usds-ethereum-solana-bridge/">source</a></td><td>NOT-STATED</td><td>2026-11-29</td></tr>
+<tr><td>S02</td><td>October 2026 examination report, report dates 2026-10-23 and 2026-10-30, Deloitte &amp; Touche LLP</td><td><a href="https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20October%2026.pdf">source</a></td><td>2026-10-30</td><td>2026-11-28</td></tr>
+<tr><td>S03</td><td>&#34;as at 30 September 2026&#34;</td><td><a href="https://assets.ctfassets.net/vyse88cgwfbl/7nQYtcoP9GxIUFSyro2dGK/8d0521470b9e99c8c0831019cabea4ee/ISAE_3000R_-_Opinion_Tether_International_Financial_Figure_30-09-2026.pdf">source</a></td><td>2026-09-30</td><td>2026-11-28</td></tr>
+<tr><td>S04</td><td>USDS / USD on Ethereum: proxy 0xfF30586cD0F29eD462364C7e81375FC0C71219b1, heartbeat 82800 s, deviation threshold 0.3 %, decimals 8</td><td><a href="https://reference-data-directory.vercel.app/feeds-mainnet.json">source</a></td><td>NOT-STATED</td><td>2026-11-29</td></tr>
+<tr><td>S05</td><td>DAI / USD on Ethereum: proxy 0xAed0c38402a5d19df6E4c03F4E2DceD6e29c1ee9, heartbeat 3600 s, deviation threshold 0.25 %, decimals 8</td><td><a href="https://reference-data-directory.vercel.app/feeds-mainnet.json">source</a></td><td>NOT-STATED</td><td>2026-11-29</td></tr>
+<tr><td>S06</td><td>converter &#34;Converts DAI to USDS at a fixed ratio of 1:1 and vice versa. No fees assessed. Fees cannot be enabled on this route in the future.&#34;</td><td><a href="https://developers.skyeco.com/quick-start/protocol/token-routes/">source</a></td><td>NOT-STATED</td><td>2026-11-29</td></tr>
+<tr><td>S07</td><td>&#34;stUSDS lends USDS against SKY collateral, and you bear the first loss.&#34;</td><td><a href="https://docs.sky.money/legal/skybase-international/user-risks.md">source</a></td><td>2026-11-19</td><td>2026-11-29</td></tr>
+<tr><td>S08</td><td>&#34;Skybase International Terms of Use&#34;, Version 2.0; no redemption right or reserve claim on USDS/DAI is granted; &#34;Skybase International does not control or operate any version of the Sky Protocol&#34;</td><td><a href="https://docs.sky.money/legal/skybase-international/terms-of-use.md">source</a></td><td>2026-09-01</td><td>2026-11-29</td></tr>
+<tr><td>S09</td><td>&#34;Fees have not been activated for DAI -&gt; USDC and USDC -&gt; DAI. Fees could change in the future.&#34;</td><td><a href="https://developers.skyeco.com/protocol/liquidity/litepsm/">source</a></td><td>NOT-STATED</td><td>2026-11-29</td></tr>
+</table>
+</details>
+
+<nav class="links">
+  <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-4-balance-sheet.md">archetype memo</a>
+  <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/intake-sheet-usds.md">intake sheet</a>
+  <a href="verify.html">verify</a>
+  <a href="appendix.html">appendix</a>
+  <a href="data/table.json">table.json</a>
+  <a href="data/evaluation-26524140.json">gate record</a>
+</nav>
+
+
+</main>
+</body>
+</html>

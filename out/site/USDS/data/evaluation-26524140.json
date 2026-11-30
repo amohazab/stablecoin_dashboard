@@ -1,0 +1,1165 @@
+{
+ "bundle_hash": "4294f7fe1ff15458ee8be7040d2499c35e270304dd9510437fdd9a4c38e595db",
+ "generation": [
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1608,
+     "eval_duration": null,
+     "input_hash": "192bdf72bba4362e936b39972f2e4307ed3e78469e2aef883e010dfcefd5c59b",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 4507,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "rejected": {
+      "guard_violations": {
+       "numbers_not_printed": [
+        "50.00%"
+       ]
+      },
+      "printed_by": {
+       "-43.1M": [
+        "ledger.buffer.buffer"
+       ],
+       "0.2%": [
+        "verif.bar.terminal_other_layer"
+       ],
+       "0.93": [
+        "cell.S2-p93-f0.price"
+       ],
+       "25.00%": [
+        "cell.S4-x25.X"
+       ],
+       "26.78": [
+        "cell.S2-p93-f0.depeg_pressure_ratio"
+       ],
+       "5.00%": [
+        "cell.S1-h05.h"
+       ],
+       "53.55%": [
+        "verif.truncated_share"
+       ],
+       "66.68%": [
+        "cell.S1-max.post_loss_coverage"
+       ],
+       "8.4%": [
+        "verif.bar.terminal"
+       ],
+       "91.5%": [
+        "verif.bar.disclosure_dependent"
+       ],
+       "96.46%": [
+        "cell.S1-h05.post_loss_coverage"
+       ],
+       "96.58%": [
+        "cell.S2-p93-f0.post_loss_coverage"
+       ],
+       "99.31%": [
+        "cell.S3-d50.post_loss_coverage",
+        "coverage.ledger"
+       ]
+      },
+      "references_field_ids": [
+       "header.archetype",
+       "ledger.buffer.buffer",
+       "net.net",
+       "coverage.ledger",
+       "coverage.sentence",
+       "verif.bar.terminal",
+       "verif.bar.terminal_other_layer",
+       "verif.bar.disclosure_dependent",
+       "verif.truncated_share",
+       "cell.S1-h05.h",
+       "cell.S1-h05.post_loss_coverage",
+       "cell.S1-max.post_loss_coverage",
+       "cell.S1-max.star",
+       "cell.S2-p93-f0.price",
+       "cell.S2-p93-f0.post_loss_coverage",
+       "cell.S2-p93-f0.depeg_pressure_ratio",
+       "cell.S3-d50.shock",
+       "cell.S3-d50.post_loss_coverage",
+       "cell.S4-x25.X",
+       "cell.S4-x25.depeg_pressure_ratio"
+      ],
+      "text": "DAI and USDS are the debt of one on-chain ledger. Most of that debt is credit to allocators and loans to off-chain borrowers, which can be followed on-chain only one layer down or not at all. This is how the protocol balance-sheet stablecoin is designed, not a gap in backing. Of the backing, 8.4% is in the class \"checkable on-chain\", 0.2% is in the class \"verifiable on another layer, not verified here\", and 91.5% is in the class \"depends on disclosures\". Within that last class, 53.55% is not analysed; nobody, this report included, has looked through it. Ledger coverage is 99.31%, which is capped backing divided by net supply, with allocator and RWA positions counted at the debt they owe, not at the value of what they hold. The surplus buffer is negative at -43.1M; it is holder claims above ledger debt and absorbs nothing.\n\nStress scenarios give the following ledger coverage after the loss: a 5.00% loss of allocators' net exposure leaves coverage at 96.46%; the largest allocator, Spark, lost in full leaves coverage at 66.68%; a USDC depeg to 0.93 in the swap module leaves coverage at 96.58%; a 50.00% fall in vault collateral prices leaves coverage at 99.31%. The USDC depeg also produces a depeg pressure ratio of 26.78, which is module-backed supply divided by pool exit liquidity; it is not a loss and not a price. A run on the swap module with 25.00% of free float leaving produces a depeg pressure ratio of 0, meaning the pocket can redeem the departing supply from its own exit liquidity."
+     },
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 9077999999,
+     "wall_s": 9.1
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1561,
+     "eval_duration": null,
+     "input_hash": "d9cefa8fd7ded6e65c1682f97b3049c1ed8a48fd51fa8a994b501633d927c77c",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 4757,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 6875000000,
+     "wall_s": 58.3
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 3169,
+   "eval_duration": null,
+   "input_hash": "d9cefa8fd7ded6e65c1682f97b3049c1ed8a48fd51fa8a994b501633d927c77c",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 9264,
+   "prompt_eval_duration": null,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "provider": "groq",
+   "reasks": 1,
+   "references_added": [],
+   "references_field_ids": [
+    "ledger.buffer.buffer",
+    "coverage.ledger",
+    "coverage.sentence",
+    "verif.bar.terminal",
+    "verif.bar.terminal_other_layer",
+    "verif.bar.disclosure_dependent",
+    "verif.truncated_share",
+    "cell.S1-h05.h",
+    "cell.S1-h05.post_loss_coverage",
+    "cell.S1-max.post_loss_coverage",
+    "cell.S1-max.star",
+    "cell.S2-p93-f0.price",
+    "cell.S2-p93-f0.post_loss_coverage",
+    "cell.S2-p93-f0.depeg_pressure_ratio",
+    "cell.S3-d50.shock",
+    "cell.S3-d50.post_loss_coverage",
+    "cell.S4-x25.X",
+    "cell.S4-x25.depeg_pressure_ratio"
+   ],
+   "rejected": [
+    {
+     "guard_violations": {
+      "numbers_not_printed": [
+       "50.00%"
+      ]
+     },
+     "printed_by": {
+      "-43.1M": [
+       "ledger.buffer.buffer"
+      ],
+      "0.2%": [
+       "verif.bar.terminal_other_layer"
+      ],
+      "0.93": [
+       "cell.S2-p93-f0.price"
+      ],
+      "25.00%": [
+       "cell.S4-x25.X"
+      ],
+      "26.78": [
+       "cell.S2-p93-f0.depeg_pressure_ratio"
+      ],
+      "5.00%": [
+       "cell.S1-h05.h"
+      ],
+      "53.55%": [
+       "verif.truncated_share"
+      ],
+      "66.68%": [
+       "cell.S1-max.post_loss_coverage"
+      ],
+      "8.4%": [
+       "verif.bar.terminal"
+      ],
+      "91.5%": [
+       "verif.bar.disclosure_dependent"
+      ],
+      "96.46%": [
+       "cell.S1-h05.post_loss_coverage"
+      ],
+      "96.58%": [
+       "cell.S2-p93-f0.post_loss_coverage"
+      ],
+      "99.31%": [
+       "cell.S3-d50.post_loss_coverage",
+       "coverage.ledger"
+      ]
+     },
+     "references_field_ids": [
+      "header.archetype",
+      "ledger.buffer.buffer",
+      "net.net",
+      "coverage.ledger",
+      "coverage.sentence",
+      "verif.bar.terminal",
+      "verif.bar.terminal_other_layer",
+      "verif.bar.disclosure_dependent",
+      "verif.truncated_share",
+      "cell.S1-h05.h",
+      "cell.S1-h05.post_loss_coverage",
+      "cell.S1-max.post_loss_coverage",
+      "cell.S1-max.star",
+      "cell.S2-p93-f0.price",
+      "cell.S2-p93-f0.post_loss_coverage",
+      "cell.S2-p93-f0.depeg_pressure_ratio",
+      "cell.S3-d50.shock",
+      "cell.S3-d50.post_loss_coverage",
+      "cell.S4-x25.X",
+      "cell.S4-x25.depeg_pressure_ratio"
+     ],
+     "text": "DAI and USDS are the debt of one on-chain ledger. Most of that debt is credit to allocators and loans to off-chain borrowers, which can be followed on-chain only one layer down or not at all. This is how the protocol balance-sheet stablecoin is designed, not a gap in backing. Of the backing, 8.4% is in the class \"checkable on-chain\", 0.2% is in the class \"verifiable on another layer, not verified here\", and 91.5% is in the class \"depends on disclosures\". Within that last class, 53.55% is not analysed; nobody, this report included, has looked through it. Ledger coverage is 99.31%, which is capped backing divided by net supply, with allocator and RWA positions counted at the debt they owe, not at the value of what they hold. The surplus buffer is negative at -43.1M; it is holder claims above ledger debt and absorbs nothing.\n\nStress scenarios give the following ledger coverage after the loss: a 5.00% loss of allocators' net exposure leaves coverage at 96.46%; the largest allocator, Spark, lost in full leaves coverage at 66.68%; a USDC depeg to 0.93 in the swap module leaves coverage at 96.58%; a 50.00% fall in vault collateral prices leaves coverage at 99.31%. The USDC depeg also produces a depeg pressure ratio of 26.78, which is module-backed supply divided by pool exit liquidity; it is not a loss and not a price. A run on the swap module with 25.00% of free float leaving produces a depeg pressure ratio of 0, meaning the pocket can redeem the departing supply from its own exit liquidity."
+    }
+   ],
+   "replayed_from": 26524140,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "structural_summary",
+   "text": "DAI and USDS are the debt of one on-chain ledger. Most of that debt is credit to allocators and loans to off-chain borrowers, which can be followed on-chain only one layer down or not at all. This is a design finding, not a gap in backing. Of the backing, 8.4% is in the class \"checkable on-chain\", 0.2% is in the class \"verifiable on another layer, not verified here\", and 91.5% is in the class \"depends on disclosures\". Within that last class, 53.55% is not analysed; nobody, this report included, has looked through it. Ledger coverage is 99.31%, which is capped backing divided by net supply, with allocator and RWA positions counted at the debt they owe. The surplus buffer is negative at -43.1M; it is holder claims above ledger debt and absorbs nothing.\n\nAn allocator loss of 5.00% of net exposure brings ledger coverage to 96.46%. The largest allocator, Spark, lost in full brings ledger coverage to 66.68%. A USDC depeg to 0.93 in the swap module brings ledger coverage to 96.58%; the module-backed supply divided by pool exit liquidity is 26.78, which is a supply-to-liquidity ratio, not a loss or a price. A vault collateral crash of -50.00% leaves ledger coverage at 99.31%. A run on the swap module with 25.00% of free float leaving gives a ratio of what the pocket cannot redeem divided by pool exit liquidity of 0.",
+   "think": false,
+   "total_duration": 6875000000,
+   "wall_s": 58.3
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1186,
+     "eval_duration": null,
+     "input_hash": "8b52a67e47954e012b20bad4bbac9e477022a8103da37498c026749087cf7dcd",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2587,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "rejected": {
+      "guard_violations": {
+       "numbers_not_printed": [
+        "25%"
+       ]
+      },
+      "printed_by": {
+       "161.7M": [
+        "exit.offvenue.curve_mainnet_liquidity"
+       ],
+       "391.9M": [
+        "exit.offvenue.dex_liquidity_total_discovered"
+       ],
+       "58.7%": [
+        "exit.offvenue.literal",
+        "exit.offvenue.x"
+       ]
+      },
+      "references_field_ids": [
+       "exit.offvenue.dex_liquidity_total_discovered",
+       "exit.offvenue.curve_mainnet_liquidity",
+       "exit.offvenue.x",
+       "exit.offvenue.literal"
+      ],
+      "text": "The notice titled \"off-venue share > 25%\" fired because the share of all discovered DEX liquidity that sits outside the modelled venues is 58.7%, above the 25% threshold. The total DEX liquidity discovered for USDS across every venue is $391.9M, while the DEX liquidity in Curve pools on Ethereum mainnet is $161.7M. The exit-liquidity figures cover only the modelled venues, so they do not include the remaining liquidity found on other exchanges."
+     },
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 3265999999,
+     "wall_s": 3.3
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1189,
+     "eval_duration": null,
+     "input_hash": "0ade101d70d25708a5aa5fe497a593e81f416258aa51d39bc693185e7a405ecb",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2668,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 4672000000,
+     "wall_s": 61.9
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1171,
+     "eval_duration": null,
+     "input_hash": "a83fcdacb5a88b7f2b57c1bd23c67e9a4af58eda6e48899fc5df98943e113e7f",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2908,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "rejected": {
+      "guard_violations": {
+       "identifiers": [
+        "auto_line_LITE",
+        "stusds_line"
+       ]
+      },
+      "printed_by": {
+       "0.28": [
+        "mech.near.auto_line_lite_psm_usdc_a"
+       ],
+       "0.80": [
+        "mech.near.threshold"
+       ],
+       "0.84": [
+        "mech.near.stusds_line"
+       ]
+      },
+      "references_field_ids": [
+       "mech.near.stusds_line",
+       "mech.near.threshold",
+       "mech.near.auto_line_lite_psm_usdc_a"
+      ],
+      "text": "The notice \"mechanism near bound\" is open. The near-bound threshold is 0.80. The near bound stusds_line reads 0.84, which is above that threshold. Every other mechanism in the set sits well below it; the next highest is the near bound auto_line_LITE-PSM-USDC-A at 0.28. The stusds_line is the only mechanism that has crossed the threshold, so it is operating close to its maximum allowed level."
+     },
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 4547000000,
+     "wall_s": 162.9
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1186,
+     "eval_duration": null,
+     "input_hash": "8034fc9d81c4f8f1ac2802cfc399eacc75bb55db46888818785df868950fa6bc",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2985,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 2983999999,
+     "wall_s": 139.9
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 80,
+     "eval_duration": null,
+     "input_hash": "434eaf849f6b7a2c3f491bb3741545d20ea2a0a114b39f16520253b604599a5f",
+     "model": "gemini-3.5-flash",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2175,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "gemini",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 25140000000,
+     "wall_s": 195.3
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 4812,
+   "model": "qwen3.5:9b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "parts": [
+    {
+     "part": {
+      "flag": "USDS:6",
+      "index": 0,
+      "of": 3,
+      "rule": "Off-venue share above 25% — most discovered DEX liquidity lies outside the modelled venues — Level 1 (memo #1 §5.1)."
+     },
+     "reasks": 1,
+     "text": "The exit-liquidity notice fired because the share of discovered DEX liquidity outside modelled venues exceeded the rubric's threshold. The total DEX liquidity discovered for USDS is $391.9M, of which $161.7M sits in Curve pools on Ethereum mainnet. The remaining share, 58.7%, is in other venues that the report does not model. A reader should take from this that the exit-liquidity figures in the report cover only the modelled venues and do not include the larger share of liquidity found elsewhere."
+    },
+    {
+     "part": {
+      "flag": "USDS:7",
+      "index": 1,
+      "of": 3,
+      "rule": "Near bound — a ceiling, line or payout floor at or above 80% of its bound — Level 1 (memo #4 §8 (d))."
+     },
+     "reasks": 1,
+     "text": "The notice titled \"mechanism near bound\" fired because a line on the protocol reached 0.84 of its bound, which is above the 0.80 threshold that triggers this level of notice. The line in question is the stUSDS line, a ceiling or floor that governs how much of the staked USDS position can be drawn down. At 0.84 it has consumed most of its available headroom, leaving only a small margin before the mechanism would hit its hard limit. The other lines and buffers on the protocol sit well below the threshold, so this is an isolated proximity rather than a system-wide squeeze."
+    },
+    {
+     "part": {
+      "flag": "USDS:8",
+      "index": 2,
+      "of": 3,
+      "rule": "Liquidations switched off — a vault clipper's stopped() is above zero — Level 1 (memo #4 §8 (e))."
+     },
+     "reasks": 0,
+     "text": "The notice liquidations switched off on an ilk fired because the vault clipper stopped status on LSEV2-SKY-A is 3. This indicates that liquidation operations for this specific vault type are currently disabled."
+    }
+   ],
+   "pass": 1,
+   "prompt_eval_count": 13323,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "reasks": 2,
+   "references_field_ids": [
+    "exit.offvenue.dex_liquidity_total_discovered",
+    "exit.offvenue.curve_mainnet_liquidity",
+    "exit.offvenue.x",
+    "exit.offvenue.literal",
+    "mech.near.stusds_line",
+    "mech.near.threshold",
+    "mech.stopped.lsev2_sky_a"
+   ],
+   "rejected": [
+    {
+     "guard_violations": {
+      "numbers_not_printed": [
+       "25%"
+      ]
+     },
+     "printed_by": {
+      "161.7M": [
+       "exit.offvenue.curve_mainnet_liquidity"
+      ],
+      "391.9M": [
+       "exit.offvenue.dex_liquidity_total_discovered"
+      ],
+      "58.7%": [
+       "exit.offvenue.literal",
+       "exit.offvenue.x"
+      ]
+     },
+     "references_field_ids": [
+      "exit.offvenue.dex_liquidity_total_discovered",
+      "exit.offvenue.curve_mainnet_liquidity",
+      "exit.offvenue.x",
+      "exit.offvenue.literal"
+     ],
+     "text": "The notice titled \"off-venue share > 25%\" fired because the share of all discovered DEX liquidity that sits outside the modelled venues is 58.7%, above the 25% threshold. The total DEX liquidity discovered for USDS across every venue is $391.9M, while the DEX liquidity in Curve pools on Ethereum mainnet is $161.7M. The exit-liquidity figures cover only the modelled venues, so they do not include the remaining liquidity found on other exchanges."
+    },
+    {
+     "guard_violations": {
+      "identifiers": [
+       "auto_line_LITE",
+       "stusds_line"
+      ]
+     },
+     "printed_by": {
+      "0.28": [
+       "mech.near.auto_line_lite_psm_usdc_a"
+      ],
+      "0.80": [
+       "mech.near.threshold"
+      ],
+      "0.84": [
+       "mech.near.stusds_line"
+      ]
+     },
+     "references_field_ids": [
+      "mech.near.stusds_line",
+      "mech.near.threshold",
+      "mech.near.auto_line_lite_psm_usdc_a"
+     ],
+     "text": "The notice \"mechanism near bound\" is open. The near-bound threshold is 0.80. The near bound stusds_line reads 0.84, which is above that threshold. Every other mechanism in the set sits well below it; the next highest is the near bound auto_line_LITE-PSM-USDC-A at 0.28. The stusds_line is the only mechanism that has crossed the threshold, so it is operating close to its maximum allowed level."
+    }
+   ],
+   "replayed_from": 26524140,
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "flag_explanations",
+   "text": "The exit-liquidity notice fired because the share of discovered DEX liquidity outside modelled venues exceeded the rubric's threshold. The total DEX liquidity discovered for USDS is $391.9M, of which $161.7M sits in Curve pools on Ethereum mainnet. The remaining share, 58.7%, is in other venues that the report does not model. A reader should take from this that the exit-liquidity figures in the report cover only the modelled venues and do not include the larger share of liquidity found elsewhere.\n\nThe notice titled \"mechanism near bound\" fired because a line on the protocol reached 0.84 of its bound, which is above the 0.80 threshold that triggers this level of notice. The line in question is the stUSDS line, a ceiling or floor that governs how much of the staked USDS position can be drawn down. At 0.84 it has consumed most of its available headroom, leaving only a small margin before the mechanism would hit its hard limit. The other lines and buffers on the protocol sit well below the threshold, so this is an isolated proximity rather than a system-wide squeeze.\n\nThe notice liquidations switched off on an ilk fired because the vault clipper stopped status on LSEV2-SKY-A is 3. This indicates that liquidation operations for this specific vault type are currently disabled.",
+   "think": false
+  }
+ ],
+ "judge": [
+  {
+   "not_evaluated": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "pass": 1
+  }
+ ],
+ "llm": {
+  "backend": "hosted",
+  "digest": "sha256:53cffc453b371845",
+  "model": "qwen/qwen3.8-27b",
+  "routes": {
+   "judge": [
+    "groq:openai/gpt-oss-120b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "judge_page": [
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "writer": [
+    "groq:qwen/qwen3.8-27b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ]
+  },
+  "version": "openai-compat"
+ },
+ "not_applicable": [
+  {
+   "entry_id": "DET-03",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-07",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-20",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-21",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-71",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-82",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-90",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-91",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-92",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-93",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-06",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-22",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-05",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-50",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-45",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-26",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-27",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-23c",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-25",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-37",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-38",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-39",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-40",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-41",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-42",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-43",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-48",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-49",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-46",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-47",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-51",
+   "reason": "archetype #4"
+  },
+  {
+   "entry_id": "DET-22-S3",
+   "reason": "archetype #4"
+  }
+ ],
+ "outcome": "published",
+ "pass2_skipped": null,
+ "pipeline_version": "0.1.0",
+ "publication": null,
+ "report_hash": "ff4d04a0bb71f95cbe283586c7f81cf99e1944ad5ddf2d357083c0621eef3f13",
+ "results": [
+  {
+   "entry_id": "DET-02",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-12",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-77",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-83",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-86",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-01",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-04",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-33",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-55",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-61",
+   "result": "pass",
+   "scope_condition": "T-07 (L1)",
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-62",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-63",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-65",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-66",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-68",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-08",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-10",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-29a",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-76e",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-94",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-95",
+   "result": "pass",
+   "scope_condition": "T-36 (L1)",
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-96",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-97",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-52",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-14",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-19",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-70",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-11",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-16",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-28",
+   "result": "pass",
+   "scope_condition": "one swap-module node USDC (swap module), value 2043613276841839729451534174; module DAI 786490634123091270548465826 excluded",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-34",
+   "result": "pass",
+   "scope_condition": "0 above-floor non-F rows reasoned; below_dust_floor at freeze is the set file's (freeze.build_freeze)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-67",
+   "result": "pass",
+   "scope_condition": "1 paths derive exactly",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-72",
+   "result": "pass",
+   "scope_condition": "1 on-chain paths consistent",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-15",
+   "result": "pass",
+   "scope_condition": "residual 43136550216617260530715131 = 1 named causes 43136550216617260530715128 + unexplained 3 (0.000000% of supply_ruled)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32",
+   "result": "pass",
+   "scope_condition": "T-02 (L1) off-venue share > 25%: X 0.587459 (161672941 / 391895003); open point memo §11.6, dated 2026-11-29",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-24",
+   "result": "pass",
+   "scope_condition": "DET-24(a) asserted as provenance, not value equality: `pool_composition_at_block` does not exist on the bundle (R-B2.5)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-29bc",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-30",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-31",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-35",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-69",
+   "result": "pass",
+   "scope_condition": "marked == consumed == none",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32-lineage",
+   "result": "pass",
+   "scope_condition": "no offvenue_* in 0 cell lineages or exit_depth reads",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-44",
+   "result": "pass",
+   "scope_condition": "19 cells, headline S1-h05",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-84",
+   "result": "pass",
+   "scope_condition": "830 rows replay from their owners; table_hash 21f0ef50",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-14cd",
+   "result": "pass",
+   "scope_condition": "3 segments printed, sum 100.1",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-29c",
+   "result": "pass",
+   "scope_condition": "K90 share 1; one-liner printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-17",
+   "result": "pass",
+   "scope_condition": "three bars in order; 14 truncated reason(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-18",
+   "result": "pass",
+   "scope_condition": "D = 4 node(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-36",
+   "result": "pass",
+   "scope_condition": "LP-flight lines printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-53",
+   "result": "pass",
+   "scope_condition": "8 rows rendered; four literals present; capacity lineage entries: 0",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-54",
+   "result": "pass",
+   "scope_condition": "OSM for vaults; debt value for allocator and RWA nodes",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-56",
+   "result": "pass",
+   "scope_condition": "archetype-#4 scope-out sentences printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-57",
+   "result": "pass",
+   "scope_condition": "11 required IDs (A-36)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-73",
+   "result": "pass",
+   "scope_condition": "11 audits; bounty; lmc yes; staleness_date 2026-11-29; enumeration",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-74",
+   "result": "pass",
+   "scope_condition": "class I 7 value(s) dated; class D dates printed; class S absent (M1 is a memo tag)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-79",
+   "result": "pass",
+   "scope_condition": "18 literals, 4 patterns, 0 matches",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-88",
+   "result": "pass",
+   "scope_condition": "no grade, score, letter or verdict field",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-89",
+   "result": "pass",
+   "scope_condition": "display rule emitted; decimals() read; every figure a fmt output",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-12-S3",
+   "result": "pass",
+   "scope_condition": "4 trigger(s) on the flags line; log entries on the printed table",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-58",
+   "result": "pass",
+   "scope_condition": "4 open Level-1 entr(ies) flagged",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-59",
+   "result": "pass",
+   "scope_condition": "no open Level 2/3 entry; no banner",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-60",
+   "result": "pass",
+   "scope_condition": "4 quarantine line(s); every fired trigger has one entry",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-87",
+   "result": "pass",
+   "scope_condition": "manifest hashes present; 0 resolution(s) evidenced",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-80",
+   "result": "fail",
+   "scope_condition": "DET-80: slot(s) absent or empty ['structural_summary', 'flag_explanations']",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-01",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-02",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-03",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-04",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-05",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-06",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-85",
+   "result": "pass",
+   "scope_condition": "70 results, no error",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-13",
+   "result": "pass",
+   "scope_condition": "(a)-(e), (g) hold over 71 results; (f) vacuous: DET-09 unregistered (A-16)",
+   "stage": "S3"
+  }
+ ],
+ "revision_cause": [],
+ "revision_count": 0,
+ "rubric_hash": "4b209948",
+ "run_block": 26524140,
+ "sheet_hash": "3d51d247",
+ "slots_missing": [
+  "structural_summary",
+  "flag_explanations"
+ ],
+ "stress_hash": "1374b20a8665720f94f94836d9f632ce8d338c0cccb0287ef20d5f3de0d961e7",
+ "table_hash": "21f0ef50e720a55bc97cd695b9cf572e0528e2c76f2fb72b5c09a8ac7ea082c8",
+ "template_hash": "e42754da083c11fd5cb93ad2bf374b1aa0c7e121252f7e161fb30ffa632e9ff7",
+ "token": "USDS",
+ "tree_hash": "5cdb19410f148de5013f72c6ca5f028a13af84451fd1ee8df8155bd8c203ad58",
+ "triggers": [
+  {
+   "level": 1,
+   "source_entry": "DET-61",
+   "trigger": "T-07"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-95",
+   "trigger": "T-36"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-32",
+   "trigger": "T-02"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-80",
+   "trigger": "T-28"
+  }
+ ],
+ "unregistered": [],
+ "withheld": [
+  {
+   "note": "withheld, judge withdrawn",
+   "slot": "structural_summary"
+  },
+  {
+   "note": "withheld, judge withdrawn",
+   "slot": "flag_explanations"
+  }
+ ]
+}

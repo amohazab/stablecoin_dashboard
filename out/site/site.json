@@ -1,5 +1,9 @@
 {
  "a16": {
+  "balance_sheet": {
+   "count": 0,
+   "ids": []
+  },
   "cdp": {
    "count": 6,
    "ids": [
@@ -20,24 +24,22 @@
    "ids": []
   }
  },
- "behavioral_as_of": "2026-11-29",
+ "behavioral_as_of": "2026-11-30",
  "behavioral_status": {
-  "fetched_at": "2026-11-29T01:00:47+00:00",
-  "notes": {
-   "crvUSD": "holderConcentration.top30 not reported by Webacy"
-  },
+  "fetched_at": "2026-11-30T07:28:53+00:00",
+  "notes": {},
   "ok": true,
   "reason": null,
   "snapshot_stamp": "20261129T010001Z"
  },
  "branch": "master",
- "log_rows": 61,
+ "log_rows": 65,
  "repo_url": "https://github.com/amohazab/stablecoin_dashboard",
  "tokens": {
   "BOLD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-29",
+    "age_days": 1,
+    "as_of": "2026-11-30",
     "block_sha256": "6740b99aa98cf62f1ac32e3298f26ae7f62a64e01383c28d6ab936f331d3421c",
     "captions": [
      "7-day max |deviation|: 41.7 bp",
@@ -118,8 +120,8 @@
   },
   "GHO": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-29",
+    "age_days": 1,
+    "as_of": "2026-11-30",
     "block_sha256": "d22c5097d42cda87a031042f81bb50711b369c6490838c72b942f02dfc13b6e9",
     "captions": [
      "7-day max |deviation|: 26.0 bp",
@@ -203,8 +205,8 @@
   },
   "LUSD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-29",
+    "age_days": 1,
+    "as_of": "2026-11-30",
     "block_sha256": "8f84c31552e2502b0a0c63496a1c7b68d8a00ececb58c211a031b76848a3f1d3",
     "captions": [
      "7-day max |deviation|: 123.9 bp",
@@ -284,10 +286,92 @@
    },
    "run_block": 26514982
   },
-  "USDe": {
+  "USDS": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-11-29",
+    "as_of": "2026-11-30",
+    "block_sha256": "5ebf65f74213f488eeaabda339e945fc20ecf886e5c2a6af6e614b256e857ca7",
+    "captions": [
+     "7-day max |deviation|: 2.9 bp",
+     "Share of liquidity among the 10 Ethereum pools Webacy lists, $208.9M",
+     "Share of supply held, 17,610 holders"
+    ],
+    "daggers": 0,
+    "depeg_stale": false,
+    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $208.9M",
+    "donut_excluded": 0,
+    "donut_slices": 6,
+    "fetched": "2026-11-30 07:28",
+    "fetched_at": "2026-11-30T07:28:49+00:00",
+    "hci_found": true,
+    "hci_page": 1,
+    "hci_stale": false,
+    "holder_bar": true,
+    "holder_caption": "Share of supply held, 17,610 holders",
+    "holder_segments": [
+     "4.7%",
+     "0.9%",
+     "94.5%"
+    ],
+    "liquidity_exceeds_supply": false,
+    "liquidity_shown": true,
+    "markets": 10,
+    "max_abs_bp": "2.9",
+    "notes": [],
+    "notes_line": [],
+    "snapshot": "out/behavioral/USDS/20261130T072843Z.json",
+    "snapshot_sha256": "bedca98fda30a10c40a576b11a78c3ea5450a75cea15ac9dd80f28c633df54db",
+    "state": "rendered",
+    "suffixes": [],
+    "supply_bars": 0,
+    "supply_not_shown": "address mismatch: None (USDS)",
+    "supply_shown": false,
+    "unknown_notes": []
+   },
+   "counts": "66 evaluated, 32 not applicable (archetype #4), 4 new",
+   "figures": "net supply (DAI + USDS) 6.21B DAI · ledger coverage 99.31% · Exit liquidity, headline scenario 2.1B DAI",
+   "finding": "No written summary this run.",
+   "outcome": "published",
+   "pill": "<span class=\"pill amber\">4 notice(s): mechanism near bound, liquidations switched off on an ilk, off-venue share 58.7% and gate failure</span>",
+   "report_hash": "ff4d04a0bb71f95cbe283586c7f81cf99e1944ad5ddf2d357083c0621eef3f13",
+   "rewrites": {
+    "index.html": {
+     "after": "b97c0aff7b3f3cfa71e8a3cbef2c2d2991658a217f08e60ccb69567af4df96ea",
+     "before": "1f89905381bf60dce490ca2dcc414b00280b3f73300f950c59c2c763c93bdadc",
+     "substitutions": [
+      {
+       "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-4-balance-sheet.md\"",
+       "old": "href=\"../../../docs/context/archetype-memo-4-balance-sheet.md\""
+      },
+      {
+       "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/intake-sheet-usds.md\"",
+       "old": "href=\"../../../docs/context/intake-sheet-usds.md\""
+      },
+      {
+       "new": "<a href=\"../index.html\">all tokens</a><a href=\"index.html\">report</a><a href=\"appendix.html\">appendix</a><a href=\"verify.html\">verify</a>",
+       "old": "<a href=\"index.html\">report</a><a href=\"appendix.html\">appendix</a><a href=\"verify.html\">verify</a>"
+      },
+      {
+       "new": "The behavioral tier — how the token trades — is shown under \"How it trades\", from Webacy's data fetched at a timestamp rather than read at this report's block.",
+       "old": "The behavioral tier — how the token trades: peg deviation, liquidity, holder concentration and flows — will come from an external monitoring service and is pending."
+      },
+      {
+       "new": "<h2 class=\"specialists\">Detail for specialists</h2>\n",
+       "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
+      },
+      {
+       "new": "<behavioral block, sha256 5ebf65f74213f488eeaabda339e945fc20ecf886e5c2a6af6e614b256e857ca7><section id=\"check\">",
+       "old": "<section id=\"check\">"
+      }
+     ]
+    }
+   },
+   "run_block": 26524140
+  },
+  "USDe": {
+   "behavioral": {
+    "age_days": 1,
+    "as_of": "2026-11-30",
     "block_sha256": "7c359ca23a39d8d7a830608598eacfbc0103e77ccd101a47678d668946cd9e62",
     "captions": [
      "7-day max |deviation|: 11.7 bp",
@@ -371,8 +455,8 @@
   },
   "USDtb": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-29",
+    "age_days": 1,
+    "as_of": "2026-11-30",
     "block_sha256": "e97b8ac43c2062caa8a5aea59e4a42fde2ffebf9f38c021d17eff14d42537873",
     "captions": [
      "7-day max |deviation|: 16.3 bp",
@@ -456,8 +540,8 @@
   },
   "crvUSD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-11-29",
+    "age_days": 1,
+    "as_of": "2026-11-30",
     "block_sha256": "676affd91f5b017fbe11d4470eaec55d6f70c833c2f42b2544541c685a345f31",
     "captions": [
      "7-day max |deviation|: 52.5 bp",

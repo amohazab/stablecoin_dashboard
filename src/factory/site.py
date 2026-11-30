@@ -56,8 +56,8 @@ from factory import behavioral, eventlog
 from factory.report.render import TOKEN_UNITS, Formatter, environment, structural_zero
 from factory.rubric import read_trigger_table
 
-# BOLD: gate 7, P-11.13; USDtb: gate 11 ("publish")
-TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb")
+# BOLD: gate 7, P-11.13; USDtb: gate 11 ("publish"); USDS: gate (d), Step 13 ("publish")
+TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb", "USDS")
 PAGE_SET = ("index.html", "appendix.html", "verify.html", "data")
 CARD_ROWS = (("supply_card", "supply.supply_ruled"), ("bad_debt_card", "headline.m2.bad_debt"),
              ("exit_card", "headline.m3.exit_depth"))

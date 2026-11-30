@@ -45,7 +45,8 @@ ROOTS = {"crvUSD": ("discovery_roots.toml", "crvusd_token"),
          "LUSD": ("lusd_roots.toml", "lusd_token"),
          "USDe": ("usde_roots.toml", "usde_token"),           # Q36 (P-10.10)
          "BOLD": ("bold_roots.toml", "bold_token"),           # P-11.13
-         "USDtb": ("usdtb_roots.toml", "usdtb_token")}        # gate 11
+         "USDtb": ("usdtb_roots.toml", "usdtb_token"),        # gate 11
+         "USDS": ("usds_roots.toml", "usds_token")}           # gate (d), Step 13
 RATE = ("X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset")
 GAP_S = 1.1
 HCI_PAGE_SIZE = 500

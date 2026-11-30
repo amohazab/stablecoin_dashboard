@@ -27,7 +27,7 @@
 
 <section>
 <h2>Gates, and why their log is public</h2>
-<p class="prose">A gate is a check that must pass before a report is published. A minor finding publishes with a visible notice; a serious one withholds the report, except where a recorded ruling published a page regardless. The two cases on this site are stated under Open notices. Every time a gate fires, a public log records the date, the token, what kind of check fired, how serious it was, and how it was resolved. Anyone can say their work is checked; a log of checks stopping reports is the evidence. The log below holds 61 entries.</p>
+<p class="prose">A gate is a check that must pass before a report is published. A minor finding publishes with a visible notice; a serious one withholds the report, except where a recorded ruling published a page regardless. The two cases on this site are stated under Open notices. Every time a gate fires, a public log records the date, the token, what kind of check fired, how serious it was, and how it was resolved. Anyone can say their work is checked; a log of checks stopping reports is the evidence. The log below holds 65 entries.</p>
 <p class="prose">The written summaries on each page come from a language model under a guard that only lets through figures printed in the data table; no second model reviews them. When a draft does not pass that guard, its section shows a notice in place of the summary and the page still publishes, so the figures stay current. The deterministic checks run on every page.</p>
 </section>
 
@@ -53,13 +53,18 @@
 </section>
 
 <section>
+<h2>A fourth family: protocol balance sheets</h2>
+<p class="prose">DAI and USDS belong to a fourth archetype and share one report: both are the debt of one on-chain ledger, Sky's Vat, whose sleeves are read from its registry on every run. Most of that debt is credit to allocators and loans to off-chain borrowers, which can be followed on-chain only one layer down or not at all, so most of its backing is shown as dependent on disclosures, and part of that is not analysed; vault collateral is read on-chain. Its headline measure is ledger coverage: each sleeve's backing counted up to that sleeve's own debt, divided by the supply less the units the protocol holds itself, an allocator's own units only up to the debt it owes. Its stress rows are this family's own: an allocator's credit loss, a depeg of the stablecoin held in the swap module, a crash in vault collateral, and a run on the swap module. They are not comparable with the other families' pages, by design.</p>
+</section>
+
+<section>
 <h2>Checked by hand</h2>
 <p class="prose">Where a token's verify page records it, the analyst repeated a sample of the stress calls through an independent node at the report's block and compared the results with the published artifact. Each token's verify page says whether this artifact was checked by hand, and lists the calls so you can repeat them.</p>
 </section>
 
 <section>
 <h2>Open notices</h2>
-<p class="prose">crvUSD&#39;s, LUSD&#39;s, USDe&#39;s and USDtb&#39;s pages passed every check; GHO&#39;s and BOLD&#39;s pages each leave one or more written sections out, shown as a notice, and passed every other check.</p>
+<p class="prose">crvUSD&#39;s, LUSD&#39;s, USDe&#39;s and USDtb&#39;s pages passed every check; GHO&#39;s, BOLD&#39;s and USDS&#39;s pages each leave one or more written sections out, shown as a notice, and passed every other check.</p>
 </section>
 
 <section>
@@ -87,6 +92,11 @@
 
 <details>
 <summary>Rubric entries not yet registered</summary>
+<p class="prose">protocol balance sheet (archetype #4): 0 rubric entries are not yet registered in the harness. Until they are, a report's completeness is measured over the registered entries (rubric amendment A-16); each is listed here with its queue item.</p>
+<table class="striped">
+<tr><th>entry</th><th>queue item</th></tr>
+
+</table>
 <p class="prose">collateralised debt position (archetype #1): 6 rubric entries are not yet registered in the harness. Until they are, a report's completeness is measured over the registered entries (rubric amendment A-16); each is listed here with its queue item.</p>
 <table class="striped">
 <tr><th>entry</th><th>queue item</th></tr>
@@ -120,6 +130,7 @@
 <tr><td><a href="USDe/index.html">USDe</a></td><td>synthetic dollar (archetype #2)</td><td>26285908</td><td><code title="7b2604e7a3caa45043ec97d853db66aead99bee0361e3eb41353daa7703f185d">7b2604e7</code></td><td class="num">62 of 62 evaluated, 6 not evaluated (judge withdrawn)</td><td>62 evaluated, 29 not applicable (archetype #2), 1 new</td><td><code>published</code></td><td><code>USDe:4</code> T-07</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/USDe/26285908.json">committed record</a></td></tr>
 <tr><td><a href="BOLD/index.html">BOLD</a></td><td>collateralised debt position (archetype #1)</td><td>26515002</td><td><code title="d97d8de55c61c74861115b73553caf264e7753e39bc3863d5d601c426bd01580">d97d8de5</code></td><td class="num">89 of 90 evaluated, 6 not evaluated (judge withdrawn)</td><td>90 evaluated</td><td><code>published</code></td><td><code>BOLD:4</code> T-02, <code>BOLD:5</code> T-07, <code>BOLD:6</code> T-28</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/BOLD/26515002.json">committed record</a></td></tr>
 <tr><td><a href="USDtb/index.html">USDtb</a></td><td>reserve-backed, attestation-verified (archetype #3)</td><td>26519713</td><td><code title="22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3">22d2a698</code></td><td class="num">65 of 65 evaluated, 6 not evaluated (judge withdrawn)</td><td>65 evaluated, 29 not applicable (archetype #3), 3 new</td><td><code>published</code></td><td>none</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/USDtb/26519713.json">committed record</a></td></tr>
+<tr><td><a href="USDS/index.html">USDS</a></td><td>protocol balance sheet (archetype #4)</td><td>26524140</td><td><code title="ff4d04a0bb71f95cbe283586c7f81cf99e1944ad5ddf2d357083c0621eef3f13">ff4d04a0</code></td><td class="num">65 of 66 evaluated, 6 not evaluated (judge withdrawn)</td><td>66 evaluated, 32 not applicable (archetype #4), 4 new</td><td><code>published</code></td><td><code>USDS:6</code> T-02, <code>USDS:7</code> T-07, <code>USDS:8</code> T-28, <code>USDS:9</code> T-36</td><td><a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/evaluation/USDS/26524140.json">committed record</a></td></tr>
 
 </table>
 <p class="prose">Each page's <code>data/evaluation-&lt;block&gt;.json</code> is the gate record as rendered; the ruled outcome is in the committed record, linked in the last column.</p>
@@ -128,12 +139,12 @@
 <details>
 <summary>Sources for the behavioral tier</summary>
 <ul class="plain"><li><code>/rwa/{address}?chain=eth&amp;hours=168</code>: the depeg snapshot, its seven-day history, DEX liquidity (total and depth tier) and the Ethereum DEX pools list</li><li><code>/rwa/hci?chain=eth&amp;pageSize=500</code>: holder concentration, matched by contract address</li><li><code>/rwa/supply/{symbol}</code>: the net supply change over 7, 30 and 90 days, used only when the returned row&#39;s Ethereum address is the token&#39;s</li></ul>
-<p class="prose">Latest snapshot per token, committed trimmed to the fields the page uses (and the undocumented cost-to-move pair, stored only), with the sha256 of every full response: <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/crvUSD/20261129T010001Z.json"><code>out/behavioral/crvUSD/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/GHO/20261129T010001Z.json"><code>out/behavioral/GHO/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/LUSD/20261129T010001Z.json"><code>out/behavioral/LUSD/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/USDe/20261129T010001Z.json"><code>out/behavioral/USDe/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/BOLD/20261129T010001Z.json"><code>out/behavioral/BOLD/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/USDtb/20261129T111115Z.json"><code>out/behavioral/USDtb/20261129T111115Z.json</code></a>. Each token page's block is rebuilt from its snapshot when the site is built (rubric amendment A-20).</p>
+<p class="prose">Latest snapshot per token, committed trimmed to the fields the page uses (and the undocumented cost-to-move pair, stored only), with the sha256 of every full response: <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/crvUSD/20261129T010001Z.json"><code>out/behavioral/crvUSD/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/GHO/20261129T010001Z.json"><code>out/behavioral/GHO/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/LUSD/20261129T010001Z.json"><code>out/behavioral/LUSD/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/USDe/20261129T010001Z.json"><code>out/behavioral/USDe/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/BOLD/20261129T010001Z.json"><code>out/behavioral/BOLD/20261129T010001Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/USDtb/20261129T111115Z.json"><code>out/behavioral/USDtb/20261129T111115Z.json</code></a> · <a href="https://github.com/amohazab/stablecoin_dashboard/blob/master/out/behavioral/USDS/20261130T072843Z.json"><code>out/behavioral/USDS/20261130T072843Z.json</code></a>. Each token page's block is rebuilt from its snapshot when the site is built (rubric amendment A-20).</p>
 <p class="prose">Holder-concentration history is not offered by Webacy&#39;s API: its OpenAPI specification (v1.7.3) has no history endpoint or parameter for /rwa/hci, so no concentration chart is drawn.</p>
 </details>
 
 <details>
-<summary>The public log (61 rows)</summary>
+<summary>The public log (65 rows)</summary>
 <table class="striped">
 <tr><th>entry</th><th>date</th><th>token</th><th>category</th><th>trigger</th><th class="num">level</th><th>resolution type</th><th>resolution date</th><th>status</th></tr>
 <tr class="log-row"><td><code>crvUSD:10</code></td><td>2026-09-14</td><td>crvUSD</td><td>gate failure</td><td>T-28</td><td class="num">2</td><td>—</td><td>—</td><td>resolved by crvUSD:23</td></tr>
@@ -197,9 +208,13 @@
 <tr class="log-row"><td><code>USDtb:4</code></td><td>2026-11-29</td><td>USDtb</td><td>gate failure</td><td>T-28</td><td class="num">2</td><td>—</td><td>—</td><td>resolved by USDtb:6</td></tr>
 <tr class="log-row"><td><code>USDtb:5</code></td><td>2026-11-29</td><td>USDtb</td><td>gate failure</td><td>T-28</td><td class="num">1</td><td>template change</td><td>2026-11-29</td><td>resolution of USDtb:3</td></tr>
 <tr class="log-row"><td><code>USDtb:6</code></td><td>2026-11-29</td><td>USDtb</td><td>gate failure</td><td>T-28</td><td class="num">2</td><td>template change</td><td>2026-11-29</td><td>resolution of USDtb:4</td></tr>
+<tr class="log-row"><td><code>USDS:6</code></td><td>2026-11-29</td><td>USDS</td><td>off-venue share &gt; 25%</td><td>T-02</td><td class="num">1</td><td>—</td><td>—</td><td>open</td></tr>
+<tr class="log-row"><td><code>USDS:7</code></td><td>2026-11-29</td><td>USDS</td><td>mechanism near bound</td><td>T-07</td><td class="num">1</td><td>—</td><td>—</td><td>open</td></tr>
+<tr class="log-row"><td><code>USDS:8</code></td><td>2026-11-29</td><td>USDS</td><td>gate failure</td><td>T-28</td><td class="num">1</td><td>—</td><td>—</td><td>open</td></tr>
+<tr class="log-row"><td><code>USDS:9</code></td><td>2026-11-29</td><td>USDS</td><td>liquidations switched off on an ilk</td><td>T-36</td><td class="num">1</td><td>—</td><td>—</td><td>open</td></tr>
 
 </table>
-<p class="meta">61 rows, one per quarantine line in the token logs.</p>
+<p class="meta">65 rows, one per quarantine line in the token logs.</p>
 </details>
 
 <nav class="links">

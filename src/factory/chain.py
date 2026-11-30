@@ -39,11 +39,15 @@ from collections.abc import Callable
 
 from factory import halt
 
-TOKENS = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb")  # a monthly task each (P-11.13)
+TOKENS = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb", "USDS")  # a monthly task each (P-11.13)
 # P-11.24 (Amin, 2026-11-28, "gate: A"): written sections a token's scheduled report leaves out
 # (`--withhold`; the page prints A-61's notice, the record lists them in `withheld`). GHO's flag
 # text stated falsehoods that pass every check, with no judge to read meaning (P-11.22 FINDING).
-WITHHELD_SLOTS = {"GHO": ("flag_explanations",)}
+WITHHELD_SLOTS = {"GHO": ("flag_explanations",),
+                  # 2026-11-30, P-13.13 reviewer decision (P-11.24's form): both USDS slots
+                  # failed on meaning at their first generation; withheld until the queued
+                  # writer-input fix lands
+                  "USDS": ("structural_summary", "flag_explanations")}
 STALE_LOCK_S = 12 * 3600
 # any `NAME_KEY=value` or `NAME_URL=value` assignment with a value (the export scan's rule,
 # widened); the values themselves are compared for the three keys the pipeline reads

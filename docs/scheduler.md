@@ -14,6 +14,7 @@ The pipeline runs by itself through Windows Task Scheduler and the local Ollama 
 | stablecoin monthly USDe | day 4, 01:00 | the same for USDe (Q36, P-10.11) |
 | stablecoin monthly BOLD | day 5, 01:00 | the same for BOLD (P-11.13) |
 | stablecoin monthly USDtb | day 6, 01:00 | the same for USDtb (P-12.08) |
+| stablecoin monthly USDS | day 7, 01:00 | the same for USDS (Step 13; DAI and USDS, one report) |
 
 Each monthly task ends with the site build, commit and push, so the site updates as each token
 lands. A push that changes `out/site/` deploys the site to GitHub Pages; other pushes deploy
@@ -44,11 +45,11 @@ Before the first run, check the chain without running anything (no model, no pus
 4. **Triggers** tab → **New…**:
    - weekly: **Weekly**, start today at **03:00:00**, recur every 1 week, tick **Sunday**;
    - monthly: **Monthly**, start at **01:00:00**, Months: **Select all months**, Days: **1**
-     (crvUSD), **2** (GHO), **3** (LUSD), **4** (USDe), **5** (BOLD) or **6** (USDtb). OK.
+     (crvUSD), **2** (GHO), **3** (LUSD), **4** (USDe), **5** (BOLD), **6** (USDtb) or **7** (USDS). OK.
 5. **Actions** tab → **New…** → Action **Start a program**:
    - Program/script: `D:\projects\stable_dashboard\tools\scheduler\run_weekly.cmd`
      (monthly: `...\run_monthly.cmd`)
-   - Add arguments: nothing for weekly; `crvUSD`, `GHO`, `LUSD`, `USDe`, `BOLD` or `USDtb` for the monthly tasks
+   - Add arguments: nothing for weekly; `crvUSD`, `GHO`, `LUSD`, `USDe`, `BOLD`, `USDtb` or `USDS` for the monthly tasks
    - Start in: `D:\projects\stable_dashboard`. OK.
 6. **Conditions** tab: untick **Wake the computer to run this task**. "Start the task only if
    the computer is on AC power" is ticked by default: keep it and leave the laptop plugged in

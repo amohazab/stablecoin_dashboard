@@ -59,7 +59,8 @@ def test_rewrites_are_applied_once_and_a_second_build_is_byte_identical(tmp_path
     for t in site.TOKEN_ORDER:
         page = first[f"out/site/{t}/index.html"].decode()
         memo = {"USDe": "memo-2-synthetic",                                # P-10.10
-                "USDtb": "memo-3-reserve"}.get(t, "memo-1-cdp")
+                "USDtb": "memo-3-reserve",
+                "USDS": "memo-4-balance-sheet"}.get(t, "memo-1-cdp")
         assert page.count(f"/blob/master/docs/context/archetype-{memo}.md") == 1
         assert page.count('<a href="../index.html">all tokens</a>') == 1
         assert "../../../docs/context" not in page

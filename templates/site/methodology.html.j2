@@ -41,6 +41,11 @@
 </section>
 
 <section>
+<h2>A fourth family: protocol balance sheets</h2>
+<p class="prose">DAI and USDS belong to a fourth archetype and share one report: both are the debt of one on-chain ledger, Sky's Vat, whose sleeves are read from its registry on every run. Most of that debt is credit to allocators and loans to off-chain borrowers, which can be followed on-chain only one layer down or not at all, so most of its backing is shown as dependent on disclosures, and part of that is not analysed; vault collateral is read on-chain. Its headline measure is ledger coverage: each sleeve's backing counted up to that sleeve's own debt, divided by the supply less the units the protocol holds itself, an allocator's own units only up to the debt it owes. Its stress rows are this family's own: an allocator's credit loss, a depeg of the stablecoin held in the swap module, a crash in vault collateral, and a run on the swap module. They are not comparable with the other families' pages, by design.</p>
+</section>
+
+<section>
 <h2>Checked by hand</h2>
 <p class="prose">Where a token's verify page records it, the analyst repeated a sample of the stress calls through an independent node at the report's block and compared the results with the published artifact. Each token's verify page says whether this artifact was checked by hand, and lists the calls so you can repeat them.</p>
 </section>

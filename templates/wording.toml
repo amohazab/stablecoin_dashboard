@@ -506,7 +506,7 @@ lede_methodology = "the methodology page"
 lede_repository = "the repository"
 no_summary = "No written summary this run."   # A-25: the card when structural_summary is missing
 # P-10.10: the archetype each card and the methodology's per-token rows name
-archetype = { cdp = "collateralised debt position (archetype #1)", synthetic = "synthetic dollar (archetype #2)", reserve = "reserve-backed, attestation-verified (archetype #3)" }
+archetype = { cdp = "collateralised debt position (archetype #1)", synthetic = "synthetic dollar (archetype #2)", reserve = "reserve-backed, attestation-verified (archetype #3)", balance_sheet = "protocol balance sheet (archetype #4)" }
 
 # Step 8 (P-8.01): the behavioral tier, rendered at the site stage from the latest
 # Webacy snapshot. Every figure arrives formatted from factory.behavioral (A-20).
