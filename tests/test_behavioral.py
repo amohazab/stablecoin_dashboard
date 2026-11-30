@@ -23,6 +23,8 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 FIX = REPO / "tests/fixtures/webacy"
 RAW = REPO / "tests/fixtures/webacy-raw"
 TOKENS = ("crvUSD", "GHO", "LUSD")
+# Amin, 2026-11-30: the holder card says what the organic share excludes
+BAND_LOW = "risk band low · excludes exchange, bridge, pool and contract holders"
 SOURCE = {"crvUSD_depeg.json": "503c5df3", "GHO_depeg.json": "4592b784",
           "LUSD_depeg.json": "80850175", "hci.json": "07d81d8a"}
 FETCHED = dt.date(2026, 9, 15)
@@ -242,9 +244,9 @@ def test_block_contents_and_the_not_covered_card():
     assert "Behavioral data: Webacy, fetched 2026-09-15 18:16 UTC. Fetched, not computed or " \
            "verified by this pipeline.</p>" in html
     covered, st2 = blk(fixture_snapshot("GHO", covered=True))
-    assert cards_of(covered)["Top-10 holder share"] == ("61.3%", "risk band low")
+    assert cards_of(covered)["Top-10 holder share"] == ("61.3%", BAND_LOW)
     order = [covered.index(x) for x in ('<div class="cards">', "7-day max |deviation|",
-                                        "Share of supply held, ", "DEX pools, top 10",
+                                        "Share of supply held by organic", "DEX pools, top 10",
                                         'class="meta attribution"')]
     assert order == sorted(order)                                              # R15
 
@@ -593,14 +595,15 @@ def test_supply_bars_omit_a_null_window_and_name_it():
 def test_holder_bar_three_segments_or_unreported_without_top30():
     html, st = blk(fixture_snapshot("GHO", covered=True))
     assert st["holder_bar"] and st["holder_segments"] == ["61.3%", "18.8%", "20.0%"]
-    assert "Share of supply held, 12,345 holders</figcaption>" in html
+    assert ("Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and "
+            "contract holders), 12,345 holders</figcaption>") in html
     snap = fixture_snapshot("GHO", covered=True)
     snap["hci"]["entry"]["holderConcentration"]["top30"] = None
     html, st = blk(snap)
     assert not st["holder_bar"] and "Share of supply held, " not in html
     assert ('<p class="meta holder-unreported">Share of supply by holder group: not reported '
             "by Webacy this run.</p>") in html
-    assert cards_of(html)["Top-10 holder share"] == ("61.3%", "risk band low")
+    assert cards_of(html)["Top-10 holder share"] == ("61.3%", BAND_LOW)
     snap["hci"]["entry"]["holderConcentration"]["top10"] = None
     assert cards_of(blk(snap)[0])["Top-10 holder share"] == ("not reported by Webacy this run",
                                                             None)
@@ -674,7 +677,8 @@ def test_null_share_or_holder_count_renders_not_reported():
     snap["hci"]["entry"]["holderConcentration"]["holderCount"] = None
     html, st = blk(snap)
     assert st["holder_bar"] and st["holder_caption"] == (
-        "Share of supply held; holder count not reported by Webacy this run")
+        "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and "
+        "contract holders); holder count not reported by Webacy this run")
 
 
 def test_a_null_cohort_is_a_status_note_not_a_failure(tmp_path):
@@ -724,3 +728,14 @@ def test_a_failed_refresh_is_disclosed_on_every_page_and_absent_when_ok(tmp_path
     behavioral.write_status(root, True, None, dt.datetime(2026, 10, 4, 7, tzinfo=dt.UTC))
     ok = site.build(root, FETCHED)
     assert not any(b"not refreshed" in v for k, v in ok.items() if k.endswith(".html"))
+
+
+def test_with_a_webacy_note_the_holder_card_and_caption_do_not_claim_exclusions():
+    """P-13.14 (review call 1; P-8.11 3(a)): a row carrying Webacy's note reports the raw
+    share, so the card and the bar's caption keep the plain wording."""
+    snap = fixture_snapshot("GHO", covered=True,
+                            note="all_top_n_are_protocol_contracts_organic_low")
+    html, _ = blk(snap)
+    band = cards_of(html)["Top-10 holder share"][1]
+    assert band.startswith("risk band") and "excludes" not in band
+    assert "Share of supply held by organic" not in html and "Share of supply held, " in html

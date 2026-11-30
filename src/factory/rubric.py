@@ -39,6 +39,17 @@ def trigger_table(rubric_text: str) -> dict[str, dict]:
     return out
 
 
+# A-79 (Amin, 2026-11-30): T-28's printed title when every T-28 this run comes from DET-80
+# alone, i.e. the only failing check is written sections withheld
+T28_WITHHELD_TITLE = "written sections withheld"
+
+
+def t28_withheld_only(triggers: list[dict]) -> bool:
+    """True when T-28 fired and every T-28 trigger's source is DET-80 (A-79)."""
+    t28 = [x for x in triggers if x.get("trigger") == "T-28"]
+    return bool(t28) and all(x.get("source_entry") == "DET-80" for x in t28)
+
+
 ARCHETYPES = frozenset({"cdp", "synthetic", "reserve", "balance_sheet"})   # A-65, A-71
 MARKER_ENTRY = re.compile(r"^\*\*((?:DET|LLM)-\d\d)\b.*$", re.M)
 MARKER = re.compile(r"\[archetypes: ([a-z_, ]+)\]")          # A-71: `balance_sheet`

@@ -141,3 +141,15 @@ details td.num { text-align: right; }
   summary::after { content: "full tables: appendix"; display: block; font-weight: 400;
                    color: var(--muted); font-size: 9.5pt; }
 }
+/* A-79: the withheld-sections notice, one small muted line */
+.withheld-note .flag { background: none; border: 0; padding: 0; margin: 4px 0 12px;
+  font-size: 0.85rem; color: var(--muted, #6b7886); }
+/* the Webacy donut's legend, beside the ring in body text */
+.donut-row { flex: 1 1 100%; min-width: 0; margin: 0; }
+.donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.donut-wrap svg { width: 280px; height: 280px; flex: 0 0 280px; }
+.donut-legend { list-style: none; margin: 0; padding: 0; }
+.donut-legend li { margin: 4px 0; }
+.donut-legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+  margin-right: 6px; vertical-align: middle; }
+.donut-legend .val { color: var(--muted, #6b7886); }

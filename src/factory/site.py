@@ -274,7 +274,9 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
     m = SLOT.search(page)
     gens = [g for g in rec["generation"] if g.get("slot") == "structural_summary" and g.get("text")]
     if "structural_summary" in (rec.get("slots_missing") or []):        # A-25: the notice
-        if m is not None or 'class="slot-missing" data-slot="structural_summary"' not in page:
+        shown = ('class="slot-missing" data-slot="structural_summary"' in page
+                 or '<div class="withheld-note">' in page)             # A-79: one line
+        if m is not None or not shown:
             raise SiteStop(f"{token}: structural_summary missing in the record but not shown "
                            "as the A-25 notice")
         top = {"text": w["site"]["no_summary"]}

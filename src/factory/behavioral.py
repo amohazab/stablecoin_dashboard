@@ -422,6 +422,10 @@ def cards(snap: dict, w: dict, usd) -> tuple[str, list[str], dict]:
         h = e["holderConcentration"]
         share = _pct(Decimal(str(h["top10"]["topSharePct"])))
         band = f'risk band {h["top10"]["riskBand"]}'
+        if not any(x and x.get("note") for x in (h["top10"], h["top30"])):
+            # Amin, 2026-11-30: the organic share says what it excludes; with a Webacy note
+            # the share is the raw one (P-8.11 3(a)), so the phrase is not printed
+            band += f' · {w["holders_scope"]}'
         out.append(_card(c["holders"], c["holders_tip"], share, band))
         for n in dict.fromkeys(x.get("note") for x in (h["top10"], h["top30"])
                                if x and x.get("note")):
@@ -454,8 +458,16 @@ def donut_figure(snap: dict, w: dict, usd) -> tuple[str | None, dict]:
     cap_text = w["donut_caption"].format(n=len(kept), sum=usd(total))
     if excluded:
         cap_text += w["donut_excluded"].format(k=excluded, s="" if excluded == 1 else "s")
-    svg = donut(rows, w["donut_title"])
-    return (f'<figure class="half">{svg}<figcaption>{escape(cap_text)}</figcaption></figure>',
+    from factory.report.svg import PALETTE
+    svg = donut(rows, w["donut_title"], legend=False)           # Amin, 2026-11-30: half size
+    items = "".join(f'<li><span class="sw" style="background:{PALETTE[i % len(PALETTE)]}">'
+                    f'</span>{escape(lab)} <span class="val">{escape(val)}</span></li>'
+                    for i, (lab, _s, val) in enumerate(rows))
+    body = (f'<p class="meta"><strong>{escape(w["donut_title"])}</strong></p>'
+            f'<div class="donut-wrap">{svg}<ul class="donut-legend">{items}</ul></div>')
+    # its own full row (the ring at 280 px with the legend beside it needs it)
+    return (f'<figure class="donut-row">{body}<figcaption>{escape(cap_text)}</figcaption>'
+            '</figure>',
             {"donut_slices": len(rows), "donut_excluded": excluded, "donut_caption": cap_text})
 
 
@@ -501,8 +513,12 @@ def holder_figure(snap: dict, w: dict) -> tuple[str | None, dict]:
     segs = [(w["holder_segments"][0], t10), (w["holder_segments"][1], t30 - t10),
             (w["holder_segments"][2], Decimal(100) - t30)]
     rows = [(lab, v / 100, f"{lab}: {_pct(v)}") for lab, v in segs]
-    cap_text = (w["holder_caption"].format(n=f'{h["holderCount"]:,}')
-                if h["holderCount"] is not None else w["holder_caption_unreported"])  # (b)
+    organic = not any(x and x.get("note") for x in (h["top10"], h["top30"]))  # P-8.11 3(a)
+    cap_text = (w["holder_caption_organic" if organic else "holder_caption"].format(
+                    n=f'{h["holderCount"]:,}')
+                if h["holderCount"] is not None else
+                w["holder_caption_organic_unreported" if organic else
+                  "holder_caption_unreported"])                                   # (b)
     svg = stacked_bar(rows, w["holder_title"])
     return (f'<figure class="wide">{svg}<figcaption>{escape(cap_text)}</figcaption></figure>',
             {"holder_bar": True, "holder_caption": cap_text,
@@ -571,7 +587,11 @@ def block(snap: dict, as_of: dt.date, w: dict, usd) -> tuple[str, dict]:
               for x in (donut_html, bars_html) if x]
     attribution = w["attribution"].format(date=st["fetched"]) + "".join(st["suffixes"])
     parts = [f'{MARK_BEGIN}\n<section class="behavioral" id="behavioral">',
-             f'<h2>{escape(w["heading"])} {_tip(w["tip"])}</h2>', card_html]
+             f'<h2>{escape(w["heading"])} {_tip(w["tip"])}</h2>']
+    scope = w.get("scope_note", {}).get(snap.get("token"))
+    if scope:                                                   # Amin, 2026-11-30
+        parts.append(f'<p class="meta">{escape(scope)}</p>')
+    parts.append(card_html)
     if notes:
         parts.append(f'<p class="meta">{escape(" ".join(notes))}</p>')
     parts.append(f'<figure class="wide">{svg}<figcaption>{escape(caption)}</figcaption></figure>')

@@ -17,8 +17,11 @@
 
 <section class="finding" id="finding">
 <h2>The finding {{ tip('finding') }}</h2>
-{{ flags('finding') }}
-{{ slot('structural_summary') }}
+{% set withheld = log.flags.get('finding', []) | selectattr('name', 'equalto', 'written sections withheld') | list %}
+{% for f in log.flags.get('finding', []) %}{% if f.name == 'written sections withheld' %}<div class="withheld-note"><p class="flag" data-section="{{ f.section }}" data-entry="{{ f.id }}">{{ sw.withheld_line.format(id=f.id, date=f.date) }}</p></div>
+{% else %}<p class="flag" data-section="{{ f.section }}" data-entry="{{ f.id }}">{{ w.flag.format(name=f.name, id=f.id, date=f.date) }}</p>
+{% endif %}{% endfor %}
+{% if not (withheld and 'structural_summary' in (rec.slots_missing or [])) %}{{ slot('structural_summary') }}{% endif %}
 <div class="cards">
   <div class="card"><div class="card-label">{{ sw.supply_card_label }}</div><div class="card-value" title="net.net">{{ c('net.net') }} DAI</div></div>
   <div class="card"><div class="card-label">{{ sw.ledger_label }}</div><div class="card-value" title="coverage.ledger">{{ c('coverage.ledger') }}</div><div class="card-note">{{ v('coverage.sentence') }}</div></div>

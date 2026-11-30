@@ -376,11 +376,14 @@ def deviation_chart(points: list[tuple[float, Decimal]], y_labels: dict[Decimal,
 PALETTE = ("#1f5fa8", "#1e6b34", "#8a5a00", "#9b2c22", "#1b2430", "#5d6b79")
 
 
-def donut(rows: list[tuple[str, Decimal, str]], title: str) -> str:
+def donut(rows: list[tuple[str, Decimal, str]], title: str, legend: bool = True) -> str:
     """R12: one ring, shares in `rows` = [(label, share 0-1, legend value)], clockwise
-    from 12 o'clock, legend beside it; a single slice is drawn as a full ring."""
+    from 12 o'clock, legend beside it; a single slice is drawn as a full ring. With
+    `legend=False` (Amin, 2026-11-30) the SVG is the ring alone and the caller prints the
+    legend as text."""
     import math
-    w, h, cx, cy, ro, ri = 500, 260, 130, 130, 110, 66
+    w, h, cx, cy, ro, ri = (500, 260, 130, 130, 110, 66) if legend else (260, 260, 130, 130,
+                                                                      110, 66)
     body = []
     if len(rows) == 1:
         body.append(f'<circle cx="{cx}" cy="{cy}" r="{(ro + ri) / 2}" fill="none" '
@@ -398,7 +401,7 @@ def donut(rows: list[tuple[str, Decimal, str]], title: str) -> str:
             body.append(f'<path d="{d}" fill="{PALETTE[i % len(PALETTE)]}" stroke="#ffffff" '
                         'stroke-width="1.5"/>')
             a0 = a1
-    for i, (lab, _share, val) in enumerate(rows):
+    for i, (lab, _share, val) in enumerate(rows if legend else []):
         y = 40 + 34 * i
         body.append(_rect(262, y - 11, 12, 12, PALETTE[i % len(PALETTE)], rx=2))
         body.append(_text(282, y, lab, size=13))

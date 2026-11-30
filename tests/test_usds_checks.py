@@ -245,3 +245,15 @@ def test_every_allocator_subproxy_holds_a_mint_row():
     for v in vaults.values():
         row = rows[v["subproxy"]]
         assert v["vault"] in row["scope"] and row["delay_bucket"] == "none"
+
+
+def test_t28_reads_written_sections_withheld_only_when_det80_is_its_only_source():
+    """P-13.14 (A-79): T-28's printed title is "written sections withheld" when every T-28
+    trigger of the run comes from DET-80; any other source keeps the table's title."""
+    from factory.rubric import T28_WITHHELD_TITLE, t28_withheld_only
+    assert T28_WITHHELD_TITLE == "written sections withheld"
+    assert t28_withheld_only([{"trigger": "T-07", "source_entry": "DET-61"},
+                              {"trigger": "T-28", "source_entry": "DET-80"}])
+    assert not t28_withheld_only([{"trigger": "T-28", "source_entry": "DET-80"},
+                                  {"trigger": "T-28", "source_entry": "DET-18"}])
+    assert not t28_withheld_only([{"trigger": "T-07", "source_entry": "DET-61"}])

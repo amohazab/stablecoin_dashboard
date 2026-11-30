@@ -280,6 +280,9 @@ def pills(rows: dict, rec: dict, tnames: dict, w: dict, v=None) -> list[tuple[st
     staleness limit), red beyond; governance red at under a day, amber otherwise,
     green when immutable; flags amber at Level 1, red at Level 2 or 3."""
     p = w["pills"]
+    from factory.rubric import T28_WITHHELD_TITLE, t28_withheld_only
+    if t28_withheld_only(rec.get("triggers", [])):                       # A-79
+        tnames = {**tnames, "T-28": (T28_WITHHELD_TITLE, tnames["T-28"][1])}
     worst = rows.get("verif.staleness.worst.days")
     avg = rows.get("verif.staleness.weighted_days")
     if avg and avg["value"] is not None and worst:

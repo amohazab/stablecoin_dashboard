@@ -4093,6 +4093,9 @@ def det_12_s3(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> s
     if bad:
         raise Level3(f"DET-12: log entries off the printed table {bad[:4]}")
     fired = list(dict.fromkeys(x["trigger"] for x in page["record_triggers"]))
+    from factory.rubric import T28_WITHHELD_TITLE, t28_withheld_only
+    if t28_withheld_only(page["record_triggers"]):                        # A-79
+        table = {**table, "T-28": {**table["T-28"], "name": T28_WITHHELD_TITLE}}
     pills = [e for e in _s3(page)["el"]["index"] if re.fullmatch(r"\d+ notice\(s\): .+", e)]
     if not fired:
         if pills or page["wording"]["pills"]["flags_none"] not in _s3(page)["el"]["index"]:
@@ -4116,6 +4119,9 @@ def det_58(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     `<p class="flag" data-section=... data-entry=...>`; the section is the attribute."""
     import html as _html
     table = page["trigger_table"]
+    from factory.rubric import T28_WITHHELD_TITLE, t28_withheld_only
+    if t28_withheld_only(page.get("record_triggers", [])):                # A-79
+        table = {**table, "T-28": {**table["T-28"], "name": T28_WITHHELD_TITLE}}
     want = {eid: e for eid, e in _open(page) if e.level == 1}
     flags = re.findall(r'<p class="flag" data-section="([^"]*)" data-entry="([^"]*)">(.*?)</p>',
                        page["html"]["index"], flags=re.S)
@@ -4126,7 +4132,9 @@ def det_58(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
             raise Level3(f"DET-58: flag {eid} has no open Level-1 entry")
         e = want[eid]
         row = table[e.trigger]
-        if (_html.unescape(section) != row["section"] or row["name"] not in text
+        a79 = e.trigger == "T-28" and row["name"] == T28_WITHHELD_TITLE     # A-79 only
+        named = (row["name"].lower() in text.lower()) if a79 else (row["name"] in text)
+        if (_html.unescape(section) != row["section"] or not named
                 or eid not in text or e.date not in text):
             raise Level3(f"DET-58: flag {eid} lacks its section, literal, id or fire date")
         seen[eid] = True

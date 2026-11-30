@@ -539,7 +539,10 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
             after = [*log0, *planned]
             if stage.exists():
                 shutil.rmtree(stage)
-            pre = {"triggers": rec_triggers, "log": log_view(after, token, ttable, wording),
+            from factory.rubric import T28_WITHHELD_TITLE, t28_withheld_only
+            view = (ttable if not t28_withheld_only(rec_triggers)            # A-79
+                    else {**ttable, "T-28": {**ttable["T-28"], "name": T28_WITHHELD_TITLE}})
+            pre = {"triggers": rec_triggers, "log": log_view(after, token, view, wording),
                    "prose": prose, "slots_missing": slots_missing(prose)}
             render = (render_reserve if b.reserve is not None
                       else render_balance if b.balance_sheet is not None

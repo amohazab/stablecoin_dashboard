@@ -12966,3 +12966,71 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   `tests/test_{b13,behavioral,site}.py`, `PROGRESS.md`.
 - **Follow-ups spawned:** the queue above; Amin's `schtasks /create` for USDS; the post-commit `chain --monthly
   --token USDS --dry-run` (the chain refuses an unclean tree), its result in the next entry's APPENDED line.
+
+## P-13.14 — USDS wording and layout: the withheld-sections line (A-79), the Webacy block; republished
+
+- **Date:** 2026-11-30
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 0b8ec3a35b9eb81881ed2b0c19ff11d726cc1fe879abb836232d075ec80f740f (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.13 APPENDED:** confirmed on `2f6f568b`, slice
+  `82044883dd7b7d61ccc0b931f0d7e166838a140a110c565245c765777ab78bfa`, commit `c5e740f`, pushed; suite 534 last; ruff
+  clean; the post-commit `chain --monthly --token USDS --dry-run` exit 0, its report step `--llm --withhold
+  structural_summary,flag_explanations`.
+  **AMIN (2026-11-30, two turns):** wording and layout through /round, no figure changes, republish USDS from its
+  record, other tokens at their next runs; screenshots of the page top and the Webacy block before the republish; then
+  "go, with two changes first": the ring at 280 px with the legend beside it, vertically centred, and the USDS holder
+  figures explained from the raw response already fetched (no new fetch), or else taken off the page and put to
+  Webacy.
+  **A-79** (rubric `4b209948` → `83397f98`, LF-normalised): when every T-28 trigger of a run has DET-80 as its source,
+  T-28's printed title is "written sections withheld" on the flag element and the flags line; DET-58 matches that
+  title alone case-insensitively (every other row exact) with the entry id and fire date, DET-12 reads it as T-28's
+  name; the §3 row and every other T-28 case unchanged. Code: `rubric.t28_withheld_only` and `T28_WITHHELD_TITLE`,
+  used by the report stage's log view, `render.pills`, DET-58, DET-12 and the site's A-25 check (which accepts the one
+  line in place of the slot notice).
+  **THE LINE:** on the USDS page the flag and the "No written summary" notice under "The finding" become one small
+  muted line, "Written sections withheld this run: their wording did not pass review (USDS:8, 2026-11-29)" — the id
+  and date kept because DET-58 reads them; the pill ends "and written sections withheld".
+  **WEBACY BLOCK** (`behavioral.py`, `svg.donut`, `style.css`): the donut is the ring alone at 280 px in its own row,
+  its legend beside it in body text, vertically centred; the block opens with the per-token line "USDS only; DAI's
+  figures, which Webacy reports separately, are not shown here." (`[behavioral.scope_note]`): the fetch made the depeg
+  call by USDS's address, `/supply/USDS`, and the holder-concentration list (295 rows, DAI's among them), from which
+  the USDS row is read. The other charts in the block were not oversized (the deviation chart and the holder bar are
+  full-width; USDS has no supply chart).
+  **HOLDER FIGURES:** the raw response (`out/behavioral-raw/USDS/20261130T072843Z.json`) carries `topSharePct` 4.65
+  and `rawTopSharePct` 87.35 for USDS's top 10 (top 30: 5.55 and 95.6; `holderCount` 17,610); Webacy's reference
+  (P-8.11) defines `topSharePct` as the organic share, exchange, bridge, pool and contract holders excluded.
+  Explained, so kept: the card's note reads "risk band low · excludes exchange, bridge, pool and contract holders" and
+  the bar's caption "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract
+  holders), 17,610 holders" — printed only when the row carries no Webacy note, since with a note Webacy reports the
+  raw share (P-8.11 3(a)).
+  **REPUBLISHED** from the 26524140 record, no model call: report `871543c9`, template `d942becc`, `published`, 65
+  pass / 1 fail (DET-80) / 6 not evaluated; the log gains two `published` lines (the first republish and the republish
+  after review call 1). Screenshots, after the preview in a throwaway copy (deleted; no process terminated):
+  `out/reports/step13-S14-top.png`, `out/reports/step13-S14-webacy-final.png` (after review call 1).
+  **OTHER TOKENS:** the site stage renders every token's Webacy block from its snapshot, so the six other pages
+  changed in that block only (donut layout, holder note and caption; no figure, `git diff` filtered to the block) —
+  now, not at their next runs; the A-79 title reaches them at their own report runs. The CDP outputs (bundles, trees,
+  stress files and gate records of crvUSD, GHO and LUSD) are byte-identical.
+  **REVIEWER DECISIONS, overrulable by Amin:** the other six pages' Webacy blocks change at this site build, not at
+  their next runs (P-8.11; P-3.03 rule 1); the holder exclusion wording on all seven pages, not only USDS's (P-8.11
+  3(a)); A-79's text as amended at review call 1 (A-78's attribution form; A-25).
+  **IMPLEMENTER DEFAULTS:** the scope line keyed per token in `[behavioral.scope_note]`; the line's wording "Written
+  sections withheld this run: their wording did not pass review", which covers both slots; the donut in its own row so
+  the legend fits beside the ring where a supply chart shares the block.
+  **PROOFS:** suite **536 passed** (534 + 2), run last; ruff clean.
+  **AS-COUNTED.** Builder: the first preview missed the site's A-25 check (`SiteStop`) and served a stale `style.css`;
+  three behavioral tests held the old holder wording; at review call 1: the scope line asserted without checking the
+  raw response it names, the holder phrase made unconditional against P-8.11 3(a), and DET-58's case-insensitivity
+  applied wider than A-79; at review call 2: the log count (one `published` line for two) and an unsourced '~60%'
+  savings-contract share, both corrected after the reviewed sha. Design layer: none.
+  **TOKENS** (S14 review call 1: 61,756 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  08:53:43Z): claude-opus-5-5: 1366 msgs, input 2,820, output 1,386,372, cache write 4,462,657, cache read 477,391,015
+  · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `docs/context/rubic_v1.md`, `src/factory/{behavioral,rubric,site}.py`,
+  `src/factory/report/{__main__,render,svg}.py`, `src/factory/validate/harness.py`,
+  `templates/{index_balance_sheet.html.j2,style.css,wording.toml}`, `tests/test_{behavioral,usds_checks}.py`,
+  `out/site/`, `out/evaluation/USDS/26524140.json`, `out/logs/events_usds.jsonl`,
+  `out/report/USDS/26524140/manifest.json`, `PROGRESS.md`.
+- **Follow-ups spawned:** the earlier queue stands (writer input for the not-analysed share; the record's model field;
+  GHO's links; role holders; the CDP USDT rows).
