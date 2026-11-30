@@ -663,8 +663,14 @@ def slot_input(slot: str, spec: dict, doc: dict, displays: dict, flags: list[dic
             kept.append(r)
         rows = kept
     if spec.get("two_decimal_ratios"):      # gate 11 (ix): the one rounding the page prints
+        one = tuple(spec.get("one_decimal_prefixes", ()))     # gate (d), USDS item 2
         for r in rows:
-            if r["unit"] == "ratio" and not r["field_id"].startswith("verif.bar."):
+            if r["unit"] == "ratio" and one and r["field_id"].startswith(one):
+                # the page prints these rows at one decimal only (render_balance.shown)
+                r["printed"] = [f for f in r["printed"]
+                                if re.search(r"\.\d%?$", f)] or r["printed"]
+                continue
+            if r["unit"] == "ratio" and not r["field_id"].startswith(("verif.bar.", *one)):
                 two = [f for f in r["printed"] if re.search(r"\.\d{2}%?$", f)]
                 r["printed"] = two or r["printed"]
     admin_words(rows, wording)

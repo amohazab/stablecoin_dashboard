@@ -7,6 +7,7 @@ wording_overlay = "balance_sheet"
 [slot.structural_summary]
 paragraphs = [1, 2]
 two_decimal_ratios = true
+one_decimal_prefixes = ["verif.bar.", "verif.truncated", "verif.share.", "verif.staleness", "tree.node."]
 page_section = "finding"
 prefixes = ["header.archetype", "net.net", "net.gross", "coverage.ledger", "coverage.sentence", "coverage.reconciliation.gap", "ledger.buffer.buffer", "verif.bar.", "verif.truncated_share", "stress.input.net_allocator_exposure", "stress.input.pocket", "cell.S1-h05.h", "cell.S1-h05.loss", "cell.S1-h05.post_loss_coverage", "cell.S1-max.star", "cell.S1-max.post_loss_coverage", "cell.S2-p93-f0.price", "cell.S2-p93-f0.post_loss_coverage", "cell.S2-p93-f0.depeg_pressure_ratio", "cell.S3-d50.shock", "cell.S3-d50.bad_debt", "cell.S3-d50.post_loss_coverage", "cell.S4-x25.X", "cell.S4-x25.depeg_pressure_ratio"]
 obligations = """- The first paragraph states the single structural fact a reader must know: DAI and USDS are the debt of one on-chain ledger, and most of that debt is credit to allocators and loans to off-chain borrowers, which can be followed on-chain only one layer down or not at all; present this as the design's finding, not as missing backing.
@@ -55,7 +56,8 @@ paragraphs = "per_flag"
 page_section = "oracle"
 prefixes = []
 owners_from_flags = true
-obligations = """- For every entry in `open_level1_flags`, explain what fired (using its literal), what the underlying rows show, and what a reader should take from it. Mention each entry id once.
+obligations = """- For every entry in `open_level1_flags`, explain what fired (using its literal), what the underlying rows show, and what a reader should take from it.
+- Name each notice by its title, the trigger literal as given; never write its entry number or entry id (such as "USDS:7"): entry numbers move when a later notice is added.
 - `part.rule` is the archetype memo's sentence for the notice.
 - If there are no open flags, write one short paragraph saying no notices are open for this token this run.
 - One short paragraph per open flag."""

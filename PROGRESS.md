@@ -12841,3 +12841,62 @@ Status: OPEN (opened 2026-11-29, P-13.01)
 - **Follow-ups spawned:** Amin's FR-U12 hand check at 26524140 and his "publish"; the allocator role holders (sheet
   A3); the summary slot's not-analysed share in the one-decimal form; flag-slot ids under a later withholding; GHO's
   links to the USDS tree; the CDP sheet's USDT rows.
+
+## P-13.12 — Gate (d) B, last round: row 1 as bars, the summary kept, the flag text generated once and withheld
+
+- **Date:** 2026-11-30
+- **Type:** implementation
+- **Confirmed by:** Amin (gate (d) B, last round; standing /round ruling, P-11.04); reviewed by design-reviewer on 31e55de4c1b8db4ad4579b36d82523ae15233c1bc9fbf9e394b7a2d986a250f7 (review call 2 REVISE applied under the standing ruling, line 1914)
+- **Content:**
+  **P-13.11 APPENDED:** confirmed on `41f98bbf`, slice
+  `2d97044ce531f8fa1fbc11f54e27ba2b9260adbcbc1f7f5c20cc0f2d055f85cd`, commit `2e0f1f8`, pushed; suite 534 last; ruff
+  clean.
+  **AMIN (2026-11-30):** dry builds at 26524140, no figure changes; FR-U12 hand check done through his RPC at
+  26524140, all matched to the unit (7,130 urns; Σ ink = lsSKY totalSupply = 17345712167504146456443862429); his
+  ruling: a figure printed at a different precision in the summary than in a pill (53.55% and 53.6%) is not a failed
+  sentence — the one-rounding check applies to the page's own tables and labels; keep the summary as generated; set
+  the writer's precision to match the page for future runs.
+  **ROW 1** (item 1): `svg.coverage_bars` — four bars (1%, 5%, 10%, Spark lost in full, the last in the warning
+  colour) with the dashed baseline; values inside the bars after the first screenshot showed the y title on the 98.74%
+  label and the baseline through 93.62%.
+  **PRECISION** (item 2): `one_decimal_prefixes` in `slots_balance_sheet.toml` (`verif.bar.`, `verif.truncated`,
+  `verif.share.`, `verif.staleness`, `tree.node.`); `llm.slot_input` gives those ratio rows only their one-decimal
+  form, as the page prints them; archetype #4 only — no other slot file carries the key. Proof at 26524140
+  (`out/reports/step13-S12-precision.txt`): `verif.truncated_share` ['53.55%'] → ['53.6%'], `verif.bar.terminal`
+  ['8.4%', '8.36%'] → ['8.4%'], `coverage.ledger` unchanged ['99.31%']; `verif.share.`, `verif.staleness` and
+  `tree.node.` match no input row today (forward cover, kept to avoid a rebuild).
+  **SUMMARY** (item 2): replayed unchanged from the 26524140 record (`replayed_from` 26524140), which carries the text
+  generated in P-13.11's 26524048 run by `qwen/qwen3.8-27b` via groq (no model call this round).
+  **FLAG EXPLANATIONS** (item 3): the obligation "Name each notice by its title, the trigger literal as given; never
+  write its entry number or entry id"; generated once at 26524140 (`--regenerate flag_explanations`, dry): parts 1–2
+  by `qwen/qwen3.8-27b` via groq (one re-ask each), part 3 by `gemini-3.5-flash`, per the calls; the record's
+  top-level `model` reads the local constant `qwen3.5:9b` (`llm.py:961`). Every figure matches its row ($391.9M,
+  $161.7M, 58.7%, 0.84 against 0.80, stopped() 3), but paragraph 1 names the off-venue notice "the exit-liquidity
+  notice", not its title (the part's `rule`, T-02's row), and paragraph 2 calls the stUSDS line "a ceiling or floor
+  that governs how much of the staked USDS position can be drawn down" (the row is lockstake debt ÷ stUSDS's `line()`,
+  memo #4 §8 (d), `docs/context/archetype-memo-4-balance-sheet.md` line 111): withheld; no process terminated. The
+  page as generated: `out/reports/step13-gate-d3-flags-index.html` (sha256 `71a684c9…8bae`).
+  **HELD PAGE** `out/rehearsal/USDS/26524140/index.html` (report `5b487f79`; sha256 `099c9fb2…2e3c`), from the run's
+  record with `--withhold flag_explanations`, no model call: 65 pass, 6 not evaluated, DET-80 failing at Level 1;
+  notices off-venue share > 25%, mechanism near bound, liquidations switched off on an ilk, and gate failure (the
+  withholding).
+  **REVIEWER DECISIONS, overrulable by Amin:** the record's top-level `model` field left as it is this round and
+  carried as a follow-up (A-21's per-call model strings are present and true).
+  **IMPLEMENTER DEFAULTS:** `one_decimal_prefixes` as an optional per-slot key; the `row1_bar_max` wording key.
+  **PROOFS:** suite **534 passed**, run last; ruff clean; shared files changed: `llm.py` (a key no other slot file
+  carries), `svg.py` (a new function), `render.py` (archetype #4's renderer) and `wording.toml` (a new key); the six
+  other tokens' offline reports at `2e0f1f8` against the working tree, `out/reports/step13-S12-bytes.log`: every
+  `table.json` byte-identical, pages identical with embedded hashes masked.
+  **AS-COUNTED.** Builder: the first bar chart drew the y title on a value label and the baseline through another,
+  found by screenshot before the page was brought back; at review call 1: the summary's replay record and the flag
+  text's writers misnamed, no six-token byte proof after shared changes, no process line, and `one_decimal_prefixes`
+  first passing both forms of a row to the writer (found by the precision proof); at review call 2: the model-field
+  pointer cited as `llm.py:956` (961), the USDS manifest missing from Artifacts. Design layer: none.
+  **TOKENS** (S12 review call 1: 70,419 agent tokens) (`tools/session_tokens.py --since 2026-11-29T12:22:08Z`, read
+  07:07:04Z): claude-opus-5-5: 1175 msgs, input 2,420, output 1,256,073, cache write 4,102,597, cache read 379,986,433
+  · claude-sonnet-5-5: 78 msgs, input 158, output 68,785, cache write 257,236, cache read 11,499,801.
+- **Artifacts:** `src/factory/report/{llm,render,svg}.py`, `templates/prompts/slots_balance_sheet.toml`,
+  `templates/wording.toml`, `out/report/USDS/26524140/manifest.json`, `PROGRESS.md`.
+- **Follow-ups spawned:** Amin's "publish"; then publish, one Webacy fetch, site build, the day-7 task XML and the
+  printed `schtasks /create`, the close entry; GHO's links to the USDS tree; the allocator role holders (sheet A3);
+  the CDP sheet's USDT rows; the record's top-level `model` field reading the local constant (`llm.py:961`).

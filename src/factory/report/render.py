@@ -1120,15 +1120,13 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     def cov(cid: str) -> Decimal:
         return Decimal(raw(f"cell.{cid}.post_loss_coverage"))
 
-    expo = Decimal(raw("stress.input.net_allocator_exposure"))
-    spark = ("S1-max", Decimal(raw("cell.S1-max.loss")) / expo)   # position only, not printed
-    chart1 = svg.coverage_points(
-        [(Decimal(raw(f"cell.{x}.h")), cov(x), shown(f"cell.{x}.h"),
-          c(f"cell.{x}.post_loss_coverage")) for x in ("S1-h01", "S1-h05", "S1-h10")],
-        (spark[1], cov("S1-max"), sw["row1_marked"].format(
-            star=star_of("ALLOCATOR_" + str(raw("cell.S1-max.star")) + "_A"),
-            cov=c("cell.S1-max.post_loss_coverage"))),
-        base, sw["row1_chart"], sw["row1_chart_x"], sw["coverage_y"])
+    chart1 = svg.coverage_bars(                 # gate (d), USDS item 1: four bars
+        [(shown(f"cell.{x}.h"), cov(x), c(f"cell.{x}.post_loss_coverage"))
+         for x in ("S1-h01", "S1-h05", "S1-h10")]
+        + [(sw["row1_bar_max"].format(
+            star=star_of("ALLOCATOR_" + str(raw("cell.S1-max.star")) + "_A")),
+            cov("S1-max"), c("cell.S1-max.post_loss_coverage"))],
+        base, sw["row1_chart"], sw["coverage_y"], marked=3)
     chart2 = svg.coverage_points(
         [(1 - Decimal(raw(f"cell.S2-p{p}-f0.price")), cov(f"S2-p{p}-f0"),
           shown(f"cell.S2-p{p}-f0.price"), c(f"cell.S2-p{p}-f0.post_loss_coverage"))

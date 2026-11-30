@@ -135,6 +135,39 @@ def tree_diagram(root_lines: list[str], side_note: str | None,
     return _svg(w, h, body, "verifiability tree")
 
 
+def coverage_bars(bars: list[tuple[str, Decimal, str]], reference: tuple[Decimal, str],
+                  title: str, y_title: str, marked: int | None = None) -> str:
+    """Gate (d), USDS item 1: ledger coverage after each cell as a bar [(x_label, value,
+    value_label)], a dashed baseline line, the `marked` bar in the warning colour. Labels
+    arrive formatted by the page's `fmt`; positions are not printed."""
+    w, h, left, top, pw, ph = 1000, 360, 90, 84, 820, 200
+    hi = max([b[1] for b in bars] + [reference[0]])
+    lo = min(Decimal(0), min(b[1] for b in bars))
+
+    def py(y):
+        return top + ph - Decimal(ph) * (y - lo) / (hi - lo)
+
+    body = [_text(20, 22, title, size=15, weight="600"),
+            f'<line x1="{left}" y1="{top + ph}" x2="{left + pw}" y2="{top + ph}" '
+            f'stroke="{MUTED}"/>',
+            _text(left, top - 44, y_title, size=12, fill=MUTED)]
+    slot = Decimal(pw) / len(bars)
+    bw = slot * Decimal("0.5")
+    for i, (xl, val, vl) in enumerate(bars):
+        x = left + slot * i + (slot - bw) / 2
+        body.append(_rect(x, py(val), bw, top + ph - py(val),
+                          WARN if i == marked else ACCENT))
+        # the value inside the bar's top, clear of the baseline line drawn above it
+        body.append(_text(x + bw / 2, py(val) + 20, vl, anchor="middle", size=13,
+                          fill="#ffffff", weight="600"))
+        body.append(_text(x + bw / 2, top + ph + 22, xl, anchor="middle", size=13))
+    body += [f'<line x1="{left}" y1="{_r(py(reference[0]))}" x2="{left + pw}" '
+             f'y2="{_r(py(reference[0]))}" stroke="{WARN}" stroke-dasharray="6 4"/>',
+             _text(left + pw, top - 22, reference[1], anchor="end", size=12,
+                   fill="#7a5418")]
+    return _svg(w, h, body, title)
+
+
 def coverage_points(points: list[tuple[Decimal, Decimal, str, str]],
                     marked: tuple[Decimal, Decimal, str] | None,
                     reference: tuple[Decimal, str], title: str, x_title: str,
