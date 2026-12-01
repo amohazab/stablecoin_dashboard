@@ -12,36 +12,36 @@
   <h1>crvUSD: verify</h1>
   
   <div class="meta">
-    read 2026-11-28 19:25 UTC · block 26515813 ·
-    report <code title="c01cfe7d367147c8a612ac2aa5f4385258cecc940ee88d699d9d28d25e66c966">c01cfe7d</code> · intake sheet <code>cf0afdd9</code>
+    read 2026-12-01 06:24 UTC · block 26533456 ·
+    report <code title="dd0ea292999527f42951d3c0887ff4b80a006dabe439d068bc6818508566b19c">dd0ea292</code> · intake sheet <code>32f005e2</code>
   </div>
   <nav class="links meta">
     <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
   </nav>
 </header>
 
-<p class="prose">Every figure here was read from Ethereum at block 26515813. The sheet below is produced by the same generator as the analyst's hand-verification sheet: repeat any call it lists on your own node at that block and you should get the same number.</p>
+<p class="prose">Every figure here was read from Ethereum at block 26533456. The sheet below is produced by the same generator as the analyst's hand-verification sheet: repeat any call it lists on your own node at that block and you should get the same number.</p>
 
 <p class="banner">This stress artifact carries no analyst verification row.</p>
 
 <p class="meta">The sheet's figures are raw base units and recorded call arguments (the reproduction recipe), shown verbatim and not reformatted. Older Vyper pools return a padded buffer: decode the first 32-byte word.</p>
-<pre class="sheet"># Stress spot-check — crvUSD @ 26515813
+<pre class="sheet"># Stress spot-check — crvUSD @ 26533456
 
-- bundle `768e1ddc` · tree `f29ed324` · stress `2aebca09`
+- bundle `8fb961e2` · tree `edadc6ff` · stress `2b2c5cf6`
 - cells 47 · checks 26/26 · headline **M1-s50-d0-lp0** (memo §6.2.6)
 
 ## 1. The headline cell, by hand
 
 | quantity | value | where it comes from |
 |---|---|---|
-| m1.pre.ratio | 0.872372 | Σ collateral × (1+shock)(1−d) × price ÷ Σ net debt; collateral and debt per position in `out/raw/&lt;block&gt;.json`, price in `mechanism.llamma.markets[].oracle` |
-| m1.post.ratio | 1.189522 | the same over the book left after absorption |
-| m1.gap | 0.317150 | post − pre, the mechanism&#39;s measured contribution (DET-39) |
-| m2.bad_debt | 1.07 crvUSD | Σ (debt − value) over unabsorbed positions with CR &lt; 1; base units `1070282700394111530` |
+| m1.pre.ratio | 0.891934 | Σ collateral × (1+shock)(1−d) × price ÷ Σ net debt; collateral and debt per position in `out/raw/&lt;block&gt;.json`, price in `mechanism.llamma.markets[].oracle` |
+| m1.post.ratio | 1.187613 | the same over the book left after absorption |
+| m1.gap | 0.295679 | post − pre, the mechanism&#39;s measured contribution (DET-39) |
+| m2.bad_debt | 1.09 crvUSD | Σ (debt − value) over unabsorbed positions with CR &lt; 1; base units `1090064032718224034` |
 | m2.pct_supply | 0.0000000005 | ÷ `supply.supply_ruled` = 2,134,650,309.57 |
-| m3.forced_sell_volume | 1.07 | = bad_debt, DET-25&#39;s Member-1 identity |
-| m3.exit_depth | 4,885,952.70 | LP-0, so equal to DET-31 depth(0.02) = 4,885,952.70 |
-| m3.ratio | 2.190530213292051381967761362E-7 | forced_sell ÷ exit_depth |
+| m3.forced_sell_volume | 1.09 | = bad_debt, DET-25&#39;s Member-1 identity |
+| m3.exit_depth | 7,075,685.55 | LP-0, so equal to DET-31 depth(0.02) = 7,075,685.55 |
+| m3.ratio | 1.540577269346695030320547745E-7 | forced_sell ÷ exit_depth |
 
 ## 2. DET-45, from the bundle&#39;s own keeper rows
 
@@ -62,53 +62,53 @@ Nine markets, each at its own `price_oracle()` shocked by -0.50. Collateral is t
 
 | market | sym | dec | collateral | oracle | shocked | value | net debt |
 |---|---|---|---|---|---|---|---|
-| `0x4e595413` | WBTC | 8 | 462.575376 | 59,415.92 | 29,707.96 | 13,742,170.51 | 15,054,051.81 |
-| `0x100daa78` | wstETH | 18 | 7,783.882058 | 2,059.13 | 1,029.56 | 8,014,006.54 | 8,671,622.97 |
-| `0x1c91da02` | tBTC | 18 | 168.920749 | 59,239.94 | 29,619.97 | 5,003,427.73 | 6,602,544.58 |
-| `0xa920de41` | WETH | 18 | 2,335.334674 | 1,647.21 | 823.61 | 1,923,393.53 | 2,229,467.73 |
-| `0xec0820ef` | sfrxETH | 18 | 1,803.925253 | 1,929.16 | 964.58 | 1,740,029.08 | 2,133,118.63 |
-| `0xf8c786b1` | cbBTC | 8 | 29.253236 | 59,361.78 | 29,680.89 | 868,262.12 | 1,211,153.18 |
-| `0x652aea6b` | weETH | 18 | 228.082038 | 1,826.35 | 913.17 | 208,278.75 | 205,959.20 |
-| `0x8472a9a7` | sfrxETH | 18 | 0.245062 | 1,928.62 | 964.31 | 236.32 | 309.16 |
-| `0x8aca5a77` | LBTC | 8 | 0.000042 | 59,541.45 | 29,770.73 | 1.24 | 1.12 |
-| **total** | | | | | | **31,499,805.81** | **36,108,228.39** |
+| `0x4e595413` | WBTC | 8 | 438.345440 | 60,409.30 | 30,204.65 | 13,240,070.30 | 14,208,972.15 |
+| `0x100daa78` | wstETH | 18 | 7,550.288441 | 2,119.64 | 1,059.82 | 8,001,948.00 | 8,477,120.89 |
+| `0x1c91da02` | tBTC | 18 | 147.920749 | 60,253.28 | 30,126.64 | 4,456,355.47 | 5,813,568.70 |
+| `0xa920de41` | WETH | 18 | 2,340.742795 | 1,695.79 | 847.90 | 1,984,709.89 | 2,247,275.66 |
+| `0xec0820ef` | sfrxETH | 18 | 1,803.925253 | 1,986.64 | 993.32 | 1,791,875.80 | 2,128,143.97 |
+| `0xf8c786b1` | cbBTC | 8 | 29.452371 | 60,360.46 | 30,180.23 | 888,879.31 | 1,201,946.69 |
+| `0x652aea6b` | weETH | 18 | 228.082038 | 1,880.31 | 940.15 | 214,432.18 | 206,059.33 |
+| `0x8472a9a7` | sfrxETH | 18 | 0.245062 | 1,988.40 | 994.20 | 243.64 | 309.44 |
+| `0x8aca5a77` | LBTC | 8 | 0.000042 | 60,541.00 | 30,270.50 | 1.26 | 1.12 |
+| **total** | | | | | | **30,578,515.85** | **34,283,397.94** |
 
-`m1.pre.ratio` = 31,499,805.81 / 36,108,228.39 = **0.8723719555136846690354060379**.
+`m1.pre.ratio` = 30,578,515.85 / 34,283,397.94 = **0.8919336378629119022577160715**.
 
 ## 3. The Member-2 headline cell — M2-t0.93-lp0
 
 | quantity | value | where it comes from |
 |---|---|---|
 | m3.forced_sell_volume | 0.00 | zero by construction — no stable node and no GSM (DET-43); base units `0` |
-| m3.exit_depth | 4,350,539.34 | the cell&#39;s own venue set, DET-35 |
+| m3.exit_depth | 6,397,404.05 | the cell&#39;s own venue set, DET-35 |
 | m3.ratio | 0 | forced_sell ÷ exit_depth |
 
 **Counterfactual `H1_v1_contagion`** — carried unsized on this cell: primary: V2 gating effective, no new mint, LP share stuck in the depegging asset. Counterfactual: V1 contagion mint sized by headroom (memo §6.3 H1 depeg path).
 
 ## 4. The pinned reads to reproduce
 
-**Every call below is a pinned read at `run_block` 26515813** — the same block the bundle was assembled at (R-13). Pin the block inside the JSON-RPC body; a `tag` query parameter is silently ignored by some proxies (P-3.39).
+**Every call below is a pinned read at `run_block` 26533456** — the same block the bundle was assembled at (R-13). Pin the block inside the JSON-RPC body; a `tag` query parameter is silently ignored by some proxies (P-3.39).
 
 **Decoding note.** Pools compiled with old Vyper (0.2.8 and earlier) return a padded buffer rather than a single word — LUSD&#39;s `0xed279fdd` answers `get_dy` with ~4 KB. **Decode the first 32-byte word**; the rest is padding. Verified by the analyst on 2026-09-13, whose first word matched this sheet to the wei.
 
 The depth m3 divides by is the sum over K-subset(0.90) = 4 pools. On each, call `get_dy` with the recorded `dx` — **`i` and `j` are the recorded argument values, not placeholders** — and check the implied marginal price sits at 1 − s = 0.98 ± ε:
 
-- `0x13e12bb0e6a2f1a3d6901a59a9d585e89a6243e1` → `get_dy(i=1, j=0, dx=689685056552673283133854)` = 683970894014664784812281; implied 0.980059461142933214 (within ε: True)
-- `0x390f3595bca2df7d23783dfd126427cceb997bf4` → `get_dy(i=1, j=0, dx=868964025936819462225603)` = 862626161419; implied 0.98 (within ε: True)
-- `0x4dece678ceceb27446b35c672dc7d61f30bad69e` → `get_dy(i=1, j=0, dx=646963253575006957680226)` = 641675412933; implied 0.98 (within ε: True)
-- `0x625e92624bc2d88619accc1788365a69767f6200` → `get_dy(i=1, j=0, dx=2680340361139483606069994)` = 2657959817466; implied 0.9800001664278583920133873523 (within ε: True)
+- `0x13e12bb0e6a2f1a3d6901a59a9d585e89a6243e1` → `get_dy(i=1, j=0, dx=952581585912350496575797)` = 946164097936399054774698; implied 0.980070532134198112 (within ε: True)
+- `0x390f3595bca2df7d23783dfd126427cceb997bf4` → `get_dy(i=1, j=0, dx=1579598745086076253868913)` = 1572092043475; implied 0.9800001454898884840129292138 (within ε: True)
+- `0x4dece678ceceb27446b35c672dc7d61f30bad69e` → `get_dy(i=1, j=0, dx=937011827304591014805968)` = 930991059229; implied 0.98 (within ε: True)
+- `0x625e92624bc2d88619accc1788365a69767f6200` → `get_dy(i=1, j=0, dx=3606493394168375555591101)` = 3581880542032; implied 0.9800189862305314843127359693 (within ε: True)
 
 ## 5. Assumptions carried on this artifact
 
 - **band_linear** — crash-path conversion modeled band-linear (P-6.01 R11): a position&#39;s collateral is allocated across its bands in proportion to each band&#39;s recorded `y` (P-6.09 R-B4.15) - per-user band shares are not read - and conversion inside a crossed band is linear in price at the interval midpoint. Band prices are READ (`p_oracle_up(n)`, `p_oracle_up(n+1)`), never computed; LLAMMA&#39;s own curve inside a band is not reproduced.
 - **capacity** — absorption = Σ_nodes sell_side_capacity × shocked price, in crvUSD base units (P-6.08 R-B4.11). PegKeeper `effective` headroom is metric 4&#39;s mechanism trajectory and is NOT absorption — a keeper providing crvUSD into a crvUSD/stable pool does not buy collateral from a liquidator; DET-23(c) and DET-25 forbid `stabilizer_*` in the metric-1/2/3 and forced-sell lineages. Band conversion is uncapacitated.
-- **ema_lag_readings** — M1-s50-d0-lp0: m1.post 1.189522 primary vs 0.693171 under EMA_lag; M1-s70-d0-lp0: m1.post 1.141468 primary vs 0.374067 under EMA_lag
+- **ema_lag_readings** — M1-s50-d0-lp0: m1.post 1.187612 primary vs 0.701769 under EMA_lag; M1-s70-d0-lp0: m1.post 1.136777 primary vs 0.371914 under EMA_lag
 - **lp_flight** — LP capital assumed sticky; haircut grid 0% / 30% / 60% - assumed scenario modifier, not data-derived; LP flight modeled as single-sided withdrawal of the paired asset.
-- **m2_curves** — {&#39;0.88&#39;: {&#39;0.005&#39;: 670209283510898944708237, &#39;0.01&#39;: 2597751496592218095573419, &#39;0.02&#39;: 3966985462580220593607130, &#39;0.05&#39;: 5206745964660046029856248}, &#39;0.93&#39;: {&#39;0.005&#39;: 1039624108376518744380587, &#39;0.01&#39;: 2962155252176018717174989, &#39;0.02&#39;: 4350539335118002766701168, &#39;0.05&#39;: 5597246639165128980554310}, &#39;0.97&#39;: {&#39;0.005&#39;: 1324725790047776224085070, &#39;0.01&#39;: 3273405131348874904774092, &#39;0.02&#39;: 4656292608877734095236173, &#39;0.05&#39;: 5910442460811023449320601}}
+- **m2_curves** — {&#39;0.88&#39;: {&#39;0.005&#39;: 2705355325668923911001253, &#39;0.01&#39;: 4571807669690861556691429, &#39;0.02&#39;: 5914897383124581148676810, &#39;0.05&#39;: 7126996511256081187603302}, &#39;0.93&#39;: {&#39;0.005&#39;: 3155863278687601483835974, &#39;0.01&#39;: 5053770597682909891823189, &#39;0.02&#39;: 6397404049281872629100039, &#39;0.05&#39;: 7621158183077313180624584}, &#39;0.97&#39;: {&#39;0.005&#39;: 3526482500091355470872359, &#39;0.01&#39;: 5422889254463592190759804, &#39;0.02&#39;: 6785622287139448622609717, &#39;0.05&#39;: 8017235873170998599786022}}
 - **structural_insulation** — structurally insulated; exposed through exit venues only
 - **undefined_ratio** — exit depth exhausted at this LP-flight level - ratio undefined (infinity)
 </pre>
-<p class="meta">The raw dump cited above is not committed to the repository; it can be regenerated from any Ethereum archive node by repeating the listed reads at block 26515813.</p>
+<p class="meta">The raw dump cited above is not committed to the repository; it can be regenerated from any Ethereum archive node by repeating the listed reads at block 26533456.</p>
 
 </main>
 </body>
