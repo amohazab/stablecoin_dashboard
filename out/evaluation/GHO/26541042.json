@@ -1,159 +1,69 @@
 {
- "bundle_hash": "9429f90739e9deb3fba6209a843311d55f6b25df25705dfaef22e017d3945bce",
+ "bundle_hash": "c7c4fd4c35a710b034898152e6553b773ad5e76021ccec3354c03d9e1d0fd2c3",
  "generation": [
   {
    "calls": [
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 103,
+     "eval_count": 377,
      "eval_duration": null,
-     "input_hash": "dd667a9f8a3dfea1e93d1c7e5634eba0a6b32f5d2aa8b2042e5dd9ab7132bb6b",
-     "model": "gemini-3.5-flash-lite",
+     "input_hash": "6e5ef72324e42a8262246da69d707ce06615de20cbfc977e0598558c55b4a029",
+     "model": "gemini-3.5-flash",
      "num_ctx": 32768,
      "num_predict": 2000,
      "ollama_version": "openai-compat",
-     "prompt_eval_count": 7947,
+     "prompt_eval_count": 10095,
      "prompt_eval_duration": null,
-     "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
      "provider": "gemini",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 1078000000,
-     "wall_s": 1.6
-    },
-    {
-     "digest": "sha256:53cffc453b371845",
-     "done_reason": "stop",
-     "eval_count": 85,
-     "eval_duration": null,
-     "input_hash": "4c2fb1637a802c471907fd0719028f60de465eee3f24145c1af3f13f99314361",
-     "model": "gemini-3.5-flash-lite",
-     "num_ctx": 32768,
-     "num_predict": 2000,
-     "ollama_version": "openai-compat",
-     "prompt_eval_count": 7491,
-     "prompt_eval_duration": null,
-     "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
-     "provider": "gemini",
-     "sampling": {
-      "seed": 0,
-      "temperature": 0
-     },
-     "think": false,
-     "total_duration": 890000000,
-     "wall_s": 59.8
-    }
-   ],
-   "digest": "sha256:53cffc453b371845",
-   "eval_count": 188,
-   "model": "qwen3.5:9b",
-   "num_ctx": 32768,
-   "num_predict": 2000,
-   "ollama_version": "openai-compat",
-   "parts": [
-    {
-     "part": {
-      "flag": "GHO:9",
-      "index": 0,
-      "of": 2
-     },
-     "reasks": 0,
-     "text": "The share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet reached 91.3%, while all DEX liquidity discovered for the token, every venue stood at $20.7M. The exit-liquidity figures cover the modelled venues only."
-    },
-    {
-     "part": {
-      "flag": "GHO:10",
-      "index": 1,
-      "of": 2
-     },
-     "reasks": 0,
-     "text": "The frozen set of exit pools, chosen at the freeze date of 2026-09-08, covers less of the discovered pool liquidity than the archetype's coverage target, under a dated waiver; exit liquidity is measured on that set only."
-    }
-   ],
-   "pass": 1,
-   "prompt_eval_count": 15438,
-   "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
-   "reasks": 0,
-   "references_field_ids": [
-    "exit.offvenue.x",
-    "exit.offvenue.dex_liquidity_total_discovered",
-    "header.freeze_date"
-   ],
-   "rejected": [],
-   "replayed_from": 26514942,
-   "sampling": {
-    "seed": 0,
-    "temperature": 0
-   },
-   "slot": "flag_explanations",
-   "text": "The share of all discovered DEX liquidity that is outside Curve on Ethereum mainnet reached 91.3%, while all DEX liquidity discovered for the token, every venue stood at $20.7M. The exit-liquidity figures cover the modelled venues only.\n\nThe frozen set of exit pools, chosen at the freeze date of 2026-09-08, covers less of the discovered pool liquidity than the archetype's coverage target, under a dated waiver; exit liquidity is measured on that set only.",
-   "think": false
-  },
-  {
-   "calls": [
-    {
-     "digest": "sha256:53cffc453b371845",
-     "done_reason": "stop",
-     "eval_count": 240,
-     "eval_duration": null,
-     "input_hash": "24cd3a03743f688b706099187d7da2312ca14b8d6706113f4b741edb1efe76eb",
-     "model": "gemini-3.5-flash-lite",
-     "num_ctx": 32768,
-     "num_predict": 2000,
-     "ollama_version": "openai-compat",
-     "prompt_eval_count": 10158,
-     "prompt_eval_duration": null,
-     "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
-     "provider": "gemini",
-     "sampling": {
-      "seed": 0,
-      "temperature": 0
-     },
-     "think": false,
-     "total_duration": 1187000000,
-     "wall_s": 1.2
+     "total_duration": 191562999999,
+     "wall_s": 191.6
     }
    ],
    "digest": "sha256:53cffc453b371845",
    "done_reason": "stop",
-   "eval_count": 240,
+   "eval_count": 377,
    "eval_duration": null,
-   "input_hash": "24cd3a03743f688b706099187d7da2312ca14b8d6706113f4b741edb1efe76eb",
-   "model": "gemini-3.5-flash-lite",
+   "input_hash": "6e5ef72324e42a8262246da69d707ce06615de20cbfc977e0598558c55b4a029",
+   "model": "gemini-3.5-flash",
    "num_ctx": 32768,
    "num_predict": 2000,
    "ollama_version": "openai-compat",
    "pass": 1,
-   "prompt_eval_count": 10158,
+   "prompt_eval_count": 10095,
    "prompt_eval_duration": null,
-   "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
    "provider": "gemini",
    "reasks": 0,
    "references_added": [],
    "references_field_ids": [
+    "tree.root.perimeter",
     "verif.bar.terminal",
     "verif.bar.terminal_other_layer",
     "verif.bar.disclosure_dependent",
-    "tree.root.backing_value",
+    "headline.m2.bad_debt",
+    "headline.m2.pct_supply",
     "headline.m3.forced_sell_volume",
     "headline.m3.exit_depth",
-    "headline.m3.ratio"
+    "headline.m3.ratio",
+    "supply.residual.description"
    ],
    "rejected": [],
-   "replayed_from": 26514942,
    "sampling": {
     "seed": 0,
     "temperature": 0
    },
    "slot": "structural_summary",
-   "text": "The supply is backed by $331.6M of value of all backing collateral. Of this backing, 38.2% is backing held in assets whose value can be checked directly on-chain, 30.3% is backing verifiable on another layer, not verified here, and 31.4% is backing whose value is checked through an issuer's or custodian's published disclosures. Under the headline stress scenario, forced sales of supply that is no longer fully backed reach $9.8M, while exit liquidity stands at $21.9M, representing 44.7% of forced sales ÷ exit liquidity.",
+   "text": "GHO is minted only through Aave facilitators (3 Pool instances, 2 GSMs, the cross-chain bridge, 3 off-mainnet facilitators); its backing branches are the Aave collateral attributed per §11.1 and the GSM boxed assets (C2). Of the traced backing, backing held in assets whose value can be checked directly on-chain makes up 38.3%, backing verifiable on another layer, not verified here accounts for 30.2%, and backing whose value is checked through an issuer's or custodian's published disclosures represents 31.5%.\n\nIn the headline stress scenario, bad debt reaches $8.8M, which corresponds to bad debt as a share of supply at 1.3%. Forced sales of supply that is no longer fully backed stand at $8.8M against exit liquidity of $23.4M, resulting in forced sales divided by exit liquidity of 37.8%. The residual is residual is supply minus originated debt; 0 here because GHO's originated debt is the sum of its facilitators' bucket levels and every GHO is minted by a facilitator.",
    "think": false,
-   "total_duration": 1187000000,
-   "wall_s": 1.2
+   "total_duration": 191562999999,
+   "wall_s": 191.6
   }
  ],
  "judge": [
@@ -163,14 +73,57 @@
   }
  ],
  "llm": {
-  "backend": "ollama",
+  "backend": "hosted",
   "digest": "sha256:53cffc453b371845",
-  "model": "qwen3.5:9b",
+  "model": "qwen/qwen3.8-27b",
+  "routes": {
+   "judge": [
+    "groq:openai/gpt-oss-120b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "judge_page": [
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "writer": [
+    "groq:qwen/qwen3.8-27b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ]
+  },
   "version": "openai-compat"
  },
  "not_applicable": [
   {
    "entry_id": "DET-90",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-91",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-92",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-93",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-94",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-95",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-96",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-97",
    "reason": "archetype #1"
   }
  ],
@@ -178,7 +131,7 @@
  "pass2_skipped": null,
  "pipeline_version": "0.1.0",
  "publication": null,
- "report_hash": "222a1f29c5991cadc83cd985e46502feb7e61e4ca6b834beac5020c6033ea217",
+ "report_hash": "ccdba5c75f67e428d21e4e643eb94317cd891ea4947597b7543c13f8e253c37e",
  "results": [
   {
    "entry_id": "DET-02",
@@ -417,7 +370,7 @@
   {
    "entry_id": "DET-32",
    "result": "pass",
-   "scope_condition": "T-02 (L1) off-venue share > 25%: X 0.912900 (1805471 / 20728616); open point memo §11.6, dated 2026-11-28",
+   "scope_condition": "T-02 (L1) off-venue share > 25%: X 0.914294 (1817311 / 21203999); open point memo §11.6, dated 2026-12-02",
    "stage": "S2"
   },
   {
@@ -453,7 +406,7 @@
   {
    "entry_id": "DET-50",
    "result": "pass",
-   "scope_condition": "target 0xdac17f958d2ee523a2206206994597c13d831ec7 at share 0.9568110497545176341824433302 via gsm_venue; compound-tail and joint-cell limbs dormant until the cells exist (B-4/5/6)",
+   "scope_condition": "target 0xdac17f958d2ee523a2206206994597c13d831ec7: identity with set file 062b5a0c, frozen 2026-09-08; this run's largest `recurses` share: 0xdac17f958d2ee523a2206206994597c13d831ec7 at 0.9018739562732582260235076780 via gsm_venue; compound-tail and joint-cell limbs not asserted",
    "stage": "S2"
   },
   {
@@ -579,13 +532,13 @@
   {
    "entry_id": "DET-84",
    "result": "pass",
-   "scope_condition": "643 rows replay from their owners; table_hash 335d71a4",
+   "scope_condition": "646 rows replay from their owners; table_hash e39ce3ff",
    "stage": "S2"
   },
   {
    "entry_id": "DET-14cd",
    "result": "pass",
-   "scope_condition": "3 segments printed, sum 99.9",
+   "scope_condition": "3 segments printed, sum 100.0",
    "stage": "S3"
   },
   {
@@ -651,7 +604,7 @@
   {
    "entry_id": "DET-74",
    "result": "pass",
-   "scope_condition": "class I 43 value(s) dated; class D dates printed; class S absent (M1 is a memo tag)",
+   "scope_condition": "class I 44 value(s) dated; class D dates printed; class S absent (M1 is a memo tag)",
    "stage": "S3"
   },
   {
@@ -705,7 +658,7 @@
   {
    "entry_id": "DET-80",
    "result": "fail",
-   "scope_condition": "DET-80: slot(s) absent or empty ['structural_summary']",
+   "scope_condition": "DET-80: slot(s) absent or empty ['flag_explanations']",
    "stage": "S3"
   },
   {
@@ -759,17 +712,17 @@
  ],
  "revision_cause": [],
  "revision_count": 0,
- "rubric_hash": "72fe01f8",
- "run_block": 26514942,
- "sheet_hash": "4d264d25",
+ "rubric_hash": "83397f98",
+ "run_block": 26541042,
+ "sheet_hash": "32f005e2",
  "slots_missing": [
-  "structural_summary"
+  "flag_explanations"
  ],
- "stress_hash": "a86431817beba4e3ed88b311bd114d938e8133d2fe57630e49fd224943887f94",
- "table_hash": "335d71a4bd7f3945b457eeadcdabd36121acdf296ea28119ca2054ac75b62531",
- "template_hash": "5cbe9f1262e54e396cba017cdc7f24db4daf1e853323ae06def5f736433b816e",
+ "stress_hash": "db33a1ed778dd235b7365eb3e798c07c62bcc40f75ca518cb5bd740157f1bd99",
+ "table_hash": "e39ce3ff16ad52a951d34208d72aec25f1f77830d91207bcb3cc02cd7d72483e",
+ "template_hash": "d942beccac13e73d6ebc6f75e953720c1bc77389f7137e5130c245392dd52ded",
  "token": "GHO",
- "tree_hash": "a0262eb79dd7547867dd0925c0cd9e7778b4435c848b6497dfdeea2e528d1f29",
+ "tree_hash": "8284652d8d8db09888b33800ec3cfb7ed0a7234759282fad023b2d960c956e2a",
  "triggers": [
   {
    "level": 1,
@@ -816,7 +769,7 @@
  "withheld": [
   {
    "note": "withheld, judge withdrawn",
-   "slot": "structural_summary"
+   "slot": "flag_explanations"
   }
  ]
 }
