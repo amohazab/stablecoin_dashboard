@@ -12,154 +12,152 @@
   <h1>LUSD: verify</h1>
   
   <div class="meta">
-    read 2026-11-28 16:38 UTC · block 26514982 ·
-    report <code title="4c7fd4299ed01ee0849528c7d50cd8165273c31da4df0d561102a71698aca979">4c7fd429</code> · intake sheet <code>4d264d25</code>
+    read 2026-12-03 09:59 UTC · block 26548870 ·
+    report <code title="976aecb87c37b3660b049625008d7cc3c32a29e4eefc877c0affc9a8af7f28c0">976aecb8</code> · intake sheet <code>32f005e2</code>
   </div>
   <nav class="links meta">
     <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
   </nav>
 </header>
 
-<p class="prose">Every figure here was read from Ethereum at block 26514982. The sheet below is produced by the same generator as the analyst's hand-verification sheet: repeat any call it lists on your own node at that block and you should get the same number.</p>
+<p class="prose">Every figure here was read from Ethereum at block 26548870. The sheet below is produced by the same generator as the analyst's hand-verification sheet: repeat any call it lists on your own node at that block and you should get the same number.</p>
 
 <p class="banner">This stress artifact carries no analyst verification row.</p>
 
 <p class="meta">The sheet's figures are raw base units and recorded call arguments (the reproduction recipe), shown verbatim and not reformatted. Older Vyper pools return a padded buffer: decode the first 32-byte word.</p>
-<pre class="sheet"># Stress spot-check — LUSD @ 26514982
+<pre class="sheet"># Stress spot-check — LUSD @ 26548870
 
-- bundle `627e0bf6` · tree `09f90314` · stress `3386bcc8`
+- bundle `aabdc790` · tree `29d197ca` · stress `c2a90fc7`
 - cells 23 · checks 26/26 · headline **M1-s50-d0-lp0** (memo §6.2.6)
 
 ## 1. The headline cell, by hand
 
 | quantity | value | where it comes from |
 |---|---|---|
-| m1.pre.ratio | 2.237284 | Σ collateral × (1+shock)(1−d) × price ÷ Σ net debt; collateral and debt per position in `out/raw/&lt;block&gt;.json`, price the bundle&#39;s own `external_collateral_value / external_collateral_sum`, NOT a re-simulated `fetchPrice()` |
-| m1.post.ratio | 2.502704 | the same over the book left after absorption |
-| m1.gap | 0.265420 | post − pre, the mechanism&#39;s measured contribution (DET-39) |
+| m1.pre.ratio | 2.079081 | Σ collateral × (1+shock)(1−d) × price ÷ Σ net debt; collateral and debt per position in `out/raw/&lt;block&gt;.json`, price the bundle&#39;s own `external_collateral_value / external_collateral_sum`, NOT a re-simulated `fetchPrice()` |
+| m1.post.ratio | 2.319303 | the same over the book left after absorption |
+| m1.gap | 0.240222 | post − pre, the mechanism&#39;s measured contribution (DET-39) |
 | m2.bad_debt | 0.00 LUSD | Σ (debt − collateral × price) over REDISTRIBUTED troves with CR &lt; 100% — DET-51&#39;s `redistributed_positions_below_100` identity, not the receiving troves&#39; post-CR; base units `0` |
-| m2.pct_supply | 0.0000000000 | ÷ `supply.supply_ruled` = 26,071,413.23 |
+| m2.pct_supply | 0.0000000000 | ÷ `supply.supply_ruled` = 25,613,827.60 |
 | m3.forced_sell_volume | 0.00 | = bad_debt, DET-25&#39;s Member-1 identity |
-| m3.exit_depth | 8,966,125.35 | LP-0, so equal to DET-31 depth(0.02) = 8,966,125.35 |
+| m3.exit_depth | 9,197,423.72 | LP-0, so equal to DET-31 depth(0.02) = 9,197,423.72 |
 | m3.ratio | 0 | forced_sell ÷ exit_depth |
 
 ## 2. DET-51 — H3 absorption and H4 redemption
 
 | quantity | value | where it comes from |
 |---|---|---|
-| sp_balance | 5,835,774.65 | `StabilityPool.getTotalLUSDDeposits()`, the bundle&#39;s own read (DET-51&#39;s capacity lineage is `{sp_balance_read}`) |
-| sp_effective_cell (headline, LP 0) | 5,835,774.65 | `sp_balance × (1 − 0)` — the LP axis is DEPOSITOR flight |
-| tcr_post (headline) | 2.502703511649219245018878454 | Σ surviving collateral × shocked price ÷ Σ surviving debt |
+| sp_balance | 5,824,834.64 | `StabilityPool.getTotalLUSDDeposits()`, the bundle&#39;s own read (DET-51&#39;s capacity lineage is `{sp_balance_read}`) |
+| sp_effective_cell (headline, LP 0) | 5,824,834.64 | `sp_balance × (1 − 0)` — the LP axis is DEPOSITOR flight |
+| tcr_post (headline) | 2.319303382434459754268400176 | Σ surviving collateral × shocked price ÷ Σ surviving debt |
 | recovery_mode_flag | False | `tcr_post &lt; CCR` (1.50), reported not modeled (P-6.01 R12) |
 | redistributed_debt | 0 | debt the Pool could not offset, pushed pro rata onto survivors |
-| redemption_capacity (compound) | 781,706.79 | redeemable before baseRate + 0.005 &gt; 0.02 at the decayed rate 0.000008354073146813 |
+| redemption_capacity (compound) | 767,869.38 | redeemable before baseRate + 0.005 &gt; 0.02 at the decayed rate 0.000010647485084271 |
 
 Member-1 cells carry `redemption_capacity = 0, reason = &#34;crash path excluded&#34;`, which is the entry&#39;s own wording.
 
-## 2b. The whole trove book, so `m1.pre` is a hand sum (64 rows)
+## 2b. The whole trove book, so `m1.pre` is a hand sum (62 rows)
 
-Price basis `external_collateral_value / external_collateral_sum` = 1,646.96991179 per ETH; the headline cell shocks it by -0.50 to 823.48495589. ICR is at the SHOCKED price, MCR = 1.10 — no row reaches it, which is R-B6.1.
+Price basis `external_collateral_value / external_collateral_sum` = 1,525.62802484 per ETH; the headline cell shocks it by -0.50 to 762.81401242. ICR is at the SHOCKED price, MCR = 1.10 — no row reaches it, which is R-B6.1.
 
 | owner | debt (LUSD) | coll (ETH) | coll × shocked price | ICR |
 |---|---|---|---|---|
-| `0xdf5b9374ab6b8ff23499214be5b4f942719895e8` | 6,849,598.64 | 17,112.1922 | 14,091,632.80 | 2.0573 |
-| `0xe3935519abc87c090dd95ad593aa2aef10a9c409` | 4,385,077.56 | 5,164.9119 | 4,253,227.21 | 0.9699 |
-| `0x77ee52b29358386e31765b07396d53229a2079af` | 2,627,895.78 | 6,689.3521 | 5,508,580.85 | 2.0962 |
-| `0x3594141c2aa65409642716c7075785fdc9704a9a` | 2,043,770.65 | 5,565.5011 | 4,583,106.39 | 2.2425 |
-| `0x6c26a07ccff2783577ee911d4c6907cf59775554` | 1,100,200.00 | 2,800.0000 | 2,305,757.88 | 2.0958 |
-| `0xac5406aebe35a27691d62bfb80eefcd7c0093164` | 976,033.93 | 2,500.0734 | 2,058,772.84 | 2.1093 |
-| `0x954f2a8b86aa586c3cc3a2088b72e2a560d7dc22` | 806,195.02 | 2,420.0000 | 1,992,833.59 | 2.4719 |
-| `0xc0e12a9b712f91f79e6bb718c86dcc6b7a5a36d4` | 574,586.94 | 1,500.0000 | 1,235,227.43 | 2.1498 |
-| `0x3170bd1144e67e4f146a22a1307c1d10b9f4ab81` | 559,187.71 | 1,567.5397 | 1,290,845.36 | 2.3084 |
-| `0xcb16f82e5949975f9cf229c91c3a6d43e3b32a9e` | 518,417.16 | 3,567.8170 | 2,938,043.63 | 5.6673 |
-| `0xa3cc97cfcb38a8b1cac7dc7692557c305d6ac75f` | 463,174.07 | 1,234.5218 | 1,016,610.12 | 2.1949 |
-| `0xb42884463079951dedf4f8840d5fd610c3ec6d94` | 452,848.22 | 2,000.6503 | 1,647,505.46 | 3.6381 |
-| `0x60e69297e961794d226d01695619b019dcee1ef8` | 445,497.88 | 1,550.3997 | 1,276,730.87 | 2.8659 |
-| `0x57ef012861c4937a76b5d6061be800199a2b9100` | 380,473.22 | 998.0893 | 821,911.49 | 2.1602 |
-| `0x1384b4515544e520956e4fa7f5a10c7fb0ac3729` | 372,650.04 | 952.3850 | 784,274.74 | 2.1046 |
-| `0x308c5a2713154412da157d69095f3db09336d627` | 342,052.27 | 950.0000 | 782,310.71 | 2.2871 |
-| `0x0fd0489d5ccf0acc0ccbe8a1f1e638e74cab5bd7` | 283,660.35 | 745.3584 | 613,791.39 | 2.1638 |
-| `0x35f8a4f1e964cc339420700c6548339db0f59609` | 277,445.00 | 895.2700 | 737,241.38 | 2.6573 |
-| `0x2291f52bddc937b5b840d15e551e1da8c80c2b3c` | 259,906.27 | 4,177.9390 | 3,440,469.93 | 13.2373 |
-| `0xfc7a4653c19b529772c033d92a525db05fdf9723` | 230,302.13 | 581.4978 | 478,854.69 | 2.0792 |
-| `0xb62f4f38bca544dedea1d1e1b00e802fe13fbfc7` | 217,487.63 | 649.7231 | 535,037.17 | 2.4601 |
-| `0x423eda6652d0636930d350cb60a01eb1f45afc3f` | 206,121.63 | 557.0000 | 458,681.12 | 2.2253 |
-| `0x28dbf056f8d3f2c62a9158ee959e1648f1a99afb` | 173,434.51 | 651.2666 | 536,308.21 | 3.0923 |
-| `0x8eb2e0cebcd191625037a042c9edf67b7f7fd74c` | 146,177.27 | 482.6618 | 397,464.74 | 2.7191 |
-| `0x5fbdb238a05ed167c1a61f7a34189cad837f2af6` | 123,335.01 | 348.9227 | 287,332.57 | 2.3297 |
-| `0x6cc60a0b57bc882a0471980d0e2d4ad7ddf3c4bd` | 112,237.53 | 100.0000 | 82,348.50 | 0.7337 |
-| `0x13f073bb6338036649e16e256f31784666a8fbbb` | 110,200.00 | 280.0000 | 230,575.79 | 2.0923 |
-| `0x0653a6ca0c0cf8fd243eb423e0d4c105218ac334` | 97,113.48 | 369.4911 | 304,270.33 | 3.1331 |
-| `0x6d3709ba7d09428b76f4ec604f60a3ca336c78b2` | 94,331.09 | 534.0918 | 439,816.53 | 4.6625 |
-| `0xfb68e6b3562a6a569e4731e055b62bbbb81d9d1e` | 94,170.62 | 300.0000 | 247,045.49 | 2.6234 |
-| `0xc1c589dc0922399b966f515d4b6436707d679974` | 94,150.00 | 238.9000 | 196,730.56 | 2.0895 |
-| `0xc167c7f8a36403c45d7f248c059ab0bb05169262` | 93,228.62 | 360.3371 | 296,732.19 | 3.1828 |
-| `0xed42e2b0269b59ed86ca32dcf46b41a5ce0ec869` | 80,392.21 | 600.0000 | 494,090.97 | 6.1460 |
-| `0x0f2b381c99b48914cab5efbeef38fccc3ccd894a` | 72,636.18 | 220.0000 | 181,166.69 | 2.4942 |
-| `0x903628bf8e703766277279ca8eb7bfb5e32107a5` | 68,878.14 | 268.0059 | 220,698.79 | 3.2042 |
-| `0xa1cba1fcef2cd7379f74feec9a7d8b17d430cc6f` | 50,245.37 | 135.1680 | 111,308.82 | 2.2153 |
-| `0x8dfd545a2d6ba57d0ccfb060a0eefe01f41f2902` | 42,410.00 | 500.0000 | 411,742.48 | 9.7086 |
-| `0x29b2c24f61c77e33190d1e7b7533b490a35776b5` | 29,604.02 | 85.0000 | 69,996.22 | 2.3644 |
-| `0xbaf230e1792b548aec3f69ed19fccdfc9f7807be` | 26,812.95 | 98.8327 | 81,387.20 | 3.0354 |
-| `0x2489ac126934d4d6a94df08743da7b7691e9798e` | 20,199.90 | 96.5299 | 79,490.94 | 3.9352 |
-| `0x441497e2fc4e697d1d604204dc8e1d1d992c9684` | 17,174.67 | 46.0206 | 37,897.30 | 2.2066 |
-| `0x04ca2a945ccba92ca2443024c07c99f81e71547f` | 15,000.00 | 200.0000 | 164,696.99 | 10.9798 |
-| `0x9b60a3b60cc6a8190f085a729b374af9170a9f16` | 13,574.07 | 35.6100 | 29,324.30 | 2.1603 |
-| `0xddf3679cf581bc66f491b01ab6742310aedb1a1c` | 13,298.90 | 206.2900 | 169,876.68 | 12.7737 |
-| `0xe1137ee95345037529ea444985f7634bd05a3c8c` | 13,123.05 | 36.0000 | 29,645.46 | 2.2590 |
-| `0xca5b42f5058cf62edd84c9d2449dd82d5b0a71e9` | 10,486.35 | 57.5733 | 47,410.72 | 4.5212 |
-| `0xbfe7a0c2ebf129b62e4e60a0cee8574cda1ac3c5` | 10,000.00 | 50.0000 | 41,174.25 | 4.1174 |
-| `0xfd2a9a2c368b2e2807d6590e10b1910e08eccf50` | 8,054.12 | 10.9000 | 8,975.99 | 1.1145 |
-| `0x1b277ae7faf0e08f53d1a90285d8d0236e0b59bf` | 8,052.01 | 24.2037 | 19,931.40 | 2.4753 |
-| `0x77e0441e260361e0792c1c0fb7dcef9b8b900df0` | 7,235.00 | 19.0000 | 15,646.21 | 2.1626 |
-| `0x192fdca9492bc6ba7c21b3bc74686268eb1ac026` | 6,717.78 | 18.6900 | 15,390.93 | 2.2911 |
-| `0xcabc0e1eebd9fc9ec64d47a06cb2d43792e1977b` | 6,219.95 | 21.5310 | 17,730.48 | 2.8506 |
-| `0xaa6aa84452b7325c55df93690233c7fb8df7cf65` | 5,705.45 | 63.9386 | 52,652.48 | 9.2284 |
-| `0xd2f92747e7aeb37ffb1d504012901a2aef34b39c` | 5,478.09 | 13.9027 | 11,448.68 | 2.0899 |
-| `0x0afa8cd32e5ddfffbc99931ea6721f42da227251` | 5,225.00 | 20.0000 | 16,469.70 | 3.1521 |
-| `0x9c141191af1ecee536eaafed87ee483a69986a47` | 4,823.01 | 14.1100 | 11,619.37 | 2.4092 |
-| `0xbb8c4751f50cfef766e7f158a68c348f3441a62b` | 3,608.52 | 12.2316 | 10,072.51 | 2.7913 |
-| `0x7d3894d3e8a8e504b1fa66ae506e8b15b3e900b4` | 3,246.00 | 9.2691 | 7,632.96 | 2.3515 |
-| `0x51bbfc1864a2c97d22a3c6a038aed5e90613188f` | 2,223.87 | 4.4600 | 3,672.74 | 1.6515 |
-| `0xeb613bf4f4f4b49063350c7fd57f7a99e41c6538` | 2,016.79 | 7.4369 | 6,124.17 | 3.0366 |
-| `0x2dcd95925df5e9ed3f9080fb0d5f63a2fa55dc6c` | 2,009.10 | 5.0000 | 4,117.42 | 2.0494 |
-| `0x8f44e2ccbf1c358cc9604e15ed61a7752ed31c2b` | 2,001.51 | 10.2837 | 8,468.44 | 4.2310 |
-| `0x7fe6e94fc0d5019a954d71d8dc350bcedc9a48aa` | 2,000.99 | 89.6932 | 73,861.00 | 36.9122 |
-| `0xdfbca62b0d9d7c90a9192674d715e33683551ac7` | 2,000.00 | 6.5000 | 5,352.65 | 2.6763 |
-| **total** | **26,071,413.23** | **70,832.0735** | **58,329,146.90** | **2.2372836630** |
+| `0xdf5b9374ab6b8ff23499214be5b4f942719895e8` | 6,849,598.64 | 17,112.1922 | 13,053,419.96 | 1.9057 |
+| `0xe3935519abc87c090dd95ad593aa2aef10a9c409` | 4,343,274.85 | 5,139.3352 | 3,920,356.92 | 0.9026 |
+| `0x77ee52b29358386e31765b07396d53229a2079af` | 2,627,895.78 | 6,689.3521 | 5,102,731.55 | 1.9418 |
+| `0x3594141c2aa65409642716c7075785fdc9704a9a` | 2,043,770.65 | 5,565.5011 | 4,245,442.19 | 2.0773 |
+| `0x6c26a07ccff2783577ee911d4c6907cf59775554` | 1,100,200.00 | 2,800.0000 | 2,135,879.23 | 1.9414 |
+| `0xac5406aebe35a27691d62bfb80eefcd7c0093164` | 976,033.93 | 2,500.0734 | 1,907,091.02 | 1.9539 |
+| `0x954f2a8b86aa586c3cc3a2088b72e2a560d7dc22` | 806,195.02 | 2,420.0000 | 1,846,009.91 | 2.2898 |
+| `0xc0e12a9b712f91f79e6bb718c86dcc6b7a5a36d4` | 574,586.94 | 1,500.0000 | 1,144,221.02 | 1.9914 |
+| `0x3170bd1144e67e4f146a22a1307c1d10b9f4ab81` | 559,187.71 | 1,567.5397 | 1,195,741.24 | 2.1384 |
+| `0xcb16f82e5949975f9cf229c91c3a6d43e3b32a9e` | 518,417.16 | 3,567.8170 | 2,721,580.81 | 5.2498 |
+| `0xa3cc97cfcb38a8b1cac7dc7692557c305d6ac75f` | 463,174.07 | 1,234.5218 | 941,710.52 | 2.0332 |
+| `0xb42884463079951dedf4f8840d5fd610c3ec6d94` | 452,848.22 | 2,000.6503 | 1,526,124.12 | 3.3701 |
+| `0x60e69297e961794d226d01695619b019dcee1ef8` | 445,497.88 | 1,550.3997 | 1,182,666.65 | 2.6547 |
+| `0x57ef012861c4937a76b5d6061be800199a2b9100` | 380,473.22 | 998.0893 | 761,356.47 | 2.0011 |
+| `0x1384b4515544e520956e4fa7f5a10c7fb0ac3729` | 372,650.04 | 952.3850 | 726,492.64 | 1.9495 |
+| `0x0fd0489d5ccf0acc0ccbe8a1f1e638e74cab5bd7` | 283,660.35 | 745.3584 | 568,569.80 | 2.0044 |
+| `0x35f8a4f1e964cc339420700c6548339db0f59609` | 277,445.00 | 895.2700 | 682,924.50 | 2.4615 |
+| `0x2291f52bddc937b5b840d15e551e1da8c80c2b3c` | 259,906.27 | 4,177.9390 | 3,186,990.43 | 12.2621 |
+| `0xfc7a4653c19b529772c033d92a525db05fdf9723` | 230,302.13 | 581.4978 | 443,574.67 | 1.9261 |
+| `0xb62f4f38bca544dedea1d1e1b00e802fe13fbfc7` | 217,487.63 | 649.7231 | 495,617.86 | 2.2788 |
+| `0x423eda6652d0636930d350cb60a01eb1f45afc3f` | 206,121.63 | 557.0000 | 424,887.40 | 2.0613 |
+| `0x28dbf056f8d3f2c62a9158ee959e1648f1a99afb` | 173,434.51 | 651.2666 | 496,795.25 | 2.8645 |
+| `0x8eb2e0cebcd191625037a042c9edf67b7f7fd74c` | 146,177.27 | 482.6618 | 368,181.19 | 2.5187 |
+| `0x5fbdb238a05ed167c1a61f7a34189cad837f2af6` | 123,335.01 | 348.9227 | 266,163.10 | 2.1580 |
+| `0x13f073bb6338036649e16e256f31784666a8fbbb` | 110,200.00 | 280.0000 | 213,587.92 | 1.9382 |
+| `0x0653a6ca0c0cf8fd243eb423e0d4c105218ac334` | 97,113.48 | 369.4911 | 281,852.96 | 2.9023 |
+| `0x6d3709ba7d09428b76f4ec604f60a3ca336c78b2` | 94,331.09 | 534.0918 | 407,412.68 | 4.3190 |
+| `0xfb68e6b3562a6a569e4731e055b62bbbb81d9d1e` | 94,170.62 | 300.0000 | 228,844.20 | 2.4301 |
+| `0xc1c589dc0922399b966f515d4b6436707d679974` | 94,150.00 | 238.9000 | 182,236.27 | 1.9356 |
+| `0xc167c7f8a36403c45d7f248c059ab0bb05169262` | 93,228.62 | 360.3371 | 274,870.20 | 2.9483 |
+| `0xed42e2b0269b59ed86ca32dcf46b41a5ce0ec869` | 80,392.21 | 600.0000 | 457,688.41 | 5.6932 |
+| `0x0f2b381c99b48914cab5efbeef38fccc3ccd894a` | 72,636.18 | 220.0000 | 167,819.08 | 2.3104 |
+| `0x903628bf8e703766277279ca8eb7bfb5e32107a5` | 68,878.14 | 268.0059 | 204,438.62 | 2.9681 |
+| `0xa1cba1fcef2cd7379f74feec9a7d8b17d430cc6f` | 50,245.37 | 135.1680 | 103,108.05 | 2.0521 |
+| `0x8dfd545a2d6ba57d0ccfb060a0eefe01f41f2902` | 42,410.00 | 500.0000 | 381,407.01 | 8.9933 |
+| `0x6cc60a0b57bc882a0471980d0e2d4ad7ddf3c4bd` | 37,715.59 | 54.4044 | 41,500.42 | 1.1004 |
+| `0x29b2c24f61c77e33190d1e7b7533b490a35776b5` | 29,604.02 | 85.0000 | 64,839.19 | 2.1902 |
+| `0xbaf230e1792b548aec3f69ed19fccdfc9f7807be` | 26,812.95 | 98.8327 | 75,390.93 | 2.8117 |
+| `0x2489ac126934d4d6a94df08743da7b7691e9798e` | 20,199.90 | 96.5299 | 73,634.38 | 3.6453 |
+| `0x441497e2fc4e697d1d604204dc8e1d1d992c9684` | 17,174.67 | 46.0206 | 35,105.18 | 2.0440 |
+| `0x04ca2a945ccba92ca2443024c07c99f81e71547f` | 15,000.00 | 200.0000 | 152,562.80 | 10.1709 |
+| `0x9b60a3b60cc6a8190f085a729b374af9170a9f16` | 13,574.07 | 35.6100 | 27,163.81 | 2.0012 |
+| `0xddf3679cf581bc66f491b01ab6742310aedb1a1c` | 13,298.90 | 206.2900 | 157,360.87 | 11.8326 |
+| `0xe1137ee95345037529ea444985f7634bd05a3c8c` | 13,123.05 | 36.0000 | 27,461.30 | 2.0926 |
+| `0xfd2a9a2c368b2e2807d6590e10b1910e08eccf50` | 11,069.28 | 16.0000 | 12,205.02 | 1.1026 |
+| `0xca5b42f5058cf62edd84c9d2449dd82d5b0a71e9` | 10,486.35 | 57.5733 | 43,917.70 | 4.1881 |
+| `0xbfe7a0c2ebf129b62e4e60a0cee8574cda1ac3c5` | 10,000.00 | 50.0000 | 38,140.70 | 3.8141 |
+| `0x1b277ae7faf0e08f53d1a90285d8d0236e0b59bf` | 8,052.01 | 24.2037 | 18,462.94 | 2.2930 |
+| `0x77e0441e260361e0792c1c0fb7dcef9b8b900df0` | 7,235.00 | 19.0000 | 14,493.47 | 2.0032 |
+| `0x192fdca9492bc6ba7c21b3bc74686268eb1ac026` | 6,717.78 | 18.6900 | 14,256.99 | 2.1223 |
+| `0xcabc0e1eebd9fc9ec64d47a06cb2d43792e1977b` | 6,219.95 | 21.5310 | 16,424.18 | 2.6406 |
+| `0xaa6aa84452b7325c55df93690233c7fb8df7cf65` | 5,705.45 | 63.9386 | 48,773.26 | 8.5485 |
+| `0xd2f92747e7aeb37ffb1d504012901a2aef34b39c` | 5,478.09 | 13.9027 | 10,605.19 | 1.9359 |
+| `0x0afa8cd32e5ddfffbc99931ea6721f42da227251` | 5,225.00 | 20.0000 | 15,256.28 | 2.9199 |
+| `0x9c141191af1ecee536eaafed87ee483a69986a47` | 4,823.01 | 14.1100 | 10,763.31 | 2.2317 |
+| `0xbb8c4751f50cfef766e7f158a68c348f3441a62b` | 3,608.52 | 12.2316 | 9,330.41 | 2.5857 |
+| `0x7d3894d3e8a8e504b1fa66ae506e8b15b3e900b4` | 3,246.00 | 9.2691 | 7,070.60 | 2.1782 |
+| `0xeb613bf4f4f4b49063350c7fd57f7a99e41c6538` | 2,016.79 | 7.4369 | 5,672.97 | 2.8129 |
+| `0x2dcd95925df5e9ed3f9080fb0d5f63a2fa55dc6c` | 2,009.10 | 5.0000 | 3,814.07 | 1.8984 |
+| `0x8f44e2ccbf1c358cc9604e15ed61a7752ed31c2b` | 2,001.51 | 10.2837 | 7,844.52 | 3.9193 |
+| `0x7fe6e94fc0d5019a954d71d8dc350bcedc9a48aa` | 2,000.99 | 89.6932 | 68,419.23 | 34.1927 |
+| `0xdfbca62b0d9d7c90a9192674d715e33683551ac7` | 2,000.00 | 6.5000 | 4,958.29 | 2.4791 |
+| **total** | **25,613,827.60** | **69,811.5412** | **53,253,221.86** | **2.0790809828** |
 
-That last cell IS `m1.pre.ratio` = 2.237283662993045027956453507.
+That last cell IS `m1.pre.ratio` = 2.079080982779362538601938193.
 
 ## 3. The Member-2 headline cell — M2-t0.93-lp0
 
 | quantity | value | where it comes from |
 |---|---|---|
 | m3.forced_sell_volume | 0.00 | zero by construction — no stable node and no GSM (DET-43); base units `0` |
-| m3.exit_depth | 8,319,822.49 | the cell&#39;s own venue set, DET-35 |
+| m3.exit_depth | 8,536,987.31 | the cell&#39;s own venue set, DET-35 |
 | m3.ratio | 0 | forced_sell ÷ exit_depth |
 
-**Counterfactual `Tellor_fallback`** — carried unsized on this cell: PriceFeed contract constants at block 26514982: TIMEOUT 14400 s; MAX_PRICE_DEVIATION_FROM_PREVIOUS_ROUND 50%; MAX_PRICE_DIFFERENCE_BETWEEN_ORACLES 5%; status() = 0 (0 = chainlinkWorking). modeled outcome unchanged under primary; fallback engaged does not alter stock-only capacity
+**Counterfactual `Tellor_fallback`** — carried unsized on this cell: PriceFeed contract constants at block 26548870: TIMEOUT 14400 s; MAX_PRICE_DEVIATION_FROM_PREVIOUS_ROUND 50%; MAX_PRICE_DIFFERENCE_BETWEEN_ORACLES 5%; status() = 0 (0 = chainlinkWorking). modeled outcome unchanged under primary; fallback engaged does not alter stock-only capacity
 
 ## 4. The pinned reads to reproduce
 
-**Every call below is a pinned read at `run_block` 26514982** — the same block the bundle was assembled at (R-13). Pin the block inside the JSON-RPC body; a `tag` query parameter is silently ignored by some proxies (P-3.39).
+**Every call below is a pinned read at `run_block` 26548870** — the same block the bundle was assembled at (R-13). Pin the block inside the JSON-RPC body; a `tag` query parameter is silently ignored by some proxies (P-3.39).
 
 **Decoding note.** Pools compiled with old Vyper (0.2.8 and earlier) return a padded buffer rather than a single word — LUSD&#39;s `0xed279fdd` answers `get_dy` with ~4 KB. **Decode the first 32-byte word**; the rest is padding. Verified by the analyst on 2026-09-13, whose first word matched this sheet to the wei.
 
 The depth m3 divides by is the sum over K-subset(0.90) = 1 pools. On each, call `get_dy` with the recorded `dx` — **`i` and `j` are the recorded argument values, not placeholders** — and check the implied marginal price sits at 1 − s = 0.98 ± ε:
 
-- `0xed279fdd11ca84beef15af5d39bb4d4bee23f0ca` → `get_dy(i=0, j=1, dx=8966125347521750914907805)` = 8607516160264045287318186; implied 0.9800000056535485782249145627 (within ε: True)
+- `0xed279fdd11ca84beef15af5d39bb4d4bee23f0ca` → `get_dy(i=0, j=1, dx=9197423719401875683202351)` = 8831541681130248409357012; implied 0.9800000083426483362491105029 (within ε: True)
 
 ## 5. Assumptions carried on this artifact
 
 - **absorption** — absorption is the Stability Pool, not a sale: a trove below MCR is offset against the Pool (debt burned, collateral paid to depositors) and the remainder is REDISTRIBUTED pro rata by collateral onto surviving troves. LUSD is therefore exempt from the sell-side bound (DET-52) - no forced sale exists on the absorption path - and the LP axis haircuts the Pool (`sp_effective_cell = sp_balance x (1 - LP_cell)`, DET-51).
 - **bad_debt_definition** — `bad_debt` = the REDISTRIBUTED troves&#39; own shortfall: sum over liquidated troves with CR &lt; 100% of (debt - collateral x price), per DET-51&#39;s `redistributed_positions_below_100 -&gt; bad_debt` identity. The receiving troves&#39; post-redistribution CR is NOT the definition; reading it that way would count one shortfall once per trove it landed on.
-- **engagement_thresholds** — no trove reaches MCR on the ruled grid; first liquidation at an ETH shock of -25.04% (min ICR 1.4674 -&gt; 1.1), recovery mode at -66.48% (TCR 4.4746 -&gt; 1.5), TCR below MCR at -75.42%; Liquity v1 is wound down to 64 troves
-- **m2_curves** — {&#39;0.88&#39;: {&#39;0.005&#39;: 6541259105746350312635288, &#39;0.01&#39;: 7304917121801929930245933, &#39;0.02&#39;: 7858120016434585078647105, &#39;0.05&#39;: 8362705274178314304935091}, &#39;0.93&#39;: {&#39;0.005&#39;: 6944415940529510348320197, &#39;0.01&#39;: 7742025210757913721349394, &#39;0.02&#39;: 8319822491753509994913848, &#39;0.05&#39;: 8846840495160813990215745}, &#39;0.97&#39;: {&#39;0.005&#39;: 7266911285157886671793578, &#39;0.01&#39;: 8091679028375904305931357, &#39;0.02&#39;: 8689149770084379163681367, &#39;0.05&#39;: 9234112765094616905991407}}
+- **engagement_thresholds** — no trove reaches MCR on the ruled grid; first liquidation at an ETH shock of -39.07% (min ICR 1.8053 -&gt; 1.1), recovery mode at -63.93% (TCR 4.1582 -&gt; 1.5), TCR below MCR at -73.55%; Liquity v1 is wound down to 62 troves
+- **m2_curves** — {&#39;0.88&#39;: {&#39;0.005&#39;: 6754553785330786680639522, &#39;0.01&#39;: 7514596948438423372819746, &#39;0.02&#39;: 8065180509896187565088713, &#39;0.05&#39;: 8567377475221957985227870}, &#39;0.93&#39;: {&#39;0.005&#39;: 7166533626275340790510930, &#39;0.01&#39;: 7961270894277064561994992, &#39;0.02&#39;: 8536987312496989924110278, &#39;0.05&#39;: 9062107777604773751426815}, &#39;0.97&#39;: {&#39;0.005&#39;: 7496082417841982957354162, &#39;0.01&#39;: 8318572262877109021829605, &#39;0.02&#39;: 8914392692725994728642526, &#39;0.05&#39;: 9457850658356092943884154}}
 - **oracle_assumption** — LUSD carries no EMA_lag line: Liquity v1 has no LLAMMA and no per-market price EMA. Section 7&#39;s assumption for LUSD is instant observation of the PriceFeed at `run_block`, and the price basis is the bundle&#39;s own `external_collateral_value / external_collateral_sum` - NOT a re-simulated `fetchPrice()`. `lastGoodPrice()` is read and disclosed beside it and lags by design, because only `fetchPrice()` rewrites it (P-6.01 R13).
 - **structural_insulation** — structurally insulated; exposed through exit venues only
 </pre>
-<p class="meta">The raw dump cited above is not committed to the repository; it can be regenerated from any Ethereum archive node by repeating the listed reads at block 26514982.</p>
+<p class="meta">The raw dump cited above is not committed to the repository; it can be regenerated from any Ethereum archive node by repeating the listed reads at block 26548870.</p>
 
 </main>
 </body>

@@ -24,15 +24,15 @@
    "ids": []
   }
  },
- "behavioral_as_of": "2026-12-02",
+ "behavioral_as_of": "2026-12-03",
  "behavioral_status": {
-  "fetched_at": "2026-12-02T07:58:51+00:00",
+  "fetched_at": "2026-12-03T10:03:18+00:00",
   "notes": {
    "crvUSD": "holderConcentration.top30 not reported by Webacy"
   },
   "ok": true,
   "reason": null,
-  "snapshot_stamp": "20261202T075747Z"
+  "snapshot_stamp": "20261203T100211Z"
  },
  "branch": "master",
  "log_rows": 65,
@@ -41,25 +41,25 @@
   "BOLD": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-02",
-    "block_sha256": "107b8bf47271a97ef77842384a02fd81c3fc4c62f57d8a6dc69da5561cfbb061",
+    "as_of": "2026-12-03",
+    "block_sha256": "812e5d357fd9e9e4e1cb0505d82b822d5ee531b33e0d6b26d2360044a3c35754",
     "captions": [
      "7-day max |deviation|: 44.4 bp",
-     "Share of liquidity among the 8 Ethereum pools Webacy lists, $17.4M",
-     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 1,389 holders"
+     "Share of liquidity among the 8 Ethereum pools Webacy lists, $14.0M",
+     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 1,395 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 8 Ethereum pools Webacy lists, $17.4M",
+    "donut_caption": "Share of liquidity among the 8 Ethereum pools Webacy lists, $14.0M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-12-02 07:58",
-    "fetched_at": "2026-12-02T07:58:24+00:00",
+    "fetched": "2026-12-03 10:02",
+    "fetched_at": "2026-12-03T10:02:50+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
     "holder_bar": true,
-    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 1,389 holders",
+    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 1,395 holders",
     "holder_segments": [
      "6.4%",
      "1.2%",
@@ -71,8 +71,8 @@
     "max_abs_bp": "44.4",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/BOLD/20261202T075747Z.json",
-    "snapshot_sha256": "fd336af5756f2de4d20f9997d5ad566cc9137c91fb0f5a0d07c8a7207748e6a5",
+    "snapshot": "out/behavioral/BOLD/20261203T100211Z.json",
+    "snapshot_sha256": "e859ee14d4a7c3c2e50289586dedc88b56a323aa780f335577528ba4552fdbbf",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 0,
@@ -88,7 +88,7 @@
    "report_hash": "d97d8de55c61c74861115b73553caf264e7753e39bc3863d5d601c426bd01580",
    "rewrites": {
     "index.html": {
-     "after": "046eba68d72b12512b62ad11f3a765f78cda07632138ae3119efb33d015d3920",
+     "after": "b0ac46b116cd513f2b48e6e4c43dec4bcd8bea0cdacd866efef354eb85f687d5",
      "before": "dc02289ae8e1aaaf319b8e4d3aa2abfdb471bbe4afb6c5129d49b11841ab3859",
      "substitutions": [
       {
@@ -112,7 +112,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 107b8bf47271a97ef77842384a02fd81c3fc4c62f57d8a6dc69da5561cfbb061><section id=\"check\">",
+       "new": "<behavioral block, sha256 812e5d357fd9e9e4e1cb0505d82b822d5ee531b33e0d6b26d2360044a3c35754><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -123,26 +123,26 @@
   "GHO": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-02",
-    "block_sha256": "ae959a0427341a9848620274b5d566226bb303cd199125e45bae4553d54919cf",
+    "as_of": "2026-12-03",
+    "block_sha256": "5b9527c9e2fc3d1a7448acd60b69e6c7aefe45736ea5254890f9cb4acd1ee874",
     "captions": [
-     "7-day max |deviation|: 21.7 bp",
+     "7-day max |deviation|: 23.5 bp",
      "Share of liquidity among the 10 Ethereum pools Webacy lists, $5.8M",
      "Net supply change, per Webacy",
-     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,251 holders"
+     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,281 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
     "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $5.8M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-12-02 07:58",
-    "fetched_at": "2026-12-02T07:58:01+00:00",
+    "fetched": "2026-12-03 10:02",
+    "fetched_at": "2026-12-03T10:02:26+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
     "holder_bar": true,
-    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,251 holders",
+    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,281 holders",
     "holder_segments": [
      "1.1%",
      "0.2%",
@@ -151,15 +151,15 @@
     "liquidity_exceeds_supply": false,
     "liquidity_shown": true,
     "markets": 10,
-    "max_abs_bp": "21.7",
+    "max_abs_bp": "23.5",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/GHO/20261202T075747Z.json",
-    "snapshot_sha256": "77fa31a600fff50f1bedd48b88d9eddcd85820d57b5971bcdb4d3cd473870d53",
+    "snapshot": "out/behavioral/GHO/20261203T100211Z.json",
+    "snapshot_sha256": "5cc7cc2139b995d97dbd4ded4197f75c749289fd100c813fc58b345756a75b1b",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
-    "supply_base": "$249.6M",
+    "supply_base": "$248.8M",
     "supply_caption": "Net supply change, per Webacy",
     "supply_not_shown": null,
     "supply_shown": true,
@@ -173,7 +173,7 @@
    "report_hash": "ccdba5c75f67e428d21e4e643eb94317cd891ea4947597b7543c13f8e253c37e",
    "rewrites": {
     "index.html": {
-     "after": "0938040aec286597ebf78aebd04270a1d19890cff6a68b2975ea3b6b75f19a2d",
+     "after": "ac9fddd81c770e9110d3e12725c876708af51ac26a1187d4fd57138bf124f1df",
      "before": "efa293e343fa92c408e74505c4994eb0f6bb72275baa651d72e4c503c66c386e",
      "substitutions": [
       {
@@ -197,7 +197,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 ae959a0427341a9848620274b5d566226bb303cd199125e45bae4553d54919cf><section id=\"check\">",
+       "new": "<behavioral block, sha256 5b9527c9e2fc3d1a7448acd60b69e6c7aefe45736ea5254890f9cb4acd1ee874><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -208,30 +208,30 @@
   "LUSD": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-02",
-    "block_sha256": "6c050bb704d5d2e13beba02fdcb6d5616349bf2066461dd2654d8f6177ea3f73",
+    "as_of": "2026-12-03",
+    "block_sha256": "04bd07124442606891fded9e99058d5635376b61be075aeb287f537a50821b8a",
     "captions": [
      "7-day max |deviation|: 154.2 bp",
-     "Share of liquidity among the 4 Ethereum pools Webacy lists, $5.8M",
+     "Share of liquidity among the 4 Ethereum pools Webacy lists, $5.7M",
      "Net supply change, per Webacy",
-     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,770 holders"
+     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,771 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 4 Ethereum pools Webacy lists, $5.8M",
+    "donut_caption": "Share of liquidity among the 4 Ethereum pools Webacy lists, $5.7M",
     "donut_excluded": 0,
     "donut_slices": 4,
-    "fetched": "2026-12-02 07:58",
-    "fetched_at": "2026-12-02T07:58:09+00:00",
+    "fetched": "2026-12-03 10:02",
+    "fetched_at": "2026-12-03T10:02:34+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
     "holder_bar": true,
-    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,770 holders",
+    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 8,771 holders",
     "holder_segments": [
      "30.1%",
-     "10.0%",
-     "59.9%"
+     "9.9%",
+     "60.0%"
     ],
     "liquidity_exceeds_supply": false,
     "liquidity_shown": true,
@@ -239,27 +239,27 @@
     "max_abs_bp": "154.2",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/LUSD/20261202T075747Z.json",
-    "snapshot_sha256": "bbc53c846746b078c028e10905e6ad8a02ea928be6fdcaf43b06b85bcae21d5c",
+    "snapshot": "out/behavioral/LUSD/20261203T100211Z.json",
+    "snapshot_sha256": "f67100ce5d20d701a179f2bfc224817b438e1fcf4dca3105a7b890338df01f28",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
-    "supply_base": "$26.1M",
+    "supply_base": "$26.3M",
     "supply_caption": "Net supply change, per Webacy",
     "supply_not_shown": null,
     "supply_shown": true,
     "unknown_notes": []
    },
    "counts": "90 evaluated",
-   "figures": "Supply $26.1M · Bad debt, headline scenario $0 · Exit liquidity, headline scenario $9.0M",
-   "finding": "LUSD has a supply of $26.1M backed by $116.7M of collateral.",
+   "figures": "Supply $25.6M · Bad debt, headline scenario $0 · Exit liquidity, headline scenario $9.2M",
+   "finding": "The value of all backing collateral is $106.5M.",
    "outcome": "published",
    "pill": "<span class=\"pill green\">No warnings this run</span>",
-   "report_hash": "4c7fd4299ed01ee0849528c7d50cd8165273c31da4df0d561102a71698aca979",
+   "report_hash": "976aecb87c37b3660b049625008d7cc3c32a29e4eefc877c0affc9a8af7f28c0",
    "rewrites": {
     "index.html": {
-     "after": "d75bf40b2117e8ea401f27cc41b1b30de85fead72e17edbcdcbd3a4bb23a95d2",
-     "before": "0ba583606687c6c177494d556b60e3300af3205ab33e66b85c0643534661608a",
+     "after": "370f0d8773f51ccdb90cbb58189be6f967a734f8bf8048d51401ad5d87c9f38e",
+     "before": "32f3ef3ac140f010bb5e1e197db5fdf09fd23065a8fac1e5c909c5e87f19b459",
      "substitutions": [
       {
        "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-1-cdp.md\"",
@@ -282,36 +282,36 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 6c050bb704d5d2e13beba02fdcb6d5616349bf2066461dd2654d8f6177ea3f73><section id=\"check\">",
+       "new": "<behavioral block, sha256 04bd07124442606891fded9e99058d5635376b61be075aeb287f537a50821b8a><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
     }
    },
-   "run_block": 26514982
+   "run_block": 26548870
   },
   "USDS": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-02",
-    "block_sha256": "5f4e19122b49c159d86a1f2fac66819cc9bcf495a69d44a0cee2dc357cee0dac",
+    "as_of": "2026-12-03",
+    "block_sha256": "e8d03dbeea922708ac9b9720c1c849d49f7f6155e922ee934aa9c8c347afb648",
     "captions": [
      "7-day max |deviation|: 3.2 bp",
-     "Share of liquidity among the 10 Ethereum pools Webacy lists, $210.7M",
-     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 17,774 holders"
+     "Share of liquidity among the 10 Ethereum pools Webacy lists, $210.5M",
+     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 17,802 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $210.7M",
+    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $210.5M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-12-02 07:58",
-    "fetched_at": "2026-12-02T07:58:39+00:00",
+    "fetched": "2026-12-03 10:03",
+    "fetched_at": "2026-12-03T10:03:07+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
     "holder_bar": true,
-    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 17,774 holders",
+    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 17,802 holders",
     "holder_segments": [
      "3.8%",
      "0.7%",
@@ -323,8 +323,8 @@
     "max_abs_bp": "3.2",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/USDS/20261202T075747Z.json",
-    "snapshot_sha256": "638154e9cf6fdbaab1e6bf62cb042327a911040dbf65e229bf079f6dc7ff5576",
+    "snapshot": "out/behavioral/USDS/20261203T100211Z.json",
+    "snapshot_sha256": "4e2d4560662fd252907234f1a95526cc8b26291c07cd7b4a8a4e802857bb6fdc",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 0,
@@ -340,7 +340,7 @@
    "report_hash": "871543c9b1ac0f1c925209e8f94cda9e06c0c07355855a996247037bff850374",
    "rewrites": {
     "index.html": {
-     "after": "f880de6e45c788f0eee252a04eca88b4137e3addb238736196ea15f339aa6f5f",
+     "after": "1357733d9a18e512c16785d9af29a28fb2fe85ce53e5a3c9114fe6deecf2c03f",
      "before": "aeb8fe3328be9b03263a5ca7f37ac25311599fed98c0287a3e21386326b18c8c",
      "substitutions": [
       {
@@ -364,7 +364,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 5f4e19122b49c159d86a1f2fac66819cc9bcf495a69d44a0cee2dc357cee0dac><section id=\"check\">",
+       "new": "<behavioral block, sha256 e8d03dbeea922708ac9b9720c1c849d49f7f6155e922ee934aa9c8c347afb648><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -375,39 +375,39 @@
   "USDe": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-02",
-    "block_sha256": "1ff407a8cb5d742665c55ba1ab3eae10f3f9532c54df02fee96d3bee70159ab2",
+    "as_of": "2026-12-03",
+    "block_sha256": "a70e56933345baddc372837f452bcfadaa466a5302cd0448c7a7a7199513c291",
     "captions": [
-     "7-day max |deviation|: 5.8 bp",
-     "Share of liquidity among the 10 Ethereum pools Webacy lists, $20.7M",
+     "7-day max |deviation|: 11.8 bp",
+     "Share of liquidity among the 10 Ethereum pools Webacy lists, $20.9M",
      "Net supply change, per Webacy",
-     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 47,259 holders"
+     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 47,256 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $20.7M",
+    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $20.9M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-12-02 07:58",
-    "fetched_at": "2026-12-02T07:58:16+00:00",
+    "fetched": "2026-12-03 10:02",
+    "fetched_at": "2026-12-03T10:02:42+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
     "holder_bar": true,
-    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 47,259 holders",
+    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 47,256 holders",
     "holder_segments": [
-     "9.7%",
-     "0.2%",
-     "90.1%"
+     "10.1%",
+     "0.3%",
+     "89.6%"
     ],
     "liquidity_exceeds_supply": false,
     "liquidity_shown": true,
     "markets": 10,
-    "max_abs_bp": "5.8",
+    "max_abs_bp": "11.8",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/USDe/20261202T075747Z.json",
-    "snapshot_sha256": "df7ae88ef9247c96a1feabba6b8e310f583e23819ab17e0c2ba3a1f14fbb7da5",
+    "snapshot": "out/behavioral/USDe/20261203T100211Z.json",
+    "snapshot_sha256": "78881336665b0bfe2b11e1ad40e7d36e939c13ac860b24bf9c52aa2011e1035a",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
@@ -425,7 +425,7 @@
    "report_hash": "7b2604e7a3caa45043ec97d853db66aead99bee0361e3eb41353daa7703f185d",
    "rewrites": {
     "index.html": {
-     "after": "a40a172b16dbc7d01153ab162ae098b0fcadc01e4b3babfe1e560e50f4864efd",
+     "after": "ad8c38a04258daabf5c3ad472a477729c74e4da741fc2acf064f49e7035d09fd",
      "before": "03094c231e29186f910d05ffd1778f2433caeb9f4bd75834545145368fa6bccb",
      "substitutions": [
       {
@@ -449,7 +449,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 1ff407a8cb5d742665c55ba1ab3eae10f3f9532c54df02fee96d3bee70159ab2><section id=\"check\">",
+       "new": "<behavioral block, sha256 a70e56933345baddc372837f452bcfadaa466a5302cd0448c7a7a7199513c291><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -460,43 +460,43 @@
   "USDtb": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-02",
-    "block_sha256": "a97ba7332901efd68de372ca41d9f4bedb1fdce152a8966ee755fa86ff1a8419",
+    "as_of": "2026-12-03",
+    "block_sha256": "21eda17ed2f482f26973b77030baa46220616ec385186a2e879b6e56f9e653dd",
     "captions": [
-     "7-day max |deviation|: 14.9 bp",
-     "Share of liquidity among the 2 Ethereum pools Webacy lists, $20.2M",
+     "7-day max |deviation|: 16.0 bp",
+     "Share of liquidity among the 2 Ethereum pools Webacy lists, $19.7M",
      "Net supply change, per Webacy",
-     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 293,769 holders"
+     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 293,771 holders"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 2 Ethereum pools Webacy lists, $20.2M",
+    "donut_caption": "Share of liquidity among the 2 Ethereum pools Webacy lists, $19.7M",
     "donut_excluded": 0,
     "donut_slices": 2,
-    "fetched": "2026-12-02 07:58",
-    "fetched_at": "2026-12-02T07:58:32+00:00",
+    "fetched": "2026-12-03 10:02",
+    "fetched_at": "2026-12-03T10:02:58+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
     "holder_bar": true,
-    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 293,769 holders",
+    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 293,771 holders",
     "holder_segments": [
      "63.2%",
-     "3.9%",
-     "32.9%"
+     "4.0%",
+     "32.8%"
     ],
     "liquidity_exceeds_supply": false,
     "liquidity_shown": true,
     "markets": 2,
-    "max_abs_bp": "14.9",
+    "max_abs_bp": "16.0",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/USDtb/20261202T075747Z.json",
-    "snapshot_sha256": "56154e6afa30452eb3d79c86875b9084695fa3be38a18b3b2bca8dd66f463c29",
+    "snapshot": "out/behavioral/USDtb/20261203T100211Z.json",
+    "snapshot_sha256": "d0c01f22cd3531dd1393985bfb7247ee64fcaf8f28abccf07218c4a63afc6b4f",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
-    "supply_base": "$343.3M",
+    "supply_base": "$342.6M",
     "supply_caption": "Net supply change, per Webacy",
     "supply_not_shown": null,
     "supply_shown": true,
@@ -510,7 +510,7 @@
    "report_hash": "22d2a69896f9473a4752b50ab417f46e533fbb74603c2a6c85cdcbaeda4041c3",
    "rewrites": {
     "index.html": {
-     "after": "558befa67d89c6b70bd69a0349a88f7a6abad222f358640facbd5396111eff1c",
+     "after": "99a9522b6c60210aa66736aaff16c026e88cf365f6e1e9be195a59c6dfe4ea1a",
      "before": "2d9578fbf88fa55b4eba8a2a1bc4a192dcb574afd18f7d889897282f5e6ff2dd",
      "substitutions": [
       {
@@ -534,7 +534,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 a97ba7332901efd68de372ca41d9f4bedb1fdce152a8966ee755fa86ff1a8419><section id=\"check\">",
+       "new": "<behavioral block, sha256 21eda17ed2f482f26973b77030baa46220616ec385186a2e879b6e56f9e653dd><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
@@ -545,20 +545,20 @@
   "crvUSD": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-02",
-    "block_sha256": "276e76ef5ed4aaa69147833ffd2b714115cf19e8c555f90c8f393dd5a0275e31",
+    "as_of": "2026-12-03",
+    "block_sha256": "4bf625b445315995371f41c1f0c7d49b32bf6c2d0ae55bef45861c45e91ac312",
     "captions": [
      "7-day max |deviation|: 52.5 bp",
-     "Share of liquidity among the 10 Ethereum pools Webacy lists, $185.4M",
+     "Share of liquidity among the 10 Ethereum pools Webacy lists, $167.4M",
      "Net supply change, per Webacy"
     ],
     "daggers": 0,
     "depeg_stale": false,
-    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $185.4M",
+    "donut_caption": "Share of liquidity among the 10 Ethereum pools Webacy lists, $167.4M",
     "donut_excluded": 0,
     "donut_slices": 6,
-    "fetched": "2026-12-02 07:57",
-    "fetched_at": "2026-12-02T07:57:54+00:00",
+    "fetched": "2026-12-03 10:02",
+    "fetched_at": "2026-12-03T10:02:18+00:00",
     "hci_found": true,
     "hci_page": 1,
     "hci_stale": false,
@@ -570,12 +570,12 @@
     "max_abs_bp": "52.5",
     "notes": [],
     "notes_line": [],
-    "snapshot": "out/behavioral/crvUSD/20261202T075747Z.json",
-    "snapshot_sha256": "d983e7803ac83317c305768301bc8cbc404e3ab6acf91be56672ece7d1e4d4dc",
+    "snapshot": "out/behavioral/crvUSD/20261203T100211Z.json",
+    "snapshot_sha256": "fa9110782663bd1ff0986e770baa0b3c142488153d46a55113d1b83b2340795c",
     "state": "rendered",
     "suffixes": [],
     "supply_bars": 3,
-    "supply_base": "$199.2M",
+    "supply_base": "$199.9M",
     "supply_caption": "Net supply change, per Webacy",
     "supply_not_shown": null,
     "supply_shown": true,
@@ -589,7 +589,7 @@
    "report_hash": "dd0ea292999527f42951d3c0887ff4b80a006dabe439d068bc6818508566b19c",
    "rewrites": {
     "index.html": {
-     "after": "a17a6da1fd86db690a5c28ea5446571c23a338669461c8eedfba076f148c3878",
+     "after": "5606eff03e2688f9712f2ccaaf0fd504cca444171b1d482a2995799fd61b0fcc",
      "before": "cdb732a6f47de61b2fa4feabd1e0c103cc00c4a948363af3ea599485e03354ec",
      "substitutions": [
       {
@@ -613,7 +613,7 @@
        "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
       },
       {
-       "new": "<behavioral block, sha256 276e76ef5ed4aaa69147833ffd2b714115cf19e8c555f90c8f393dd5a0275e31><section id=\"check\">",
+       "new": "<behavioral block, sha256 4bf625b445315995371f41c1f0c7d49b32bf6c2d0ae55bef45861c45e91ac312><section id=\"check\">",
        "old": "<section id=\"check\">"
       }
      ]
