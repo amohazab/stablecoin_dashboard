@@ -106,7 +106,7 @@
    "section": "header",
    "source_path": "bundle/header/run_block",
    "unit": "block",
-   "value": 26285908
+   "value": 26555729
   },
   {
    "denominator": null,
@@ -116,7 +116,7 @@
    "section": "header",
    "source_path": "bundle/header/block_timestamp",
    "unit": "unix_s",
-   "value": 1793126483
+   "value": 1796374547
   },
   {
    "denominator": null,
@@ -126,7 +126,7 @@
    "section": "header",
    "source_path": "bundle/header/sheet_hash",
    "unit": "hash",
-   "value": "a2e270cd"
+   "value": "e19067e7"
   },
   {
    "denominator": null,
@@ -136,7 +136,7 @@
    "section": "header",
    "source_path": "bundle/header/bundle_hash",
    "unit": "hash",
-   "value": "40321167d1cf8a70396ef2da3077e98fa86855fec791b895e504f2d5e86914c7"
+   "value": "9858d096d2d66c8b0ed4d707851b666596d6b2ea654bb0f2e4f5477b1b5973bb"
   },
   {
    "denominator": null,
@@ -166,7 +166,7 @@
    "section": "header",
    "source_path": "tree/tree_hash",
    "unit": "hash",
-   "value": "1e021bc7ff4370dd9b824fb75526efc15d6741835bfe486314eb6d2855f32cfb"
+   "value": "8b4848076bdc5cdc51122fb680ec10eebb839c63a1c5810be94a8e2a51b67850"
   },
   {
    "denominator": null,
@@ -176,7 +176,7 @@
    "section": "header",
    "source_path": "stress/header/stress_hash",
    "unit": "hash",
-   "value": "79404880a345e268aa06bbc267b0e81b37f7400b63ba9eca9bdc8b947bfca89b"
+   "value": "60aed019b5b3cf28e18db2125804832d84b8619154842a1d55ecff276cb2e28e"
   },
   {
    "denominator": null,
@@ -186,7 +186,7 @@
    "section": "header",
    "source_path": "bundle/synthetic/reads/FR-U21/value/as_of",
    "unit": "literal",
-   "value": "2026-10-27T14:59:03.000000Z"
+   "value": "2026-12-04T07:58:45.000000Z"
   },
   {
    "denominator": null,
@@ -236,7 +236,7 @@
    "section": "verifiability",
    "source_path": "tree/truncated_share",
    "unit": "ratio",
-   "value": "0.3916956725594045796418258493"
+   "value": "0.4495679995244640588830700003"
   },
   {
    "denominator": "backing_value",
@@ -246,7 +246,7 @@
    "section": "verifiability",
    "source_path": "tree/truncated_nodes/[category=DeFi Lending]/share",
    "unit": "ratio",
-   "value": "0.3294791051843665608043383555"
+   "value": "0.3839103445507957201314277508"
   },
   {
    "denominator": null,
@@ -266,7 +266,7 @@
    "section": "verifiability",
    "source_path": "tree/truncated_nodes/[category=RWA]/share",
    "unit": "ratio",
-   "value": "0.06221656737503801883748749373"
+   "value": "0.06565765497366833875164224943"
   },
   {
    "denominator": null,
@@ -306,7 +306,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/weighted_days",
    "unit": "days",
-   "value": "72.17759485785674235595309714"
+   "value": "44.87396523323107226058095088"
   },
   {
    "denominator": null,
@@ -326,7 +326,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/companion",
    "unit": "literal",
-   "value": "39.2% of backing depth-truncated — staleness not assessed"
+   "value": "45.0% of backing depth-truncated — staleness not assessed"
   },
   {
    "denominator": null,
@@ -346,7 +346,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/worst/days",
    "unit": "days",
-   "value": 119
+   "value": 65
   },
   {
    "denominator": "backing_value",
@@ -356,7 +356,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/worst/share",
    "unit": "ratio",
-   "value": "0.2882788030682074321049954956"
+   "value": "0.2130566188218973332773339728"
   },
   {
    "denominator": null,
@@ -366,7 +366,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Crypto Basis]/last_disclosure_date",
    "unit": "date",
-   "value": "2026-09-27"
+   "value": "2026-11-27"
   },
   {
    "denominator": null,
@@ -376,7 +376,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Crypto Basis]/staleness_days",
    "unit": "days",
-   "value": 30
+   "value": 7
   },
   {
    "denominator": "backing_value",
@@ -386,7 +386,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Crypto Basis]/share",
    "unit": "ratio",
-   "value": "0.1549404235628186507372198774"
+   "value": "0.08811279444207453093173713213"
   },
   {
    "denominator": null,
@@ -396,7 +396,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Equity and RWA Basis]/last_disclosure_date",
    "unit": "date",
-   "value": "2026-09-27"
+   "value": "2026-11-27"
   },
   {
    "denominator": null,
@@ -406,7 +406,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Equity and RWA Basis]/staleness_days",
    "unit": "days",
-   "value": 30
+   "value": 7
   },
   {
    "denominator": "backing_value",
@@ -416,7 +416,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Equity and RWA Basis]/share",
    "unit": "ratio",
-   "value": "0.01113128384963025043041354381"
+   "value": "0.01980965322242267319258460542"
   },
   {
    "denominator": null,
@@ -426,7 +426,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Institutional Lending]/last_disclosure_date",
    "unit": "date",
-   "value": "2026-09-27"
+   "value": "2026-10-21"
   },
   {
    "denominator": null,
@@ -436,7 +436,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Institutional Lending]/staleness_days",
    "unit": "days",
-   "value": 30
+   "value": 44
   },
   {
    "denominator": "backing_value",
@@ -446,7 +446,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Institutional Lending]/share",
    "unit": "ratio",
-   "value": "0.1539538169599390870855452340"
+   "value": "0.2294529339891414037152742894"
   },
   {
    "denominator": null,
@@ -456,7 +456,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Liquid Stables]/last_disclosure_date",
    "unit": "date",
-   "value": "2026-06-30"
+   "value": "2026-09-30"
   },
   {
    "denominator": null,
@@ -466,7 +466,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Liquid Stables]/staleness_days",
    "unit": "days",
-   "value": 119
+   "value": 65
   },
   {
    "denominator": "backing_value",
@@ -476,7 +476,7 @@
    "section": "verifiability",
    "source_path": "tree/staleness/D/[category=Liquid Stables]/share",
    "unit": "ratio",
-   "value": "0.2882788030682074321049954956"
+   "value": "0.2130566188218973332773339728"
   },
   {
    "denominator": null,
@@ -506,7 +506,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/t29/0/age_days",
    "unit": "days",
-   "value": 30
+   "value": 7
   },
   {
    "denominator": null,
@@ -546,7 +546,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/t29/1/age_days",
    "unit": "days",
-   "value": 30
+   "value": 7
   },
   {
    "denominator": null,
@@ -586,7 +586,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/t29/2/age_days",
    "unit": "days",
-   "value": 30
+   "value": 44
   },
   {
    "denominator": null,
@@ -616,7 +616,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/t29/3/cadence",
    "unit": "literal",
-   "value": "quarterly BDO attestation"
+   "value": "monthly, KPMG LLP New York (AICPA)"
   },
   {
    "denominator": null,
@@ -626,7 +626,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/t29/3/age_days",
    "unit": "days",
-   "value": 119
+   "value": 65
   },
   {
    "denominator": null,
@@ -636,7 +636,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/t29/3/overdue",
    "unit": "boolean",
-   "value": false
+   "value": true
   },
   {
    "denominator": null,
@@ -686,7 +686,7 @@
    "section": "verifiability",
    "source_path": "tree/nodes/[category=DeFi Lending]/share",
    "unit": "ratio",
-   "value": "0.3294791051843665608043383555"
+   "value": "0.3839103445507957201314277508"
   },
   {
    "denominator": null,
@@ -696,107 +696,7 @@
    "section": "verifiability",
    "source_path": "bundle/synthetic/reads/FR-U20/value/DeFi Lending",
    "unit": "usd",
-   "value": 1506358970
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.liquid_stables.symbol",
-   "label": "disclosure category",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "tree/nodes/[category=Liquid Stables]/symbol",
-   "unit": "literal",
-   "value": "Liquid Stables"
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.liquid_stables.label",
-   "label": "node label",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "tree/nodes/[category=Liquid Stables]/label",
-   "unit": "literal",
-   "value": "recurses"
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.liquid_stables.bar",
-   "label": "backing class of the node",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "wording/tree/node_bar/recurses",
-   "unit": "literal",
-   "value": "disclosure_dependent"
-  },
-  {
-   "denominator": "backing_value",
-   "field_id": "tree.node.liquid_stables.share",
-   "label": "Liquid Stables share of backing",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "tree/nodes/[category=Liquid Stables]/share",
-   "unit": "ratio",
-   "value": "0.2882788030682074321049954956"
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.liquid_stables.usd",
-   "label": "Liquid Stables attested value",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "bundle/synthetic/reads/FR-U20/value/Liquid Stables",
-   "unit": "usd",
-   "value": 1317993627
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.crypto_basis.symbol",
-   "label": "disclosure category",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "tree/nodes/[category=Crypto Basis]/symbol",
-   "unit": "literal",
-   "value": "Crypto Basis"
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.crypto_basis.label",
-   "label": "node label",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "tree/nodes/[category=Crypto Basis]/label",
-   "unit": "literal",
-   "value": "recurses"
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.crypto_basis.bar",
-   "label": "backing class of the node",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "wording/tree/node_bar/recurses",
-   "unit": "literal",
-   "value": "disclosure_dependent"
-  },
-  {
-   "denominator": "backing_value",
-   "field_id": "tree.node.crypto_basis.share",
-   "label": "Crypto Basis share of backing",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "tree/nodes/[category=Crypto Basis]/share",
-   "unit": "ratio",
-   "value": "0.1549404235628186507372198774"
-  },
-  {
-   "denominator": null,
-   "field_id": "tree.node.crypto_basis.usd",
-   "label": "Crypto Basis attested value",
-   "owner_entry": "DET-17",
-   "section": "verifiability",
-   "source_path": "bundle/synthetic/reads/FR-U20/value/Crypto Basis",
-   "unit": "usd",
-   "value": 708378447
+   "value": 1818165309
   },
   {
    "denominator": null,
@@ -836,7 +736,7 @@
    "section": "verifiability",
    "source_path": "tree/nodes/[category=Institutional Lending]/share",
    "unit": "ratio",
-   "value": "0.1539538169599390870855452340"
+   "value": "0.2294529339891414037152742894"
   },
   {
    "denominator": null,
@@ -846,7 +746,107 @@
    "section": "verifiability",
    "source_path": "bundle/synthetic/reads/FR-U20/value/Institutional Lending",
    "unit": "usd",
-   "value": 703867740
+   "value": 1086668725
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.liquid_stables.symbol",
+   "label": "disclosure category",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Liquid Stables]/symbol",
+   "unit": "literal",
+   "value": "Liquid Stables"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.liquid_stables.label",
+   "label": "node label",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Liquid Stables]/label",
+   "unit": "literal",
+   "value": "recurses"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.liquid_stables.bar",
+   "label": "backing class of the node",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "wording/tree/node_bar/recurses",
+   "unit": "literal",
+   "value": "disclosure_dependent"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "tree.node.liquid_stables.share",
+   "label": "Liquid Stables share of backing",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Liquid Stables]/share",
+   "unit": "ratio",
+   "value": "0.2130566188218973332773339728"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.liquid_stables.usd",
+   "label": "Liquid Stables attested value",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "bundle/synthetic/reads/FR-U20/value/Liquid Stables",
+   "unit": "usd",
+   "value": 1009017232
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.crypto_basis.symbol",
+   "label": "disclosure category",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Crypto Basis]/symbol",
+   "unit": "literal",
+   "value": "Crypto Basis"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.crypto_basis.label",
+   "label": "node label",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Crypto Basis]/label",
+   "unit": "literal",
+   "value": "recurses"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.crypto_basis.bar",
+   "label": "backing class of the node",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "wording/tree/node_bar/recurses",
+   "unit": "literal",
+   "value": "disclosure_dependent"
+  },
+  {
+   "denominator": "backing_value",
+   "field_id": "tree.node.crypto_basis.share",
+   "label": "Crypto Basis share of backing",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "tree/nodes/[category=Crypto Basis]/share",
+   "unit": "ratio",
+   "value": "0.08811279444207453093173713213"
+  },
+  {
+   "denominator": null,
+   "field_id": "tree.node.crypto_basis.usd",
+   "label": "Crypto Basis attested value",
+   "owner_entry": "DET-17",
+   "section": "verifiability",
+   "source_path": "bundle/synthetic/reads/FR-U20/value/Crypto Basis",
+   "unit": "usd",
+   "value": 417294372
   },
   {
    "denominator": null,
@@ -886,7 +886,7 @@
    "section": "verifiability",
    "source_path": "tree/nodes/[category=RWA]/share",
    "unit": "ratio",
-   "value": "0.06221656737503801883748749373"
+   "value": "0.06565765497366833875164224943"
   },
   {
    "denominator": null,
@@ -896,7 +896,7 @@
    "section": "verifiability",
    "source_path": "bundle/synthetic/reads/FR-U20/value/RWA",
    "unit": "usd",
-   "value": 284450464
+   "value": 310948825
   },
   {
    "denominator": null,
@@ -936,7 +936,7 @@
    "section": "verifiability",
    "source_path": "tree/nodes/[category=Equity and RWA Basis]/share",
    "unit": "ratio",
-   "value": "0.01113128384963025043041354381"
+   "value": "0.01980965322242267319258460542"
   },
   {
    "denominator": null,
@@ -946,7 +946,7 @@
    "section": "verifiability",
    "source_path": "bundle/synthetic/reads/FR-U20/value/Equity and RWA Basis",
    "unit": "usd",
-   "value": 50891571
+   "value": 93816759
   },
   {
    "denominator": null,
@@ -1132,7 +1132,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/label_rows/2/last_disclosure_date",
    "unit": "date",
-   "value": "2026-08-31"
+   "value": "2026-10-30"
   },
   {
    "denominator": null,
@@ -1194,7 +1194,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/label_rows/3/last_disclosure_date",
    "unit": "date",
-   "value": "2026-08-31"
+   "value": "2026-10-30"
   },
   {
    "denominator": null,
@@ -1319,7 +1319,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/label_rows/5/last_disclosure_date",
    "unit": "date",
-   "value": "2026-06-30"
+   "value": "2026-09-30"
   },
   {
    "denominator": null,
@@ -1381,7 +1381,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/label_rows/6/last_disclosure_date",
    "unit": "date",
-   "value": "2026-06-30"
+   "value": "2026-09-30"
   },
   {
    "denominator": null,
@@ -1443,7 +1443,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/label_rows/7/last_disclosure_date",
    "unit": "date",
-   "value": "2026-08-31"
+   "value": "2026-09-30"
   },
   {
    "denominator": null,
@@ -1535,7 +1535,7 @@
    "section": "verifiability",
    "source_path": "tree/synthetic/reserve_fund/disclosed_usd",
    "unit": "usd",
-   "value": "62060759.35194229"
+   "value": "62056782.80655139"
   },
   {
    "denominator": null,
@@ -1695,7 +1695,7 @@
    "section": "supply",
    "source_path": "bundle/supply/total_supply",
    "unit": "base_units",
-   "value": 4567732299219064312523503861
+   "value": 4716814165237014815823503861
   },
   {
    "denominator": null,
@@ -1705,7 +1705,7 @@
    "section": "supply",
    "source_path": "bundle/supply/supply_ruled",
    "unit": "base_units",
-   "value": 4567732299219064312523503861
+   "value": 4716814165237014815823503861
   },
   {
    "denominator": null,
@@ -1715,7 +1715,7 @@
    "section": "supply",
    "source_path": "bundle/supply/origination_sum",
    "unit": "base_units",
-   "value": 4567732299219064312523503861
+   "value": 4716814165237014815823503861
   },
   {
    "denominator": null,
@@ -1755,7 +1755,7 @@
    "section": "supply",
    "source_path": "tree/synthetic/supply_classes/staked",
    "unit": "base_units",
-   "value": 1189771757280884619319027371
+   "value": 1021870815945186154979246929
   },
   {
    "denominator": null,
@@ -1765,7 +1765,7 @@
    "section": "supply",
    "source_path": "tree/synthetic/supply_classes/cooling",
    "unit": "base_units",
-   "value": 10852429644546058583169129
+   "value": 5777555540964960401279414
   },
   {
    "denominator": null,
@@ -1775,7 +1775,7 @@
    "section": "supply",
    "source_path": "tree/synthetic/supply_classes/bridged_escrow",
    "unit": "base_units",
-   "value": 2124582255406831471165449406
+   "value": 1774994946390330471165449406
   },
   {
    "denominator": null,
@@ -1785,7 +1785,7 @@
    "section": "supply",
    "source_path": "tree/synthetic/supply_classes/free_float",
    "unit": "base_units",
-   "value": 1242525856886802163455857955
+   "value": 1914170847360533229277528112
   },
   {
    "denominator": null,
@@ -1795,7 +1795,7 @@
    "section": "supply",
    "source_path": "bundle/synthetic/reads/FR-U04/value",
    "unit": "seconds",
-   "value": 86400
+   "value": 0
   },
   {
    "denominator": null,
@@ -1805,7 +1805,7 @@
    "section": "supply",
    "source_path": "bundle/supply/bridge_disclosure",
    "unit": "literal",
-   "value": "one lock_and_mint escrow, the OFT adapter, holds 2124582255406831471165449406 USDe inside totalSupply (Q20)"
+   "value": "one lock_and_mint escrow, the OFT adapter, holds 1774994946390330471165449406 USDe inside totalSupply (Q20)"
   },
   {
    "denominator": null,
@@ -1815,7 +1815,7 @@
    "section": "supply",
    "source_path": "tree/root/backing_value",
    "unit": "usd",
-   "value": 4571940819
+   "value": 4735911222
   },
   {
    "denominator": null,
@@ -1835,7 +1835,7 @@
    "section": "supply",
    "source_path": "tree/root/backed_supply",
    "unit": "base_units",
-   "value": 4567732299219064312523503861
+   "value": 4716814165237014815823503861
   },
   {
    "denominator": null,
@@ -1855,7 +1855,7 @@
    "section": "supply",
    "source_path": "tree/synthetic/status_backing_usd",
    "unit": "usd",
-   "value": "4571565339.86"
+   "value": "4736253579.2"
   },
   {
    "denominator": null,
@@ -1865,7 +1865,7 @@
    "section": "supply",
    "source_path": "difference:tree/root/backing_value|tree/synthetic/status_backing_usd",
    "unit": "usd",
-   "value": "375479.14"
+   "value": "-342357.2"
   },
   {
    "denominator": null,
@@ -1905,7 +1905,7 @@
    "section": "mechanism state",
    "source_path": "gate/DET-61/backing_ratio",
    "unit": "ratio",
-   "value": "1.000839156147918522821438336"
+   "value": "1.004121301641742414209978836"
   },
   {
    "denominator": "supply_ruled",
@@ -1925,7 +1925,7 @@
    "section": "mechanism state",
    "source_path": "gate/DET-61/reserve_fund_ratio",
    "unit": "ratio",
-   "value": "0.01358677682633736852342802560"
+   "value": "0.01315650365535083651302717078"
   },
   {
    "denominator": "supply_ruled",
@@ -1945,7 +1945,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/buffer_onchain",
    "unit": "usd",
-   "value": "718240416.416879257778726948"
+   "value": "763857122.026389038172192831"
   },
   {
    "denominator": null,
@@ -1955,7 +1955,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/disclosure_onchain",
    "unit": "usd",
-   "value": "917870804"
+   "value": "916113721"
   },
   {
    "denominator": null,
@@ -1965,7 +1965,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/gap",
    "unit": "usd",
-   "value": "199630387.583120742221273052"
+   "value": "152256598.973610961827807169"
   },
   {
    "denominator": null,
@@ -1975,7 +1975,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/not_reconciled_total",
    "unit": "usd",
-   "value": "565541320"
+   "value": "666365405"
   },
   {
    "denominator": "backing",
@@ -1985,7 +1985,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/gap_share",
    "unit": "ratio",
-   "value": "0.04366784082522470081042405272"
+   "value": "0.03214705387445251715753132938"
   },
   {
    "denominator": "backing",
@@ -1995,7 +1995,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/buffer_share",
    "unit": "ratio",
-   "value": "0.1571103906476976467035259784"
+   "value": "0.1612787637429269674295045674"
   },
   {
    "denominator": null,
@@ -2005,7 +2005,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/not_reconciled/DeFi Lending",
    "unit": "usd",
-   "value": "565541320"
+   "value": "641365306"
   },
   {
    "denominator": null,
@@ -2015,7 +2015,7 @@
    "section": "verifiability",
    "source_path": "gate/DET-90/not_reconciled/RWA",
    "unit": "usd",
-   "value": "0"
+   "value": "25000099"
   },
   {
    "denominator": null,
@@ -2025,7 +2025,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/inputs/basis",
    "unit": "usd",
-   "value": "759270018"
+   "value": "511111131"
   },
   {
    "denominator": "per_year",
@@ -2045,7 +2045,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/inputs/backing",
    "unit": "usd",
-   "value": "4571565339.86"
+   "value": "4736253579.2"
   },
   {
    "denominator": null,
@@ -2055,7 +2055,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/inputs/reserve_fund",
    "unit": "usd",
-   "value": "62060759.35194229"
+   "value": "62056782.80655139"
   },
   {
    "denominator": null,
@@ -2065,7 +2065,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/inputs/supply_ruled",
    "unit": "usd",
-   "value": "4567732299.219064312523503861"
+   "value": "4716814165.237014815823503861"
   },
   {
    "denominator": null,
@@ -2075,7 +2075,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/inputs/reference_point/quarter",
    "unit": "literal",
-   "value": "2022-Q3"
+   "value": "2026-Q1"
   },
   {
    "denominator": null,
@@ -2085,7 +2085,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/inputs/reference_point/value_pct",
    "unit": "ratio",
-   "value": "0.1067937945567834"
+   "value": "1.0612320486967903"
   },
   {
    "denominator": null,
@@ -2155,7 +2155,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n30]/loss",
    "unit": "usd",
-   "value": "15601438.72602739726027397260"
+   "value": "10502283.51369863013698630137"
   },
   {
    "denominator": null,
@@ -2165,7 +2165,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n30]/post_loss_backing",
    "unit": "usd",
-   "value": "4571565339.86"
+   "value": "4736253579.2"
   },
   {
    "denominator": "supply_ruled",
@@ -2175,7 +2175,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n30]/post_loss_ratio",
    "unit": "ratio",
-   "value": "1.000839156147918522821438336"
+   "value": "1.004121301641742414209978836"
   },
   {
    "denominator": null,
@@ -2185,7 +2185,7 @@
    "section": "stress",
    "source_path": "min:stress/synthetic/cells/[id=S1-n30]/loss|stress/synthetic/inputs/reserve_fund",
    "unit": "usd",
-   "value": "15601438.72602739726027397260"
+   "value": "10502283.51369863013698630137"
   },
   {
    "denominator": null,
@@ -2225,7 +2225,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n90]/loss",
    "unit": "usd",
-   "value": "46804316.17808219178082191781"
+   "value": "31506850.54109589041095890411"
   },
   {
    "denominator": null,
@@ -2235,7 +2235,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n90]/post_loss_backing",
    "unit": "usd",
-   "value": "4571565339.86"
+   "value": "4736253579.2"
   },
   {
    "denominator": "supply_ruled",
@@ -2245,7 +2245,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n90]/post_loss_ratio",
    "unit": "ratio",
-   "value": "1.000839156147918522821438336"
+   "value": "1.004121301641742414209978836"
   },
   {
    "denominator": null,
@@ -2255,7 +2255,7 @@
    "section": "stress",
    "source_path": "min:stress/synthetic/cells/[id=S1-n90]/loss|stress/synthetic/inputs/reserve_fund",
    "unit": "usd",
-   "value": "46804316.17808219178082191781"
+   "value": "31506850.54109589041095890411"
   },
   {
    "denominator": null,
@@ -2295,7 +2295,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n180]/loss",
    "unit": "usd",
-   "value": "93608632.35616438356164383562"
+   "value": "63013701.08219178082191780822"
   },
   {
    "denominator": null,
@@ -2305,7 +2305,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n180]/post_loss_backing",
    "unit": "usd",
-   "value": "4540017466.855777906438356164"
+   "value": "4735296660.924359609178082192"
   },
   {
    "denominator": "supply_ruled",
@@ -2315,7 +2315,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S1-n180]/post_loss_ratio",
    "unit": "ratio",
-   "value": "0.9939324744648400797677593749"
+   "value": "1.003918427786186922612101157"
   },
   {
    "denominator": null,
@@ -2325,7 +2325,7 @@
    "section": "stress",
    "source_path": "min:stress/synthetic/cells/[id=S1-n180]/loss|stress/synthetic/inputs/reserve_fund",
    "unit": "usd",
-   "value": "62060759.35194229"
+   "value": "62056782.80655139"
   },
   {
    "denominator": null,
@@ -2355,7 +2355,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-a]/loss",
    "unit": "usd",
-   "value": "544380601"
+   "value": "323194857"
   },
   {
    "denominator": null,
@@ -2365,7 +2365,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-a]/post_loss_backing",
    "unit": "usd",
-   "value": "4089245498.21194229"
+   "value": "4475115505.00655139"
   },
   {
    "denominator": "supply_ruled",
@@ -2375,7 +2375,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-a]/post_loss_ratio",
    "unit": "ratio",
-   "value": "0.8952463126858533466722918744"
+   "value": "0.9487580702221033273896736691"
   },
   {
    "denominator": null,
@@ -2385,7 +2385,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-a]/location",
    "unit": "literal",
-   "value": "Copper"
+   "value": "Ceffu"
   },
   {
    "denominator": null,
@@ -2395,7 +2395,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-a]/location_total",
    "unit": "usd",
-   "value": "544380601"
+   "value": "323194857"
   },
   {
    "denominator": null,
@@ -2405,7 +2405,7 @@
    "section": "stress",
    "source_path": "min:stress/synthetic/cells/[id=S2-a]/loss|stress/synthetic/inputs/reserve_fund",
    "unit": "usd",
-   "value": "62060759.35194229"
+   "value": "62056782.80655139"
   },
   {
    "denominator": null,
@@ -2415,7 +2415,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-b]/loss",
    "unit": "usd",
-   "value": "147379991.70"
+   "value": "96958457.10"
   },
   {
    "denominator": null,
@@ -2425,7 +2425,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-b]/post_loss_backing",
    "unit": "usd",
-   "value": "4486246107.51194229"
+   "value": "4701351904.90655139"
   },
   {
    "denominator": "supply_ruled",
@@ -2435,7 +2435,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-b]/post_loss_ratio",
    "unit": "ratio",
-   "value": "0.9821604712427973182277414418"
+   "value": "0.9967218847745962737230063053"
   },
   {
    "denominator": null,
@@ -2455,7 +2455,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S2-b]/notional",
    "unit": "usd",
-   "value": "491266639"
+   "value": "323194857"
   },
   {
    "denominator": null,
@@ -2465,7 +2465,7 @@
    "section": "stress",
    "source_path": "min:stress/synthetic/cells/[id=S2-b]/loss|stress/synthetic/inputs/reserve_fund",
    "unit": "usd",
-   "value": "62060759.35194229"
+   "value": "62056782.80655139"
   },
   {
    "denominator": null,
@@ -2475,7 +2475,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/X",
    "unit": "usd",
-   "value": "608074403.5419216956937213316"
+   "value": "734010415.8264298460641937602"
   },
   {
    "denominator": null,
@@ -2485,7 +2485,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/free_float",
    "unit": "usd",
-   "value": "1242525856.886802163455857955"
+   "value": "1914170847.360533229277528112"
   },
   {
    "denominator": null,
@@ -2495,7 +2495,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/staked",
    "unit": "usd",
-   "value": "1189771757.280884619319027371"
+   "value": "1021870815.945186154979246929"
   },
   {
    "denominator": null,
@@ -2505,7 +2505,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/cooldown_s",
    "unit": "seconds",
-   "value": 86400
+   "value": 0
   },
   {
    "denominator": null,
@@ -2525,7 +2525,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/capacity_redeem",
    "unit": "usd",
-   "value": "834141568"
+   "value": "729354491"
   },
   {
    "denominator": null,
@@ -2535,7 +2535,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/stablecoin_collateral",
    "unit": "usd",
-   "value": "834141568"
+   "value": "729354491"
   },
   {
    "denominator": null,
@@ -2555,7 +2555,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/exit_depth_2pct",
    "unit": "usd",
-   "value": "20870040.956079487007451179"
+   "value": "14732341.080753025089055772"
   },
   {
    "denominator": null,
@@ -2565,7 +2565,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/depeg_pressure_ratio",
    "unit": "ratio",
-   "value": "0"
+   "value": "0.3160342813751814332360364613"
   },
   {
    "denominator": null,
@@ -2585,7 +2585,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/counterfactual_lines/[id=cf.cooldown_branch]/X",
    "unit": "usd",
-   "value": "310631464.2217005408639644888"
+   "value": "478542711.8401333073193820280"
   },
   {
    "denominator": null,
@@ -2605,7 +2605,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/k_rows/[k=80]/depth_at_2pct",
    "unit": "usd",
-   "value": "20870040.956079487007451179"
+   "value": "14732341.080753025089055772"
   },
   {
    "denominator": null,
@@ -2615,7 +2615,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/k_rows/[k=80]/ratio",
    "unit": "ratio",
-   "value": "0"
+   "value": "0.3160342813751814332360364613"
   },
   {
    "denominator": null,
@@ -2625,7 +2625,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/k_rows/[k=90]/depth_at_2pct",
    "unit": "usd",
-   "value": "20870040.956079487007451179"
+   "value": "14732341.080753025089055772"
   },
   {
    "denominator": null,
@@ -2635,7 +2635,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/k_rows/[k=90]/ratio",
    "unit": "ratio",
-   "value": "0"
+   "value": "0.3160342813751814332360364613"
   },
   {
    "denominator": null,
@@ -2645,7 +2645,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/k_rows/[k=95]/depth_at_2pct",
    "unit": "usd",
-   "value": "20870040.956079487007451179"
+   "value": "14732341.080753025089055772"
   },
   {
    "denominator": null,
@@ -2655,7 +2655,7 @@
    "section": "stress",
    "source_path": "stress/synthetic/cells/[id=S3]/k_rows/[k=95]/ratio",
    "unit": "ratio",
-   "value": "0"
+   "value": "0.3160342813751814332360364613"
   },
   {
    "denominator": null,
@@ -2745,7 +2745,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/sensitivity_rows/[k=80]/depth_at_2pct",
    "unit": "base_units",
-   "value": 20870040956079487007451179
+   "value": 14732341080753025089055772
   },
   {
    "denominator": "frozen_set_tvl",
@@ -2765,7 +2765,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/sensitivity_rows/[k=90]/depth_at_2pct",
    "unit": "base_units",
-   "value": 20870040956079487007451179
+   "value": 14732341080753025089055772
   },
   {
    "denominator": "frozen_set_tvl",
@@ -2785,7 +2785,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/sensitivity_rows/[k=95]/depth_at_2pct",
    "unit": "base_units",
-   "value": 20870040956079487007451179
+   "value": 14732341080753025089055772
   },
   {
    "denominator": "frozen_set_tvl",
@@ -2815,7 +2815,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.005]/total",
    "unit": "base_units",
-   "value": 16162903189197209883679287
+   "value": 11127473006577325837299184
   },
   {
    "denominator": "price_impact",
@@ -2835,7 +2835,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.01]/total",
    "unit": "base_units",
-   "value": 18759944782782301193240339
+   "value": 13120938742584127768046476
   },
   {
    "denominator": "price_impact",
@@ -2855,7 +2855,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.02]/total",
    "unit": "base_units",
-   "value": 20870040956079487007451179
+   "value": 14732341080753025089055772
   },
   {
    "denominator": "price_impact",
@@ -2875,7 +2875,7 @@
    "section": "exit liquidity",
    "source_path": "stress/exit_depth/depth_curve/[s=0.05]/total",
    "unit": "base_units",
-   "value": 22894756380578679096873483
+   "value": 16281671217941353868789689
   },
   {
    "denominator": null,
@@ -2925,7 +2925,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/pools/[address=0x5dc1bf6f1e983c0b21efb003c105133736fa0743]/tvl_at_par",
    "unit": "usd_whole",
-   "value": 34250970
+   "value": 26181096
   },
   {
    "denominator": null,
@@ -2935,7 +2935,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/dex_liquidity_total_discovered",
    "unit": "usd_whole",
-   "value": 46383127
+   "value": 34224225
   },
   {
    "denominator": null,
@@ -2945,7 +2945,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/curve_mainnet_liquidity",
    "unit": "usd_whole",
-   "value": 36226293
+   "value": 27699195
   },
   {
    "denominator": "dex_liquidity_total_discovered",
@@ -2955,7 +2955,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/x",
    "unit": "ratio",
-   "value": "0.2189769137384808057464517215"
+   "value": "0.1906553033706387799869829047"
   },
   {
    "denominator": null,
@@ -2965,7 +2965,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/literal",
    "unit": "literal",
-   "value": "21.9% of discovered DEX liquidity lies outside modeled venues"
+   "value": "19.1% of discovered DEX liquidity lies outside modeled venues"
   },
   {
    "denominator": null,
@@ -2985,7 +2985,7 @@
    "section": "exit liquidity",
    "source_path": "bundle/offvenue_share/date",
    "unit": "date",
-   "value": "2026-10-27"
+   "value": "2026-12-04"
   },
   {
    "denominator": null,
@@ -3184,10 +3184,11 @@
    "source_path": "bundle/redemption_paths/0/r3_received",
    "unit": "list",
    "value": [
+    "0x07041776f5007aca2a54844f50503a18a72a8b68",
     "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+    "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
     "0xc139190f447e929f090edeb554d95abb8b18ac1c",
-    "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
-    "0xec2af1c8b110a61fd9c3fa6a554a031ca9943926"
+    "0xe343167631d89b6ffc58b88d6b7fb0228795491d"
    ]
   },
   {
@@ -3578,7 +3579,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/PYUSD/answer",
    "unit": "decimal8",
-   "value": 99982407
+   "value": 100002824
   },
   {
    "denominator": null,
@@ -3588,7 +3589,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/PYUSD/updated_at",
    "unit": "unix_s",
-   "value": 1793044751
+   "value": 1796329055
   },
   {
    "denominator": null,
@@ -3598,7 +3599,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/RLUSD/answer",
    "unit": "decimal8",
-   "value": 100002517
+   "value": 99988922
   },
   {
    "denominator": null,
@@ -3608,7 +3609,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/RLUSD/updated_at",
    "unit": "unix_s",
-   "value": 1793077007
+   "value": 1796361143
   },
   {
    "denominator": null,
@@ -3618,7 +3619,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDC/answer",
    "unit": "decimal8",
-   "value": 99963000
+   "value": 99972912
   },
   {
    "denominator": null,
@@ -3628,7 +3629,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDC/updated_at",
    "unit": "unix_s",
-   "value": 1793047619
+   "value": 1796360627
   },
   {
    "denominator": null,
@@ -3638,7 +3639,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDG/answer",
    "unit": "decimal8",
-   "value": 99986774
+   "value": 99996000
   },
   {
    "denominator": null,
@@ -3648,7 +3649,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDG/updated_at",
    "unit": "unix_s",
-   "value": 1793045267
+   "value": 1796329295
   },
   {
    "denominator": null,
@@ -3658,7 +3659,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDT/answer",
    "unit": "decimal8",
-   "value": 99842395
+   "value": 99835900
   },
   {
    "denominator": null,
@@ -3668,7 +3669,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDT/updated_at",
    "unit": "unix_s",
-   "value": 1793112335
+   "value": 1796310059
   },
   {
    "denominator": null,
@@ -3678,7 +3679,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDtb/answer",
    "unit": "decimal8",
-   "value": 99958286
+   "value": 99959868
   },
   {
    "denominator": null,
@@ -3688,7 +3689,7 @@
    "section": "oracle table",
    "source_path": "bundle/synthetic/reads/FR-U28/value/USDtb/updated_at",
    "unit": "unix_s",
-   "value": 1793046155
+   "value": 1796330171
   },
   {
    "denominator": null,
@@ -4744,7 +4745,7 @@
    "section": "admin surface",
    "source_path": "bundle/synthetic/reads/FR-U32/value",
    "unit": "count",
-   "value": 1035
+   "value": 1040
   },
   {
    "denominator": null,
@@ -4855,7 +4856,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/location_totals/Ceffu",
    "unit": "usd",
-   "value": "491266639"
+   "value": "323194857"
   },
   {
    "denominator": null,
@@ -4865,7 +4866,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/location_totals/Copper",
    "unit": "usd",
-   "value": "544380601"
+   "value": "171156315"
   },
   {
    "denominator": null,
@@ -4875,7 +4876,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/location_totals/HRP",
    "unit": "usd",
-   "value": "23941378"
+   "value": "15795222"
   },
   {
    "denominator": null,
@@ -4885,7 +4886,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/exchange_notional/Binance",
    "unit": "usd",
-   "value": "491266639"
+   "value": "323194857"
   },
   {
    "denominator": null,
@@ -4895,7 +4896,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/exchange_notional/Bybit",
    "unit": "usd",
-   "value": "86539267"
+   "value": "47666404"
   },
   {
    "denominator": null,
@@ -4905,7 +4906,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/exchange_notional/CDE",
    "unit": "usd",
-   "value": "23941378"
+   "value": "15795222"
   },
   {
    "denominator": null,
@@ -4915,7 +4916,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/exchange_notional/Deribit",
    "unit": "usd",
-   "value": "18941217"
+   "value": "18858856"
   },
   {
    "denominator": null,
@@ -4925,7 +4926,7 @@
    "section": "audit",
    "source_path": "bundle/synthetic/reads/FR-U36/value/exchange_notional/Okx",
    "unit": "usd",
-   "value": "138541556"
+   "value": "104631055"
   },
   {
    "denominator": null,
@@ -5308,7 +5309,7 @@
    "value": "2026-10-25"
   }
  ],
- "run_block": 26285908,
- "table_hash": "9c3f888de89782a6ab6c14daa682430a3dc249568809be48ae6344c9c9192997",
+ "run_block": 26555729,
+ "table_hash": "5b3d505c9aa9ac441e62908ab31a5a18db4cc5fd8cdce11372e98c9e3671dcef",
  "token": "USDe"
 }

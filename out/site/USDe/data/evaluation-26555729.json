@@ -1,0 +1,886 @@
+{
+ "bundle_hash": "9858d096d2d66c8b0ed4d707851b666596d6b2ea654bb0f2e4f5477b1b5973bb",
+ "generation": [
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1288,
+     "eval_duration": null,
+     "input_hash": "bf952984254149cf6c33ee0867caab687bb238eede69792d711c2fa3bb31e2ac",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 3335,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 2952999999,
+     "wall_s": 13.0
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "done_reason": "stop",
+   "eval_count": 1288,
+   "eval_duration": null,
+   "input_hash": "bf952984254149cf6c33ee0867caab687bb238eede69792d711c2fa3bb31e2ac",
+   "model": "qwen/qwen3.8-27b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "pass": 1,
+   "prompt_eval_count": 3335,
+   "prompt_eval_duration": null,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "provider": "groq",
+   "reasks": 0,
+   "references_added": [],
+   "references_field_ids": [
+    "header.archetype",
+    "verif.bar.terminal",
+    "verif.bar.terminal_other_layer",
+    "verif.bar.disclosure_dependent",
+    "stress.headline.row1",
+    "stress.headline.row2",
+    "stress.headline.row2_beside",
+    "stress.headline.row3",
+    "cell.S1-n90.post_loss_ratio",
+    "cell.S2-a.post_loss_ratio",
+    "cell.S2-b.post_loss_ratio",
+    "cell.S3.depeg_pressure_ratio"
+   ],
+   "rejected": [],
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "structural_summary",
+   "text": "USDe is a synthetic dollar. All of its backing, 100.0%, sits in the class whose value is checked through an issuer's or custodian's published disclosures. None of it can be checked directly on-chain and none is verifiable on another layer. This is the design's finding: the backing is present but its verification depends entirely on what the issuer discloses.\n\nThe three stress scenarios produce the following headline cells. S1-n90 gives a post loss ratio of 100.4%. S2-a gives a post loss ratio of 94.9%, with S2-b beside it at 99.7%. S3 gives a depeg pressure ratio of 0.32.",
+   "think": false,
+   "total_duration": 2952999999,
+   "wall_s": 13.0
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1145,
+     "eval_duration": null,
+     "input_hash": "9d0309a0b94a8507af10b18e4435cf10af6e5ce1710ad587c00b0435c6a3e848",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 1947,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 5625000000,
+     "wall_s": 63.2
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1213,
+     "eval_duration": null,
+     "input_hash": "b1e61fce0233c0625b4ea3cf961ed48cd5087b511ec2407f381d714462eee1bd",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2278,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 3281000000,
+     "wall_s": 78.2
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 149,
+     "eval_duration": null,
+     "input_hash": "f79cf36bb2b55da8eb87b9a95338185677ff67063a8b84e150ca0cba18a2784e",
+     "model": "gemini-3.5-flash",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 1988,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "gemini",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 7014999999,
+     "wall_s": 174.5
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 2507,
+   "model": "qwen3.5:9b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "parts": [
+    {
+     "part": {
+      "index": 0,
+      "mechanism": "The hedge earns funding; a sustained negative rate is the loss that fits a basis book.",
+      "of": 3,
+      "row": "Row 1 funding reversal"
+     },
+     "reasks": 0,
+     "text": "USDe's hedge earns funding as its normal carry, so a sustained negative funding rate is the loss that fits a basis book, a portfolio that profits from the spread between two related rates. Under that shock the loss is $31.5M, the reserve fund absorbed $31.5M, and the post-loss ratio is 100.4%."
+    },
+    {
+     "part": {
+      "index": 1,
+      "mechanism": "Backing sits at named custodians and venues; losing one is the failure custody concentration implies.",
+      "of": 3,
+      "row": "Row 2 venue loss"
+     },
+     "reasks": 0,
+     "text": "USDe's backing sits at named custodians and venues, so losing one is the failure that custody concentration implies. If Ceffu were lost, the loss would be $323.2M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 94.9%. If Binance were lost, the loss would be $97.0M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 99.7%."
+    },
+    {
+     "part": {
+      "index": 2,
+      "mechanism": "Redemption is whitelisted and rate-capped; a run tests the liquid buffer and the exit pools together.",
+      "of": 3,
+      "row": "Row 3 redemptions"
+     },
+     "reasks": 0,
+     "text": "Redemption is whitelisted and rate-capped; a run tests the liquid buffer and the exit pools together. Under this stress scenario, redemptions reach $734.0M against a redemption capacity of $729.4M, with exit liquidity at $14.7M and a depeg pressure ratio of 0.32."
+    }
+   ],
+   "pass": 1,
+   "prompt_eval_count": 6213,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "reasks": 0,
+   "references_field_ids": [
+    "cell.S1-n90.loss",
+    "cell.S1-n90.rf_absorbed",
+    "cell.S1-n90.post_loss_ratio",
+    "cell.S2-a.loss",
+    "cell.S2-a.location",
+    "cell.S2-a.rf_absorbed",
+    "cell.S2-a.post_loss_ratio",
+    "cell.S2-b.loss",
+    "cell.S2-b.exchange",
+    "cell.S2-b.rf_absorbed",
+    "cell.S2-b.post_loss_ratio",
+    "cell.S3.X",
+    "cell.S3.capacity_redeem",
+    "cell.S3.exit_depth_2pct",
+    "cell.S3.depeg_pressure_ratio"
+   ],
+   "rejected": [],
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "stress_opening",
+   "text": "USDe's hedge earns funding as its normal carry, so a sustained negative funding rate is the loss that fits a basis book, a portfolio that profits from the spread between two related rates. Under that shock the loss is $31.5M, the reserve fund absorbed $31.5M, and the post-loss ratio is 100.4%.\n\nUSDe's backing sits at named custodians and venues, so losing one is the failure that custody concentration implies. If Ceffu were lost, the loss would be $323.2M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 94.9%. If Binance were lost, the loss would be $97.0M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 99.7%.\n\nRedemption is whitelisted and rate-capped; a run tests the liquid buffer and the exit pools together. Under this stress scenario, redemptions reach $734.0M against a redemption capacity of $729.4M, with exit liquidity at $14.7M and a depeg pressure ratio of 0.32.",
+   "think": false
+  },
+  {
+   "calls": [
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1200,
+     "eval_duration": null,
+     "input_hash": "a9e35b9a2162de559a01020c5009377c9d764e9b9b1ac674a8ab0d5cc3583c44",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2064,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 2875000000,
+     "wall_s": 56.3
+    }
+   ],
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 1200,
+   "model": "qwen3.5:9b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "parts": [
+    {
+     "part": {
+      "comparisons": [
+       "reserve fund 1.32% of supply, above its 0.50% floor",
+       "backing 100.41% of supply, below its 101.00% floor"
+      ],
+      "flag": "USDe:4",
+      "index": 0,
+      "of": 1,
+      "rule": "Near bound — backing ratio < 101% or reserve fund < 0.5% of supply — Level 1 (memo #2 §8(d))."
+     },
+     "reasks": 0,
+     "text": "USDe:4 fired on 2026-10-26 with the notice \"mechanism near bound.\" The backing ratio sits at 100.41% of supply, below its 101.00% floor, while the reserve fund stands at 1.32% of supply, above its 0.50% floor. The backing figure is the one that breached its bound this run. A reader should take from this that the token's collateral coverage is thin relative to the level the model treats as safe, and that any further decline in backing would push it further below that threshold."
+    }
+   ],
+   "pass": 1,
+   "prompt_eval_count": 2064,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "reasks": 0,
+   "references_field_ids": [
+    "near_bound.backing_ratio",
+    "near_bound.backing_ratio_bound",
+    "near_bound.reserve_fund_ratio",
+    "near_bound.reserve_fund_ratio_bound"
+   ],
+   "rejected": [],
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "flag_explanations",
+   "text": "USDe:4 fired on 2026-10-26 with the notice \"mechanism near bound.\" The backing ratio sits at 100.41% of supply, below its 101.00% floor, while the reserve fund stands at 1.32% of supply, above its 0.50% floor. The backing figure is the one that breached its bound this run. A reader should take from this that the token's collateral coverage is thin relative to the level the model treats as safe, and that any further decline in backing would push it further below that threshold.",
+   "think": false
+  }
+ ],
+ "judge": [
+  {
+   "not_evaluated": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "pass": 1
+  }
+ ],
+ "llm": {
+  "backend": "hosted",
+  "digest": "sha256:53cffc453b371845",
+  "model": "qwen/qwen3.8-27b",
+  "routes": {
+   "judge": [
+    "groq:openai/gpt-oss-120b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "judge_page": [
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "writer": [
+    "groq:qwen/qwen3.8-27b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ]
+  },
+  "version": "openai-compat"
+ },
+ "not_applicable": [
+  {
+   "entry_id": "DET-03",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-07",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-20",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-21",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-71",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-82",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-91",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-92",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-93",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-94",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-95",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-96",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-97",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-06",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-28",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-05",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-35",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-50",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-45",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-26",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-27",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-23c",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-25",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-37",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-38",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-39",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-40",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-41",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-42",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-43",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-48",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-49",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-46",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-47",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-51",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-36",
+   "reason": "archetype #2"
+  }
+ ],
+ "outcome": "published",
+ "pass2_skipped": null,
+ "pipeline_version": "0.1.0",
+ "publication": null,
+ "report_hash": "8686da0dd1bb3fa029098d7100b26346c5ff1925f9dc0979ac19520269dc651d",
+ "results": [
+  {
+   "entry_id": "DET-02",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-12",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-77",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S0"
+  },
+  {
+   "entry_id": "DET-83",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-86",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-01",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-04",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-33",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-55",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-61",
+   "result": "pass",
+   "scope_condition": "T-07 (L1)",
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-62",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-63",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-65",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-66",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-68",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-08",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-10",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-29a",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-76e",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-90",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-52",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S1"
+  },
+  {
+   "entry_id": "DET-14",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-19",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-70",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-11",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-16",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-22",
+   "result": "pass",
+   "scope_condition": "no stabilizer operations: slice 0, ceiling 0 (R-9)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-34",
+   "result": "pass",
+   "scope_condition": "1 above-floor non-F rows reasoned; below_dust_floor at freeze is the set file's (freeze.build_freeze)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-67",
+   "result": "pass",
+   "scope_condition": "1 paths derive exactly",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-72",
+   "result": "pass",
+   "scope_condition": "1 on-chain paths consistent",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-15",
+   "result": "pass",
+   "scope_condition": "residual 0 = 0 named causes 0 + unexplained 0 (0.000000% of supply_ruled)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32",
+   "result": "pass",
+   "scope_condition": "X 0.190655 (27699195 / 34224225), no trigger; fetched 2026-12-04",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-24",
+   "result": "pass",
+   "scope_condition": "DET-24(a) asserted as provenance, not value equality: `pool_composition_at_block` does not exist on the bundle (R-B2.5)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-29bc",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-30",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-31",
+   "result": "pass",
+   "scope_condition": null,
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-69",
+   "result": "pass",
+   "scope_condition": "marked == consumed == ['set_ceiling', 'set_parameters']",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-32-lineage",
+   "result": "pass",
+   "scope_condition": "no offvenue_* in 0 cell lineages or exit_depth reads",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-44",
+   "result": "pass",
+   "scope_condition": "6 cells; row 1 and row 3 lines present (A-45)",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-84",
+   "result": "pass",
+   "scope_condition": "516 rows replay from their owners; table_hash 5b3d505c",
+   "stage": "S2"
+  },
+  {
+   "entry_id": "DET-14cd",
+   "result": "pass",
+   "scope_condition": "3 segments printed, sum 100.0",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-22-S3",
+   "result": "pass",
+   "scope_condition": "slice row, ceiling bound, 0 operation row(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-29c",
+   "result": "pass",
+   "scope_condition": "K90 share 1; one-liner printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-17",
+   "result": "pass",
+   "scope_condition": "three bars in order; 2 truncated reason(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-18",
+   "result": "pass",
+   "scope_condition": "T-29 (L1): disclosure overdue on Liquid Stables; D = 4 node(s)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-53",
+   "result": "pass",
+   "scope_condition": "4 rows rendered; four literals present; capacity lineage entries: 0",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-54",
+   "result": "pass",
+   "scope_condition": "attested value; buffer label rows at par",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-56",
+   "result": "pass",
+   "scope_condition": "archetype-#2 scope-out sentences printed",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-57",
+   "result": "pass",
+   "scope_condition": "8 required IDs (A-36)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-73",
+   "result": "pass",
+   "scope_condition": "10 audits; bounty; lmc yes; staleness_date 2026-10-25; enumeration",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-74",
+   "result": "pass",
+   "scope_condition": "class I 2 value(s) dated; class D dates printed; class S absent (M1 is a memo tag)",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-79",
+   "result": "pass",
+   "scope_condition": "18 literals, 4 patterns, 0 matches",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-88",
+   "result": "pass",
+   "scope_condition": "no grade, score, letter or verdict field",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-89",
+   "result": "pass",
+   "scope_condition": "display rule emitted; decimals() read; every figure a fmt output",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-12-S3",
+   "result": "pass",
+   "scope_condition": "2 trigger(s) on the flags line; log entries on the printed table",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-58",
+   "result": "pass",
+   "scope_condition": "2 open Level-1 entr(ies) flagged",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-59",
+   "result": "pass",
+   "scope_condition": "no open Level 2/3 entry; no banner",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-60",
+   "result": "pass",
+   "scope_condition": "6 quarantine line(s); every fired trigger has one entry",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-87",
+   "result": "pass",
+   "scope_condition": "manifest hashes present; 2 resolution(s) evidenced",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-80",
+   "result": "pass",
+   "scope_condition": "3 slots present and bounded",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-01",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-02",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-03",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-04",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-05",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "LLM-06",
+   "result": "not_evaluated",
+   "scope_condition": "judge withdrawn (P-8.05): the local model failed the Q13 control",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-85",
+   "result": "pass",
+   "scope_condition": "66 results, no error",
+   "stage": "S3"
+  },
+  {
+   "entry_id": "DET-13",
+   "result": "pass",
+   "scope_condition": "(a)-(e), (g) hold over 67 results; (f) vacuous: DET-09 unregistered (A-16)",
+   "stage": "S3"
+  }
+ ],
+ "revision_cause": [],
+ "revision_count": 0,
+ "rubric_hash": "83397f98",
+ "run_block": 26555729,
+ "sheet_hash": "e19067e7",
+ "slots_missing": [],
+ "stress_hash": "60aed019b5b3cf28e18db2125804832d84b8619154842a1d55ecff276cb2e28e",
+ "table_hash": "5b3d505c9aa9ac441e62908ab31a5a18db4cc5fd8cdce11372e98c9e3671dcef",
+ "template_hash": "d942beccac13e73d6ebc6f75e953720c1bc77389f7137e5130c245392dd52ded",
+ "token": "USDe",
+ "tree_hash": "8b4848076bdc5cdc51122fb680ec10eebb839c63a1c5810be94a8e2a51b67850",
+ "triggers": [
+  {
+   "level": 1,
+   "source_entry": "DET-61",
+   "trigger": "T-07"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-18",
+   "trigger": "T-29"
+  }
+ ],
+ "unregistered": []
+}

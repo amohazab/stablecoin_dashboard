@@ -1,52 +1,60 @@
 {
- "bundle_hash": "40321167d1cf8a70396ef2da3077e98fa86855fec791b895e504f2d5e86914c7",
+ "bundle_hash": "9858d096d2d66c8b0ed4d707851b666596d6b2ea654bb0f2e4f5477b1b5973bb",
  "generation": [
   {
    "calls": [
     {
-     "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+     "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 137,
-     "eval_duration": 17642903000,
-     "input_hash": "cf668ed51c126211c67be1694f2323b6b4b192714d890f052edcb1ad613d8d22",
-     "model": "qwen3.5:9b",
+     "eval_count": 1288,
+     "eval_duration": null,
+     "input_hash": "bf952984254149cf6c33ee0867caab687bb238eede69792d711c2fa3bb31e2ac",
+     "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
-     "ollama_version": "0.40.4",
-     "prompt_eval_count": 3273,
-     "prompt_eval_duration": 71936617000,
-     "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 3335,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 97745945300,
-     "wall_s": 99.8
+     "total_duration": 2952999999,
+     "wall_s": 13.0
     }
    ],
-   "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+   "digest": "sha256:53cffc453b371845",
    "done_reason": "stop",
-   "eval_count": 137,
-   "eval_duration": 17642903000,
-   "input_hash": "cf668ed51c126211c67be1694f2323b6b4b192714d890f052edcb1ad613d8d22",
-   "model": "qwen3.5:9b",
+   "eval_count": 1288,
+   "eval_duration": null,
+   "input_hash": "bf952984254149cf6c33ee0867caab687bb238eede69792d711c2fa3bb31e2ac",
+   "model": "qwen/qwen3.8-27b",
    "num_ctx": 32768,
    "num_predict": 2000,
-   "ollama_version": "0.40.4",
+   "ollama_version": "openai-compat",
    "pass": 1,
-   "prompt_eval_count": 3273,
-   "prompt_eval_duration": 71936617000,
-   "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+   "prompt_eval_count": 3335,
+   "prompt_eval_duration": null,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "provider": "groq",
    "reasks": 0,
    "references_added": [],
    "references_field_ids": [
+    "header.archetype",
+    "verif.bar.terminal",
+    "verif.bar.terminal_other_layer",
     "verif.bar.disclosure_dependent",
     "stress.headline.row1",
-    "cell.S1-n90.post_loss_ratio",
     "stress.headline.row2",
+    "stress.headline.row2_beside",
+    "stress.headline.row3",
+    "cell.S1-n90.post_loss_ratio",
     "cell.S2-a.post_loss_ratio",
-    "stress.headline.row3"
+    "cell.S2-b.post_loss_ratio",
+    "cell.S3.depeg_pressure_ratio"
    ],
    "rejected": [],
    "sampling": {
@@ -54,83 +62,86 @@
     "temperature": 0
    },
    "slot": "structural_summary",
-   "text": "This token's backing is held off-chain by its issuer and can only be checked through the issuer's disclosures, so all of it sits in the disclosure-dependent class. The three stress rows show that S1-n90 leaves a post loss ratio of 100.1%, S2-a leaves a post loss ratio of 89.5%, and S3 shows a depeg pressure ratio of 0.",
+   "text": "USDe is a synthetic dollar. All of its backing, 100.0%, sits in the class whose value is checked through an issuer's or custodian's published disclosures. None of it can be checked directly on-chain and none is verifiable on another layer. This is the design's finding: the backing is present but its verification depends entirely on what the issuer discloses.\n\nThe three stress scenarios produce the following headline cells. S1-n90 gives a post loss ratio of 100.4%. S2-a gives a post loss ratio of 94.9%, with S2-b beside it at 99.7%. S3 gives a depeg pressure ratio of 0.32.",
    "think": false,
-   "total_duration": 97745945300,
-   "wall_s": 99.8
+   "total_duration": 2952999999,
+   "wall_s": 13.0
   },
   {
    "calls": [
     {
-     "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+     "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 113,
-     "eval_duration": 14204044000,
-     "input_hash": "12a6b8a6db164f185f68b488294d0a427bd8a8c83634753d8715f3103a861dbd",
-     "model": "qwen3.5:9b",
+     "eval_count": 1145,
+     "eval_duration": null,
+     "input_hash": "9d0309a0b94a8507af10b18e4435cf10af6e5ce1710ad587c00b0435c6a3e848",
+     "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
-     "ollama_version": "0.40.4",
-     "prompt_eval_count": 1923,
-     "prompt_eval_duration": 42095770000,
-     "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 1947,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 56379575900,
-     "wall_s": 58.4
+     "total_duration": 5625000000,
+     "wall_s": 63.2
     },
     {
-     "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+     "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 207,
-     "eval_duration": 26600556000,
-     "input_hash": "7cf4ee635533b9404fbee4e7450bfa19e87dd837bcfa33fcd8ea735b960c9e1e",
-     "model": "qwen3.5:9b",
+     "eval_count": 1213,
+     "eval_duration": null,
+     "input_hash": "b1e61fce0233c0625b4ea3cf961ed48cd5087b511ec2407f381d714462eee1bd",
+     "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
-     "ollama_version": "0.40.4",
-     "prompt_eval_count": 2255,
-     "prompt_eval_duration": 31681693000,
-     "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2278,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 58302757300,
-     "wall_s": 60.4
+     "total_duration": 3281000000,
+     "wall_s": 78.2
     },
     {
-     "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+     "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 110,
-     "eval_duration": 13980663000,
-     "input_hash": "03dd969af94e746ec09c089135d6980a04475c2389b542347a18a2138a77177b",
-     "model": "qwen3.5:9b",
+     "eval_count": 149,
+     "eval_duration": null,
+     "input_hash": "f79cf36bb2b55da8eb87b9a95338185677ff67063a8b84e150ca0cba18a2784e",
+     "model": "gemini-3.5-flash",
      "num_ctx": 32768,
      "num_predict": 2000,
-     "ollama_version": "0.40.4",
-     "prompt_eval_count": 1901,
-     "prompt_eval_duration": 17178389000,
-     "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 1988,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "gemini",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 31174594100,
-     "wall_s": 33.2
+     "total_duration": 7014999999,
+     "wall_s": 174.5
     }
    ],
-   "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
-   "eval_count": 430,
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 2507,
    "model": "qwen3.5:9b",
    "num_ctx": 32768,
    "num_predict": 2000,
-   "ollama_version": "0.40.4",
+   "ollama_version": "openai-compat",
    "parts": [
     {
      "part": {
@@ -140,7 +151,7 @@
       "row": "Row 1 funding reversal"
      },
      "reasks": 0,
-     "text": "The hedge earns funding; a sustained negative rate is the loss that fits a basis book. For Row 1 funding reversal, the S1-n90 loss is $46.8M and the S1-n90 reserve fund absorbed is $46.8M, leaving an S1-n90 post loss ratio of 100.1%."
+     "text": "USDe's hedge earns funding as its normal carry, so a sustained negative funding rate is the loss that fits a basis book, a portfolio that profits from the spread between two related rates. Under that shock the loss is $31.5M, the reserve fund absorbed $31.5M, and the post-loss ratio is 100.4%."
     },
     {
      "part": {
@@ -150,7 +161,7 @@
       "row": "Row 2 venue loss"
      },
      "reasks": 0,
-     "text": "Backing sits at named custodians and venues; losing one is the failure custody concentration implies. A loss of $544.4M at Copper leaves a post-loss ratio of 89.5% after the reserve fund absorbs $62.1M, while a separate loss of $147.4M at Binance leaves a post-loss ratio of 98.2% after the same reserve fund absorbs $62.1M."
+     "text": "USDe's backing sits at named custodians and venues, so losing one is the failure that custody concentration implies. If Ceffu were lost, the loss would be $323.2M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 94.9%. If Binance were lost, the loss would be $97.0M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 99.7%."
     },
     {
      "part": {
@@ -160,26 +171,25 @@
       "row": "Row 3 redemptions"
      },
      "reasks": 0,
-     "text": "This shock tests the liquid buffer and the exit pools together because redemption is whitelisted and rate-capped. The run triggers redemptions of $608.1M against a capacity to redeem of $834.1M, leaving an exit depth of $20.9M and a depeg-pressure ratio of 0."
+     "text": "Redemption is whitelisted and rate-capped; a run tests the liquid buffer and the exit pools together. Under this stress scenario, redemptions reach $734.0M against a redemption capacity of $729.4M, with exit liquidity at $14.7M and a depeg pressure ratio of 0.32."
     }
    ],
    "pass": 1,
-   "prompt_eval_count": 6079,
-   "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+   "prompt_eval_count": 6213,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
    "reasks": 0,
    "references_field_ids": [
     "cell.S1-n90.loss",
     "cell.S1-n90.rf_absorbed",
     "cell.S1-n90.post_loss_ratio",
     "cell.S2-a.loss",
-    "cell.S2-a.post_loss_ratio",
     "cell.S2-a.location",
-    "cell.S2-a.location_total",
     "cell.S2-a.rf_absorbed",
+    "cell.S2-a.post_loss_ratio",
     "cell.S2-b.loss",
-    "cell.S2-b.post_loss_ratio",
     "cell.S2-b.exchange",
     "cell.S2-b.rf_absorbed",
+    "cell.S2-b.post_loss_ratio",
     "cell.S3.X",
     "cell.S3.capacity_redeem",
     "cell.S3.exit_depth_2pct",
@@ -191,45 +201,46 @@
     "temperature": 0
    },
    "slot": "stress_opening",
-   "text": "The hedge earns funding; a sustained negative rate is the loss that fits a basis book. For Row 1 funding reversal, the S1-n90 loss is $46.8M and the S1-n90 reserve fund absorbed is $46.8M, leaving an S1-n90 post loss ratio of 100.1%.\n\nBacking sits at named custodians and venues; losing one is the failure custody concentration implies. A loss of $544.4M at Copper leaves a post-loss ratio of 89.5% after the reserve fund absorbs $62.1M, while a separate loss of $147.4M at Binance leaves a post-loss ratio of 98.2% after the same reserve fund absorbs $62.1M.\n\nThis shock tests the liquid buffer and the exit pools together because redemption is whitelisted and rate-capped. The run triggers redemptions of $608.1M against a capacity to redeem of $834.1M, leaving an exit depth of $20.9M and a depeg-pressure ratio of 0.",
+   "text": "USDe's hedge earns funding as its normal carry, so a sustained negative funding rate is the loss that fits a basis book, a portfolio that profits from the spread between two related rates. Under that shock the loss is $31.5M, the reserve fund absorbed $31.5M, and the post-loss ratio is 100.4%.\n\nUSDe's backing sits at named custodians and venues, so losing one is the failure that custody concentration implies. If Ceffu were lost, the loss would be $323.2M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 94.9%. If Binance were lost, the loss would be $97.0M, the reserve fund would absorb $62.1M, and the post-loss ratio would be 99.7%.\n\nRedemption is whitelisted and rate-capped; a run tests the liquid buffer and the exit pools together. Under this stress scenario, redemptions reach $734.0M against a redemption capacity of $729.4M, with exit liquidity at $14.7M and a depeg pressure ratio of 0.32.",
    "think": false
   },
   {
    "calls": [
     {
-     "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+     "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 145,
-     "eval_duration": 18122549000,
-     "input_hash": "d3412e9ce27efeac1e81daa8205f84e546504dff56efaaf91d9a0b7c4ce30dfe",
-     "model": "qwen3.5:9b",
+     "eval_count": 1200,
+     "eval_duration": null,
+     "input_hash": "a9e35b9a2162de559a01020c5009377c9d764e9b9b1ac674a8ab0d5cc3583c44",
+     "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
-     "ollama_version": "0.40.4",
-     "prompt_eval_count": 2040,
-     "prompt_eval_duration": 45220482000,
-     "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2064,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 63402003600,
-     "wall_s": 65.5
+     "total_duration": 2875000000,
+     "wall_s": 56.3
     }
    ],
-   "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
-   "eval_count": 145,
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 1200,
    "model": "qwen3.5:9b",
    "num_ctx": 32768,
    "num_predict": 2000,
-   "ollama_version": "0.40.4",
+   "ollama_version": "openai-compat",
    "parts": [
     {
      "part": {
       "comparisons": [
-       "reserve fund 1.36% of supply, above its 0.50% floor",
-       "backing 100.08% of supply, below its 101.00% floor"
+       "reserve fund 1.32% of supply, above its 0.50% floor",
+       "backing 100.41% of supply, below its 101.00% floor"
       ],
       "flag": "USDe:4",
       "index": 0,
@@ -237,17 +248,17 @@
       "rule": "Near bound — backing ratio < 101% or reserve fund < 0.5% of supply — Level 1 (memo #2 §8(d))."
      },
      "reasks": 0,
-     "text": "The notice for USDe:4 fired because the mechanism is near a bound, as stated in its literal meaning. The backing ratio sits at 100.08%, which falls below the 101.00% floor shown in the data. At the same time, the reserve fund stands at 1.36% of supply, also below its 0.50% floor. A reader should take this as a signal that two separate metrics have dropped beneath their required limits."
+     "text": "USDe:4 fired on 2026-10-26 with the notice \"mechanism near bound.\" The backing ratio sits at 100.41% of supply, below its 101.00% floor, while the reserve fund stands at 1.32% of supply, above its 0.50% floor. The backing figure is the one that breached its bound this run. A reader should take from this that the token's collateral coverage is thin relative to the level the model treats as safe, and that any further decline in backing would push it further below that threshold."
     }
    ],
    "pass": 1,
-   "prompt_eval_count": 2040,
-   "prompt_hash": "93847c307fd88bd6af95f4a2ea029989e8e5d93c8333d82fec03b5b9836691cc",
+   "prompt_eval_count": 2064,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
    "reasks": 0,
    "references_field_ids": [
     "near_bound.backing_ratio",
-    "near_bound.reserve_fund_ratio",
     "near_bound.backing_ratio_bound",
+    "near_bound.reserve_fund_ratio",
     "near_bound.reserve_fund_ratio_bound"
    ],
    "rejected": [],
@@ -256,7 +267,7 @@
     "temperature": 0
    },
    "slot": "flag_explanations",
-   "text": "The notice for USDe:4 fired because the mechanism is near a bound, as stated in its literal meaning. The backing ratio sits at 100.08%, which falls below the 101.00% floor shown in the data. At the same time, the reserve fund stands at 1.36% of supply, also below its 0.50% floor. A reader should take this as a signal that two separate metrics have dropped beneath their required limits.",
+   "text": "USDe:4 fired on 2026-10-26 with the notice \"mechanism near bound.\" The backing ratio sits at 100.41% of supply, below its 101.00% floor, while the reserve fund stands at 1.32% of supply, above its 0.50% floor. The backing figure is the one that breached its bound this run. A reader should take from this that the token's collateral coverage is thin relative to the level the model treats as safe, and that any further decline in backing would push it further below that threshold.",
    "think": false
   }
  ],
@@ -267,10 +278,25 @@
   }
  ],
  "llm": {
-  "backend": "ollama",
-  "digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
-  "model": "qwen3.5:9b",
-  "version": "0.40.4"
+  "backend": "hosted",
+  "digest": "sha256:53cffc453b371845",
+  "model": "qwen/qwen3.8-27b",
+  "routes": {
+   "judge": [
+    "groq:openai/gpt-oss-120b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "judge_page": [
+    "gemini:gemini-3.5-flash-lite"
+   ],
+   "writer": [
+    "groq:qwen/qwen3.8-27b",
+    "gemini:gemini-3.5-flash",
+    "gemini:gemini-3.5-flash-lite"
+   ]
+  },
+  "version": "openai-compat"
  },
  "not_applicable": [
   {
@@ -295,6 +321,34 @@
   },
   {
    "entry_id": "DET-82",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-91",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-92",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-93",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-94",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-95",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-96",
+   "reason": "archetype #2"
+  },
+  {
+   "entry_id": "DET-97",
    "reason": "archetype #2"
   },
   {
@@ -394,7 +448,7 @@
  "pass2_skipped": null,
  "pipeline_version": "0.1.0",
  "publication": null,
- "report_hash": "7b2604e7a3caa45043ec97d853db66aead99bee0361e3eb41353daa7703f185d",
+ "report_hash": "8686da0dd1bb3fa029098d7100b26346c5ff1925f9dc0979ac19520269dc651d",
  "results": [
   {
    "entry_id": "DET-02",
@@ -585,7 +639,7 @@
   {
    "entry_id": "DET-32",
    "result": "pass",
-   "scope_condition": "X 0.218977 (36226293 / 46383127), no trigger; fetched 2026-10-27",
+   "scope_condition": "X 0.190655 (27699195 / 34224225), no trigger; fetched 2026-12-04",
    "stage": "S2"
   },
   {
@@ -633,7 +687,7 @@
   {
    "entry_id": "DET-84",
    "result": "pass",
-   "scope_condition": "516 rows replay from their owners; table_hash 9c3f888d",
+   "scope_condition": "516 rows replay from their owners; table_hash 5b3d505c",
    "stage": "S2"
   },
   {
@@ -663,7 +717,7 @@
   {
    "entry_id": "DET-18",
    "result": "pass",
-   "scope_condition": "D = 4 node(s)",
+   "scope_condition": "T-29 (L1): disclosure overdue on Liquid Stables; D = 4 node(s)",
    "stage": "S3"
   },
   {
@@ -705,7 +759,7 @@
   {
    "entry_id": "DET-79",
    "result": "pass",
-   "scope_condition": "17 literals, 4 patterns, 0 matches",
+   "scope_condition": "18 literals, 4 patterns, 0 matches",
    "stage": "S3"
   },
   {
@@ -723,13 +777,13 @@
   {
    "entry_id": "DET-12-S3",
    "result": "pass",
-   "scope_condition": "1 trigger(s) on the flags line; log entries on the printed table",
+   "scope_condition": "2 trigger(s) on the flags line; log entries on the printed table",
    "stage": "S3"
   },
   {
    "entry_id": "DET-58",
    "result": "pass",
-   "scope_condition": "1 open Level-1 entr(ies) flagged",
+   "scope_condition": "2 open Level-1 entr(ies) flagged",
    "stage": "S3"
   },
   {
@@ -741,7 +795,7 @@
   {
    "entry_id": "DET-60",
    "result": "pass",
-   "scope_condition": "5 quarantine line(s); every fired trigger has one entry",
+   "scope_condition": "6 quarantine line(s); every fired trigger has one entry",
    "stage": "S3"
   },
   {
@@ -807,20 +861,25 @@
  ],
  "revision_cause": [],
  "revision_count": 0,
- "rubric_hash": "833a0be7",
- "run_block": 26285908,
- "sheet_hash": "a2e270cd",
+ "rubric_hash": "83397f98",
+ "run_block": 26555729,
+ "sheet_hash": "e19067e7",
  "slots_missing": [],
- "stress_hash": "79404880a345e268aa06bbc267b0e81b37f7400b63ba9eca9bdc8b947bfca89b",
- "table_hash": "9c3f888de89782a6ab6c14daa682430a3dc249568809be48ae6344c9c9192997",
- "template_hash": "3b41febec0120819698d78a3b44bbe2637b42d795af56e0b37f246a198c73482",
+ "stress_hash": "60aed019b5b3cf28e18db2125804832d84b8619154842a1d55ecff276cb2e28e",
+ "table_hash": "5b3d505c9aa9ac441e62908ab31a5a18db4cc5fd8cdce11372e98c9e3671dcef",
+ "template_hash": "d942beccac13e73d6ebc6f75e953720c1bc77389f7137e5130c245392dd52ded",
  "token": "USDe",
- "tree_hash": "1e021bc7ff4370dd9b824fb75526efc15d6741835bfe486314eb6d2855f32cfb",
+ "tree_hash": "8b4848076bdc5cdc51122fb680ec10eebb839c63a1c5810be94a8e2a51b67850",
  "triggers": [
   {
    "level": 1,
    "source_entry": "DET-61",
    "trigger": "T-07"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-18",
+   "trigger": "T-29"
   }
  ],
  "unregistered": []

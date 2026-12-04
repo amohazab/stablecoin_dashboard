@@ -17,3 +17,5 @@
 {"date":"2026-11-28","set_file_hash":"d8df0853","sheet_hash":"69634610","source":"C-USDE-DATES: eight disclosure dates and the attestation wallet list refreshed (researcher, A-58 markers); rubric header re-stamp","token":"USDe","type":"intake_trigger"}
 {"date":"2026-11-28","set_file_hash":"d8df0853","sheet_hash":"062f404e","source":"C-USDE-NEWER: Crypto Basis and Equity and RWA Basis dated by the newer source, the weekly proof of reserves (Amin 2026-11-28; researcher A-58 marker); rubric header re-stamp","token":"USDe","type":"intake_trigger"}
 {"date":"2026-11-29","set_file_hash":"d8df0853","sheet_hash":"e19067e7","source":"C-DISC-NOV: RLUSD's disclosure date refreshed (researcher, A-58 marker); rubric header re-stamp","token":"USDe","type":"intake_trigger"}
+{"date":"2026-12-04","level":1,"resolution_date":null,"resolution_type":null,"token":"USDe","trigger":"T-29","type":"quarantine"}
+{"bundle_hash":"9858d096d2d66c8b0ed4d707851b666596d6b2ea654bb0f2e4f5477b1b5973bb","date":"2026-12-04","token":"USDe","type":"published"}
