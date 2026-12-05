@@ -1,171 +1,201 @@
 {
- "bundle_hash": "676f2daf8c180ed8fd9cc077a9edfec81ad48a34213ffc0b129e895a8e734b3b",
+ "bundle_hash": "8580eca7511bd3b1bb074b9bbb87ccde69dd63eba16ace444a78a8f66b525e92",
  "generation": [
   {
    "calls": [
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 1198,
+     "eval_count": 1155,
      "eval_duration": null,
-     "input_hash": "dbf12c8487daae4ad398380251c3c7dec1ac0681581a3587febfd976234c6648",
+     "input_hash": "62b2220257c9903bdf728e6d5a87f2d6c8b5a0f360f7ab5faf9eb485a5ecd401",
      "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
      "ollama_version": "openai-compat",
-     "prompt_eval_count": 2744,
+     "prompt_eval_count": 2741,
      "prompt_eval_duration": null,
-     "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
      "provider": "groq",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 2829000000,
-     "wall_s": 23.0
+     "total_duration": 9014999999,
+     "wall_s": 9.0
     },
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 1179,
+     "eval_count": 1174,
      "eval_duration": null,
-     "input_hash": "c95cde27e6aff251423452f6e3d3b63381f7216e4e14ab9e365d456d5c07fed6",
+     "input_hash": "e9e52d99554550d9e3140d114987e092e4e59e070c187753c9dd98e1b05e0632",
      "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
      "ollama_version": "openai-compat",
-     "prompt_eval_count": 2514,
+     "prompt_eval_count": 2506,
      "prompt_eval_duration": null,
-     "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
      "provider": "groq",
-     "rejected": {
-      "guard_violations": {
-       "numbers_not_printed": [
-        "0.80"
-       ]
-      },
-      "printed_by": {
-       "1.04": [
-        "near_bound.ccr_WETH.u"
-       ],
-       "1.44": [
-        "near_bound.ccr_WETH.tcr"
-       ],
-       "1.50": [
-        "near_bound.ccr_WETH.bound"
-       ]
-      },
-      "references_field_ids": [
-       "near_bound.ccr_WETH.tcr",
-       "near_bound.ccr_WETH.bound",
-       "near_bound.ccr_WETH.u",
-       "near_bound.ccr_WETH.state"
-      ],
-      "text": "The mechanism near bound notice fired on 2026-11-28. The WETH branch collateral ratio is 1.44, which sits below its safety line of 1.50. The safety line divided by the collateral ratio comes to 1.04, above the 0.80 level at which this notice activates. The current state is described as already below the line, meaning the WETH branch is operating under its safety threshold rather than approaching it from above."
-     },
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 8030999999,
-     "wall_s": 166.0
+     "total_duration": 6014999999,
+     "wall_s": 220.5
     },
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 177,
+     "eval_count": 1128,
      "eval_duration": null,
-     "input_hash": "5ccac5b90066285ca02a8182872448427634604da0e82930e7b20ba85efadfa9",
-     "model": "gemini-3.5-flash-lite",
+     "input_hash": "f40ceddf05f9930d8434f43f24d21fbd4e07c3c2640ecc5de76489439c05b639",
+     "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
      "ollama_version": "openai-compat",
-     "prompt_eval_count": 2654,
+     "prompt_eval_count": 2193,
      "prompt_eval_duration": null,
-     "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
-     "provider": "gemini",
-     "rejected": {
-      "guard_violations": {
-       "numbers_not_printed": [
-        "0.80"
-       ]
-      },
-      "printed_by": {
-       "1.04": [
-        "near_bound.ccr_WETH.u"
-       ],
-       "1.44": [
-        "near_bound.ccr_WETH.tcr"
-       ],
-       "1.50": [
-        "near_bound.ccr_WETH.bound"
-       ]
-      },
-      "references_field_ids": [
-       "near_bound.ccr_WETH.tcr",
-       "near_bound.ccr_WETH.bound",
-       "near_bound.ccr_WETH.u",
-       "near_bound.ccr_WETH.state"
-      ],
-      "text": "The mechanism near bound notice fires because the WETH branch collateral ratio is 1.44, while the WETH branch safety line (CCR) is 1.50, and the WETH branch safety line (CCR) divided by its collateral ratio; the near-limit notice fires at 0.80 or more is 1.04. The WETH branch collateral ratio against its safety line (CCR) now is already below the line."
-     },
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 938000000,
-     "wall_s": 163.9
+     "total_duration": 9906000000,
+     "wall_s": 94.4
+    },
+    {
+     "digest": "sha256:53cffc453b371845",
+     "done_reason": "stop",
+     "eval_count": 1117,
+     "eval_duration": null,
+     "input_hash": "3d2887b66111bd12a72a728528d630d12e94caf64cf8787e3e2b0c5ecdf56c0f",
+     "model": "qwen/qwen3.8-27b",
+     "num_ctx": 32768,
+     "num_predict": 2000,
+     "ollama_version": "openai-compat",
+     "prompt_eval_count": 2195,
+     "prompt_eval_duration": null,
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+     "provider": "groq",
+     "sampling": {
+      "seed": 0,
+      "temperature": 0
+     },
+     "think": false,
+     "total_duration": 5968999999,
+     "wall_s": 22561.9
     }
    ],
-   "error": "part 2 of 2: flag_explanations: guard failed after one re-ask {'numbers_not_printed': ['0.80']}",
-   "eval_count": 2554,
-   "model": "qwen/qwen3.8-27b",
+   "digest": "sha256:53cffc453b371845",
+   "eval_count": 4574,
+   "model": "qwen3.5:9b",
+   "num_ctx": 32768,
+   "num_predict": 2000,
+   "ollama_version": "openai-compat",
+   "parts": [
+    {
+     "part": {
+      "flag": "BOLD:4",
+      "index": 0,
+      "of": 4
+     },
+     "reasks": 0,
+     "text": "The off-venue share of 46.9% exceeds the threshold that triggers this notice. All discovered DEX liquidity for BOLD totals $15.7M, of which $8.3M sits in Curve pools on Ethereum mainnet, the venue this report models. The exit-liquidity figures in this report therefore cover only those Curve mainnet pools; liquidity in other DEX venues is not included in those figures."
+    },
+    {
+     "part": {
+      "flag": "BOLD:5",
+      "index": 1,
+      "of": 4
+     },
+     "reasks": 0,
+     "text": "The notice \"mechanism near bound\" fired on 2026-11-28. The WETH branch collateral ratio is 1.72, and the WETH branch safety line (CCR) is 1.50. The WETH branch safety line (CCR) divided by its collateral ratio, the near-limit measure, reads 0.87. The current state of the WETH branch against its safety line is described as still above the line."
+    },
+    {
+     "part": {
+      "flag": "BOLD:9",
+      "index": 2,
+      "of": 4
+     },
+     "reasks": 0,
+     "text": "The verifiability notice for BOLD fired on 2026-12-05 with the trigger literal \"composition shift.\" No underlying data rows are available in this run to detail which assets changed proportion or by how much. A reader should take this as a signal that the mix of assets backing the token has moved in a way the verifiability check considers notable, but the specific figures behind that shift are not present here."
+    },
+    {
+     "part": {
+      "flag": "BOLD:10",
+      "index": 3,
+      "of": 4
+     },
+     "reasks": 0,
+     "text": "BOLD:10 fired on 2026-12-05 with the notice \"supply jump, confirmed\" in the supply section. No underlying data is available in this run to show the size of the jump or the conditions behind it. A reader should note that the token's supply changed sharply, but the magnitude and context cannot be assessed from the information provided here."
+    }
+   ],
    "pass": 1,
-   "prompt_eval_count": 7912,
-   "reasks": 1,
-   "slot": "flag_explanations"
+   "prompt_eval_count": 9635,
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
+   "reasks": 0,
+   "references_field_ids": [
+    "exit.offvenue.dex_liquidity_total_discovered",
+    "exit.offvenue.curve_mainnet_liquidity",
+    "exit.offvenue.x",
+    "near_bound.ccr_WETH.tcr",
+    "near_bound.ccr_WETH.bound",
+    "near_bound.ccr_WETH.u",
+    "near_bound.ccr_WETH.state"
+   ],
+   "rejected": [],
+   "sampling": {
+    "seed": 0,
+    "temperature": 0
+   },
+   "slot": "flag_explanations",
+   "text": "The off-venue share of 46.9% exceeds the threshold that triggers this notice. All discovered DEX liquidity for BOLD totals $15.7M, of which $8.3M sits in Curve pools on Ethereum mainnet, the venue this report models. The exit-liquidity figures in this report therefore cover only those Curve mainnet pools; liquidity in other DEX venues is not included in those figures.\n\nThe notice \"mechanism near bound\" fired on 2026-11-28. The WETH branch collateral ratio is 1.72, and the WETH branch safety line (CCR) is 1.50. The WETH branch safety line (CCR) divided by its collateral ratio, the near-limit measure, reads 0.87. The current state of the WETH branch against its safety line is described as still above the line.\n\nThe verifiability notice for BOLD fired on 2026-12-05 with the trigger literal \"composition shift.\" No underlying data rows are available in this run to detail which assets changed proportion or by how much. A reader should take this as a signal that the mix of assets backing the token has moved in a way the verifiability check considers notable, but the specific figures behind that shift are not present here.\n\nBOLD:10 fired on 2026-12-05 with the notice \"supply jump, confirmed\" in the supply section. No underlying data is available in this run to show the size of the jump or the conditions behind it. A reader should note that the token's supply changed sharply, but the magnitude and context cannot be assessed from the information provided here.",
+   "think": false
   },
   {
    "calls": [
     {
      "digest": "sha256:53cffc453b371845",
      "done_reason": "stop",
-     "eval_count": 1309,
+     "eval_count": 1329,
      "eval_duration": null,
-     "input_hash": "6cc6eba2023b92b7d42d1057281f4f79a0d9fcaa64788c401047936bb47e39cc",
+     "input_hash": "0f09e0765df5c14eb2b7267711305410184aecc4ba530e9679cbfa401ff6c1ef",
      "model": "qwen/qwen3.8-27b",
      "num_ctx": 32768,
      "num_predict": 2000,
      "ollama_version": "openai-compat",
-     "prompt_eval_count": 4552,
+     "prompt_eval_count": 4668,
      "prompt_eval_duration": null,
-     "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
+     "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
      "provider": "groq",
      "sampling": {
       "seed": 0,
       "temperature": 0
      },
      "think": false,
-     "total_duration": 6436999999,
-     "wall_s": 75.8
+     "total_duration": 8968999999,
+     "wall_s": 73.4
     }
    ],
    "digest": "sha256:53cffc453b371845",
    "done_reason": "stop",
-   "eval_count": 1309,
+   "eval_count": 1329,
    "eval_duration": null,
-   "input_hash": "6cc6eba2023b92b7d42d1057281f4f79a0d9fcaa64788c401047936bb47e39cc",
+   "input_hash": "0f09e0765df5c14eb2b7267711305410184aecc4ba530e9679cbfa401ff6c1ef",
    "model": "qwen/qwen3.8-27b",
    "num_ctx": 32768,
    "num_predict": 2000,
    "ollama_version": "openai-compat",
    "pass": 1,
-   "prompt_eval_count": 4552,
+   "prompt_eval_count": 4668,
    "prompt_eval_duration": null,
-   "prompt_hash": "ddc9c3b47e546954a8acdb843ebac077ad3994c112083d0c45c0fa6e458a16f9",
+   "prompt_hash": "890c3440b565aa15e047dbaf5bbb0fe81b7c572f125e25da461a62cb6b60ee83",
    "provider": "groq",
    "reasks": 0,
    "references_added": [],
@@ -189,10 +219,10 @@
     "temperature": 0
    },
    "slot": "structural_summary",
-   "text": "BOLD is backed by $57.8M of collateral held across three branches: WETH, wstETH, and rETH. Of that backing, 30.7% can be checked directly on-chain, while 69.3% is verifiable on another layer and is not verified here. No portion of the backing depends on an issuer's or custodian's published disclosures. The residual, which is supply minus recorded trove debt, is $0 because BOLD is minted only as trove debt, with interest included once it is recorded.\n\nUnder the headline stress scenario, bad debt is $1.1M, equal to 4.1% of supply. The forced sales of that supply that is no longer fully backed amount to $1.1M against $8.0M of exit liquidity, giving a ratio of 13.3%.",
+   "text": "The value of all backing collateral is $40.4M, traced across all troves of the 3 branches (WETH, wstETH, rETH). Of the traced backing, 19.3% is held in assets whose value can be checked directly on-chain, 80.7% is verifiable on another layer and not verified here, and 0 is checked through an issuer's or custodian's published disclosures. The residual, which is supply minus recorded trove debt, is $0 because BOLD is minted only as trove debt, interest included once it is recorded.\n\nUnder the headline stress scenario, bad debt is $903.6k, which is 5.1% of supply. The forced sales of supply that is no longer fully backed amount to $903.6k, and exit liquidity is $3.7M, giving a ratio of forced sales divided by exit liquidity of 24.7%.",
    "think": false,
-   "total_duration": 6436999999,
-   "wall_s": 75.8
+   "total_duration": 8968999999,
+   "wall_s": 73.4
   }
  ],
  "judge": [
@@ -226,13 +256,41 @@
   {
    "entry_id": "DET-90",
    "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-91",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-92",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-93",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-94",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-95",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-96",
+   "reason": "archetype #1"
+  },
+  {
+   "entry_id": "DET-97",
+   "reason": "archetype #1"
   }
  ],
  "outcome": "published",
  "pass2_skipped": null,
  "pipeline_version": "0.1.0",
  "publication": null,
- "report_hash": "d97d8de55c61c74861115b73553caf264e7753e39bc3863d5d601c426bd01580",
+ "report_hash": "59a027c3d046e38c9e4c1ae6935362b0885327788171a8195aa729c609a8bbe6",
  "results": [
   {
    "entry_id": "DET-02",
@@ -321,7 +379,7 @@
   {
    "entry_id": "DET-62",
    "result": "pass",
-   "scope_condition": null,
+   "scope_condition": "T-05 (L1)",
    "stage": "S1"
   },
   {
@@ -333,7 +391,7 @@
   {
    "entry_id": "DET-65",
    "result": "pass",
-   "scope_condition": null,
+   "scope_condition": "T-04 (L1)",
    "stage": "S1"
   },
   {
@@ -471,7 +529,7 @@
   {
    "entry_id": "DET-32",
    "result": "pass",
-   "scope_condition": "T-02 (L1) off-venue share > 25%: X 0.314311 (14781294 / 21556850); open point memo §11.6, dated 2026-11-28",
+   "scope_condition": "T-02 (L1) off-venue share > 25%: X 0.469456 (8324627 / 15690726); open point memo §11.6, dated 2026-12-05",
    "stage": "S2"
   },
   {
@@ -507,7 +565,7 @@
   {
    "entry_id": "DET-50",
    "result": "pass",
-   "scope_condition": "target 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 at share 0.9560460611840373084567074313 via paired_direct; compound-tail and joint-cell limbs dormant until the cells exist (B-4/5/6)",
+   "scope_condition": "target 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48: identity with set file 4c6e8d16, frozen 2026-11-28; this run's largest `recurses` share: 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 at 1 via paired_direct; compound-tail and joint-cell limbs not asserted",
    "stage": "S2"
   },
   {
@@ -579,7 +637,7 @@
   {
    "entry_id": "DET-41",
    "result": "pass",
-   "scope_condition": "LP-0 identity holds; 0 undefined ratio(s) treated as +infinity (R-B4.14)",
+   "scope_condition": "LP-0 identity holds; 12 undefined ratio(s) treated as +infinity (R-B4.14)",
    "stage": "S2"
   },
   {
@@ -633,7 +691,7 @@
   {
    "entry_id": "DET-84",
    "result": "pass",
-   "scope_condition": "784 rows replay from their owners; table_hash 919f6114",
+   "scope_condition": "784 rows replay from their owners; table_hash 3e112461",
    "stage": "S2"
   },
   {
@@ -651,7 +709,7 @@
   {
    "entry_id": "DET-29c",
    "result": "pass",
-   "scope_condition": "K90 share 1; one-liner printed",
+   "scope_condition": "K90 share 0.9241422945398778752241098581; one-liner printed",
    "stage": "S3"
   },
   {
@@ -729,13 +787,13 @@
   {
    "entry_id": "DET-12-S3",
    "result": "pass",
-   "scope_condition": "3 trigger(s) on the flags line; log entries on the printed table",
+   "scope_condition": "4 trigger(s) on the flags line; log entries on the printed table",
    "stage": "S3"
   },
   {
    "entry_id": "DET-58",
    "result": "pass",
-   "scope_condition": "3 open Level-1 entr(ies) flagged",
+   "scope_condition": "4 open Level-1 entr(ies) flagged",
    "stage": "S3"
   },
   {
@@ -747,19 +805,19 @@
   {
    "entry_id": "DET-60",
    "result": "pass",
-   "scope_condition": "3 quarantine line(s); every fired trigger has one entry",
+   "scope_condition": "6 quarantine line(s); every fired trigger has one entry",
    "stage": "S3"
   },
   {
    "entry_id": "DET-87",
    "result": "pass",
-   "scope_condition": "manifest hashes present; 0 resolution(s) evidenced",
+   "scope_condition": "manifest hashes present; 1 resolution(s) evidenced",
    "stage": "S3"
   },
   {
    "entry_id": "DET-80",
-   "result": "fail",
-   "scope_condition": "DET-80: slot(s) absent or empty ['flag_explanations']",
+   "result": "pass",
+   "scope_condition": "2 slots present and bounded",
    "stage": "S3"
   },
   {
@@ -813,17 +871,15 @@
  ],
  "revision_cause": [],
  "revision_count": 0,
- "rubric_hash": "73149a0e",
- "run_block": 26515002,
+ "rubric_hash": "83397f98",
+ "run_block": 26560493,
  "sheet_hash": "19d8adb9",
- "slots_missing": [
-  "flag_explanations"
- ],
- "stress_hash": "94c4959cabf11339f5f9bcbc22c9c45546d7a59ce32cfbf44242a20ad47a71ea",
- "table_hash": "919f6114fdaf11fbc8b283cfe56fbc95d35ec97d547a714ceb5ed3ecccc10d88",
- "template_hash": "5cbe9f1262e54e396cba017cdc7f24db4daf1e853323ae06def5f736433b816e",
+ "slots_missing": [],
+ "stress_hash": "7cf6775baf5baa50e1e01fc9d2e214ec209bd1909865b8da814fa5e035e1c2d6",
+ "table_hash": "3e1124619697af31f557be23cdfbd9be7e4e1a4481b6cf7588933d36dc158002",
+ "template_hash": "d942beccac13e73d6ebc6f75e953720c1bc77389f7137e5130c245392dd52ded",
  "token": "BOLD",
- "tree_hash": "23f9a6b4515d7bbb2b1cdbcce14867832b0904e237aaf4cdf3795497989e2f87",
+ "tree_hash": "07ac2b76ffa25c9e22704637cd5f5c40d286bc224b24bb7a47adf331922f1411",
  "triggers": [
   {
    "level": 1,
@@ -832,13 +888,18 @@
   },
   {
    "level": 1,
-   "source_entry": "DET-32",
-   "trigger": "T-02"
+   "source_entry": "DET-62",
+   "trigger": "T-05"
   },
   {
    "level": 1,
-   "source_entry": "DET-80",
-   "trigger": "T-28"
+   "source_entry": "DET-65",
+   "trigger": "T-04"
+  },
+  {
+   "level": 1,
+   "source_entry": "DET-32",
+   "trigger": "T-02"
   }
  ],
  "unregistered": [

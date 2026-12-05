@@ -6,3 +6,7 @@
 {"date":"2026-11-28","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-28","type":"quarantine"}
 {"bundle_hash":"87cbe3e68bd7c6a1b2f1647b86dc22b0231fbb03b6f1ddf9d6c7316b4fab629e","date":"2026-11-28","token":"BOLD","type":"published"}
 {"bundle_hash":"676f2daf8c180ed8fd9cc077a9edfec81ad48a34213ffc0b129e895a8e734b3b","date":"2026-11-28","token":"BOLD","type":"published"}
+{"date":"2026-12-05","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-04","type":"quarantine"}
+{"date":"2026-12-05","level":1,"resolution_date":null,"resolution_type":null,"token":"BOLD","trigger":"T-05","type":"quarantine"}
+{"date":"2026-11-28","level":1,"resolution_date":"2026-12-05","resolution_type":"data_correction","token":"BOLD","trigger":"T-28","type":"quarantine"}
+{"bundle_hash":"8580eca7511bd3b1bb074b9bbb87ccde69dd63eba16ace444a78a8f66b525e92","date":"2026-12-05","token":"BOLD","type":"published"}

@@ -1,0 +1,3529 @@
+{
+ "cells": [
+  {
+   "id": "M1-s20-d0-lp0",
+   "lp": "0",
+   "lst": "0",
+   "m1": {
+    "gap": "0.056774895153408711566610426",
+    "post": {
+     "ratio": "1.898678800934743816457830675",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.841903905781335104891220249",
+     "share_below_100": "0.01911240163816457145554900408"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 1294032651468062158945835,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.412698586983982305925038779",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 28490547952657300578049,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.716942745808229771025508043",
+      "troves_liquidated": 1
+     },
+     "wstETH": {
+      "offset_debt": 858916718405844610799182,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "2.233071361617816916960412030",
+      "troves_liquidated": 4
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1294032651468062158945835,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.898678800934743816457830675"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d0-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d0-lp30",
+   "lp": "0.30",
+   "lst": "0",
+   "m1": {
+    "gap": "0.050749884181104868526156420",
+    "post": {
+     "ratio": "1.892653789962439973417376669",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.841903905781335104891220249",
+     "share_below_100": "0.01911240163816457145554900408"
+    }
+   },
+   "m2": {
+    "bad_debt": 3945056019542580014525,
+    "pct_supply": "0.0002246693677800058977648074985"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 3945056019542580014525,
+    "ratio": "0.002289583042215140797226333355"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 1400168822697440702662750,
+      "redistributed_positions_below_100": 3945056019542580014525,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.401625598453662021472916377",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 28490547952657300578049,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.716942745808229771025508043",
+      "troves_liquidated": 1
+     },
+     "wstETH": {
+      "offset_debt": 858916718405844610799182,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "2.233071361617816916960412030",
+      "troves_liquidated": 4
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1400168822697440702662750,
+    "redistributed_positions_below_100": 3945056019542580014525,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.892653789962439973417376669"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d0-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d0-lp60",
+   "lp": "0.60",
+   "lst": "0",
+   "m1": {
+    "gap": "0.044647929055596823492050529",
+    "post": {
+     "ratio": "1.886551834836931928383270778",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.841903905781335104891220249",
+     "share_below_100": "0.01911240163816457145554900408"
+    }
+   },
+   "m2": {
+    "bad_debt": 10071570792843740312886,
+    "pct_supply": "0.0005735719420385161358439976889"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 10071570792843740312886,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 1506304993926819246379664,
+      "redistributed_positions_below_100": 10071570792843740312886,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.390506908694921961649930472",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 28490547952657300578049,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.716942745808229771025508043",
+      "troves_liquidated": 1
+     },
+     "wstETH": {
+      "offset_debt": 858916718405844610799182,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "2.233071361617816916960412030",
+      "troves_liquidated": 4
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1506304993926819246379664,
+    "redistributed_positions_below_100": 10071570792843740312886,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.886551834836931928383270778"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d0-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d5-lp0",
+   "lp": "0",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.065710201546301061870417487",
+    "post": {
+     "ratio": "1.833253467752583366674630918",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.767543266206282304804213431",
+     "share_below_100": "0.02073490852529830869839129197"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 1294032651468062158945835,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.412698586983982305925038779",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 28490547952657300578049,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.631095608517818282473416348",
+      "troves_liquidated": 1
+     },
+     "wstETH": {
+      "offset_debt": 1141447043371884809268501,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "2.155271099339799310535648179",
+      "troves_liquidated": 8
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1294032651468062158945835,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.833253467752583366674630918"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d5-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d5-lp30",
+   "lp": "0.30",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.060009917797969733091051174",
+    "post": {
+     "ratio": "1.827553184004252037895264605",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.767543266206282304804213431",
+     "share_below_100": "0.02073490852529830869839129197"
+    }
+   },
+   "m2": {
+    "bad_debt": 3945056019542580014525,
+    "pct_supply": "0.0002246693677800058977648074985"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 3945056019542580014525,
+    "ratio": "0.002289583042215140797226333355"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 1400168822697440702662750,
+      "redistributed_positions_below_100": 3945056019542580014525,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.401625598453662021472916377",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 28490547952657300578049,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.631095608517818282473416348",
+      "troves_liquidated": 1
+     },
+     "wstETH": {
+      "offset_debt": 1141447043371884809268501,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "2.155271099339799310535648179",
+      "troves_liquidated": 8
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1400168822697440702662750,
+    "redistributed_positions_below_100": 3945056019542580014525,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.827553184004252037895264605"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d5-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d5-lp60",
+   "lp": "0.60",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.054227109583852172293320734",
+    "post": {
+     "ratio": "1.821770375790134477097534165",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.767543266206282304804213431",
+     "share_below_100": "0.02073490852529830869839129197"
+    }
+   },
+   "m2": {
+    "bad_debt": 10071570792843740312886,
+    "pct_supply": "0.0005735719420385161358439976889"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 10071570792843740312886,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 1506304993926819246379664,
+      "redistributed_positions_below_100": 10071570792843740312886,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.390506908694921961649930472",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 28490547952657300578049,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.631095608517818282473416348",
+      "troves_liquidated": 1
+     },
+     "wstETH": {
+      "offset_debt": 1141447043371884809268501,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "2.155271099339799310535648179",
+      "troves_liquidated": 8
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1506304993926819246379664,
+    "redistributed_positions_below_100": 10071570792843740312886,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.821770375790134477097534165"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d5-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d10-lp0",
+   "lp": "0",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.092989001634388428582700631",
+    "post": {
+     "ratio": "1.786171628265617933299907244",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.693182626631229504717206613",
+     "share_below_100": "0.02073490852529830869839129197"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 1294032651468062158945835,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.412698586983982305925038779",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 49513916944540681457812,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.547252751331937153344483861",
+      "troves_liquidated": 2
+     },
+     "wstETH": {
+      "offset_debt": 1879642069863491181405815,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "2.133393344183482975167700284",
+      "troves_liquidated": 13
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1294032651468062158945835,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.786171628265617933299907244"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d10-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d10-lp30",
+   "lp": "0.30",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.087332229262588072625240558",
+    "post": {
+     "ratio": "1.780514855893817577342447171",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.693182626631229504717206613",
+     "share_below_100": "0.02073490852529830869839129197"
+    }
+   },
+   "m2": {
+    "bad_debt": 3945056019542580014525,
+    "pct_supply": "0.0002246693677800058977648074985"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 3945056019542580014525,
+    "ratio": "0.002289583042215140797226333355"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 1400168822697440702662750,
+      "redistributed_positions_below_100": 3945056019542580014525,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.401625598453662021472916377",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 49513916944540681457812,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.547252751331937153344483861",
+      "troves_liquidated": 2
+     },
+     "wstETH": {
+      "offset_debt": 1879642069863491181405815,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "2.133393344183482975167700284",
+      "troves_liquidated": 13
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1400168822697440702662750,
+    "redistributed_positions_below_100": 3945056019542580014525,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.780514855893817577342447171"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d10-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s20-d10-lp60",
+   "lp": "0.60",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.081588291018372414127499704",
+    "post": {
+     "ratio": "1.774770917649601918844706317",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.693182626631229504717206613",
+     "share_below_100": "0.02073490852529830869839129197"
+    }
+   },
+   "m2": {
+    "bad_debt": 10071570792843740312886,
+    "pct_supply": "0.0005735719420385161358439976889"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 10071570792843740312886,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 1506304993926819246379664,
+      "redistributed_positions_below_100": 10071570792843740312886,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.390506908694921961649930472",
+      "troves_liquidated": 9
+     },
+     "rETH": {
+      "offset_debt": 49513916944540681457812,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.547252751331937153344483861",
+      "troves_liquidated": 2
+     },
+     "wstETH": {
+      "offset_debt": 1879642069863491181405815,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "2.133393344183482975167700284",
+      "troves_liquidated": 13
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 1506304993926819246379664,
+    "redistributed_positions_below_100": 10071570792843740312886,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.774770917649601918844706317"
+   },
+   "member": "M1",
+   "shock": "-0.20",
+   "source_path": "stress/cells/[id=M1-s20-d10-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d0-lp0",
+   "lp": "0",
+   "lst": "0",
+   "m1": {
+    "gap": "0.090385504015972425427418863",
+    "post": {
+     "ratio": "1.586932427463307198151535316",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.496546923447334772724116453",
+     "share_below_100": "0.2077599909372972707623110659"
+    }
+   },
+   "m2": {
+    "bad_debt": 251419056954977867979397,
+    "pct_supply": "0.01431821507580762061403967628"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 251419056954977867979397,
+    "ratio": "0.06876845047534521770425288988"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 2765903774767190553446939,
+      "redistributed_positions_below_100": 251419056954977867979397,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.147817601924485623564094008",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 148986194332479893546128,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.404357169084764814663174219",
+      "troves_liquidated": 4
+     },
+     "wstETH": {
+      "offset_debt": 2085384260625664549666363,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.949391813020217004818469030",
+      "troves_liquidated": 23
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 2765903774767190553446939,
+    "redistributed_positions_below_100": 251419056954977867979397,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.586932427463307198151535316"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d0-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d0-lp30",
+   "lp": "0.30",
+   "lst": "0",
+   "m1": {
+    "gap": "0.084741323622091106647741282",
+    "post": {
+     "ratio": "1.581288247069425879371857735",
+     "share_below_100": "0.01602793369181786211802143466"
+    },
+    "pre": {
+     "ratio": "1.496546923447334772724116453",
+     "share_below_100": "0.2077599909372972707623110659"
+    }
+   },
+   "m2": {
+    "bad_debt": 274224791387354213410002,
+    "pct_supply": "0.01561699256117138788755717961"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 274224791387354213410002,
+    "ratio": "0.1591512082478032197560856841"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 2872039945996569097163854,
+      "redistributed_positions_below_100": 274224791387354213410002,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.138820798743600392446744557",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 148986194332479893546128,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.404357169084764814663174219",
+      "troves_liquidated": 4
+     },
+     "wstETH": {
+      "offset_debt": 2085384260625664549666363,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "1.949391813020217004818469030",
+      "troves_liquidated": 23
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 2872039945996569097163854,
+    "redistributed_positions_below_100": 274224791387354213410002,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.581288247069425879371857735"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d0-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d0-lp60",
+   "lp": "0.60",
+   "lst": "0",
+   "m1": {
+    "gap": "0.076316736776850089326833826",
+    "post": {
+     "ratio": "1.572863660224184862050950279",
+     "share_below_100": "0.01780558994134641586909242689"
+    },
+    "pre": {
+     "ratio": "1.496546923447334772724116453",
+     "share_below_100": "0.2077599909372972707623110659"
+    }
+   },
+   "m2": {
+    "bad_debt": 299103116746169883099342,
+    "pct_supply": "0.01703380327364347147046480646"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 299103116746169883099342,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 2978176117225947640880768,
+      "redistributed_positions_below_100": 299103116746169883099342,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.129786863314624093840568508",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 148986194332479893546128,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.404357169084764814663174219",
+      "troves_liquidated": 4
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 99336557488338886864725,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "1.938267087445099756540725003",
+      "troves_liquidated": 23
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 3077512674714286527745493,
+    "redistributed_positions_below_100": 299103116746169883099342,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.572863660224184862050950279"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d0-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d5-lp0",
+   "lp": "0",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.091739681467579252156542992",
+    "post": {
+     "ratio": "1.527868585260183624809966405",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.436128903792604372653423413",
+     "share_below_100": "0.2536215933047209325934787344"
+    }
+   },
+   "m2": {
+    "bad_debt": 251419056954977867979397,
+    "pct_supply": "0.01431821507580762061403967628"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 251419056954977867979397,
+    "ratio": "0.06876845047534521770425288988"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 2765903774767190553446939,
+      "redistributed_positions_below_100": 251419056954977867979397,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.147817601924485623564094008",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 153482669021576576642715,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.334351627894009665056909635",
+      "troves_liquidated": 5
+     },
+     "wstETH": {
+      "offset_debt": 2261697542077030980154132,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.869510589902371932033994307",
+      "troves_liquidated": 29
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 2765903774767190553446939,
+    "redistributed_positions_below_100": 251419056954977867979397,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.527868585260183624809966405"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d5-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d5-lp30",
+   "lp": "0.30",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.086447811842689441021083762",
+    "post": {
+     "ratio": "1.522576715635293813674507175",
+     "share_below_100": "0.01622247315988595114715779627"
+    },
+    "pre": {
+     "ratio": "1.436128903792604372653423413",
+     "share_below_100": "0.2536215933047209325934787344"
+    }
+   },
+   "m2": {
+    "bad_debt": 274224791387354213410002,
+    "pct_supply": "0.01561699256117138788755717961"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 274224791387354213410002,
+    "ratio": "0.1591512082478032197560856841"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 2872039945996569097163854,
+      "redistributed_positions_below_100": 274224791387354213410002,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.138820798743600392446744557",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 153482669021576576642715,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.334351627894009665056909635",
+      "troves_liquidated": 5
+     },
+     "wstETH": {
+      "offset_debt": 2261697542077030980154132,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "1.869510589902371932033994307",
+      "troves_liquidated": 29
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 2872039945996569097163854,
+    "redistributed_positions_below_100": 274224791387354213410002,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.522576715635293813674507175"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d5-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d5-lp60",
+   "lp": "0.60",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.074396726025554596071735239",
+    "post": {
+     "ratio": "1.510525629818158968725158652",
+     "share_below_100": "0.01781083012656757997065234437"
+    },
+    "pre": {
+     "ratio": "1.436128903792604372653423413",
+     "share_below_100": "0.2536215933047209325934787344"
+    }
+   },
+   "m2": {
+    "bad_debt": 299103116746169883099342,
+    "pct_supply": "0.01703380327364347147046480646"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 299103116746169883099342,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 2978176117225947640880768,
+      "redistributed_positions_below_100": 299103116746169883099342,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.129786863314624093840568508",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 153482669021576576642715,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.334351627894009665056909635",
+      "troves_liquidated": 5
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 275649838939705317352494,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "1.841338638573265238000605757",
+      "troves_liquidated": 29
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 3253825956165652958233262,
+    "redistributed_positions_below_100": 299103116746169883099342,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.510525629818158968725158652"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d5-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d10-lp0",
+   "lp": "0",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.101497400376417115440106457",
+    "post": {
+     "ratio": "1.477208284514291088022836830",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "1.375710884137873972582730373",
+     "share_below_100": "0.2674113000267748883454889442"
+    }
+   },
+   "m2": {
+    "bad_debt": 251419056954977867979397,
+    "pct_supply": "0.01431821507580762061403967628"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 251419056954977867979397,
+    "ratio": "0.06876845047534521770425288988"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 2765903774767190553446939,
+      "redistributed_positions_below_100": 251419056954977867979397,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.147817601924485623564094008",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 153482669021576576642715,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.264122594846956524791333261",
+      "troves_liquidated": 5
+     },
+     "wstETH": {
+      "offset_debt": 2907260559506970325765122,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.832465131991608422126822597",
+      "troves_liquidated": 34
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 2765903774767190553446939,
+    "redistributed_positions_below_100": 251419056954977867979397,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.477208284514291088022836830"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d10-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d10-lp30",
+   "lp": "0.30",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.096343109070734526431342986",
+    "post": {
+     "ratio": "1.472053993208608499014073359",
+     "share_below_100": "0.01695733300733565442433387010"
+    },
+    "pre": {
+     "ratio": "1.375710884137873972582730373",
+     "share_below_100": "0.2674113000267748883454889442"
+    }
+   },
+   "m2": {
+    "bad_debt": 274224791387354213410002,
+    "pct_supply": "0.01561699256117138788755717961"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 274224791387354213410002,
+    "ratio": "0.1591512082478032197560856841"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 2872039945996569097163854,
+      "redistributed_positions_below_100": 274224791387354213410002,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.138820798743600392446744557",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 153482669021576576642715,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.264122594846956524791333261",
+      "troves_liquidated": 5
+     },
+     "wstETH": {
+      "offset_debt": 2907260559506970325765122,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "1.832465131991608422126822597",
+      "troves_liquidated": 34
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 2872039945996569097163854,
+    "redistributed_positions_below_100": 274224791387354213410002,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.472053993208608499014073359"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d10-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s35-d10-lp60",
+   "lp": "0.60",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.072373904171746617791461902",
+    "post": {
+     "ratio": "1.448084788309620590374192275",
+     "share_below_100": "0.01781083012656757997065234437"
+    },
+    "pre": {
+     "ratio": "1.375710884137873972582730373",
+     "share_below_100": "0.2674113000267748883454889442"
+    }
+   },
+   "m2": {
+    "bad_debt": 299103116746169883099342,
+    "pct_supply": "0.01703380327364347147046480646"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 299103116746169883099342,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 2978176117225947640880768,
+      "redistributed_positions_below_100": 299103116746169883099342,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.129786863314624093840568508",
+      "troves_liquidated": 28
+     },
+     "rETH": {
+      "offset_debt": 153482669021576576642715,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.264122594846956524791333261",
+      "troves_liquidated": 5
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 921212856369644662963484,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "1.744415780062351297248237433",
+      "troves_liquidated": 34
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 3899388973595592303844252,
+    "redistributed_positions_below_100": 299103116746169883099342,
+    "safety_mode_flag": true,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.448084788309620590374192275"
+   },
+   "member": "M1",
+   "shock": "-0.35",
+   "source_path": "stress/cells/[id=M1-s35-d10-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d0-lp0",
+   "lp": "0",
+   "lst": "0",
+   "m1": {
+    "gap": "0.115506726922433767316996072",
+    "post": {
+     "ratio": "1.266696668035768207874008728",
+     "share_below_100": "0.3514504969218055732226097867"
+    },
+    "pre": {
+     "ratio": "1.151189941113334440557012656",
+     "share_below_100": "0.3752150989674870839877757775"
+    }
+   },
+   "m2": {
+    "bad_debt": 903647290532275042773424,
+    "pct_supply": "0.05146235299430334877813209888"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 903647290532275042773424,
+    "ratio": "0.2471667211657572180877239647"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 3801064785933798565996274,
+      "redistributed_positions_below_100": 903647290532275042773424,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "0.8829366168649889412031492368",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 1898379228313456191335589,
+      "redistributed_debt": 2022911742433822700205615,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.105344550672330387593119670",
+      "troves_liquidated": 6
+     },
+     "wstETH": {
+      "offset_debt": 3435040783360892505239327,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.610484228058383373477847067",
+      "troves_liquidated": 43
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 5823976528367621266201889,
+    "redistributed_positions_below_100": 903647290532275042773424,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.266696668035768207874008728"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d0-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d0-lp30",
+   "lp": "0.30",
+   "lst": "0",
+   "m1": {
+    "gap": "0.100065752386455441084004180",
+    "post": {
+     "ratio": "1.251255693499789881641016836",
+     "share_below_100": "0.3409849936084596419710778094"
+    },
+    "pre": {
+     "ratio": "1.151189941113334440557012656",
+     "share_below_100": "0.3752150989674870839877757775"
+    }
+   },
+   "m2": {
+    "bad_debt": 945683125763959587808563,
+    "pct_supply": "0.05385627705490568546787580349"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 945683125763959587808563,
+    "ratio": "0.5488439295493761761341636145"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 3907200957163177109713189,
+      "redistributed_positions_below_100": 945683125763959587808563,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "0.8760159990335387634205727358",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 1328865159819419333934912,
+      "redistributed_debt": 2592425810927859557606292,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.093404990417090062202614829",
+      "troves_liquidated": 6
+     },
+     "wstETH": {
+      "offset_debt": 3435040783360892505239327,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "1.610484228058383373477847067",
+      "troves_liquidated": 43
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 6499626768091036667319481,
+    "redistributed_positions_below_100": 945683125763959587808563,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.251255693499789881641016836"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d0-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d0-lp60",
+   "lp": "0.60",
+   "lst": "0",
+   "m1": {
+    "gap": "0.065274389568147854669940708",
+    "post": {
+     "ratio": "1.216464330681482295226953364",
+     "share_below_100": "0.2988430241474086681589584539"
+    },
+    "pre": {
+     "ratio": "1.151189941113334440557012656",
+     "share_below_100": "0.3752150989674870839877757775"
+    }
+   },
+   "m2": {
+    "bad_debt": 1009577809479205426468086,
+    "pct_supply": "0.05749505382352357956089197355"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 1009577809479205426468086,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 4013337128392555653430103,
+      "redistributed_positions_below_100": 989313261708289766888881,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "0.8690668179343262260312065448",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 759351091325382476534235,
+      "redistributed_debt": 3161939879421896415006969,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.085702778240713957046088244",
+      "troves_liquidated": 6
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 1448993080223566842437689,
+      "redistributed_positions_below_100": 20264547770915659579205,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "1.490953658172949826708712490",
+      "troves_liquidated": 43
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 8624270088038018910874761,
+    "redistributed_positions_below_100": 1009577809479205426468086,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.216464330681482295226953364"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d0-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d5-lp0",
+   "lp": "0",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.111860884556506041054079892",
+    "post": {
+     "ratio": "1.216575425935432481556713286",
+     "share_below_100": "0.3514504969218055732226097867"
+    },
+    "pre": {
+     "ratio": "1.104714541378926440502633394",
+     "share_below_100": "0.4120308681056944947285969526"
+    }
+   },
+   "m2": {
+    "bad_debt": 903647290532275042773424,
+    "pct_supply": "0.05146235299430334877813209888"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 903647290532275042773424,
+    "ratio": "0.2471667211657572180877239647"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 3801064785933798565996274,
+      "redistributed_positions_below_100": 903647290532275042773424,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "0.8829366168649889412031492368",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 1898379228313456191335589,
+      "redistributed_debt": 2022911742433822700205615,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.036877867364903894116977430",
+      "troves_liquidated": 6
+     },
+     "wstETH": {
+      "offset_debt": 3435040783360892505239327,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.529960016655464204802848103",
+      "troves_liquidated": 43
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 5823976528367621266201889,
+    "redistributed_positions_below_100": 903647290532275042773424,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.216575425935432481556713286"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d5-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d5-lp30",
+   "lp": "0.30",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.097485710956529265212651872",
+    "post": {
+     "ratio": "1.202200252335455705715285266",
+     "share_below_100": "0.3409849936084596419710778094"
+    },
+    "pre": {
+     "ratio": "1.104714541378926440502633394",
+     "share_below_100": "0.4120308681056944947285969526"
+    }
+   },
+   "m2": {
+    "bad_debt": 945683125763959587808563,
+    "pct_supply": "0.05385627705490568546787580349"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 945683125763959587808563,
+    "ratio": "0.5488439295493761761341636145"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 3907200957163177109713189,
+      "redistributed_positions_below_100": 945683125763959587808563,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "0.8760159990335387634205727358",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 1328865159819419333934912,
+      "redistributed_debt": 2592425810927859557606292,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "1.031946853515136916148044197",
+      "troves_liquidated": 6
+     },
+     "wstETH": {
+      "offset_debt": 3435040783360892505239327,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "1.529960016655464204802848103",
+      "troves_liquidated": 43
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 6499626768091036667319481,
+    "redistributed_positions_below_100": 945683125763959587808563,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.202200252335455705715285266"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d5-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d5-lp60",
+   "lp": "0.60",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.063332261162686017714550529",
+    "post": {
+     "ratio": "1.168046802541612458217183923",
+     "share_below_100": "0.2988430241474086681589584539"
+    },
+    "pre": {
+     "ratio": "1.104714541378926440502633394",
+     "share_below_100": "0.4120308681056944947285969526"
+    }
+   },
+   "m2": {
+    "bad_debt": 1046571027108980509985657,
+    "pct_supply": "0.05960180282172751517723446167"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 1046571027108980509985657,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 4013337128392555653430103,
+      "redistributed_positions_below_100": 989313261708289766888881,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "0.8690668179343262260312065448",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 759351091325382476534235,
+      "redistributed_debt": 3161939879421896415006969,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "1.028765855714243456218171052",
+      "troves_liquidated": 6
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 1448993080223566842437689,
+      "redistributed_positions_below_100": 57257765400690743096776,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "1.416405975264302335372252387",
+      "troves_liquidated": 43
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 8624270088038018910874761,
+    "redistributed_positions_below_100": 1046571027108980509985657,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.168046802541612458217183923"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d5-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d10-lp0",
+   "lp": "0",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.110133844336066713155378381",
+    "post": {
+     "ratio": "1.168372985980585153603632514",
+     "share_below_100": "0.5766536801756123249825779171"
+    },
+    "pre": {
+     "ratio": "1.058239141644518440448254133",
+     "share_below_100": "0.6477338122106834564426602130"
+    }
+   },
+   "m2": {
+    "bad_debt": 983246496525939178291926,
+    "pct_supply": "0.05599549604672077115460592538"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 983246496525939178291926,
+    "ratio": "0.2689387941404495043059881499"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 3801064785933798565996274,
+      "redistributed_positions_below_100": 903647290532275042773424,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "0.8829366168649889412031492368",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 1898379228313456191335589,
+      "redistributed_debt": 2025928212737709624828162,
+      "redistributed_positions_below_100": 79599205993664135518502,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "0.9823053480299089523220025078",
+      "troves_liquidated": 7
+     },
+     "wstETH": {
+      "offset_debt": 4965120757843314157004097,
+      "redistributed_debt": 2559750119849915799374414,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.552882444073725681386176750",
+      "troves_liquidated": 45
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 8386743118521423990198850,
+    "redistributed_positions_below_100": 983246496525939178291926,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.168372985980585153603632514"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d10-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d10-lp30",
+   "lp": "0.30",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.096707664295629243994778865",
+    "post": {
+     "ratio": "1.154946805940147684443032998",
+     "share_below_100": "0.5531576175739807684439964411"
+    },
+    "pre": {
+     "ratio": "1.058239141644518440448254133",
+     "share_below_100": "0.6477338122106834564426602130"
+    }
+   },
+   "m2": {
+    "bad_debt": 1047692042820848519351121,
+    "pct_supply": "0.05966564421967198371985185965"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 1047692042820848519351121,
+    "ratio": "0.6080466089260974768922032018"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 3907200957163177109713189,
+      "redistributed_positions_below_100": 945683125763959587808563,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "0.8760159990335387634205727358",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 1328865159819419333934912,
+      "redistributed_debt": 2595442281231746482228839,
+      "redistributed_positions_below_100": 102008917056888931542558,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "0.9776338612248665521409047489",
+      "troves_liquidated": 7
+     },
+     "wstETH": {
+      "offset_debt": 3475584230490319909902867,
+      "redistributed_debt": 4049286647202910046475644,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "1.452242893080674433974950256",
+      "troves_liquidated": 45
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 10551929885597833638417672,
+    "redistributed_positions_below_100": 1047692042820848519351121,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "1.154946805940147684443032998"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d10-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s50-d10-lp60",
+   "lp": "0.60",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.062000700555833333913866697",
+    "post": {
+     "ratio": "1.120239842200351774362120830",
+     "share_below_100": "0.5175785972617799141345604297"
+    },
+    "pre": {
+     "ratio": "1.058239141644518440448254133",
+     "share_below_100": "0.6477338122106834564426602130"
+    }
+   },
+   "m2": {
+    "bad_debt": 1225314840019053496525391,
+    "pct_supply": "0.06978119171814932314680886240"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 1225314840019053496525391,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 4013337128392555653430103,
+      "redistributed_positions_below_100": 989313261708289766888881,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "0.8690668179343262260312065448",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 759351091325382476534235,
+      "redistributed_debt": 3164956349725783339629516,
+      "redistributed_positions_below_100": 124418628120113727565904,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "0.9746202843608622216810229158",
+      "troves_liquidated": 7
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 5538823174555904293576873,
+      "redistributed_positions_below_100": 111582950190650002070606,
+      "safety_mode_flag": true,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "1.341858292355654844037499748",
+      "troves_liquidated": 45
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 12717116652674243286636492,
+    "redistributed_positions_below_100": 1225314840019053496525391,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "1.120239842200351774362120830"
+   },
+   "member": "M1",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=M1-s50-d10-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d0-lp0",
+   "lp": "0",
+   "lst": "0",
+   "m1": {
+    "gap": "0.0627428914884710617263100017",
+    "post": {
+     "ratio": "0.7534568561564717260605175952",
+     "share_below_100": "0.9630877899193555235821784148"
+    },
+    "pre": {
+     "ratio": "0.6907139646680006643342075935",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 3352558334920626583137445,
+    "pct_supply": "0.1909268608154112360149671365"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 3352558334920626583137445,
+    "ratio": "0.9169958897029036456006017135"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 4148214467775510687526887,
+      "redistributed_positions_below_100": 2083049285094506424618747,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "0.5297619701189933647218895421",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 1898379228313456191335589,
+      "redistributed_debt": 2070407297834276197624482,
+      "redistributed_positions_below_100": 727983333659077150753841,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "0.6548702320199393015480016719",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 4965120757843314157004097,
+      "redistributed_debt": 2649807608323610336254468,
+      "redistributed_positions_below_100": 541525716167043007764857,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.030939046022678563422024517",
+      "troves_liquidated": 47
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 8868429373933397221405837,
+    "redistributed_positions_below_100": 3352558334920626583137445,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "0.7534568561564717260605175952"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d0-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d0-lp30",
+   "lp": "0.30",
+   "lst": "0",
+   "m1": {
+    "gap": "0.0589975755692616495263607223",
+    "post": {
+     "ratio": "0.7497115402372623138605683158",
+     "share_below_100": "0.9524112327078361467175773017"
+    },
+    "pre": {
+     "ratio": "0.6907139646680006643342075935",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 3933214773018700860406275,
+    "pct_supply": "0.2239950135104927400819343749"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 3933214773018700860406275,
+    "ratio": "2.282710765343669093427418254"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 4254350639004889231243802,
+      "redistributed_positions_below_100": 2150725254725268569126596,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "0.5256095994201232580523436415",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 1328865159819419333934912,
+      "redistributed_debt": 2639921366328313055025159,
+      "redistributed_positions_below_100": 932761163865905967236771,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "0.6517559074832443680939364993",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 3475584230490319909902867,
+      "redistributed_debt": 4139344135676604583355698,
+      "redistributed_positions_below_100": 849728354427526324042908,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "0.9675474879438784742004239539",
+      "troves_liquidated": 47
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 11033616141009806869624659,
+    "redistributed_positions_below_100": 3933214773018700860406275,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "0.7497115402372623138605683158"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d0-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d0-lp60",
+   "lp": "0.60",
+   "lst": "0",
+   "m1": {
+    "gap": "0.0387982930617232209091560590",
+    "post": {
+     "ratio": "0.7295122577297238852433636525",
+     "share_below_100": "0.9448856679751726376773760697"
+    },
+    "pre": {
+     "ratio": "0.6907139646680006643342075935",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 4771513491609439195527108,
+    "pct_supply": "0.2717357913812231649248958464"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 4771513491609439195527108,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 4360486810234267774960716,
+      "redistributed_positions_below_100": 2219357804783618094061551,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "0.5214400907605957356187239269",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 759351091325382476534235,
+      "redistributed_debt": 3209435434822349912425836,
+      "redistributed_positions_below_100": 1137538994072734783719227,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "0.6497468562405748144540152772",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 5628880663029598830456927,
+      "redistributed_positions_below_100": 1414616692753086317746330,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "0.8945721949037698960238615228",
+      "troves_liquidated": 47
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 13198802908086216517843479,
+    "redistributed_positions_below_100": 4771513491609439195527108,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "0.7295122577297238852433636525"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d0-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d5-lp0",
+   "lp": "0",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.0636417913846391318391850822",
+    "post": {
+     "ratio": "0.7264705162119949961407651188",
+     "share_below_100": "1"
+    },
+    "pre": {
+     "ratio": "0.6628287248273558643015800366",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 3522869673482386573265915,
+    "pct_supply": "0.2006260236589527446725536262"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 3522869673482386573265915,
+    "ratio": "0.9635796570319309142932737413"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 4148214467775510687526887,
+      "redistributed_positions_below_100": 2083049285094506424618747,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "0.5297619701189933647218895421",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 1898379228313456191335589,
+      "redistributed_debt": 2070407297834276197624482,
+      "redistributed_positions_below_100": 792880577613008774457831,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "0.6221267204189423364704632116",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 4965120757843314157004097,
+      "redistributed_debt": 4097312991821828443071851,
+      "redistributed_positions_below_100": 646939810774871374189337,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "0.9793920937215446352509232908",
+      "troves_liquidated": 49
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 10315934757431615328223220,
+    "redistributed_positions_below_100": 3522869673482386573265915,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "0.7264705162119949961407651188"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d5-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d5-lp30",
+   "lp": "0.30",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.0583875358921113625526715642",
+    "post": {
+     "ratio": "0.7212162607194672268542516008",
+     "share_below_100": "1"
+    },
+    "pre": {
+     "ratio": "0.6628287248273558643015800366",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 4180829617949446799121868,
+    "pct_supply": "0.2380965802279116797380079194"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 4180829617949446799121868,
+    "ratio": "2.426418420481073802413696871"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 4254350639004889231243802,
+      "redistributed_positions_below_100": 2150725254725268569126596,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "0.5256095994201232580523436415",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 1328865159819419333934912,
+      "redistributed_debt": 2639921366328313055025159,
+      "redistributed_positions_below_100": 1015895219734197992986725,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "0.6191681121090821496891019557",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 3475584230490319909902867,
+      "redistributed_debt": 5586849519174822690173081,
+      "redistributed_positions_below_100": 1014209143489980237008547,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "0.9191701135466845504904027562",
+      "troves_liquidated": 49
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 12481121524508024976442042,
+    "redistributed_positions_below_100": 4180829617949446799121868,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "0.7212162607194672268542516008"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d5-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d5-lp60",
+   "lp": "0.60",
+   "lst": "0.05",
+   "m1": {
+    "gap": "0.0379993566976116106284608924",
+    "post": {
+     "ratio": "0.7008280815249674749300409290",
+     "share_below_100": "1"
+    },
+    "pre": {
+     "ratio": "0.6628287248273558643015800366",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 5083597557905917248958579,
+    "pct_supply": "0.2895088545574395891477964905"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 5083597557905917248958579,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 4360486810234267774960716,
+      "redistributed_positions_below_100": 2219357804783618094061551,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "0.5214400907605957356187239269",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 759351091325382476534235,
+      "redistributed_debt": 3209435434822349912425836,
+      "redistributed_positions_below_100": 1238909861855387211515170,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "0.6172595134285460737311772193",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 7076386046527816937274310,
+      "redistributed_positions_below_100": 1625329891266911943381858,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "0.8498435851585814012226684467",
+      "troves_liquidated": 49
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 14646308291584434624660862,
+    "redistributed_positions_below_100": 5083597557905917248958579,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "0.7008280815249674749300409290"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d5-lp60]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d10-lp0",
+   "lp": "0",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.0645406912808072019520601628",
+    "post": {
+     "ratio": "0.6994841762675182662210126425",
+     "share_below_100": "1"
+    },
+    "pre": {
+     "ratio": "0.6349434849867110642689524797",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 3693181012044146563394386,
+    "pct_supply": "0.2103251865024942533301401729"
+   },
+   "m3": {
+    "exit_depth": 3656023295815227455297997,
+    "forced_sell_volume": 3693181012044146563394386,
+    "ratio": "1.010163424360958182985946043"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 4148214467775510687526887,
+      "redistributed_positions_below_100": 2083049285094506424618747,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "0.5297619701189933647218895421",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 1898379228313456191335589,
+      "redistributed_debt": 2070407297834276197624482,
+      "redistributed_positions_below_100": 857777821566940398161821,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "0.5893832088179453713929247514",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 4965120757843314157004097,
+      "redistributed_debt": 4097312991821828443071851,
+      "redistributed_positions_below_100": 752353905382699740613818,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "0.9278451414204107070798220650",
+      "troves_liquidated": 49
+     }
+    },
+    "exit_depth_cell": 3656023295815227455297997,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 10315934757431615328223220,
+    "redistributed_positions_below_100": 3693181012044146563394386,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "0.6994841762675182662210126425"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d10-lp0]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d10-lp30",
+   "lp": "0.30",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.0577774962149610755789824062",
+    "post": {
+     "ratio": "0.6927209812016721398479348859",
+     "share_below_100": "1"
+    },
+    "pre": {
+     "ratio": "0.6349434849867110642689524797",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 4428444462880192737837462,
+    "pct_supply": "0.2521981469453306193940815208"
+   },
+   "m3": {
+    "exit_depth": 1723045614334124076465718,
+    "forced_sell_volume": 4428444462880192737837462,
+    "ratio": "2.570126075618478511399976068"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 247650066201883268672800,
+      "redistributed_debt": 4254350639004889231243802,
+      "redistributed_positions_below_100": 2150725254725268569126596,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "0.5256095994201232580523436415",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 1328865159819419333934912,
+      "redistributed_debt": 2639921366328313055025159,
+      "redistributed_positions_below_100": 1099029275602490018736680,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "0.5865803167349199312842674121",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 3475584230490319909902867,
+      "redistributed_debt": 5586849519174822690173081,
+      "redistributed_positions_below_100": 1178689932552434149974186,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "0.8707927391494906267803815585",
+      "troves_liquidated": 49
+     }
+    },
+    "exit_depth_cell": 1723045614334124076465718,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 12481121524508024976442042,
+    "redistributed_positions_below_100": 4428444462880192737837462,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "0.6927209812016721398479348859"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d10-lp30]",
+   "target": null
+  },
+  {
+   "id": "M1-s70-d10-lp60",
+   "lp": "0.60",
+   "lst": "0.10",
+   "m1": {
+    "gap": "0.0372004203335000003477657258",
+    "post": {
+     "ratio": "0.6721439053202110646167182055",
+     "share_below_100": "1"
+    },
+    "pre": {
+     "ratio": "0.6349434849867110642689524797",
+     "share_below_100": "0.9132437232929303684436988776"
+    }
+   },
+   "m2": {
+    "bad_debt": 5395681624202395302390053,
+    "pct_supply": "0.3072819177336560133706973054"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 5395681624202395302390053,
+    "ratio": null
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 141513894972504724955886,
+      "redistributed_debt": 4360486810234267774960716,
+      "redistributed_positions_below_100": 2219357804783618094061551,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "0.5214400907605957356187239269",
+      "troves_liquidated": 57
+     },
+     "rETH": {
+      "offset_debt": 759351091325382476534235,
+      "redistributed_debt": 3209435434822349912425836,
+      "redistributed_positions_below_100": 1340280729638039639311113,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "0.5847721706165173330083391613",
+      "troves_liquidated": 8
+     },
+     "wstETH": {
+      "offset_debt": 1986047703137325662801638,
+      "redistributed_debt": 7076386046527816937274310,
+      "redistributed_positions_below_100": 1836043089780737569017389,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "0.8051149754133929064214753706",
+      "troves_liquidated": 49
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "crash path excluded",
+     "value": 0
+    },
+    "redistributed_debt": 14646308291584434624660862,
+    "redistributed_positions_below_100": 5395681624202395302390053,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "0.6721439053202110646167182055"
+   },
+   "member": "M1",
+   "shock": "-0.70",
+   "source_path": "stress/cells/[id=M1-s70-d10-lp60]",
+   "target": null
+  },
+  {
+   "id": "M2-t0.97-lp0",
+   "lp": "0",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 3536055468392276583563670,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 3536055468392276583563670,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.97-lp0]",
+   "target": "0.97"
+  },
+  {
+   "id": "M2-t0.97-lp30",
+   "lp": "0.30",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 1660605931161645663018539,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 1660605931161645663018539,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.97-lp30]",
+   "target": "0.97"
+  },
+  {
+   "id": "M2-t0.97-lp60",
+   "lp": "0.60",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.97-lp60]",
+   "target": "0.97"
+  },
+  {
+   "id": "M2-t0.93-lp0",
+   "lp": "0",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 3374239202571081195915061,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 3374239202571081195915061,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.93-lp0]",
+   "target": "0.93"
+  },
+  {
+   "id": "M2-t0.93-lp30",
+   "lp": "0.30",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 1575292699472285388571677,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 1575292699472285388571677,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.93-lp30]",
+   "target": "0.93"
+  },
+  {
+   "id": "M2-t0.93-lp60",
+   "lp": "0.60",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.93-lp60]",
+   "target": "0.93"
+  },
+  {
+   "id": "M2-t0.88-lp0",
+   "lp": "0",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 3172870094486500368011538,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 3172870094486500368011538,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.88-lp0]",
+   "target": "0.88"
+  },
+  {
+   "id": "M2-t0.88-lp30",
+   "lp": "0.30",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 1469691954170715130192481,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 247651066201883268672800,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1328866159819419333934912,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 3475585230490319909902867,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 1469691954170715130192481,
+    "lp_flight_share": "0.30",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 5052102456511622512510579,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.88-lp30]",
+   "target": "0.88"
+  },
+  {
+   "id": "M2-t0.88-lp60",
+   "lp": "0.60",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 0,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 141514894972504724955886,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 759352091325382476534235,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1986048703137325662801638,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 0,
+    "lp_flight_share": "0.60",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 2886915689435212864291759,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-t0.88-lp60]",
+   "target": "0.88"
+  },
+  {
+   "id": "M2-compound",
+   "lp": "0",
+   "lst": null,
+   "m1": {
+    "gap": "1.31E-25",
+    "post": {
+     "ratio": "2.302379882226668881114025443",
+     "share_below_100": "0"
+    },
+    "pre": {
+     "ratio": "2.302379882226668881114025312",
+     "share_below_100": "0"
+    }
+   },
+   "m2": {
+    "bad_debt": 0,
+    "pct_supply": "0"
+   },
+   "m3": {
+    "exit_depth": 3374239202571081195915061,
+    "forced_sell_volume": 0,
+    "ratio": "0"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "1.719995963797093064437342873",
+      "troves_liquidated": 0
+     },
+     "rETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "2.140037740132830546737360111",
+      "troves_liquidated": 0
+     },
+     "wstETH": {
+      "offset_debt": 0,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "2.664273381219216402383849059",
+      "troves_liquidated": 0
+     }
+    },
+    "exit_depth_cell": 3374239202571081195915061,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 0,
+    "redistributed_positions_below_100": 0,
+    "safety_mode_flag": false,
+    "shutdown_flag": false,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "2.302379882226668881114025443"
+   },
+   "member": "M2_COMPOUND",
+   "shock": null,
+   "source_path": "stress/cells/[id=M2-compound]",
+   "target": "0.93"
+  },
+  {
+   "id": "JOINT",
+   "lp": "0",
+   "lst": "0",
+   "m1": {
+    "gap": "0.115506726922433767316996072",
+    "post": {
+     "ratio": "1.266696668035768207874008728",
+     "share_below_100": "0.3514504969218055732226097867"
+    },
+    "pre": {
+     "ratio": "1.151189941113334440557012656",
+     "share_below_100": "0.3752150989674870839877757775"
+    }
+   },
+   "m2": {
+    "bad_debt": 903647290532275042773424,
+    "pct_supply": "0.05146235299430334877813209888"
+   },
+   "m3": {
+    "exit_depth": 3374239202571081195915061,
+    "forced_sell_volume": 903647290532275042773424,
+    "ratio": "0.2678077149491119843391012112"
+   },
+   "m4": {
+    "branch_detail": {
+     "WETH": {
+      "offset_debt": 353786237431261812389715,
+      "redistributed_debt": 3801064785933798565996274,
+      "redistributed_positions_below_100": 903647290532275042773424,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 353787237431261812389715,
+      "tcr_post": "0.8829366168649889412031492368",
+      "troves_liquidated": 51
+     },
+     "rETH": {
+      "offset_debt": 1898379228313456191335589,
+      "redistributed_debt": 2022911742433822700205615,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": true,
+      "shutdown_flag": true,
+      "sp_effective": 1898380228313456191335589,
+      "tcr_post": "1.105344550672330387593119670",
+      "troves_liquidated": 6
+     },
+     "wstETH": {
+      "offset_debt": 3435040783360892505239327,
+      "redistributed_debt": 0,
+      "redistributed_positions_below_100": 0,
+      "safety_mode_flag": false,
+      "shutdown_flag": false,
+      "sp_effective": 4965121757843314157004097,
+      "tcr_post": "1.610484228058383373477847067",
+      "troves_liquidated": 43
+     }
+    },
+    "exit_depth_cell": 3374239202571081195915061,
+    "lp_flight_share": "0",
+    "redemption_capacity": {
+     "reason": "redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 1 redeemable branch(es)",
+     "value": 257981084171738659223873
+    },
+    "redistributed_debt": 5823976528367621266201889,
+    "redistributed_positions_below_100": 903647290532275042773424,
+    "safety_mode_flag": true,
+    "shutdown_flag": true,
+    "sp_effective_cell": 7217289223588032160729401,
+    "tcr_post": "1.266696668035768207874008728"
+   },
+   "member": "JOINT",
+   "shock": "-0.50",
+   "source_path": "stress/cells/[id=JOINT]",
+   "target": "0.93"
+  }
+ ]
+}

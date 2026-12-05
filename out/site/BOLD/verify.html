@@ -12,68 +12,68 @@
   <h1>BOLD: verify</h1>
   
   <div class="meta">
-    read 2026-11-28 16:42 UTC · block 26515002 ·
-    report <code title="d97d8de55c61c74861115b73553caf264e7753e39bc3863d5d601c426bd01580">d97d8de5</code> · intake sheet <code>19d8adb9</code>
+    read 2026-12-05 00:50 UTC · block 26560493 ·
+    report <code title="59a027c3d046e38c9e4c1ae6935362b0885327788171a8195aa729c609a8bbe6">59a027c3</code> · intake sheet <code>19d8adb9</code>
   </div>
   <nav class="links meta">
     <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
   </nav>
 </header>
 
-<p class="prose">Every figure here was read from Ethereum at block 26515002. The sheet below is produced by the same generator as the analyst's hand-verification sheet: repeat any call it lists on your own node at that block and you should get the same number.</p>
+<p class="prose">Every figure here was read from Ethereum at block 26560493. The sheet below is produced by the same generator as the analyst's hand-verification sheet: repeat any call it lists on your own node at that block and you should get the same number.</p>
 
 <p class="banner">This stress artifact carries no analyst verification row.</p>
 
 <p class="meta">The sheet's figures are raw base units and recorded call arguments (the reproduction recipe), shown verbatim and not reformatted. Older Vyper pools return a padded buffer: decode the first 32-byte word.</p>
-<pre class="sheet"># Stress spot-check — BOLD @ 26515002
+<pre class="sheet"># Stress spot-check — BOLD @ 26560493
 
-- bundle `676f2daf` · tree `23f9a6b4` · stress `94c4959c`
+- bundle `8580eca7` · tree `07ac2b76` · stress `7cf6775b`
 - cells 47 · checks 26/26 · headline **M1-s50-d0-lp0** (memo §6.2.6)
 
 ## 1. The headline cell, by hand
 
 | quantity | value | where it comes from |
 |---|---|---|
-| m1.pre.ratio | 1.105620 | Σ collateral × (1+shock)(1−d) × price ÷ Σ net debt; collateral and debt per position in `out/raw/&lt;block&gt;.json`, price the bundle&#39;s own `external_collateral_value / external_collateral_sum`, NOT a re-simulated `fetchPrice()` |
-| m1.post.ratio | 1.375716 | the same over the book left after absorption |
-| m1.gap | 0.270097 | post − pre, the mechanism&#39;s measured contribution (DET-39) |
-| m2.bad_debt | 1,063,176.88 BOLD | Σ (debt − collateral × price) over REDISTRIBUTED troves with CR &lt; 100% — DET-51&#39;s `redistributed_positions_below_100` identity, not the receiving troves&#39; post-CR; base units `1063176883446505036433218` |
-| m2.pct_supply | 0.0406667822 | ÷ `supply.supply_ruled` = 26,143,619.60 |
-| m3.forced_sell_volume | 1,063,176.88 | = bad_debt, DET-25&#39;s Member-1 identity |
-| m3.exit_depth | 7,979,143.55 | LP-0, so equal to DET-31 depth(0.02) = 7,979,143.55 |
-| m3.ratio | 0.1332444862895073175004016807 | forced_sell ÷ exit_depth |
+| m1.pre.ratio | 1.151190 | Σ collateral × (1+shock)(1−d) × price ÷ Σ net debt; collateral and debt per position in `out/raw/&lt;block&gt;.json`, price the bundle&#39;s own `external_collateral_value / external_collateral_sum`, NOT a re-simulated `fetchPrice()` |
+| m1.post.ratio | 1.266697 | the same over the book left after absorption |
+| m1.gap | 0.115507 | post − pre, the mechanism&#39;s measured contribution (DET-39) |
+| m2.bad_debt | 903,647.29 BOLD | Σ (debt − collateral × price) over REDISTRIBUTED troves with CR &lt; 100% — DET-51&#39;s `redistributed_positions_below_100` identity, not the receiving troves&#39; post-CR; base units `903647290532275042773424` |
+| m2.pct_supply | 0.0514623530 | ÷ `supply.supply_ruled` = 17,559,385.41 |
+| m3.forced_sell_volume | 903,647.29 | = bad_debt, DET-25&#39;s Member-1 identity |
+| m3.exit_depth | 3,656,023.30 | LP-0, so equal to DET-31 depth(0.02) = 3,656,023.30 |
+| m3.ratio | 0.2471667211657572180877239647 | forced_sell ÷ exit_depth |
 
 ## 2. DET-51 for BOLD - per-branch absorption (headline cell) and H4
 
 | branch | price (fetchPrice) | SP deposits | troves liquidated | offset | redistributed | bad debt | TCR post | safety | shutdown |
 |---|---|---|---|---|---|---|---|---|---|
-| WETH | 1,646.97 | 7,134,918.62 | 58 | 7,134,917.62 | 5,086,754.02 | 1,063,176.88 | 0.836678 | True | True |
-| wstETH | 2,060.59 | 6,062,691.68 | 39 | 3,561,144.27 | 0.00 | 0.00 | 1.852936 | False | False |
-| rETH | 1,936.80 | 1,607,342.66 | 4 | 146,480.34 | 0.00 | 0.00 | 1.329999 | True | False |
+| WETH | 1,407.22 | 353,787.24 | 51 | 353,786.24 | 3,801,064.79 | 903,647.29 | 0.882936 | True | True |
+| wstETH | 1,746.40 | 4,965,121.76 | 43 | 3,435,040.78 | 0.00 | 0.00 | 1.610484 | False | False |
+| rETH | 1,577.51 | 1,898,380.23 | 6 | 1,898,379.23 | 2,022,911.74 | 0.00 | 1.105344 | True | True |
 
-Sum of the bad-debt column = headline `m2.bad_debt` `1063176883446505036433218` (DET-51&#39;s identity).
+Sum of the bad-debt column = headline `m2.bad_debt` `903647290532275042773424` (DET-51&#39;s identity).
 
 Pinned calls (decode the FIRST word):
 
 ```powershell
-# WETH price - expect 0x000000000000000000000000000000000000000000000059484c88c09f61cc00
-(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0xcc5f8102eb670c89a4a3c567c13851260303c24f&#34;,&#34;data&#34;:&#34;0x0fdb11cf&#34;},&#34;0x194963a&#34;]}&#39;).result
-# WETH SP deposits - expect 0x00000000000000000000000000000000000000000005e6e0b6aa3729331bf996
-(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf&#34;,&#34;data&#34;:&#34;0xf71c6940&#34;},&#34;0x194963a&#34;]}&#39;).result
-# wstETH price - expect 0x00000000000000000000000000000000000000000000006fb468b064ac41a724
-(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0xe7aa2ba9e086a379d3beb224098bc634a46e314e&#34;,&#34;data&#34;:&#34;0x0fdb11cf&#34;},&#34;0x194963a&#34;]}&#39;).result
-# wstETH SP deposits - expect 0x0000000000000000000000000000000000000000000503d32c9faec4b434f39f
-(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b&#34;,&#34;data&#34;:&#34;0xf71c6940&#34;},&#34;0x194963a&#34;]}&#39;).result
-# rETH price - expect 0x000000000000000000000000000000000000000000000068fe8e33676e3f9994
-(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0x34f1e9c7dcc279ec70d3c4488eb2d80fba8b7b2b&#34;,&#34;data&#34;:&#34;0x0fdb11cf&#34;},&#34;0x194963a&#34;]}&#39;).result
-# rETH SP deposits - expect 0x00000000000000000000000000000000000000000001545e3853055ea8a01a06
-(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0xd442e41019b7f5c4dd78f50dc03726c446148695&#34;,&#34;data&#34;:&#34;0xf71c6940&#34;},&#34;0x194963a&#34;]}&#39;).result
+# WETH price - expect 0x00000000000000000000000000000000000000000000004c4919be3a99320000
+(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0xcc5f8102eb670c89a4a3c567c13851260303c24f&#34;,&#34;data&#34;:&#34;0x0fdb11cf&#34;},&#34;0x19547ed&#34;]}&#39;).result
+# WETH SP deposits - expect 0x000000000000000000000000000000000000000000004aead835ce9d15f27753
+(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0x5721cbbd64fc7ae3ef44a0a3f9a790a9264cf9bf&#34;,&#34;data&#34;:&#34;0xf71c6940&#34;},&#34;0x19547ed&#34;]}&#39;).result
+# wstETH price - expect 0x00000000000000000000000000000000000000000000005eac1b50dc9f799748
+(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0xe7aa2ba9e086a379d3beb224098bc634a46e314e&#34;,&#34;data&#34;:&#34;0x0fdb11cf&#34;},&#34;0x19547ed&#34;]}&#39;).result
+# wstETH SP deposits - expect 0x000000000000000000000000000000000000000000041b67ca31fffb731fa541
+(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0x9502b7c397e9aa22fe9db7ef7daf21cd2aebe56b&#34;,&#34;data&#34;:&#34;0xf71c6940&#34;},&#34;0x19547ed&#34;]}&#39;).result
+# rETH price - expect 0x000000000000000000000000000000000000000000000055844c6b5f0b0ef7e4
+(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0x34f1e9c7dcc279ec70d3c4488eb2d80fba8b7b2b&#34;,&#34;data&#34;:&#34;0x0fdb11cf&#34;},&#34;0x19547ed&#34;]}&#39;).result
+# rETH SP deposits - expect 0x0000000000000000000000000000000000000000000191ff65fcb191fc69eca5
+(Invoke-RestMethod https://gateway.tenderly.co/public/mainnet -Method Post -ContentType application/json -Body &#39;{&#34;jsonrpc&#34;:&#34;2.0&#34;,&#34;id&#34;:1,&#34;method&#34;:&#34;eth_call&#34;,&#34;params&#34;:[{&#34;to&#34;:&#34;0xd442e41019b7f5c4dd78f50dc03726c446148695&#34;,&#34;data&#34;:&#34;0xf71c6940&#34;},&#34;0x19547ed&#34;]}&#39;).result
 ```
 
 | quantity | value | where it comes from |
 |---|---|---|
-| sp_effective_cell (headline, LP 0) | 14,804,952.95 | Σ branch deposits x (1 - 0) |
-| redemption_capacity (compound) | 391,666.85 | redeemable before the redemption rate passes 0.02 from 0.005018644757149942; binding: fee schedule; 3 redeemable branch(es) |
+| sp_effective_cell (headline, LP 0) | 7,217,289.22 | Σ branch deposits x (1 - 0) |
+| redemption_capacity (compound) | 257,981.08 | redeemable before the redemption rate passes 0.02 from 0.005308080089877814; binding: fee schedule; 3 redeemable branch(es) |
 
 Member-1 cells carry `redemption_capacity = 0, reason = &#34;crash path excluded&#34;`, which is the entry&#39;s own wording.
 
@@ -82,30 +82,29 @@ Member-1 cells carry `redemption_capacity = 0, reason = &#34;crash path excluded
 | quantity | value | where it comes from |
 |---|---|---|
 | m3.forced_sell_volume | 0.00 | zero by construction — no stable node and no GSM (DET-43); base units `0` |
-| m3.exit_depth | 7,375,612.91 | the cell&#39;s own venue set, DET-35 |
+| m3.exit_depth | 3,374,239.20 | the cell&#39;s own venue set, DET-35 |
 | m3.ratio | 0 | forced_sell ÷ exit_depth |
 
 ## 4. The pinned reads to reproduce
 
-**Every call below is a pinned read at `run_block` 26515002** — the same block the bundle was assembled at (R-13). Pin the block inside the JSON-RPC body; a `tag` query parameter is silently ignored by some proxies (P-3.39).
+**Every call below is a pinned read at `run_block` 26560493** — the same block the bundle was assembled at (R-13). Pin the block inside the JSON-RPC body; a `tag` query parameter is silently ignored by some proxies (P-3.39).
 
 **Decoding note.** Pools compiled with old Vyper (0.2.8 and earlier) return a padded buffer rather than a single word — LUSD&#39;s `0xed279fdd` answers `get_dy` with ~4 KB. **Decode the first 32-byte word**; the rest is padding. Verified by the analyst on 2026-09-13, whose first word matched this sheet to the wei.
 
-The depth m3 divides by is the sum over K-subset(0.90) = 2 pools. On each, call `get_dy` with the recorded `dx` — **`i` and `j` are the recorded argument values, not placeholders** — and check the implied marginal price sits at 1 − s = 0.98 ± ε:
+The depth m3 divides by is the sum over K-subset(0.90) = 1 pools. On each, call `get_dy` with the recorded `dx` — **`i` and `j` are the recorded argument values, not placeholders** — and check the implied marginal price sits at 1 − s = 0.98 ± ε:
 
-- `0x7ed17e037b7d88a8270c89b3afa9c38e5218f12b` → `get_dy(i=0, j=1, dx=350714787432322586125161)` = 347743221007384826302548; implied 0.98002671751896162 (within ε: True)
-- `0xefc6516323fbd28e80b85a497b65a86243a54b3e` → `get_dy(i=0, j=1, dx=7628428763292054789703909)` = 7607955316951; implied 0.9800733849644739579971200926 (within ε: True)
+- `0xefc6516323fbd28e80b85a497b65a86243a54b3e` → `get_dy(i=0, j=1, dx=3656023295815227455297997)` = 3642361770654; implied 0.9800996082550934322522425805 (within ε: True)
 
 ## 5. Assumptions carried on this artifact
 
 - **absorption** — absorption is each branch&#39;s own Stability Pool, not a sale: a trove below the branch MCR is offset against that pool as far as it covers the debt (debt burned, collateral up to debt plus the pool penalty paid to depositors) and the remainder is REDISTRIBUTED pro rata by collateral onto the branch&#39;s other troves; no capacity crosses branches. BOLD is therefore exempt from the sell-side bound (DET-52), and the LP axis haircuts every branch&#39;s pool deposits (DET-51 per branch).
 - **bad_debt_definition** — bad_debt = the redistributed parts&#39; own shortfall below 100% CR, summed over branches (DET-51&#39;s identity), plus the shortfall of a branch&#39;s last trove where every trove of the branch is below MCR (it cannot be closed)
-- **engagement_thresholds** — collateral-price shocks that first engage each branch - WETH: first liquidation -7.15% (min ICR 1.1847), safety restrictions already below (TCR 1.4391), shutdown -23.56%; wstETH: first liquidation -8.76% (min ICR 1.3152), safety restrictions -46.90% (TCR 3.0135), shutdown -60.18%; rETH: first liquidation -11.82% (min ICR 1.3609), safety restrictions -39.13% (TCR 2.6286), shutdown -54.35%
-- **m2_curves** — {&#39;0.88&#39;: {&#39;0.005&#39;: 5086948064815404081175641, &#39;0.01&#39;: 6119050997606561442469744, &#39;0.02&#39;: 6941982100077971933241081, &#39;0.05&#39;: 7726613432197662428818005}, &#39;0.93&#39;: {&#39;0.005&#39;: 5450755895666307167395046, &#39;0.01&#39;: 6521973788982271268386485, &#39;0.02&#39;: 7375612905433197680276345, &#39;0.05&#39;: 8189257181672161472871198}, &#39;0.97&#39;: {&#39;0.005&#39;: 5741599494078176185819824, &#39;0.01&#39;: 6844086112389946273557194, &#39;0.02&#39;: 7720512900302282851508511, &#39;0.05&#39;: 8560057305122944273385440}}
+- **engagement_thresholds** — collateral-price shocks that first engage each branch - WETH: first liquidation -5.01% (min ICR 1.1580), safety restrictions -12.79% (TCR 1.7200), shutdown -36.05%; wstETH: first liquidation -15.44% (min ICR 1.4190), safety restrictions -39.95% (TCR 2.6643), shutdown -54.96%; rETH: first liquidation -7.03% (min ICR 1.2908), safety restrictions -25.23% (TCR 2.1400), shutdown -43.93%
+- **m2_curves** — {&#39;0.88&#39;: {&#39;0.005&#39;: 2221381386046383510122374, &#39;0.01&#39;: 2758266424410089413493800, &#39;0.02&#39;: 3172870094486500368011538, &#39;0.05&#39;: 3555023047457923126772349}, &#39;0.93&#39;: {&#39;0.005&#39;: 2397647811440278962329767, &#39;0.01&#39;: 2951112450608905103512038, &#39;0.02&#39;: 3374239202571081195915061, &#39;0.05&#39;: 3770813736471950128020598}, &#39;0.97&#39;: {&#39;0.005&#39;: 2534650504101380664470962, &#39;0.01&#39;: 3102066838134790162990092, &#39;0.02&#39;: 3536055468392276583563670, &#39;0.05&#39;: 3942667752271366887899513}}
 - **oracle_assumption** — instant observation: each branch&#39;s price at run_block is its PriceFeed fetchPrice() simulation, shocked; an oracle failure shuts the branch down on chain and is out of scope here (memo §7.3)
 - **structural_insulation** — structurally insulated; exposed through exit venues only
 </pre>
-<p class="meta">The raw dump cited above is not committed to the repository; it can be regenerated from any Ethereum archive node by repeating the listed reads at block 26515002.</p>
+<p class="meta">The raw dump cited above is not committed to the repository; it can be regenerated from any Ethereum archive node by repeating the listed reads at block 26560493.</p>
 
 </main>
 </body>
