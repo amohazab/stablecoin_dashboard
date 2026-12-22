@@ -70,6 +70,9 @@ Status: DONE (opened 2026-11-29, P-12.01; closed P-12.08)
 ## Step 13 — USDS / DAI (Sky)
 Status: OPEN (opened 2026-11-29, P-13.01)
 
+## Step 14 — RLUSD; archetype #3, second token
+Status: OPEN (opened 2026-12-22, P-14.01)
+
 ## P-3.01 — Block 0.1 anomaly dispositions; Python stack ruling; checksum task
 - **Date:** 2026-09-03
 - **Type:** flag-disposition
@@ -13034,3 +13037,67 @@ Status: OPEN (opened 2026-11-29, P-13.01)
   `out/report/USDS/26524140/manifest.json`, `PROGRESS.md`.
 - **Follow-ups spawned:** the earlier queue stands (writer input for the not-analysed share; the record's model field;
   GHO's links; role holders; the CDP USDT rows).
+
+## P-14.01 — Step 14 opened: RLUSD as the second archetype-#3 token; the Inventory
+
+- **Date:** 2026-12-22
+- **Type:** verification
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on f2f1d48535a926bfed87f3fa92f249a28cb1193d63bd1efdd18de282ad722992 (review call 2 REVISE applied under the standing ruling, P-13.02)
+- **Content:**
+  **AMIN (kickoff; session log `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl` line 11):** "NEW TOKEN: RLUSD (Ripple
+  USD), through the /round loop, the way USDtb went (P-12.01 to P-12.08)." Ethereum mainnet only; archetype #3, memo
+  #3 deltas only (Q39); rounds RL1 to RL7; "PROGRESS: open Step 14 (P-14.01 onward). Steps 11 to 13 stay as they are."
+  Gates: the four, with the kickoff's list ruled in advance (read-back §0). Opened at `71473cf`: tree clean, ruff
+  clean, suite 532 passed and 4 failed (below).
+  **INVENTORY** `out/reports/step14-RL1-readback.md`; researcher `out/reports/step11-research-rlusd-inv-1.md`
+  (`20ca5831…`); evidence under `out/research/RLUSD/` (gitignored), every chain fact at block **26685160**
+  (2026-12-22T09:52:23Z). Every figure below is printed by `figures_rl1.py` into `figures-26685160.json`
+  (`3c007c0c3284e117`; rounded once, half-up) and rendered by `tools/render_figures.py`.
+  **TOKEN:** `0x8292bb45bf1ee4d140127049757c2e0ff06317ed` confirmed by reads (the USDe sheet's address); UUPS proxy,
+  implementation `StablecoinUpgradeableV2` `0x9747a0d2…fa9e` (2 upgrades, the last at block 23300630). Roles:
+  DEFAULT_ADMIN and UPGRADER each a Ripple `MultiSign` (11 signers, weights summing 26, quorum 7); MINTER: a MultiSign
+  (quorum 2 of 31) and the Wormhole NttManager `0x2a71…e938` (burning mode); BURNER: 14 holders (13 MultiSigns and the
+  NttManager); PAUSER and CLAWBACKER: one MultiSign (quorum 2 of 22). All 18 holders have code, every signer has none;
+  no timelock. `mint` has no limit or collateral argument; `clawback(from, value)` burns any balance unconditionally.
+  222 accounts frozen; 3 clawbacks, 40.81M in all. No on-chain mint-against-collateral or redemption path; no escrow
+  (NTT burns on exit). Supply 2,343,747,281; the Mint and Burn logs replay to it exactly. XRP Ledger issuance and the
+  supply on other networks: not read.
+  **RESERVE** (issuer; BPM LLP then Deloitte & Touche LLP, AICPA examination, two report dates a month at 5:00pm
+  Eastern; agent-fetched): 23 reports, 46 report dates, the newest 2026-10-30 (signed 2026-11-23): units
+  2,431,297,558; reserves 2,563,810,766 = Treasury bills 1,791,207,637 + money market funds 379,268,055 + cash
+  deposits 393,335,074; ratio 105.45%; frozen units 40,845,373. Ratio over all dates 103.33% to 108.18%. **No
+  per-chain split, no Ethereum-only figure and no surplus line in any report.** Terms: Customers only, suspension at
+  the issuer's discretion, no right to the Reserve.
+  **WHAT THE PIPELINE CAN CHECK:** `totalSupply()` at each report date's as-of block (46 of 46 timestamp proofs hold)
+  has no examined Ethereum figure to equal: memo #3 §2's as-of check has no comparand (a gate question). Mainnet
+  supply is below the aggregate at 46 of 46 dates; Ethereum's share 46.43% to 89.07%, 69.52% at 2026-10-30.
+  **LIQUIDITY:** 1 Curve pool clears the floor, USDC/RLUSD `0xd001…a186` (32.33M; the other pools total $4,100);
+  off-venue 62.4%, so T-02 fires at Level 1; Chainlink `RLUSD / USD` answers 1.000068, reference only.
+  **FIT:** memo #3 §1 passes clause by clause; no new archetype. **CONFLICTS** (P-11.08): C1–C7, read-back §6.
+  **REFERENCE POINT:** largest 7-day fall of mainnet supply in the trailing year 17.85% (blocks 25236049 → 25286449).
+  **SIDE LINE:** no USDtb and no USDS monthly task is registered in Task Scheduler, so neither chain ran on its day,
+  2026-12-06 or 2026-12-07; weekly runs fetched Webacy for both. No chain run, no fix.
+  **OPEN FOR THE GATE FILE (RL2):** the as-of check, the two unkeyable identities, the headline's denominator, the
+  stress rows for a three-line reserve, the chain list without amounts (read-back §9).
+  **IMPLEMENTER DEFAULTS:** inventory reads are not a pipeline run; New York time by the US daylight rule (no tzdata);
+  holders from Ethplorer as pointer, verdict on chain; a clawback is a burn from a non-burner.
+  **REVIEWER DECISIONS, overrulable by Amin:** the four failing tests (T-16 date drift) are fixed by the Builder first
+  in RL2, their date pinned to the date their expected values were recorded, no expected value changed (P-11.05 ruling
+  3; convention 6); memo #3 §8 (c)'s chain list is an instance row keyed from the reports' network list, not a gate
+  question (P-11.09); CLAWBACKER and UPGRADER are instance rows of §8 (h) / T-35 in the sheet, not a memo change
+  (USDtb's sheet, P-12.02).
+  **AS-COUNTED.** Builder: the first read-back gave the figures file's sha as `39a6d788` (it was regenerated after,
+  adding the suite counts and the upgrade block); it cited memo #3 without path and line; the first entry left out the
+  AS-COUNTED and REVIEWER DECISIONS lines and pointed TOKENS at the read-back; the fall's window was given as typed
+  dates with no evidence, replaced by its blocks at review call 2. Design layer: none.
+  **PROOFS:** suite 532 passed, 4 failed (orient run, no tracked file changed since; the failures fixed in RL2 by
+  reviewer decision); ruff clean; `git status --short` shows no tracked change but `PROGRESS.md`; stored bundles,
+  trees, stress files and the seven tokens' mirrors byte-identical.
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T09:46:05Z`, read 10:12:40Z): claude-opus-5-5: 89 msgs, input
+  182, output 74,489, cache write 290,237, cache read 13,467,036 · claude-sonnet-5-5: 87 msgs, input 174, output
+  70,202, cache write 274,635, cache read 13,664,313. Researcher 277,422; review call 1 63,470 agent tokens.
+- **Artifacts:** `PROGRESS.md` (the `## Step 14` heading and this entry). Untracked: the Inventory, the research
+  report, `out/research/RLUSD/`.
+- **Follow-ups spawned:** the memo #3 delta and sheet drafts with one gate file (RL2); T-29 is due 2026-12-29 on the
+  2026-10-30 report; Amin: register the USDtb and USDS tasks; the date-pinned tests and the T-16 refresh queue (RL2);
+  Step 13's status line reads OPEN, left by the kickoff's words.
