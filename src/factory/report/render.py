@@ -1053,6 +1053,8 @@ def render_balance(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     def label(fid: str) -> str:
         if fid in sw["row_labels"]:
             return sw["row_labels"][fid]
+        if fid.startswith("mech.zero."):                  # A-82: the instance's own label
+            return label("mech.near." + fid[len("mech.zero."):])
         if fid.startswith("mech.near."):
             key = fid[len("mech.near."):]
             nn = sw["near_names"]

@@ -233,6 +233,8 @@ class Config:
     usds_reference_feeds: tuple[dict, ...] = ()
     usds_por_feeds: tuple[dict, ...] = ()
     lookthrough: tuple[dict, ...] = ()                       # FR-U24 (P-13.06)
+    # P-15.03 (A-82): dated per-ilk ceilings for a prior bundle that predates `ceilings`
+    ledger_baseline: tuple[dict, ...] = ()
 
     def root(self, root_id: str) -> Root:
         if root_id not in self.roots:
@@ -537,6 +539,8 @@ def load(config_dir: Path, token: str) -> Config:
                                for c in labels_raw.get("class_node", [])},
                   usds_reference_feeds=tuple(roots_raw.get("usds_reference_feed", [])),
                   usds_por_feeds=tuple(roots_raw.get("usds_por_feed", [])),
+                  ledger_baseline=tuple(dict(r, date=_date(r["date"]))
+                                        for r in roots_raw.get("ledger_baseline", [])),
                   lookthrough=tuple(dict(r, address=r["address"].lower())
                                     for r in labels_raw.get("lookthrough", [])),
                   sell_side=sell_side,

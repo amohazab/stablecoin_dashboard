@@ -377,8 +377,8 @@ def build(repo: pathlib.Path, token: str, client=None, extra_fired: tuple = (),
                                         gate)
     elif b.balance_sheet is not None:        # archetype #4 (Step 13)
         from factory.report import balance_table
-        from factory.validate.harness import balance_sheet_near_bound
-        gate = {"DET-61": {k: str(x) for k, x in balance_sheet_near_bound(b).items()}}
+        from factory.validate.harness import balance_sheet_det61_gate
+        gate = {"DET-61": balance_sheet_det61_gate(b)}
         rows = balance_table.build_rows(bundle_j, tree_j, stress_j, mirror_j, template_j,
                                         gate)
     elif b.synthetic is not None:            # archetype #2 (P-10.10)

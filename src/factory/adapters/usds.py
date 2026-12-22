@@ -261,6 +261,19 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
                    "total_assets": int(x[2].one()), "ilk": _s32(x[3].one()),
                    "usds_balance": int(x[4].one())}, [y.provenance for y in x])
 
+    # ---- the ceilings memo #4 §8 (c)/(d) read (P-15.03, A-82) --------------------------------
+    # Each registry ilk's ceiling: the larger of its vat `line` and its auto-line maximum, and
+    # for lockstake (stUSDS's `ilk()`) `stUSDS.line()`. An ilk counts in DET-63 when its debt
+    # or its ceiling is non-zero.
+    rest = [i for i in names if i not in with_debt]
+    ar = _req(rpc.read([Call(al, "ilks(bytes32)", ("uint256",) * 5, (_b32(i),)) for i in rest])) \
+        if rest else []
+    al_max = {i: int(r.value[0]) for i, r in zip(with_debt, a, strict=True)} \
+        | {i: int(r.value[0]) for i, r in zip(rest, ar, strict=True)}
+    lockstake = _s32(x[3].one())
+    ceilings = {i: (int(x[0].one()) if i == lockstake else max(state[i]["line"], al_max[i]))
+                for i in names}
+
     # ---- FR-U11: escrows ---------------------------------------------------------------------
     esc_keys = sorted(k for k in E if k.endswith("_ESCROW")) + ["USDS_OFT"]
     esc = {}
@@ -535,6 +548,16 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
                   "mom_owner": _one(v["owner"] for v in moms.values())}
     from factory.run import static_metadata_of
     first_run = is_first_run(_BUNDLES, "USDS")
+    # A-82 (P-15.03): the ilks wound down since the prior run, recorded for the page; DET-63
+    # recomputes the same comparison and fires on it
+    wound = []
+    if not first_run:
+        from factory import ledger
+        pr = load_prior(_BUNDLES, "USDS", rb)
+        if pr is not None and pr.balance_sheet is not None:
+            pc = ledger.prior_ceilings(pr.balance_sheet, pr.header.run_block, cfg.ledger_baseline)
+            if pc is not None:
+                wound = ledger.compare(pr.balance_sheet.ilks, pc, ilks, ceilings)["wound_down"]
     bundle = Bundle(
         header=Header(token="USDS", run_block=rb, block_timestamp=rpc.block_timestamp,
                       run_start_time=rpc.run_start_time, first_run=first_run,
@@ -546,7 +569,7 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
         supply=supply, nodes=[], oracle_rows=[], redemption_paths=[redemption],
         admin_surface=admin, lend_markets=[], pools=pool_rows, pool_detectors=detectors,
         offvenue_share=off, static_metadata=static_metadata_of(cfg),
-        counts=Counts(mint_market_count=len([i for i in ilks if i.debt]),
+        counts=Counts(mint_market_count=len([i for i in ilks if i.debt or ceilings[i.ilk]]),
                       lend_market_count=cfg.lend.market_count_field,
                       below_floor_pool_count=below,
                       lend_market_count_note="no lend markets in this archetype",
@@ -556,7 +579,8 @@ def build(cfg, rpc, repo, http_get=catalog_get, pointer=None) -> dict:
         balance_sheet=BalanceSheetBlock(reads=dict(sorted(R.items())), vat_debt=vat_debt,
                                         vice=vice, ilks=ilks, psm_tin=tin, psm_tout=tout,
                                         psm_pocket_gem=int(pb[0].one()),
-                                        comparands=comparands))
+                                        comparands=comparands, ceilings=ceilings,
+                                        wound_down=wound))
     return {"bundle": bundle, "raw": raw, "seconds": time.perf_counter() - t0}
 
 

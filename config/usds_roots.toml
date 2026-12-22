@@ -100,3 +100,100 @@ found_at_block = 26522820
 date = 2026-11-29
 method = "pool_list walk at freeze time: pool_count() = 49, the pool appears at exactly one index (0); remove_pool fills a freed slot with the last pool, so index 0 moves only if 3pool is removed"
 member_coins = ["0x6b175474e89094c44da98b954eedeac495271d0f", "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "0xdac17f958d2ee523a2206206994597c13d831ec7"]
+
+# P-15.03 (gate 15 B; A-82): DET-63's prior-run ceilings for the first run after A-82, whose
+# prior bundle (block 26524140) predates `ceilings`. Each ceiling is in rad, read at that block
+# (vat `line`; the auto-line maximum is zero for WBTC-B). Analyst input with a date; used
+# only while the prior bundle carries no `ceilings`.
+[[ledger_baseline]]
+ilk = "ALLOCATOR-INTERVAL-A"
+block = 26524140
+ceiling_rad = "10000000000000000000000000000000000000000000000000000"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) at block 26524140"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "ALLOCATOR-PATTERN-A"
+block = 26524140
+ceiling_rad = "50000000000000000000000000000000000000000000000000000"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) at block 26524140"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "TELEPORT-FW-A"
+block = 26524140
+ceiling_rad = "2100000000000000000000000000000000000000000000000000"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) at block 26524140"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "WBTC-B"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) at block 26524140"
+date = 2026-12-23
+
+# P-15.03 review call 1 (reviewer decision): every ilk whose ceiling read zero at block 26524140 with
+# debt outstanding, so its wind-down before the next promoted bundle is T-40, not T-12.
+[[ledger_baseline]]
+ilk = "ETH-A"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "ETH-B"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "ETH-C"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "WBTC-A"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "WBTC-C"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "WSTETH-A"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "WSTETH-B"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "RWA004-A"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23
+
+[[ledger_baseline]]
+ilk = "RWA005-A"
+block = 26524140
+ceiling_rad = "0"
+source = "Step 15 M2 trace (out/research/usds/m2/trace-26688651.json), vat ilks(bytes32) line and auto-line ilks(bytes32) maximum at block 26524140, both zero"
+date = 2026-12-23

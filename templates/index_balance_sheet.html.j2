@@ -135,8 +135,10 @@
 <p class="meta">{{ sw.near_line.format(thr=c('mech.near.threshold')) }}</p>
 <table class="striped"><tr><th>instance</th><th class="num">value ÷ bound</th></tr>
 {% for f in ids('mech.near.') if f != 'mech.near.threshold' %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ c(f) }}</td></tr>
+{% endfor %}{% for f in ids('mech.zero.') %}<tr><td title="{{ f }}">{{ label(f) }}</td><td class="num">{{ sw.zero_ceiling.format(debt=c(f)) }}</td></tr>
 {% endfor %}</table>
-</details>
+{% for f in ids('ledger.wound_down') %}<p class="meta" title="{{ f }}">{{ sw.wound_down.format(ilks=v(f)) }}</p>
+{% endfor %}</details>
 
 <details id="tree-nodes"><summary>{{ sw.summaries.categories }}</summary>
 <table class="striped"><tr><th>node</th><th>sleeve</th><th>label</th><th>note</th><th class="num">counted value (DAI)</th><th class="num">share of backing</th></tr>

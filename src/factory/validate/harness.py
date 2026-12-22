@@ -36,6 +36,7 @@ TRIGGER_TABLE: dict[str, int] = {
     "T-31": 3,                      # A-63 (P-11.15): a run halted before its report stage
     "T-32": 1, "T-33": 3, "T-34": 2, "T-35": 1,   # A-66 (gate 10): archetype #3
     "T-36": 1, "T-37": 1, "T-38": 3, "T-39": 1,   # A-72 (gate 12): archetype #4
+    "T-40": 1,                      # A-82 (gate 15): a ledger class wound down
 }
 
 # The printed table's `section` column (where a flag renders), mirrored for DET-12 S0
@@ -51,6 +52,7 @@ TRIGGER_SECTION: dict[str, str] = {
     "T-28": "—", "T-29": "verifiability", "T-30": "verifiability", "T-31": "—",
     "T-32": "supply", "T-33": "—", "T-34": "—", "T-35": "header",
     "T-36": "mechanism state", "T-37": "exit liquidity", "T-38": "—", "T-39": "header",
+    "T-40": "verifiability",
 }
 
 STALENESS_LIMIT_DAYS = 92  # R-1
@@ -536,8 +538,8 @@ def det_61(b: Bundle, ctx) -> tuple[str, int] | None:
         return ("T-07", 1) if det61_figures(b)["fires"] else None
     if getattr(b, "balance_sheet", None) is not None:                 # A-74 (memo #4 §8(d))
         thr = Decimal(str(ctx["sheet"].get("near_bound_threshold", 0.80)))
-        return ("T-07", 1) if any(u >= thr for u in
-                                  balance_sheet_near_bound(b).values()) else None
+        near = any(u >= thr for u in balance_sheet_near_bound(b).values())
+        return ("T-07", 1) if near or balance_sheet_zero_ceilings(b) else None
     thr = Decimal(str(ctx["sheet"].get("near_bound_threshold", 0.80)))
     for op in b.stabilizer.operations:
         if op.utilization is not None and op.utilization >= thr:
@@ -551,7 +553,8 @@ def balance_sheet_near_bound(b: Bundle) -> dict[str, Decimal]:
     """A-74 (memo #4 §8 (d); gate 12 question 15): the four instances, u = value / bound -
     the swap module's and each allocator's debt over its auto-line `line`, lockstake debt
     over `stUSDS.line()`, and the surplus buffer over `khump` (both negative). An instance
-    whose bound reads zero is not computed (no bound to be near)."""
+    whose bound reads zero is not divided: with debt outstanding it is in
+    `balance_sheet_zero_ceilings` (A-82), else it is not computed."""
     r = {k: v.value for k, v in b.balance_sheet.reads.items()}
     by = {i.ilk: i for i in b.balance_sheet.ilks}
     out: dict[str, Decimal] = {}
@@ -566,6 +569,30 @@ def balance_sheet_near_bound(b: Bundle) -> dict[str, Decimal]:
     if buf["khump"] < 0 and buf["buffer"] < 0:
         out["surplus_buffer"] = Decimal(buf["buffer"]) / Decimal(buf["khump"])
     return out
+
+
+def balance_sheet_zero_ceilings(b: Bundle) -> dict[str, int]:
+    """A-82 (memo #4 §8 (d) as amended at gate 15): the instances whose bound reads zero while
+    their debt is outstanding, `{name: debt in rad}`. Not divided and no error: each counts as
+    over the bound (T-07, Level 1), printed "ceiling zero, <debt> outstanding"."""
+    r = {k: v.value for k, v in b.balance_sheet.reads.items()}
+    by = {i.ilk: i for i in b.balance_sheet.ilks}
+    out: dict[str, int] = {}
+    for ilk, row in r["FR-U08"].items():
+        cls = by[ilk].registry_class if ilk in by else None
+        if cls in (5, 6) and not row["line"] and by[ilk].debt:
+            out[f"auto_line_{ilk}"] = by[ilk].debt
+    st = r["FR-U10"]
+    if not st["line_rad"] and st["ilk"] in by and by[st["ilk"]].debt:
+        out["stusds_line"] = by[st["ilk"]].debt
+    return out
+
+
+def balance_sheet_det61_gate(b: Bundle) -> dict[str, str]:
+    """The page's DET-61 values (A-77, A-82): each ratio, and `zero_<name>` = the debt (rad)
+    of an instance whose ceiling reads zero."""
+    return ({k: str(x) for k, x in balance_sheet_near_bound(b).items()}
+            | {f"zero_{k}": str(d) for k, d in balance_sheet_zero_ceilings(b).items()})
 
 
 def near_bound_figures(b: Bundle, thr: Decimal = Decimal("0.80")) -> dict:
@@ -630,6 +657,8 @@ def det_63(b: Bundle, ctx) -> tuple[str, int] | None:
         if len(b.branched.contract_set) != len(seen.contract_set):
             return ("T-15", 3)
         return None
+    if getattr(b, "balance_sheet", None) is not None:
+        return det63_ledger(b, ctx)
     prior = ctx["prior_bundle"].counts.mint_market_count
     now = b.counts.mint_market_count
     if now > prior:
@@ -638,6 +667,34 @@ def det_63(b: Bundle, ctx) -> tuple[str, int] | None:
         return ("T-12", 2)
     return None
 
+
+
+def det63_ledger(b: Bundle, ctx) -> tuple[str, int] | None:
+    """A-82 (memo #4 §8 (c), gate 15 B): USDS's ilk sets by name (`factory.ledger`). A counted
+    name now absent whose ceiling was zero at the prior run and whose debt is now zero -> T-40
+    (Level 1, wound down); any other absence -> T-12 (Level 2); a new name -> T-06.
+    REVIEWER DECISION (P-15.03 (c), overrulable by Amin): one trigger per run, T-12 before T-06
+    before T-40: an addition is flagged only by its trigger, while a wind-down is also printed
+    from the bundle's `wound_down`, so T-06 goes first and both stay visible."""
+    from factory import ledger
+    prior = ctx["prior_bundle"]
+    if prior.balance_sheet is None:
+        raise Level3("DET-63: the prior bundle carries no balance sheet")
+    pc = ledger.prior_ceilings(prior.balance_sheet, prior.header.run_block,
+                               ctx.get("ledger_baseline", ()))
+    if pc is None:
+        raise Level3(f"DET-63: no ceilings for the prior run at block {prior.header.run_block} "
+                     "(no bundle field, no [[ledger_baseline]] row)")
+    d = ledger.compare(prior.balance_sheet.ilks, pc, b.balance_sheet.ilks,
+                       b.balance_sheet.ceilings or {})
+    if d["wound_down"] != (b.balance_sheet.wound_down or []):
+        raise Level3(f"DET-63: the bundle's wound_down {b.balance_sheet.wound_down} is not "
+                     f"the comparison's {d['wound_down']}")
+    if d["removed"]:
+        return ("T-12", 2)
+    if d["added"]:
+        return ("T-06", 1)
+    return ("T-40", 1) if d["wound_down"] else None
 
 
 # --- DET-62 confirmation legs (P-3.19 / P-3.39) ------------------------------
@@ -3074,7 +3131,7 @@ def det_84(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
     if b.reserve is not None:            # A-69: DET-61's bound, from its owner
         sources["gate"] = {"DET-61": {"reserve_ratio_bound": str(RESERVE_RATIO_MIN)}}
     if b.balance_sheet is not None:      # A-77: DET-61's four instances, from their owner
-        sources["gate"] = {"DET-61": {k: str(x) for k, x in balance_sheet_near_bound(b).items()}}
+        sources["gate"] = {"DET-61": balance_sheet_det61_gate(b)}
     if b.synthetic is not None:          # P-10.10: DET-90's figures, replayed by their owner
         sources["gate"] = _json.loads(_json.dumps(
             {"DET-90": det90_figures(b, {"label_rows": page["label_rows"]}),

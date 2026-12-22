@@ -13599,3 +13599,86 @@ Status: OPEN (opened 2026-12-22, P-15.01)
   cache read 1,044,542.
 - **Artifacts:** `src/factory/run.py`, `tests/test_crvusd_admin.py`, `PROGRESS.md` (this entry).
 - **Follow-ups spawned:** M2 (USDS, gate 15: B).
+
+## P-15.03 — USDS: a wound-down ilk is a Level-1 notice; a zero ceiling counts as over the bound (gate 15: B)
+
+- **Date:** 2026-12-23
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (gate 15: B, with his §8 (d) ruling, session log `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl`
+  line 7131; standing /round ruling, P-11.04); reviewed by design-reviewer on bc0dadd618d7cd88168611947bfbfc724711fdf4022a1d5563467fb70cf9ad87 (review call 2 REVISE applied
+  under the standing ruling, P-13.02)
+- **Content:**
+  **P-15.02 APPENDED** at `b3afe7e`, pushed: confirmed draft
+  `effe897077d7f82ac2606019fb083e5c3782863dd147371a6a5557d72ab3c47f`; the appended text and the slice both
+  `1cd0d6b85c59cd5f1028fa222352cb137d5a6bb7f8d6f929d4f264d96dd51067`; suite 548 passed, ruff clean, last before the
+  commit (session log `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl` line 8460).
+  **FACT** (`out/reports/step15-M2-readback.md`): WBTC-B left USDS's ledger count. Its ceiling had been zero since
+  block 20534310 (2024-08-15), and its last debt was liquidated at block 26564433 (2026-12-05); it was 0.0015% of
+  backing at 26524140. Under the signed rule it is T-12, Level 2, and the 7 January run would halt. 10 more ilks
+  (405,506,187 USD) have a zero ceiling and debt outstanding. The code counted debt only; the signed rule counts debt
+  or ceiling (22 at 26524140, not the stored 19). Lockstake's vat `line` and `stUSDS.line()` both read zero at
+  26688651, against memo #4 §8 (d)'s "the ilk's own vat `line` tracks the debt" (flag). Review calls 1 (REVISE) and 2
+  (GATE 15) on the read-back.
+  **GATE 15** (`out/reports/step11-gate-15.md`): A, B, C; recommended B. **AMIN, verbatim:** "gate 15: B. One ruling
+  ahead of the rehearsal, on the flag you raised: where a near-bound instance has a zero ceiling and debt outstanding
+  (lockstake now), do not divide and do not error. It counts as over the bound: T-07 at Level 1, printed as "ceiling
+  zero, <debt> outstanding", with no ratio. Write that into memo #4 §8 (d) in the same signed edit, correct the
+  lockstake parenthetical there to what the chain shows now (dated), and show me both sentences in the read-back. No
+  second gate for this. If anything else halts in the rehearsal, stop and tell me."
+  **APPLIED** (texts S1–S7, `out/reports/step15-M2-signed.md`, rendered from the figures file): memo #4 §8 (c) the
+  wind-down clause, §8 (d) the lockstake parenthetical and the zero-ceiling sentence, its trigger table's T-40 row
+  (memo `d8b17fba` → `21a667a2`); the USDS sheet's (c) (`3d51d247` → `16527d69`); rubric T-40 and A-82 (A-82 also
+  amends A-74's "not computed" clause and points its parenthetical to §8 (d)); header stamps; mirror `f064b914`; one
+  `intake_trigger`.
+  **CODE:** `factory/ledger.py` compares ilk sets by name (debt or ceiling). The adapter stores each registry ilk's
+  `ceilings` (vat `line` or auto-line maximum; `stUSDS.line()` for lockstake), its count uses debt or ceiling, and it
+  records `wound_down`. `det63_ledger` stops if the bundle's `wound_down` differs from its own comparison, and
+  otherwise fires a single trigger: T-12, then T-06, then T-40. `PriorBundle.balance_sheet` carries the prior ilks and
+  ceilings. 13 dated `[[ledger_baseline]]` rows (block 26524140: the 3 line-only ilks, and 10 ilks whose ceiling read
+  zero, WBTC-B among them) stand in for a prior bundle without ceilings. DET-61's `balance_sheet_zero_ceilings` fires
+  T-07 with no ratio. The page prints the `mech.zero.*` row and the wound-down line from wording. New bundle fields
+  are left out of serialisation when absent, so stored bundles keep their bytes. T-40 is in the trigger tables.
+  **IMPLEMENTER DEFAULTS:** the debt printed through the page's token format; the zero-ceiling row sits after the
+  surplus buffer row, where the live page has it before (layout only); the wound-down ilk named on the page from the
+  bundle, because the replay reads the bundle only.
+  **REHEARSAL** (throwaway copy, no `.env`; evidence `out/research/usds/m2/rehearsal/`): USDS at block 26689153: run
+  24/24, tree 11/11, stress 8/8; no halt. Report dry build: not passing DET-79, DET-80, LLM-01, LLM-02, LLM-03,
+  LLM-04, LLM-05, LLM-06, DET-85, all from running offline. Triggers T-07 L1 (DET-61), T-40 L1 (DET-63), T-36 L1
+  (DET-95), T-02 L1 (DET-32), T-28 L2 (DET-79), T-28 L1 (DET-80); at the published run T-07 L1 (DET-61), T-36 L1
+  (DET-95), T-02 L1 (DET-32), T-28 L1 (DET-80). New: T-28 L2 (DET-79), T-40 L1 (DET-63) (DET-79's is the offline empty
+  slot, as in P-15.01); gone: none. T-07 now fires on lockstake's zero ceiling; at the published run it fired on
+  lockstake's ratio 0.84. **PAGE:** "ceiling zero, 79.3M outstanding" on the lockstake row; "WBTC-B wound down:
+  ceiling zero, debt repaid or liquidated".
+  **FACT, for 7 January:** lockstake's `stUSDS.line()` read 190,000,000 at 26524140, not zero, so if its debt
+  (158,945,010 at 26524140, 79,261,995 at 26688651) reaches zero before the 7 January run, DET-63 fires T-12 (Level 2)
+  as signed and the run halts (gate (c)); so does any ilk whose ceiling is set to zero between runs.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) the debt-or-ceiling count compared by name, decided before the gate
+  and applying under every option (gate file; kickoff M2 item 2, first branch). (b) The baseline covers every ilk
+  whose ceiling read zero at 26524140 with debt outstanding, not only the four rows the gate file named, so their
+  wind-down before the next promoted bundle is T-40, not T-12 (P-10.09). (c) A single DET-63 trigger per run, T-12
+  then T-06 then T-40: a wind-down is also printed from `wound_down`, an addition only by its trigger (A-67's route).
+  **AS-COUNTED (Builder):** read-back call 1 / call 2: the read-back said a Level-2 run promotes its bundle
+  (`harness.py:4554` raises); option C's February outcome rested on it; text 6 read a research file at runtime; the §8
+  (d) parenthetical was applied without checking the trace; option A changed a rubric computation by a config row;
+  option B left out the sheet edit and the rubric row; quoted documents carried no path; the first M2 rehearsal
+  stopped in this round's code (`PriorBundle` had no `balance_sheet`); the first draft named the session log without
+  its file. Entry call 1: REVISE 1–4 (nine baseline rows missing, DET-63's trigger order, items (a)–(g), the suite
+  before the changes); entry call 2: the order sentence contradicted itself, and the docstring named a reviewer
+  decision as an implementer default.
+  **AS-COUNTED (design layer):** read-back call 1 passed the `run.py:788` citation without reading `run_harness`;
+  read-back call 2 passed the gate file's four-row baseline without checking it against the zero-ceiling ilks with
+  debt at 26524140.
+  **PROOFS:** suite 553 passed (log `out/research/usds/m2/suite.log`), ruff clean, after the trigger-table pins moved
+  from 39 to 40 rows (`tests/test_b12.py`, `tests/test_halt.py`); new `tests/test_ledger_a82.py`. No stored bundle,
+  tree or stress file changed. Not published: the 7 January scheduled run publishes.
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T21:19:52Z --until 2026-12-23T23:59:59Z`): window
+  2026-12-22T21:19:52Z .. 2026-12-23T23:59:59Z; claude-opus-5-5: 434 msgs | input 890 | output 359,489 | cache write
+  1,956,953 | cache read 107,709,575; claude-sonnet-5-6: 14 msgs | input 28 | output 21,751 | cache write 128,771 |
+  cache read 1,044,542.
+- **Artifacts:** `docs/context/{archetype-memo-4-balance-sheet,intake-sheet-usds,rubic_v1}.md`,
+  `config/usds_{roots,sheet}.toml`, `out/logs/events_usds.jsonl`, `src/factory/{ledger,config,schema,run}.py`,
+  `src/factory/adapters/usds.py`, `src/factory/validate/harness.py`, `src/factory/report/{__main__,balance_table,
+  render}.py`, `templates/{index_balance_sheet.html.j2,wording.toml}`, `tests/test_{ledger_a82,b12,halt}.py`,
+  `PROGRESS.md` (this entry).
+- **Follow-ups spawned:** the Step 15 close; the rubric header's signed-date note for memo #4 and the USDS sheet
+  (still "2026-11-29 (P-13.02)" beside `21a667a2`/`16527d69`), refreshed in the close's `rubric_change`.

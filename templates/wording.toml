@@ -979,6 +979,9 @@ fees_line = "Swap fees at this block: {tin} to enter, {tout} to exit (fees could
 stopped_line = "Liquidations switched off on {ilk} (its clipper's stopped() reads {level})."
 lockstake_line = "Lockstake collateral read from the ledger: {ink} SKY across the engine's urns; lsSKY totalSupply {lssky}; SKY held by the engine {held}."
 near_line = "Near-bound readings (value divided by bound; the notice fires at {thr}):"
+# A-82 (memo #4 §8 (c), (d) as amended at gate 15): printed with no ratio; a wound-down ilk by name
+zero_ceiling = "ceiling zero, {debt} outstanding"
+wound_down = "{ilks} wound down: ceiling zero, debt repaid or liquidated"
 exit_y = "exit liquidity (DAI)"
 exit_chart_note = "Exit liquidity by the price impact sellers accept: the frozen pool and the swap module's pocket."
 check_this = "Every read for this report is pinned to its block. The ledger identity (total debt equals the ilks' debt plus unbacked debt) is checked at every run and stops the pipeline if it does not close."

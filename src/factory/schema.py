@@ -744,6 +744,11 @@ class BalanceSheetBlock(BaseModel):
     psm_tout: int                                            # wad
     psm_pocket_gem: int                                      # the boxed gem, base units (R7)
     comparands: dict[str, Any]                               # DET-97's read side
+    # P-15.03 (A-82): each registry ilk's ceiling in rad, as memo #4 §8 (d) reads it; absent on
+    # bundles before it, and then excluded from serialisation so their bytes do not move
+    ceilings: dict[str, int] | None = None
+    # A-82: the ilks wound down since the prior run (factory.ledger), for the page
+    wound_down: list[str] | None = None
 
 
 class Branch(BaseModel):
@@ -911,6 +916,18 @@ class PriorReserve(BaseModel, extra="ignore"):
     lines: dict[str, int]                                    # DET-65
 
 
+class PriorLedgerIlk(BaseModel, extra="ignore"):
+    ilk: str
+    debt: int
+
+
+class PriorBalanceSheet(BaseModel, extra="ignore"):
+    """A-82 (P-15.03): DET-63's by-name comparison reads the prior run's ilks and, from
+    bundles written after A-82, their ceilings (absent before: the dated baseline rows)."""
+    ilks: list[PriorLedgerIlk]
+    ceilings: dict[str, int] | None = None
+
+
 class PriorBundle(BaseModel, extra="ignore"):
     """A stored bundle read as HISTORY, not as a current bundle.
 
@@ -952,6 +969,7 @@ class PriorBundle(BaseModel, extra="ignore"):
     pools: list[PriorPool] = []
     branched: PriorBranched | None = None                    # DET-63, BOLD (A-59)
     reserve: PriorReserve | None = None                      # DET-63/65, archetype #3 (A-67)
+    balance_sheet: PriorBalanceSheet | None = None           # DET-63, archetype #4 (A-82)
 
 
 # ------------------------------------------------- verifiability tree -------
@@ -1210,6 +1228,8 @@ def _bundle_exclude(bundle: Bundle, base: dict) -> dict:
         out["reserve"] = True
     if bundle.balance_sheet is None:                         # archetype #4 only
         out["balance_sheet"] = True
+    elif bundle.balance_sheet.ceilings is None:              # P-15.03: before A-82
+        out["balance_sheet"] = {"ceilings": True, "wound_down": True}
     return out
 
 

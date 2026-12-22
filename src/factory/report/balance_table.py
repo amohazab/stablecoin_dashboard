@@ -163,8 +163,15 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
 
     # ---- mechanism state: the near-bound instances, the clippers, the module ------------
     for k in sorted((gate or {}).get("DET-61", {})):
+        if k.startswith("zero_"):                       # A-82: ceiling zero, debt outstanding
+            t.add(f"mech.zero.{slug(k[5:])}", f"ceiling zero {k[5:]}", f"gate/DET-61/{k}", "rad",
+                  "mechanism state", "DET-61")
+            continue
         t.add(f"mech.near.{slug(k)}", f"near bound {k}", f"gate/DET-61/{k}", "ratio",
               "mechanism state", "DET-61")
+    if bundle["balance_sheet"].get("wound_down"):       # A-82: ilks wound down since the prior run
+        t.add("ledger.wound_down", "ledger classes wound down", "bundle/balance_sheet/wound_down",
+              "list", "verifiability", "DET-63")
     t.add("mech.near.threshold", "near-bound threshold", "mirror/near_bound_threshold", "ratio",
           "mechanism state", "DET-61")
     t.add("ledger.buffer.flop_gem", "debt auction's gem", f"{b}/flop_gem", "address", "supply",

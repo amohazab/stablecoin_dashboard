@@ -855,6 +855,7 @@ def harness_ctx(repo: pathlib.Path, cfg: Config, bundle: Bundle, token: str) -> 
            # None exactly when first_run is true, which DET-86 cross-checks.
            "prior_bundle": load_prior(repo / BUNDLES, token,
                                       bundle.header.run_block),
+           "ledger_baseline": cfg.ledger_baseline,             # A-82 (P-15.03)
            # DET-62's two confirmation legs (P-3.19 / P-3.39). Injected rather
            # than imported inside the harness so the branch is stubbable; the
            # legs are read ONLY if the > 0.25 jump branch opens, so an ordinary

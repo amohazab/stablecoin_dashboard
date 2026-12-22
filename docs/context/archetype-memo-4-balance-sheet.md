@@ -106,9 +106,9 @@ value"). Scope-outs: memo #2 §7.3, plus each allocator's own sub-protocol risk 
 
 ## §8. Quarantine bounds [G15–G17]
 Memo #1 §8.1–§8.2 apply. Instances: (a) node share shift > 10pp or top-3 change; (b) `supply_ruled` jump > 25%,
-two-branch; (c) ledger classes: an ilk with non-zero debt or ceiling added (Level 1) or removed (Level 2); (d) near
+two-branch; (c) ledger classes: an ilk with non-zero debt or ceiling added (Level 1) or removed (Level 2); an ilk whose ceiling as §8 (d) reads it (vat `line` and auto-line maximum; `stUSDS.line()` for lockstake) was already zero at the prior run and whose debt reaches zero is wound down, not removed: Level 1, "<ilk> wound down: ceiling zero, debt repaid or liquidated"; (d) near
 bound at memo #1's 80%: swap-module debt ÷ its auto-line maximum; each allocator's debt ÷ its auto-line maximum;
-lockstake debt ÷ stUSDS's `line()` (the ceiling stUSDS can set; the ilk's own vat `line` tracks the debt); the surplus buffer ÷ `khump` [G15]; (e) a vault clipper whose `stopped()` > 0 —
+lockstake debt ÷ stUSDS's `line()` (the ceiling stUSDS can set; the ilk's own vat `line` tracked the debt until both were set to zero: at block 26688651 (2026-12-22) `stUSDS.line()` and the vat `line` read zero with 79,261,995 USDS of debt outstanding); the surplus buffer ÷ `khump` [G15]; a near-bound instance whose ceiling reads zero while its debt is outstanding is not divided and raises no error: it counts as over the bound, Level 1 (T-07), printed "ceiling zero, <debt> outstanding", with no ratio (gate 15); (e) a vault clipper whose `stopped()` > 0 —
 "liquidations switched off on <ilk>", Level 1 [G16]; (f) the swap module halted (a fee ≥ 2%): Level 1, and the
 module leaves exit depth (memo #1 §5.10) [G16]; (g) ledger identity residual > 1 token: Level 3 [G3].
 | Trigger | T | Defined at | Level |
@@ -118,6 +118,7 @@ module leaves exit depth (memo #1 §5.10) [G16]; (g) ledger identity residual > 
 | Share shift > 10pp or top-3 change | T-04 | §8 (a) | 1 |
 | Supply jump > 25%, confirms / disagrees | T-05 / T-14 | §8 (b) | 1 / 3 |
 | Ledger class added / removed | T-06 / T-12 | §8 (c) | 1 / 2 |
+| Ledger class wound down | T-40 | §8 (c) | 1 |
 | Near bound | T-07 | §8 (d) | 1 |
 | Pool-set change ≥ 10% of coverage | T-10 | memo #1 §5.6 | 2 |
 | Three-way discovery mismatch > 5% | T-13 | memo #1 §5.5 | 3 |
