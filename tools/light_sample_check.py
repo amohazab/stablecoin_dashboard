@@ -7,6 +7,7 @@ Run from the repo root (reads ETH_RPC_URL from .env or the environment):
     python tools/light_sample_check.py --usde 26285908     (USDe, P-10.16)
     python tools/light_sample_check.py --usdtb 26519713    (USDtb, Step 12)
     python tools/light_sample_check.py --usds 26523310     (USDS, Step 13)
+    python tools/light_sample_check.py --rlusd 26685617    (RLUSD, Step 14)
     python tools/light_sample_check.py --usds-lockstake <block>   (USDS FR-U12, gate (d))
 
 Parses the first get_dy line of §4 in each new spot-check sheet, calls get_dy(i, j, dx)
@@ -114,13 +115,13 @@ def usde_check(url: str, block: int) -> bool:
     return ok_all
 
 
-def usdtb_check(url: str, block: int) -> bool:
+def usdtb_check(url: str, block: int, tok: str = "USDtb") -> bool:
     """Step 12: three pinned reads against the committed bundle and stress file - supply at
     run_block, supply at the as-of block (the second pin, A-64) and the frozen pool's
     get_dy at the exit-depth point."""
-    bundle = json.load(open(os.path.join("out", "bundles", "USDtb", f"{block}.json"),
+    bundle = json.load(open(os.path.join("out", "bundles", tok, f"{block}.json"),
                             encoding="utf-8"))
-    stress = json.load(open(os.path.join("out", "stress", "USDtb", f"{block}.json"),
+    stress = json.load(open(os.path.join("out", "stress", tok, f"{block}.json"),
                             encoding="utf-8"))
     token = bundle["supply"]["reads"]["total_supply"]["source_contract"]
     as_of = bundle["reserve"]["as_of"]
@@ -138,7 +139,7 @@ def usdtb_check(url: str, block: int) -> bool:
         got = int(eth_call(url, to, data, blk)[2:66], 16)
         ok = got == expected
         ok_all &= ok
-        print(f"USDtb @{blk} {to} {name}")
+        print(f"{tok} @{blk} {to} {name}")
         print(f"   artifact = {expected}")
         print(f"   rpc      = {got}   [{'MATCH' if ok else 'MISMATCH'}]")
     return ok_all
@@ -257,6 +258,11 @@ def main():
         return
     if len(sys.argv) == 3 and sys.argv[1] == "--usds":
         ok = usds_check(url, int(sys.argv[2]))
+        print("\nALL MATCHED to the unit" if ok else
+              "\nAt least one mismatch - do not confirm; paste this output to the design chat")
+        return
+    if len(sys.argv) == 3 and sys.argv[1] == "--rlusd":          # P-14.06: USDtb's three reads
+        ok = usdtb_check(url, int(sys.argv[2]), "RLUSD")
         print("\nALL MATCHED to the unit" if ok else
               "\nAt least one mismatch - do not confirm; paste this output to the design chat")
         return

@@ -802,7 +802,14 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     mf = tomllib.loads((tpl / "manifest.toml").read_text(encoding="utf-8"))
     w = tomllib.loads((tpl / "wording.toml").read_text(encoding="utf-8"))
     sw = w["reserve"]
+    over = w.get(f"reserve_{token}", {})        # P-14.06: a token's own wording, overlaid
+    sw = {k: ({**sw[k], **over[k]} if isinstance(sw.get(k), dict) and isinstance(over.get(k), dict)
+              else over.get(k, sw.get(k))) for k in {*sw, *over}}
     w = {**w, "powers": {**w["powers"], **sw["powers"]}}
+    from factory import reserve_profile as _rp
+    tokens_row = f"exam.{_rp.profile(token)['tokens_key']}"
+    own = (tpl / f"index_reserve_{token.lower()}.html.j2").exists()
+    suffix = f"_{token.lower()}" if own else ""
     rows = {r["field_id"]: r for r in doc["rows"]}
     fmt = Formatter(mf["display_rule"], mf["compact"],
                     int(rows["tree.root.value_scale"]["value"]))
@@ -846,7 +853,7 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     # gate 11 (ii): the box carries the examination's own pair; the live supply is apart
     day = fmt(rows["exam.as_of"]["value"], "plain_date")
     root_lines = [sw["tree_exam_1"].format(reserves=c("tree.root.backing_value")),
-                  sw["tree_exam_2"].format(tokens=c("exam.tokens_total")),
+                  sw["tree_exam_2"].format(tokens=c(tokens_row)),
                   sw["tree_exam_3"].format(date=day)]
     node_bar = w["tree"]["node_bar"]
     bars, columns = [], []
@@ -937,15 +944,22 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     shutil.copyfile(tpl / "style.css", out.parent / "style.css")
     files = {}
     for name in ("index", "appendix"):
-        html = env.get_template(f"{name}_reserve.html.j2").render(**ctx)
+        own_name = f"{name}_reserve{suffix}.html.j2"                 # a token's own page
+        if not (tpl / own_name).exists():
+            own_name = f"{name}_reserve.html.j2"
+        html = env.get_template(own_name).render(**ctx)
         (out / f"{name}.html").write_text(html, encoding="utf-8", newline="")
         files[name] = out / f"{name}.html"
-    from factory.spotcheck import spotcheck_usdtb_text, stress_sheet_text_reserve
+    from factory.spotcheck import (
+        spotcheck_rlusd_text,
+        spotcheck_usdtb_text,
+        stress_sheet_text_reserve,
+    )
     ver = tomllib.loads((repo / "config/verifications.toml").read_text(encoding="utf-8"))
     vrow = next((x for x in ver.get("verification", [])
                  if x["artifact_hash"] == stress.header.stress_hash), None)
     html = env.get_template("verify_reserve.html.j2").render(
-        **ctx, sheet=spotcheck_usdtb_text(bundle),
+        **ctx, sheet=(spotcheck_rlusd_text if token == "RLUSD" else spotcheck_usdtb_text)(bundle),
         stress_sheet=stress_sheet_text_reserve(bundle, stress), vrow=vrow)
     (out / "verify.html").write_text(html, encoding="utf-8", newline="")
     files["verify"] = out / "verify.html"

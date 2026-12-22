@@ -7,6 +7,7 @@ here. A reserve node is keyed by its category's slug, as archetype #2's are (A-4
 
 from __future__ import annotations
 
+from factory import reserve_profile as rprof
 from factory.report.synthetic_table import slug
 from factory.report.table import TableBuilder
 
@@ -26,6 +27,9 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
     t = TableBuilder({"bundle": bundle, "tree": tree, "stress": stress, "mirror": mirror,
                       "wording": wording or {}, "gate": gate or {}})
     syn, reads = stress["reserve"], bundle["reserve"]["reads"]
+    token = bundle["header"]["token"]
+    prof = rprof.profile(token)
+    tb = prof["table"]
 
     # ---- header ------------------------------------------------------------------------
     for k, u, own in (("token", "literal", "DET-83"), ("run_block", "block", "DET-83"),
@@ -40,7 +44,7 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
           "header", "DET-83")
 
     # ---- the examination (memo #3 §2): the backing, as keyed from the signed sheet -------
-    for k, u in EXAMINATION:
+    for k, u in tb["exam"]:
         t.add(f"exam.{k}", f"examination {k.replace('_', ' ')}", f"mirror/examination/{k}", u,
               "verifiability", "DET-74")
     t.add("exam.reserve_ratio", "reserves / redeemable tokens, same examination",
@@ -60,8 +64,19 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
         t.add(f"asof.{k}", f"as-of {k.replace('_', ' ')}", f"{a}/{k}", u, "supply", "DET-92")
     t.add("asof.total_supply", "totalSupply() at the as-of block", f"{a}/total_supply",
           "tokens_base", "supply", "DET-92")
-    t.add("asof.gap_tokens", "as-of supply less examined Ethereum tokens",
-          "tree/reserve/as_of_gap_tokens", "tokens", "supply", "DET-92")
+    if prof["as_of_check"] == "bound":                   # A-80 (memo #3 §2, D-2)
+        t.add("asof.units", "examined outstanding units, all networks", "tree/reserve/as_of_units",
+              "tokens", "supply", "DET-92")
+        t.add("asof.share_of_units", "Ethereum supply at the as-of block / examined units",
+              "tree/reserve/as_of_share_of_units", "ratio", "supply", "DET-92", "examined_units")
+        t.add("asof.excess_tokens", "Ethereum supply above the examined units (T-32 if above 0)",
+              "tree/reserve/as_of_excess_tokens", "tokens", "supply", "DET-92")
+        for i in range(len(mirror.get("networks", []))):
+            t.add(f"exam.network.{i}", "network in the examination", f"mirror/networks/{i}",
+                  "literal", "verifiability", "DET-63")
+    else:
+        t.add("asof.gap_tokens", "as-of supply less examined Ethereum tokens",
+              "tree/reserve/as_of_gap_tokens", "tokens", "supply", "DET-92")
 
     # ---- verifiability: 0 / 0 / 100 over the two reserve lines -------------------------
     for i, bar in enumerate(tree["bars"]):
@@ -140,18 +155,20 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
           "tree/stabilizer_slice/ceiling_share_of_supply_ruled", "ratio", "supply", "DET-22",
           "supply_ruled")
     t.add("holdings.ethena.total", "held at Ethena's listed addresses",
-          f"{READS}/FR-T15/value/total", "tokens_base", "supply", "DET-15")
+          f"{READS}/{rprof.tag(token, 'ethena')}/value/total", "tokens_base", "supply", "DET-15")
     t.add("holdings.ethena.share", "held at Ethena's addresses / supply",
           "tree/reserve/ethena_share", "ratio", "supply", "DET-15", "supply_ruled")
     t.add("holdings.ethena.count", "Ethena addresses read", "tree/reserve/ethena_address_count",
           "count", "supply", "DET-15")
-    for k, u in (("blocked", "count"), ("candidates", "count")):
-        t.add(f"admin.blocked.{k}", f"blocklist {k}", f"{READS}/FR-T06/value/{k}", u,
+    btag, bkeys = tb["blocked"]
+    for k in bkeys:
+        t.add(f"admin.blocked.{k}", f"blocklist {k}", f"{READS}/{btag}/value/{k}", "count",
               "admin surface", "DET-68")
-    t.add("admin.paused", "token paused()", f"{READS}/FR-T05/value", "boolean",
+    t.add("admin.paused", "token paused()", f"{READS}/{tb['paused']}/value", "boolean",
           "admin surface", "DET-68")
-    t.add("disclosure.old_minting_has_role", "retired minting contract holds the mint role",
-          f"{READS}/FR-T08/value", "boolean", "admin surface", "DET-68")
+    if tb["old_minting"]:
+        t.add("disclosure.old_minting_has_role", "retired minting contract holds the mint role",
+              f"{READS}/{tb['old_minting']}/value", "boolean", "admin surface", "DET-68")
 
     # ---- stress: memo #3 §6's ten cells -----------------------------------------------
     for k, u in (("free_float", "tokens"), ("bridge_escrow", "tokens"),
@@ -160,7 +177,12 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
         if u:
             t.add(f"stress.input.{k}", f"stress input {k.replace('_', ' ')}",
                   f"{SR}/inputs/{k}", u, "stress", "DET-57",
-                  "line_buidl" if k == "break_even_haircut" else None)
+                  tb["haircut_den"] if k == "break_even_haircut" else None)
+    if prof["stress"]["row2_break_even"]:               # gate 13, question 4: printed, no cell
+        t.add("stress.input.break_even_cash", "stress input break even cash",
+              f"{SR}/inputs/break_even_cash", "ratio", "stress", "DET-57", "line_cash")
+        t.add("stress.input.surplus_computed", "reserves less outstanding units (computed)",
+              f"{SR}/inputs/surplus_computed", "usd", "stress", "DET-57")
     ref = f"{SR}/inputs/reference_point"
     for k, u in (("fall", "ratio"), ("from_block", "block"), ("to_block", "block"),
                  ("from_supply", "tokens_base"), ("to_supply", "tokens_base")):
@@ -174,7 +196,7 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
              "exit_depth_2pct": "tokens",
              "depeg_pressure_ratio": "ratio", "haircut": "ratio", "loss": "usd",
              "post_loss_backing": "usd", "post_loss_ratio": "ratio"}
-    dens = {"X": "free_float", "lp_flight": "lp_supply", "haircut": "line_buidl",
+    dens = {"X": "free_float", "lp_flight": "lp_supply", "haircut": tb["haircut_den"],
             "post_loss_ratio": "redeemable_tokens"}
     for c in syn["cells"]:
         base = f"{SR}/cells/[id={c['id']}]"
@@ -218,7 +240,7 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
               f"{ed}/depth_curve/[s={p['s']}]/total", "tokens_base", "exit liquidity",
               "DET-31")
     t.add("exit.freeze_coverage", "frozen set's coverage at freeze",
-          f"{READS}/FR-T13/value/frozen_set/freeze_coverage", "ratio", "exit liquidity",
+          f"{READS}/{tb['pools']}/value/frozen_set/freeze_coverage", "ratio", "exit liquidity",
           "DET-29", "discovered_on_curve")
     t.add("exit.lp_flight_literal", "LP-flight assumption line", f"{ed}/lp_flight_literal",
           "literal", "exit liquidity", "DET-36")
@@ -259,11 +281,11 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
         for k in sorted(tree["reserve"]["attested_rows"][cat]):
             t.add(f"oracle.attested.{s}.{k}", f"{cat} oracle row {k.replace('_', ' ')}",
                   f"{base}/{k}", None, "oracle table", "DET-55")
-    feed = f"{READS}/FR-T10/value"
+    feed = f"{READS}/{rprof.tag(token, 'feed')}/value"
     for k, u in (("feed", "address"), ("answer", "decimal8"), ("updated_at", "unix_s")):
-        t.add(f"oracle.feed.USDtb.{k}", f"market reference feed {k.replace('_', ' ')}",
+        t.add(f"oracle.feed.{token}.{k}", f"market reference feed {k.replace('_', ' ')}",
               f"{feed}/{k}", u, "oracle table", "DET-54")
-    assert reads["FR-T10"]["value"]["feed"]
+    assert reads[rprof.tag(token, "feed")]["value"]["feed"]
     for r in bundle["admin_surface"]:
         sel = f"bundle/admin_surface/[power={r['power']}]"
         rid = f"admin.{r['power']}.{r['holder_address']}"
@@ -277,6 +299,10 @@ def build_rows(bundle: dict, tree: dict, stress: dict, mirror: dict,
                   u if r[k] is not None else "null", "admin surface", "DET-68")
         t.add(f"{rid}.A8", f"{r['power']} A8 provenance", f"{sel}/provenance/kind", "literal",
               "admin surface", "DET-68")
+        if r.get("signers"):                    # DET-68 A3 (P-14.04: weighted, one unit)
+            for k in ("threshold", "count", "identity"):
+                t.add(f"{rid}.A3.{k}", f"{r['power']} A3 {k}", f"{sel}/signers/{k}",
+                      "literal" if k == "identity" else "count", "admin surface", "DET-68")
         if r["provenance"].get("function"):
             t.add(f"{rid}.A8.function", f"{r['power']} A8 function",
                   f"{sel}/provenance/function", "literal", "admin surface", "DET-68")

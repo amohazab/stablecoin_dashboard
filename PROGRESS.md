@@ -13340,3 +13340,77 @@ Status: OPEN (opened 2026-12-22, P-14.01)
 - **Follow-ups spawned:** RL6, the report stage (the table, the page's T-32 excess, Ethereum's share sentence, row
   2's printed break-even, the weighted m-of-n unit; the written slots; the held page with dry builds, gate d); Amin's
   hand check of the three spot-check sheets.
+
+## P-14.06 — RLUSD's report stage; the page built and held for first publication (gate d); eight chains rehearsed
+
+- **Date:** 2026-12-22
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 717bcc9df8e61f3c200c1c34b0d08b25071e237d229e113d71fd524b73dccf25 (review call 2 REVISE applied under the standing ruling, P-13.02)
+- **Content:**
+  **P-14.05 APPENDED:** confirmed on `30c6dffb`, slice
+  `5736d1fb02a13b62bf655123a25ec1a90b97ed7bdc82c2e1bcf1e85aa1da1d44`, commit `913e0ec`, pushed; suite 545 passed last;
+  ruff clean; review calls 93,602 and 35,755 agent tokens.
+  **CODE:** `reserve_profile` gains each token's table rows (examination keys and units; the freeze, pause, retired
+  minter and pool tags; the haircut denominator); `report/reserve_table.py` reads them and adds RLUSD's own rows (the
+  as-of bound's units, share and excess, the network list, the second break-even and the computed surplus, A3 signer
+  rows), USDtb's rows unchanged (old and new code build the same table from the same inputs); `report/render.py`
+  overlays a token's own wording section, picks a token's own page template when one exists, and prints the right
+  spot-check sheet on the verify page. `templates/index_reserve_rlusd.html.j2` (USDtb's page with RLUSD's lines: the
+  bound sentence, the network list, the frozen units, row 2's break-even, the weighted multisig holders, the bridge
+  minter; USDtb's retired-contract, swap-module, legacy-role and C10 lines left out); `[reserve_RLUSD]` in
+  `wording.toml` (DET-54 and DET-56 literals stay shared); `tools/light_sample_check.py --rlusd`. Tests + 2.
+  **WRITER:** one dry generation (`qwen/qwen3.8-27b`, 276 s), both slots through the guard. **The Builder's read:**
+  the structural summary fails — "all uninsured cash is lost" (row 2 takes the whole cash line), "the fund's value
+  falls" (row 3 is bills and funds together), "redeemable tokens" for outstanding units: the archetype prompt's USDtb
+  obligations; **withheld, not re-rolled**, under the kickoff (session log `8dfbe217…jsonl` line 11): "A slot that
+  fails is withheld with the existing notice (A-61, A-79). No generator or prompt tuning in this step; queue it." The
+  prompt instance is queued. The flag explanation states the off-venue share and its two components as the rows do:
+  kept.
+  **THE HELD PAGE** `out/rehearsal/RLUSD/26685617/index.html` (untracked; sha256 `28f1c4c8`, report `60c98812`), a dry
+  replay with the summary withheld. Its record `out/reports/step14-RL6-replay-record-26685617.json` (`9be1fefe`)
+  carries the dry run's two texts and its writer head (backend, model and version from that run's stdout, session log
+  `8dfbe217…jsonl` line 3994; the digest from `HostedClient.header()`, no call); `generation[].pass`, `run_block` and
+  `token` were written by the Builder. Results: 64 pass, 6 not evaluated (judge withdrawn), 1 fail (DET-80, the
+  withheld summary: T-28 Level 1); T-02 Level 1 (off-venue 62.5%). Table `696db4b5` (489 rows): ratio 105.45%;
+  Ethereum 69.52% of the examined units, excess 0; frozen units 40,845,373; row 1 43.09× on 13.60M; row 2 89.27%,
+  break-even 33.69%; row 3 104.56%, break-even 6.11%. Light sample 3 of 3 match (`tools/light_sample_check.py --rlusd
+  26685617`). Screenshots `out/reports/step14-RL6-{top,backing,stress}.png`.
+  **REHEARSALS** in one throwaway copy with no `.env` (deleted; no process terminated), log
+  `out/reports/step14-RL6-eight.log`: GHO 26/26, LUSD 26/26, USDe 21/21, BOLD 26/26, USDtb 23/23, RLUSD 23/23 (its
+  report rehearsal 62/71, the empty slots and the offline judge) at fresh blocks, each tree and stress fold passing.
+  **Two stops, not this round's:** crvUSD's run stops at DET-68 A4 (`ControllerFactory.admin()` reads
+  `0xeda010c4…f149`, the sheet names `0xeda020b0…80d1`); USDS's halts at T-12 Level 2 (DET-63: `mint_market_count` 18
+  against the stored 19 at 26685839, the 32 registry ilks unchanged; not traced further). Both will recur at those
+  tokens' January runs.
+  **REVIEWER DECISIONS, overrulable by Amin:** RLUSD's own page template and wording overlay instead of branches in
+  USDtb's (P-3.03 rule 1); the flag explanation kept on the Builder's read (P-12.06); the held page built from the
+  rebuilt replay record, the model's two texts unchanged and its Builder-written fields named; publication is gate (d)
+  (P-13.13); the head copy's DET-13(d) difference recorded, not traced (P-3.03 rule 3); the crvUSD and USDS stops
+  reported, each with a date before its January run (P-11.15).
+  **IMPLEMENTER DEFAULTS:** RLUSD's page wording (no figure, no table value, no rubric literal moved); the tree's
+  display names; screenshots by headless Edge through an iframe wrapper; the verify page's sheet chosen by `token ==
+  "RLUSD"`; the replay record's Builder-written fields.
+  **AS-COUNTED.** Builder: a from-record rebuild overwrote the dry run's full record in the same rehearsal folder, so
+  the replay record was rebuilt from the page data's saved texts (no new generation), at first without the writer
+  head, so the held record named the local default model (review call 1); the first tree drew the long category names
+  over their shares; two scripts collapsed `\n`; the first section screenshots came out blank; the first byte-proof
+  attempt ran HEAD's copy without its raw dumps, and four of its lines were void (redone; log
+  `out/reports/step14-RL6-bytes.log`); the entry's first draft had no TOKENS line; call 2's wording fixes applied
+  under P-13.02. Design layer: none.
+  **PROOFS:** suite **547 passed**; ruff clean; byte proof (P-13.10's form): the 7 other tokens' offline `table.json`
+  built at `913e0ec` and in the working tree are identical; the head copy's six reports each fail DET-13(d) (86/96
+  against 87/96), cause not traced, likeliest the first attempt's halts in that copy; the table and page comparisons
+  do not depend on it (`out/reports/step14-RL6-bytes.log`); USDtb's index, appendix and verify pages differ only in
+  the report hash, which embeds the template hash; that hash moves for every token (`d942becc` → `c3ae5cf1`, the
+  shared `wording.toml`); no stored bundle, tree or stress file changed; `git status` under `out/` shows only RLUSD's
+  report folder.
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T09:46:05Z`, read 12:21:19Z): claude-opus-5-5: 579 msgs,
+  input 1,188, output 497,237, cache write 1,421,092, cache read 195,265,082 · claude-sonnet-5-5: 87 msgs, input 174,
+  output 70,202, cache write 274,635, cache read 13,664,313. Review call 1 62,003 agent tokens.
+- **Artifacts:** `src/factory/{reserve_profile.py,report/reserve_table.py,report/render.py}`,
+  `templates/{index_reserve_rlusd.html.j2 (new),wording.toml}`, `tools/light_sample_check.py`,
+  `tests/test_rlusd_report.py` (new), `out/report/RLUSD/26685617/`, `PROGRESS.md`.
+- **Follow-ups spawned:** gate (d) for RLUSD's first publication; queued: RLUSD's writer prompt instance; the
+  `--record-file` replay overwriting the dry record in the same folder; **before 2026-12-31** crvUSD's sheet (the new
+  `ControllerFactory.admin()`: a research read, then a draft for Amin's signature); **before 2027-01-06** the USDS
+  DET-63 count traced; T-29 on the 2026-10-30 report from 2026-12-29.

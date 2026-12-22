@@ -21,6 +21,15 @@ PROFILE: dict[str, dict] = {
                    "surplus": "surplus", "row2_break_even": False,
                    "bank_loss": "the examined uninsured cash is lost in full",
                    "fund_haircut": "fund NAV falls by h in {0.5%, 1%, 3%}"},
+        # the report table's per-token rows (P-12.06's rows, unchanged)
+        "table": {"exam": (("as_of", "utc_second"), ("signed", "plain_date"),
+                           ("reserves_total", "usd"), ("tokens_total", "tokens"),
+                           ("tokens_ethereum", "tokens"), ("tokens_solana", "tokens"),
+                           ("line_cash", "usd"), ("cash_uninsured", "usd"), ("line_buidl", "usd"),
+                           ("surplus", "usd"), ("buidl_solana", "usd"), ("buidl_bsc", "usd"),
+                           ("buidl_avalanche", "usd"), ("buidl_aptos", "usd")),
+                  "blocked": ("FR-T06", ("blocked", "candidates")), "paused": "FR-T05",
+                  "old_minting": "FR-T08", "pools": "FR-T13", "haircut_den": "line_buidl"},
         "perimeter": ("USDtb is minted only by the token's mint-burn role; its backing is the "
                       "asset lines of the issuer's latest independent examination, all chains "
                       "pooled (memo #3 §2)"),
@@ -42,6 +51,13 @@ PROFILE: dict[str, dict] = {
                                 "insured share",
                    "fund_haircut": "the bills and funds lines fall together by h in "
                                    "{0.5%, 1%, 3%}"},
+        "table": {"exam": (("as_of", "utc_second"), ("as_of_earlier", "utc_second"),
+                           ("signed", "plain_date"), ("reserves_total", "usd"),
+                           ("units_total", "tokens"), ("frozen_units", "tokens"),
+                           ("line_tbills", "usd"), ("line_mmf", "usd"), ("line_cash", "usd"),
+                           ("adj_timing", "usd")),
+                  "blocked": ("FR-R06", ("frozen", "candidates")), "paused": "FR-R05",
+                  "old_minting": None, "pools": "FR-R12", "haircut_den": "bills_and_funds"},
         "perimeter": ("RLUSD on Ethereum is minted only by the token's MINTER role (the issuer's "
                       "MultiSign and the Wormhole bridge); its backing is the asset lines of the "
                       "issuer's latest independent examination, all networks pooled (memo #3 §2)"),
