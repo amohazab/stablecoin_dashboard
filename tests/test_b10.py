@@ -31,9 +31,11 @@ def built(tmp_path_factory):
     for code in manifest.TEMPLATE_CODE:                     # B-11c: inside template_hash
         (root / code).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / code, root / code)
-    from tests.llm_fake import pin_to_recorded  # P-8.06: the recorded blocks
+    from tests.llm_fake import pin_to_recorded, pin_today  # P-8.06: the recorded blocks
     pin_to_recorded(root)
-    return {t: build(root, t) for t in TOKENS}
+    with pytest.MonkeyPatch.context() as mp:               # P-14.02: the recorded date
+        pin_today(mp)
+        return {t: build(root, t) for t in TOKENS}
 
 
 def test_registry_carries_det84_at_the_report_stage():

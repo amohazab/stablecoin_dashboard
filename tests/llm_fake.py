@@ -27,6 +27,15 @@ RECORDED = {"crvUSD": 25974925, "GHO": 25974932, "LUSD": 25974949}   # the Claud
 RECORDED_DATE = "2026-09-14"          # the three recorded blocks' date (block timestamps)
 
 
+def pin_today(monkeypatch) -> None:
+    """P-14.02: the harness's wall-clock date pinned to RECORDED_DATE, the date the recorded
+    expectations hold for; without it DET-04's 92-day T-16 bound fires as the calendar passes."""
+    import datetime
+
+    from factory.validate import harness
+    monkeypatch.setattr(harness, "today", lambda: datetime.date.fromisoformat(RECORDED_DATE))
+
+
 def recorded_lines(text: str) -> str:
     """A log or resolutions file as it stood at the recorded runs: every line dated after
     RECORDED_DATE (the scheduled runs of September and October) is dropped."""

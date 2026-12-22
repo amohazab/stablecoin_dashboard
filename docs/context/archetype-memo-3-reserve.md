@@ -1,9 +1,9 @@
 # Archetype Memo #3 — Reserve-Backed, Attestation-Verified Stablecoins (signed 2026-11-29 (gate 10))
 
-**Status:** signed 2026-11-29 (gate 10, answered by Amin: all as recommended except questions 7 and 15; P-12.02).
-**Applies to:** USDtb. **Conventions:** memo #1's markers plus `[AGENT-SUPPLIED …]` (A-58). Every generic rule
+**Status:** signed 2026-11-29 (gate 10, answered by Amin: all as recommended except questions 7 and 15; P-12.02); RLUSD deltas signed 2026-12-22 (gate 13, answered by Amin: all as recommended except question 4's addition; P-14.02).
+**Applies to:** USDtb, RLUSD. **Conventions:** memo #1's markers plus `[AGENT-SUPPLIED …]` (A-58). Every generic rule
 is memo #1's or memo #2's, cited and never restated (Q39). Section numbers follow memo #1; §3, §7.2 and §10
-carry no archetype-#3 content. Bracketed Qn marks the gate 10 question that fixed a clause.
+carry no archetype-#3 content. Bracketed Qn marks the gate 10 question that fixed a clause; "gate 13, question n" marks an RLUSD delta.
 
 ## §1. Definition and scope
 A reserve-backed, attestation-verified stablecoin is one whose supply is **created by an issuer-controlled
@@ -37,6 +37,27 @@ failed timestamp proof is Level 3 (R-13 class). The page states: the Ethereum su
 on-chain; **no reserve asset is**. A gap above the bound fires Level 1 with the gap printed, never a silent
 pick.
 
+**RLUSD delta (gate 13, question 1).** The
+examination prints one figure for outstanding units across all its networks and none for Ethereum alone. The
+as-of read is kept as stated above (same pin, same proof, same Level 3 on a failed read or proof) and its
+comparison becomes a bound: Ethereum `totalSupply()` at the as-of block must not exceed the examined
+outstanding units. A breach fires T-32 at Level 1 with the excess printed. The page prints Ethereum's share
+of the examined units and the sentence (for RLUSD, in place of §2's 'the Ethereum supply side is
+reproduced on-chain'; 'no reserve asset is' stays): the examination prints no per-chain figure, so the Ethereum supply is
+bounded by it, not reproduced. Supply on other networks is not read and no third-party figure stands in for
+it. Of the examination's two report dates the later is the as-of instant; the earlier is printed and not
+checked.
+
+**RLUSD delta (gate 13, question 2).** The keyed identity is: the
+printed asset lines, with any printed accrual or timing line, sum to total reserves (zero tolerance, Level 3,
+T-33). The examination prints no chain lines and no surplus line, so neither of the other two identities is
+keyed; the page prints reserves − outstanding units as computed from the two printed figures, labelled
+computed.
+
+**RLUSD delta (gate 13, question 3).** The headline's denominator is
+the examination's outstanding units as printed, frozen units included; where the examination prints a frozen
+figure, it is printed beside the headline and never subtracted.
+
 ## §4. Look-through
 Memo #1 §4.1-§4.3 and §4.6 apply. **Nodes** are the examination's reserve asset lines, keyed by category plus
 the report reference (the exception memo #2 §2 makes for sleeves with no address). Valuation: examined value,
@@ -50,6 +71,8 @@ backing and never a stress input. A new asset line is an unlisted node (memo #1 
 |---|---|---|---|---|
 | Cash (demand deposits) | `recurses` | the examination; deposit banks unnamed | stable | examination as-of, monthly |
 | Tokenized fund shares (BUIDL) | `recurses_truncated` (memo #1 §4.5 fund row) | the fund's off-chain holdings, not analyzed | stable | examination as-of, monthly |
+| U.S. Treasury bills (held directly) | `recurses` | the examination; custodian not named by it | stable | examination as-of, monthly |
+| Government money market funds | `recurses_truncated` (memo #1 §4.5 fund row) | the funds' holdings, not analyzed; funds unnamed | stable | examination as-of, monthly |
 | Unlisted asset line | quarantine (memo #1 §8.2) | - | - | - |
 
 Share balances that the examination places on other chains are not read; that does not make a node
@@ -87,6 +110,18 @@ computed from Mint and Burn events [FIRST-RUN READ: per run]; context, never an 
 | Bank loss | 2 | n/a | a balance-sheet write-down |
 | Fund NAV loss | 3 | n/a | a balance-sheet write-down |
 
+**RLUSD delta (gate 13, question 4).** RLUSD's reserve is three
+lines. Row 1 is unchanged (free float = `totalSupply` − bridge escrow; a burning-mode bridge holds none). Row 2
+takes the whole cash line as lost, the examination printing no insured share: post-loss ratio = (reserves −
+cash) ÷ outstanding units; 1 cell; row 2 also prints its break-even = (reserves − outstanding units) ÷ cash line,
+as row 3 does, with no new cell (gate 13, question 4). Row 3 reads 'Fund and bill value loss': a fall h in the value of the
+non-cash lines (Treasury bills and money market funds together), post-loss ratio = (reserves − h × non-cash
+lines) ÷ outstanding units, h ∈ {0.5%, 1%, 3%}, headline h = 1%, 3 cells; the break-even haircut = (reserves −
+outstanding units) ÷ non-cash lines. 10 cells, as USDtb. Bias rows (for RLUSD, in place of the 'Bank loss'
+and 'Fund NAV loss' rows): 'Whole cash line lost' row 2 overstates
+(part of it is insured; the examination does not say how much); 'Bills and funds haircut together' row 3
+overstates for bills of three months or less held to maturity.
+
 ## §7. Timing, observation, scope-outs
 Memo #1 §7.1 by reference. Observation: memo #2 §7's attested-value rule, as of the examination's as-of
 second. Scope-outs: memo #2 §7.3, plus the fund's own holdings and liquidity (truncated, §4).
@@ -118,6 +153,8 @@ differs from the signed sheet's [Q11]; (h) a holder of the admin, mint-burn, blo
 
 A failed as-of read or timestamp proof carries no row of its own: it is the R-13 class, Level 3, and a halted
 run logs T-31.
+RLUSD's instances live on its sheet; T-32's RLUSD instance reads as §2's RLUSD delta (gate 13, question 1) words
+it: a bound in place of the 1-token gap. The RLUSD clauses of DET-91 and DET-92 are the rubric's (amendment log).
 
 ## §9. Hard gates
 Memo #1 §9 where the object exists, plus: the **address-gate exception**: reserve lines are keyed by category
@@ -130,6 +167,7 @@ document.
 1. No Chainlink Proof of Reserve found; if one appears on mainnet it is an intake change, not a silent source.
 2. The deposit banks and the fund's holdings are not disclosed by the examination.
 3. USDe's USDtb label row links to USDtb's tree after its first publication (Q37's pattern).
+4. USDe's RLUSD label row links to RLUSD's tree after its first publication (Q37's pattern).
 
 ## §12. Redemption rights [Q14]
 Memo #1 §12 unchanged. One path: R1 `issuer_offchain` · R2 `whitelisted` · R3 US dollars (**delta:** memo #1 §12 types R3 as asset addresses; where R1 =

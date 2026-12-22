@@ -73,6 +73,7 @@ from factory.spotcheck import write as write_spotcheck
 from factory.spotcheck import write_bold as write_spotcheck_bold
 from factory.spotcheck import write_gho as write_spotcheck_gho
 from factory.spotcheck import write_lusd as write_spotcheck_lusd
+from factory.validate import harness as _harness
 from factory.validate.harness import run_harness
 
 PIPELINE_VERSION = "0.1.0"
@@ -805,7 +806,7 @@ def harness_ctx(repo: pathlib.Path, cfg: Config, bundle: Bundle, token: str) -> 
             "class_nodes": cfg.class_nodes,             # archetype #4: DET-55's class rows
             "archetype_markers": read_archetype_markers(repo),                # A-48
            "sheet": cfg.sheet, "roots": cfg.roots,
-           "today": __import__("datetime").date.today(),
+           "today": _harness.today(),     # one date source, pinnable in tests (P-14.02)
            "is_first_run": bundle.header.first_run,
            # the delta checks (DET-62/63/65) need the last successful run; it is
            # None exactly when first_run is true, which DET-86 cross-checks.

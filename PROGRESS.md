@@ -13101,3 +13101,62 @@ Status: OPEN (opened 2026-12-22, P-14.01)
 - **Follow-ups spawned:** the memo #3 delta and sheet drafts with one gate file (RL2); T-29 is due 2026-12-29 on the
   2026-10-30 report; Amin: register the USDtb and USDS tasks; the date-pinned tests and the T-16 refresh queue (RL2);
   Step 13's status line reads OPEN, left by the kickoff's words.
+
+## P-14.02 — Gate 13: memo #3's RLUSD deltas and the RLUSD intake sheet signed; the date-drift tests pinned
+
+- **Date:** 2026-12-22
+- **Type:** decision
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on d2149ea2950950d78697d90799edd857dc4d0dba0875d2b93fd87a3249854d30
+- **Content:**
+  **P-14.01 APPENDED:** draft and slice `ec8d4bf14a5987b176b9b5b6e7ea854b6a39aeddd0ca82300b9e84d00693729b`, commit
+  `e023695`, pushed; suite 532 passed and 4 failed last (the same four ids); ruff clean; review call 2: 51,862 agent
+  tokens.
+  **GATE 13** (`out/reports/step11-gate-13.md`: four questions, the memo #3 delta D-1…D-8, the sheet draft; figures
+  rendered from `figures-rl2-26685160.json` (now `7a2a5a26`, `breakeven_cash` added after the answer) and
+  `figures-gate13.json`; review calls 69,730 and 66,893 agent tokens). The reviewer recommended A on all four. **AMIN
+  (session log `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl` line 1619), verbatim:** "gate 13: all as recommended
+  except 4: A, and for RLUSD row 2 also prints its break-even = (reserves − outstanding units) ÷ cash line, as row 3
+  does; no new cell. Sheet C3 and R9: word the OCC point as a dated absence ("no OCC document of the final approval
+  located as of 2026-12-22; the latest found is the preliminary conditional approval of 2025-12-12"), not as a
+  conflict the regulator wins; C3's "model follows" becomes "not used; printed"."
+  **MEMO #3 AMENDED** (`docs/context/archetype-memo-3-reserve.md`, `cf658f71` → `6cbb3392`): the D-blocks as read at
+  the gate, changed only in D-6 (row 2's break-even formula; 33.69% at 2026-10-30 on the sheet's stress inputs) and
+  the Status, Applies-to and tag sentences. §2 for RLUSD: the as-of read is kept and its comparison becomes a bound
+  (Ethereum supply at the as-of block ≤ examined units; T-32 Level 1 on breach) — **a threshold change in place of §8
+  (e)'s 1-token gap, signed by this answer**; the later report date (5:00pm Eastern, as the examination prints it) is
+  the as-of instant; one keyed identity (asset lines with the timing line = total reserves, T-33 Level 3); the
+  headline over outstanding units as printed, frozen units beside it. §4.5: Treasury bills held directly `recurses`,
+  government money market funds `recurses_truncated`. §6: row 2 the whole cash line (89.27%); row 3 over bills and
+  funds together, break-even 6.11%; ten cells; two bias rows in place of the "n/a" rows. §8 and §11 as D-7 and D-8.
+  **SHEET SIGNED:** `docs/context/intake-sheet-rlusd.md` (`05ceca0e`): the draft as read at the gate, with Amin's row
+  2 break-even, C3 ("not used; printed") and R9 worded as the dated absence, and the title and Status line.
+  **RUBRIC:** header checksum line only (`83397f98` → `ca662fb5`); DET-91's, DET-92's and T-32's RLUSD clauses go
+  through the amendment log in RL3.
+  **TESTS:** `harness_ctx` (`src/factory/run.py`) reads the date through `factory.validate.harness.today()`, the same
+  value in production; `tests/llm_fake.py` `pin_today` sets it to `RECORDED_DATE` (2026-09-14) for the four date-drift
+  tests; no expected value changed. Live, T-16 at Level 1 fires at crvUSD's, GHO's and LUSD's January runs until their
+  roots (dated 2026-09-01 to 2026-09-10) are re-dated.
+  **REVIEWER DECISIONS, overrulable by Amin:** D-1, D-5, D-7 and D-8 are not gates (the kickoff); R9 = `disclaimed`,
+  the trustee line beside it (memo #1 §12; USDtb's sheet); `last_material_change_audited` = no with memo #3 §14's
+  dated-absence sentence (P-11.08); BNY entered from the issuer's release with no examined amount (memo #3 §14); the
+  Ethena-held line (FR-R14) conditional on RL4 (the kickoff's FR-T15 sentence); the bridge row `burn_and_mint` with no
+  escrow (DET-33; memo #3 §6 row 1); the tests pinned through `harness.today()` (P-14.01's decision).
+  **IMPLEMENTER DEFAULTS:** `pin_today` through `MonkeyPatch.context()` in the module fixture; sheet ids `FR-R`.
+  **AS-COUNTED.** Builder: the edit script wrote the five code files with CRLF (restored to LF before the diff); the
+  figures script's marker regex cut two markers at a nested bracket; the first gate draft said no threshold moves; the
+  RL2 read-back cited the terms and memo #1 §12 without paths, listed the as-of instant as a default, and gave the
+  figures file as `cd6932bc` (it was `9603018e` after the marker fix; the second stale hash in two entries); the audit
+  wording drifted from §14's literal; the first entry draft left two reviewer decisions out and gave D-2 and D-6 words
+  the memo does not carry (entry call 1). Design layer: review call 1 passed D-6's bias rows beside §6's "n/a" rows
+  and D-2's sentence against §2's "reproduced on-chain"; call 2 found both, fixed before the gate was sent.
+  **PROOFS:** suite **536 passed** (after the docs were applied; it runs again last, after this append); ruff clean;
+  stored bundles, trees, stress files and the seven tokens' mirrors byte-identical (`git status`: the two documents,
+  the rubric, the five code and test files, `PROGRESS.md`).
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T09:46:05Z`, read 10:38:19Z): claude-opus-5-5: 200 msgs,
+  input 412, output 179,643, cache write 538,885, cache read 38,462,599 · claude-sonnet-5-5: 87 msgs, input 174,
+  output 70,202, cache write 274,635, cache read 13,664,313.
+- **Artifacts:** `docs/context/archetype-memo-3-reserve.md`, `docs/context/intake-sheet-rlusd.md` (new),
+  `docs/context/rubic_v1.md`, `src/factory/run.py`, `tests/{llm_fake,test_b10,test_b13,test_ollama}.py`,
+  `PROGRESS.md`.
+- **Follow-ups spawned:** the rubric round (RL3: DET-91, DET-92 and T-32's RLUSD clauses; the archetype-#3
+  instances); Amin: re-date the crvUSD, GHO and LUSD roots (T-16); the config round parses the new sheet whole.

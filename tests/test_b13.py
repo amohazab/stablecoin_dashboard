@@ -15,7 +15,7 @@ from factory import eventlog
 from factory.report import llm
 from factory.report.__main__ import build
 from factory.validate.harness import CHECKS, Level3, applies, det_80, det_85
-from tests.llm_fake import FIXTURES, FakeClient, pin_to_recorded
+from tests.llm_fake import FIXTURES, FakeClient, pin_to_recorded, pin_today
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 LLM_ROWS = {f"LLM-0{i}" for i in range(1, 7)}
@@ -56,7 +56,8 @@ def test_fixtures_carry_their_recorded_prompt_hash():
     assert llm.prompt_hash(REPO) != CLAUDE_ERA_PROMPT_HASH
 
 
-def test_k8_positive_control_publishes_with_its_flag(tmp_path):
+def test_k8_positive_control_publishes_with_its_flag(tmp_path, monkeypatch):
+    pin_today(monkeypatch)                                  # P-14.02
     root, fake, r, rec = run(tmp_path, "k8_positive_control", extra_fired=(("T-22", 1),))
     assert rec.outcome == "published" and rec.revision_count == 0 and r["site"] is not None
     calls = fake.calls
@@ -197,7 +198,8 @@ def test_guard_reasks_once_then_publishes(tmp_path):
     assert reasks["structural_summary"] == 1 and reasks["admin_surface_narrative"] == 0
 
 
-def test_a_second_slip_shows_the_a25_notice_and_publishes(tmp_path):
+def test_a_second_slip_shows_the_a25_notice_and_publishes(tmp_path, monkeypatch):
+    pin_today(monkeypatch)                                  # P-14.02
     # A-25 (P-8.10): the slot renders the wording-owned notice, DET-80 is T-28 at Level 1
     root, fake, r, rec = run(tmp_path, "double_slip")
     assert fake.slot_calls["structural_summary"] == 2

@@ -326,9 +326,10 @@ def test_a_length_stop_keeps_its_content():
     assert e.value.calls[0]["rejected"]["text"] == '{"text": "loop loop'
 
 
-def test_split_slots_run_one_call_per_part_through_the_report_stage(tmp_path):
+def test_split_slots_run_one_call_per_part_through_the_report_stage(tmp_path, monkeypatch):
     from factory.report.__main__ import build
-    from tests.llm_fake import FakeClient
+    from tests.llm_fake import FakeClient, pin_today
+    pin_today(monkeypatch)                                  # P-14.02
     from tests.test_b13 import tmp_repo
     fake = FakeClient("k8_positive_control")
     r = build(tmp_repo(tmp_path), "LUSD", client=fake, extra_fired=(("T-22", 1),))
