@@ -55,3 +55,14 @@ address = "0x26c46b7ad0012ca71f2298ada567dc9af14e7f2a"
 description = "RLUSD / USD"
 source = "intake-sheet-rlusd.md, Reference feed; FR-R09"
 date = 2026-12-22
+
+# ---- DET-10(d)-ii disappearance test: the frozen pool's factory index (P-14.05) --------
+# Written with the first freeze, the LUSD P-4.16 form.
+[[frozen_pool_index]]
+pool = "0xd001ae433f254283fece51d4acce8c53263aa186"
+factory_root = "pool_factory_stable_ng"
+index = 327
+found_at_block = 26685615
+date = 2026-12-22
+method = "pool_list walk at freeze time: pool_count() = 1095, the pool appears at exactly one index (327)"
+member_coins = ["0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "0x8292bb45bf1ee4d140127049757c2e0ff06317ed"]

@@ -61,3 +61,18 @@ def test_near_bound_uses_outstanding_units():
 def test_a_reserve_token_with_no_profile_stops():
     with pytest.raises(ProfileError):
         det_91(bundle(token="XUSD"), {"sheet": SHEET})
+
+
+def test_rlusd_rows_2_and_3_read_the_profile_and_print_both_break_evens():
+    from decimal import Decimal
+
+    from factory.reserve_cells import balance_sheet
+    out = balance_sheet(EXAM, "RLUSD")
+    cell = {c["id"]: c for c in out["cells"]}
+    res, units = Decimal(2563810766), Decimal(2431297558)
+    cash, bills_funds = Decimal(393335074), Decimal(1791207637 + 379268055)
+    assert Decimal(cell["S2-bank"]["loss"]) == cash                     # the whole cash line
+    assert Decimal(cell["S3-h100"]["loss"]) == Decimal("0.01") * bills_funds
+    assert Decimal(out["break_even_haircut"]) == (res - units) / bills_funds
+    assert Decimal(out["break_even_cash"]) == (res - units) / cash      # gate 13, question 4
+    assert len(out["cells"]) == 4                                        # no new cell

@@ -1282,7 +1282,7 @@ def write_tree_reserve(bundle, tree, out_dir: pathlib.Path) -> pathlib.Path:
     """R17 for the archetype-#3 tree: each share from its examined line."""
     lines = bundle.reserve.lines
     total = sum(lines.values())
-    out = [f"# Spot-check - USDtb tree at run_block {tree.run_block}", "",
+    out = [f"# Spot-check - {bundle.header.token} tree at run_block {tree.run_block}", "",
            f"Backing = {' + '.join(str(v) for v in lines.values())} = {total} "
            "(examined US dollars, the signed sheet).", "",
            "| node | line | examined USD | share = USD / backing | label |",
@@ -1302,13 +1302,16 @@ def write_tree_reserve(bundle, tree, out_dir: pathlib.Path) -> pathlib.Path:
 
 def stress_sheet_text_reserve(bundle, report) -> str:
     """R17 for the archetype-#3 stress rows: the arithmetic, and the pinned pool reads."""
+    from factory import reserve_profile as rp
     syn, rb = report.reserve, report.header.run_block
     inp, x = syn["inputs"], syn["inputs"]["examination"]
-    out = [f"# Spot-check - USDtb stress at run_block {rb}", "",
+    tok = bundle.header.token
+    st, units = rp.profile(tok)["stress"], rp.profile(tok)["tokens_key"]
+    out = [f"# Spot-check - {tok} stress at run_block {rb}", "",
            f"Free float = totalSupply {inp['total_supply']} - bridge escrow "
-           f"{inp['bridge_escrow']} = {inp['free_float']} USDtb.", ""]
+           f"{inp['bridge_escrow']} = {inp['free_float']} {tok}.", ""]
     pool = report.exit_depth.sensitivity_rows[-1].pools
-    out += ["Pinned pool reads (each at run_block; sell USDtb, index i, for the paired "
+    out += [f"Pinned pool reads (each at run_block; sell {tok}, index i, for the paired "
             "asset, index j):", ""]
     for g in report.exit_depth.ground_truth:
         ij = syn["pool_indices"][g.pool]
@@ -1323,14 +1326,21 @@ def stress_sheet_text_reserve(bundle, report) -> str:
                        f"{c['exit_depth_2pct']} | {c['depeg_pressure_ratio']} |")
         else:
             out.append(f"| {c['id']} | ({x['reserves_total']} - {c['loss']}) / "
-                       f"{x['tokens_total']} | {c['post_loss_ratio']} |")
-    out += [f"| break-even haircut | {x['surplus']} / {x['line_buidl']} | "
+                       f"{x[units]} | {c['post_loss_ratio']} |")
+    surplus = x[st["surplus"]] if st["surplus"] else inp["surplus_computed"]
+    base = " + ".join(x[k] for k in st["row3_base"])
+    out += [f"| break-even haircut | {surplus} / ({base}) | {inp['break_even_haircut']} |"
+            if len(st["row3_base"]) > 1 else
+            f"| break-even haircut | {surplus} / {x[st['row3_base'][0]]} | "
             f"{inp['break_even_haircut']} |"]
+    if st["row2_break_even"]:
+        cash = " + ".join(x[k] for k in st["row2_loss"])
+        out += [f"| break-even cash loss | {surplus} / {cash} | {inp['break_even_cash']} |"]
     return "\n".join(out) + "\n"
 
 
 def write_stress_reserve(bundle, report, repo: pathlib.Path) -> pathlib.Path:
-    path = repo / "out/spotcheck/USDtb" / f"stress-{report.header.run_block}.md"
+    path = repo / "out/spotcheck" / bundle.header.token / f"stress-{report.header.run_block}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(stress_sheet_text_reserve(bundle, report), encoding="utf-8")
     return path

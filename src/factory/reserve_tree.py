@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+from factory import reserve_profile as rp
 from factory.config import Config
 from factory.schema import (
     Bundle,
@@ -34,9 +35,7 @@ QUALIFYING = ("mint", "upgrade", "set_oracle", "seize", "set_parameters")
 # A-70 (gate 11): the sheet's sentence, from the first run after block 26519713
 BANNER_TAIL = ("Backing held by the issuer outside Ethereum; no reserve asset is readable on "
                "Ethereum; on-chain keys shown below.")
-PERIMETER = ("USDtb is minted only by the token's mint-burn role; its backing is the asset "
-             "lines of the issuer's latest independent examination, all chains pooled "
-             "(memo #3 §2)")
+# PERIMETER: the token's sentence lives in `reserve_profile` (USDtb's unchanged; A-80).
 
 
 def node_name(line: str, cfg: Config) -> str:
@@ -105,11 +104,19 @@ def fold_reserve(b: Bundle, cfg: Config) -> VerifiabilityTree:
     exam = cfg.sheet["examination"]
     # the two figures the page derives from the bundle (the table computes none)
     as_of_tokens = Decimal(b.reserve.as_of.total_supply) / Decimal(10) ** 18
-    ethena = b.reserve.reads["FR-T15"].value
+    token = b.header.token
+    ethena = b.reserve.reads[rp.tag(token, "ethena")].value
+    if rp.profile(token)["as_of_check"] == "bound":        # A-80 (memo #3 §2, D-2)
+        units = Decimal(rp.tokens(exam, token))
+        as_of = {"as_of_units": str(units),
+                 "as_of_share_of_units": str(as_of_tokens / units),
+                 "as_of_excess_tokens": str(max(as_of_tokens - units, Decimal(0)))}
+    else:
+        as_of = {"as_of_gap_tokens": str(as_of_tokens - Decimal(exam["tokens_ethereum"]))}
     reserve = {
         "line_of": line_of,
         "as_of_supply_tokens": str(as_of_tokens),
-        "as_of_gap_tokens": str(as_of_tokens - Decimal(exam["tokens_ethereum"])),
+        **as_of,
         "ethena_held": str(ethena["total"]),
         "ethena_share": str(Decimal(ethena["total"]) / Decimal(b.supply.total_supply)),
         "ethena_address_count": len(ethena["balances"]),
@@ -132,7 +139,8 @@ def fold_reserve(b: Bundle, cfg: Config) -> VerifiabilityTree:
         source_bundle_hash=b.header.bundle_hash,
         root=TreeRoot(backing_value=backing, value_scale=VALUE_SCALE,
                       backed_supply=b.supply.origination_sum, supply_ruled=b.supply.supply_ruled,
-                      residual=b.supply.residual, perimeter=PERIMETER, stabilizer_debt=0),
+                      residual=b.supply.residual, perimeter=rp.profile(token)["perimeter"],
+                      stabilizer_debt=0),
         shares=shares,
         bars=[TreeBar(name="terminal", share=shares.terminal),
               TreeBar(name="terminal_other_layer", share=shares.terminal_other_layer),

@@ -13281,3 +13281,62 @@ Status: OPEN (opened 2026-12-22, P-14.01)
 - **Follow-ups spawned:** RL5: the first freeze with its `intake_trigger` on sheet `a202eb2a` and the pin row, the
   tree, the stress cells and the first promoted run; the tree, cells and table read the profile; the report round: the
   admin table names the weighted m-of-n unit (weight, Ripple MultiSign).
+
+## P-14.05 — RLUSD's first freeze, the tree, the ten stress cells, the first promoted run
+
+- **Date:** 2026-12-22
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on 30c6dffb6c73953aff3f5ed02e030bfc4b9a263271c25d5e5a04e24975dfd451
+- **Content:**
+  **P-14.04 APPENDED:** confirmed on `d2f6f821`, slice
+  `d461785337949a9d0a4484abf89fbce7ca9823c4b2e8ad2aa3adb32f60b71c5a`, commit `e416b7d`, pushed; suite 544 passed last;
+  ruff clean; review calls 71,328 and 40,498 agent tokens.
+  **FIRST FREEZE** `config/frozen_set_rlusd.json` (`a8f857d0`) at 26685615: one pool, Curve USDC/RLUSD `0xd001…a186`
+  ($32,336,799 par), coverage 1.0000, DET-09 M 0.000127, `member2_target` null; no R-20 waiver. Pool pin (factory
+  index 327 of 1,095) added to the roots; event log `out/logs/events_rlusd.jsonl`: `freeze`, and `intake_trigger` for
+  sheet `a202eb2a`.
+  **FIRST PROMOTED RUN** at **26685617** (bundle `470337c9`): S0/S1 23 of 23 pass, no trigger. **Tree** `0c93d209`, 11
+  of 11: bars 0 / 0 / 100; `recurses` Treasury bills 69.87% and cash 15.34%, `recurses_truncated` money market funds
+  14.79%; banner naming mint, seize, upgrade and set_parameters, each "multisig + none"; staleness 53 days on the
+  2026-10-30 examination; as-of block: Ethereum 69.52% of the examined units, excess 0; Ethena's addresses 12.63% of
+  supply.
+  **Stress** `07c1571b`, 7 of 7, 10 cells: row 1 headline (25%, no LP flight) 43.09× exit depth (25% of free float
+  2,343.75M against 13.60M RLUSD at s = 2%); X = 50% 86.19×; at 30% flight (4.42M) 132.42× and 264.85×; **at 60%
+  flight no depth remains at s = 2% (A-15: ratio null, rendered ∞)**: at 26685617 the pool holds 16,970,497 RLUSD and
+  15,366,304 USDC (31,971,961 LP); the 30% withdrawal asks for 9,698,158 of 15,366,304 USDC (price after 0.998866),
+  the 60% one for 15,363,716 of 15,366,304, leaving 2,587 (price 0.000892): a near-drain, as on USDtb's, not an ask
+  above the balance; row 2 (whole cash line) 89.272%, break-even cash loss 33.690%; row 3 105.004% / **104.558%** /
+  102.772%, break-even haircut on bills and funds 6.105%; ratio 105.450%; reference 7-day fall 17.85%. Three
+  spot-check sheets in `out/spotcheck/RLUSD/` (bundle, tree, stress; gitignored) for Amin's hand check (R17).
+  **CODE** (A-80: the per-token literals live in `reserve_profile`): it gains each token's stress keys (row 2's loss
+  lines and printed break-even, row 3's base lines, the surplus source, the assumption texts) and the tree's perimeter
+  sentence; `reserve_cells`, `reserve_tree` (the Ethena tag; for RLUSD the as-of block's units, share and excess in
+  place of USDtb's gap) and the tree and stress spot-check sheets read them. USDtb: its tree folds byte-identical with
+  and without this code; its stored stress rows 2 and 3, ratio, break-even and assumption texts equal the new code's
+  on its signed examination (its stored bundle predates the current sheet stamp, so `factory.stress USDtb` stops
+  either way). `tests/test_rlusd_checks.py` + 1 (rows 2 and 3, both break-evens, no new cell);
+  `test_disclosure_snapshot` counts the eighth promoted bundle.
+  **T-29:** the examination is 53 days old at this run; 2× monthly is reached on 2026-12-29, so a page published on or
+  after that date needs a run that shows the flag, unless the November report is entered first.
+  **REVIEWER DECISIONS, overrulable by Amin:** USDtb's stress identity proven on its rows, its stress file not
+  re-foldable (its stored bundle predates the current sheet stamp; no check widened, convention 6).
+  **IMPLEMENTER DEFAULTS:** the `[[frozen_pool_index]]` row (index 327 of 1,095, from the freeze's chain read);
+  RLUSD's perimeter sentence and assumption texts, worded from memo #3 §2 and its RLUSD deltas; the tree's as-of keys
+  `as_of_units`, `as_of_share_of_units`, `as_of_excess_tokens`; `balance_sheet(examination, token="USDtb")` keeps
+  USDtb as its default argument (P-14.03's form).
+  **AS-COUNTED.** Builder: the first figures script read a set-file key that does not exist (`freeze_tvl`); the
+  snapshot test's bundle count was not raised before the first suite run (one failure, fixed). The first read-back
+  gave the 60%-flight zero depth without the pool figures (the second time, after P-12.05) and claimed equality with
+  gate 13's figures without a path (review call 1). Design layer: none.
+  **PROOFS:** suite **545 passed** (544 + 1); ruff clean; `git status` under `out/` shows only RLUSD's new files
+  (bundle, tree, stress, event log); the seven other tokens' bundles, trees, stress files and mirrors byte-identical.
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T09:46:05Z`, read 11:28:08Z): claude-opus-5-5: 419 msgs,
+  input 860, output 365,564, cache write 1,063,857, cache read 113,392,194 · claude-sonnet-5-5: 87 msgs, input 174,
+  output 70,202, cache write 274,635, cache read 13,664,313.
+- **Artifacts:** `config/frozen_set_rlusd.json` (new), `config/rlusd_roots.toml`, `out/bundles/RLUSD/26685617.json`,
+  `out/trees/RLUSD/26685617.json`, `out/stress/RLUSD/26685617.json`, `out/logs/events_rlusd.jsonl` (new),
+  `src/factory/{reserve_profile,reserve_cells,reserve_tree,spotcheck}.py`,
+  `tests/test_{rlusd_checks,disclosure_snapshot}.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** RL6, the report stage (the table, the page's T-32 excess, Ethereum's share sentence, row
+  2's printed break-even, the weighted m-of-n unit; the written slots; the held page with dry builds, gate d); Amin's
+  hand check of the three spot-check sheets.

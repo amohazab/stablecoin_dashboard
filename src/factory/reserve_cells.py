@@ -16,6 +16,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from decimal import Decimal
 
+from factory import reserve_profile as rp
+
 XS = (Decimal("0.25"), Decimal("0.50"))
 LP_FLIGHTS = (Decimal("0"), Decimal("0.30"), Decimal("0.60"))
 HAIRCUTS = (("S3-h050", Decimal("0.005")), ("S3-h100", Decimal("0.01")),
@@ -31,12 +33,17 @@ def row1_cell_id(x: Decimal, lp: Decimal) -> str:
     return f"S1-x{int(x * 100)}-f{int(lp * 100)}"
 
 
-def balance_sheet(examination: dict) -> dict:
-    """Rows 2 and 3 and the break-even, from the keyed examination alone."""
-    n = {k: Decimal(v) for k, v in examination.items() if k not in ("as_of", "signed")}
-    reserves, tokens = n["reserves_total"], n["tokens_total"]
+def balance_sheet(examination: dict, token: str = "USDtb") -> dict:
+    """Rows 2 and 3 and the break-even, from the keyed examination alone; the keys each row
+    reads are the token's profile (A-68 for USDtb, A-80 for RLUSD)."""
+    st = rp.profile(token)["stress"]
+    n = {k: Decimal(v) for k, v in examination.items()
+         if k not in ("as_of", "as_of_earlier", "signed")}
+    reserves, tokens = n["reserves_total"], Decimal(rp.tokens(examination, token))
+    surplus = n[st["surplus"]] if st["surplus"] else reserves - tokens
+    base = sum(n[k] for k in st["row3_base"])
     cells = []
-    loss = n["cash_uninsured"]
+    loss = sum(n[k] for k in st["row2_loss"])
     cells.append({"id": "S2-bank", "row": 2, "loss": str(loss),
                   "post_loss_backing": str(reserves - loss),
                   "post_loss_ratio": str((reserves - loss) / tokens),
@@ -44,13 +51,17 @@ def balance_sheet(examination: dict) -> dict:
                                             "value_counterfactual": str(reserves / tokens),
                                             "literal": BANK_LITERAL}]})
     for cid, h in HAIRCUTS:
-        loss = h * n["line_buidl"]
+        loss = h * base
         cells.append({"id": cid, "row": 3, "haircut": str(h), "loss": str(loss),
                       "post_loss_backing": str(reserves - loss),
                       "post_loss_ratio": str((reserves - loss) / tokens),
                       "counterfactual_lines": []})
-    return {"cells": cells, "ratio": str(reserves / tokens),
-            "break_even_haircut": str(n["surplus"] / n["line_buidl"])}
+    out = {"cells": cells, "ratio": str(reserves / tokens),
+           "break_even_haircut": str(surplus / base)}
+    if st["row2_break_even"]:               # gate 13, question 4: printed, no cell
+        out["break_even_cash"] = str(surplus / sum(n[k] for k in st["row2_loss"]))
+        out["surplus_computed"] = str(surplus)
+    return out
 
 
 def redemption_cells(free_float: Decimal, depth_of: Callable[[Decimal], Decimal]) -> list[dict]:
@@ -85,15 +96,19 @@ def build(b, cfg, exit_depth, depth_of_base: Callable[[Decimal], int]) -> dict:
                          if r.depth_at_2pct > 0 else None)}
               for r in exit_depth.sensitivity_rows]
     base["k_rows"] = k_rows
-    sheet = balance_sheet(cfg.sheet["examination"])
-    ref = b.reserve.reads["FR-T12"].value
+    token = b.header.token
+    sheet = balance_sheet(cfg.sheet["examination"], token)
+    ref = b.reserve.reads[rp.tag(token, "supply_fall")].value
+    st = rp.profile(token)["stress"]
+    extra = ({"break_even_cash": sheet["break_even_cash"],
+              "surplus_computed": sheet["surplus_computed"]} if st["row2_break_even"] else {})
     return {
         "cells": [*row1, *sheet["cells"]],
         "headlines": dict(HEADLINES),
         "inputs": {"free_float": str(free), "bridge_escrow": str(Decimal(escrow) / WAD),
                    "total_supply": str(Decimal(b.supply.total_supply) / WAD),
                    "reserve_ratio": sheet["ratio"],
-                   "break_even_haircut": sheet["break_even_haircut"],
+                   "break_even_haircut": sheet["break_even_haircut"], **extra,
                    "examination": dict(cfg.sheet["examination"]),
                    "reference_point": {"fall": str(ref["fall"]),
                                        "from_block": ref["from_block"],
@@ -108,7 +123,7 @@ def build(b, cfg, exit_depth, depth_of_base: Callable[[Decimal], int]) -> dict:
                                    "issuer capacity zero",
             "lp_grid": "LP flight 0% / 30% / 60%, assumed scenario modifier, not "
                        "data-derived",
-            "bank_loss": "the examined uninsured cash is lost in full",
-            "fund_haircut": "fund NAV falls by h in {0.5%, 1%, 3%}",
+            "bank_loss": st["bank_loss"],
+            "fund_haircut": st["fund_haircut"],
             "freeze_reference": "the frozen set at its freeze block"},
     }
