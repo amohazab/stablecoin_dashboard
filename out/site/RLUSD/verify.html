@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RLUSD: verify this report</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="page">
+  <h1>RLUSD: verify</h1>
+  
+  <div class="meta">
+    read 2026-12-22 11:23 UTC · block 26685617 ·
+    report <code title="1777f899eb13f326d72ab689fdae9cd42d221a2dd3f347cfb7b33a8f7fc12d34">1777f899</code> · intake sheet <code>a202eb2a</code>
+  </div>
+  <nav class="links meta">
+    <a href="../index.html">all tokens</a><a href="index.html">report</a><a href="appendix.html">appendix</a><a href="verify.html">verify</a>
+  </nav>
+</header>
+
+<p class="prose">Two kinds of figure appear in this report. Balance and state reads are from Ethereum at block 26685617, except one: totalSupply() at block 26308122, the examination's as-of block. The 7-day supply fall is replayed from mint and burn events, and the exit pool set was fixed at its freeze block. Repeat any call the run sheet lists on your own node at the block it names. Reserve figures come from the issuer's examined report and can be re-checked only against that document, whose address and sha256 the signed intake sheet records.</p>
+
+<p class="banner">This stress artifact carries no analyst verification row.</p>
+
+<h2>Run sheet: pinned reads</h2>
+<pre class="sheet"># Spot-check - RLUSD bundle at run_block 26685617
+
+As-of second 1793394000: block 26308122 at 1793393999, the next block at 1793394011.
+
+| # | block | contract | call | value in the bundle |
+|---|---|---|---|---|
+| 1 | 26685617 | 0x8292bb45bf1ee4d140127049757c2e0ff06317ed | `totalSupply()` | 2343747280509364398578410406 |
+| 2 | 26308122 | 0x8292bb45bf1ee4d140127049757c2e0ff06317ed | `totalSupply() - the as-of block` | 1690238332933869394443316909 |
+| 3 | 26685617 | 0x8292bb45bf1ee4d140127049757c2e0ff06317ed | `balanceOf(0x2a71afb11f4633a2681eaa19a01c47990f67e938)` | 0 |
+| 4 | 26685617 | 0x2a71afb11f4633a2681eaa19a01c47990f67e938 | `getMode()` | 1 |
+| 5 | 26685617 | 0x8292bb45bf1ee4d140127049757c2e0ff06317ed | `paused()` | False |
+| 6 | 26685617 | 0x8292bb45bf1ee4d140127049757c2e0ff06317ed | `implementation slot (EIP-1967)` | 0x9747a0d261c2d56eb93f542068e5d1e23170fa9e |
+| 7 | 26685617 | 0x26c46b7ad0012ca71f2298ada567dc9af14e7f2a | `latestRoundData() answer` | 100006750 |
+| 8 | 26685617 | 0x8292bb45bf1ee4d140127049757c2e0ff06317ed | `balanceOf(0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4) - largest Ethena address` | 295975715191616628209346915 |
+
+Frozen accounts (accountPaused at run_block): 222
+
+Role holders (hasRole at run_block):
+
+- burner: 0x1073d55dfb892ed86151015402db8b1cdb6ede78, 0x2a71afb11f4633a2681eaa19a01c47990f67e938, 0x7272b2a0d2e9ae6f381677887760e953bc9f2cec, 0x7463f8deb5767df59dbec2a20c9fa5bb92f9cc86, 0x860a80bd349dc4e46dc7345600eb627552ff898e, 0x9b8a83e875023c3fefd8354044e011d8bc847a34, 0xa2eea193444b16fe2d18cfe977aceeea6dd9c367, 0xb723d5ef303711d774fed6435ed6f5e82ed155ea, 0xc2a26188e4d7521960c2ddd31947afa9b2fdd8ac, 0xd4707b518a03d3a05dd2a33df5d1fb33690385d1, 0xd48ede10152fcad67621fc5a6ae30b5b79fedd68, 0xd65556e97fea8e392be86a79b1c885d3737202fc, 0xf8a1c5c010c4028123fcbe75391f588b74e69b83, 0xfbca8b5f5794456b59ad4177e5b212d0db600bb6
+- clawbacker: 0x83f7f1c6a1547afe2841943f428cf6ff28541fa9
+- default_admin: 0x66fc2d9e4897cf3886a340a4cabc23cca2ac6a0e
+- minter: 0x2a71afb11f4633a2681eaa19a01c47990f67e938, 0x97e9d0b0bcbe86e1e230b0ffd3a5f1f9b8428591
+- pauser: 0x83f7f1c6a1547afe2841943f428cf6ff28541fa9
+- upgrader: 0x863c8754c298d3efec3863f2a46f1c71a355ce6c
+</pre>
+<h2>Stress sheet</h2>
+<pre class="sheet"># Spot-check - RLUSD stress at run_block 26685617
+
+Free float = totalSupply 2343747280.509364398578410406 - bridge escrow 0 = 2343747280.509364398578410406 RLUSD.
+
+Pinned pool reads (each at run_block; sell RLUSD, index i, for the paired asset, index j):
+
+- pool 0xd001ae433f254283fece51d4acce8c53263aa186: get_dy(i=1, j=0, dx=13596579943529343714497920) -&gt; 13562980900352 (block 26685617); at dx=13596593540109287243841634 -&gt; 13562994225001
+
+Modeled pools: 0xd001ae433f254283fece51d4acce8c53263aa186
+
+| cell | formula | value |
+|---|---|---|
+| S1-x25-f0 | 0.25 x 2343747280.509364398578410406 / 13596579.94352934371449792 | 43.09442687506061579653516727 |
+| S1-x25-f30 | 0.25 x 2343747280.509364398578410406 / 4424685.2144132007613834 | 132.4245210074334537142734354 |
+| S1-x25-f60 | 0.25 x 2343747280.509364398578410406 / 0 | None |
+| S1-x50-f0 | 0.50 x 2343747280.509364398578410406 / 13596579.94352934371449792 | 86.18885375012123159307033453 |
+| S1-x50-f30 | 0.50 x 2343747280.509364398578410406 / 4424685.2144132007613834 | 264.8490420148669074285468708 |
+| S1-x50-f60 | 0.50 x 2343747280.509364398578410406 / 0 | None |
+| S2-bank | (2563810766 - 393335074) / 2431297558 | 0.8927231818492206127572641604 |
+| S3-h050 | (2563810766 - 10852378.460) / 2431297558 | 1.050039465198196032572990393 |
+| S3-h100 | (2563810766 - 21704756.92) / 2431297558 | 1.045575849288949929509204073 |
+| S3-h300 | (2563810766 - 65114270.76) / 2431297558 | 1.027721385651965517254058789 |
+| break-even haircut | 132513208 / (1791207637 + 379268055) | 0.06105261094995022869852992576 |
+| break-even cash loss | 132513208 / 393335074 | 0.3368964955309324893818139391 |
+</pre>
+
+</main>
+</body>
+</html>

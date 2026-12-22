@@ -24,7 +24,7 @@
    "ids": []
   }
  },
- "behavioral_as_of": "2026-12-20",
+ "behavioral_as_of": "2026-12-22",
  "behavioral_status": {
   "fetched_at": "2026-12-20T07:49:35+00:00",
   "notes": {
@@ -35,13 +35,13 @@
   "snapshot_stamp": "20261220T074831Z"
  },
  "branch": "master",
- "log_rows": 69,
+ "log_rows": 71,
  "repo_url": "https://github.com/amohazab/stablecoin_dashboard",
  "tokens": {
   "BOLD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-12-20",
+    "age_days": 2,
+    "as_of": "2026-12-22",
     "block_sha256": "6857cb672d7d654dbafa6f6477597e077973db1da7fc6e35de874bd2e2d15b1d",
     "captions": [
      "7-day max |deviation|: 220.4 bp",
@@ -120,8 +120,8 @@
   },
   "GHO": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-12-20",
+    "age_days": 2,
+    "as_of": "2026-12-22",
     "block_sha256": "6ddf57ee65fd2b825adc1304d4ab3bd6ab1df41b770d04aed7dc9ff638cf10c5",
     "captions": [
      "7-day max |deviation|: 17.9 bp",
@@ -205,8 +205,8 @@
   },
   "LUSD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-12-20",
+    "age_days": 2,
+    "as_of": "2026-12-22",
     "block_sha256": "f7c1848ddb60a47d6e63ec19ed782ee38b20d0bd8e4dbf81444cdfea8e84a41b",
     "captions": [
      "7-day max |deviation|: 221.3 bp",
@@ -288,10 +288,95 @@
    },
    "run_block": 26548870
   },
-  "USDS": {
+  "RLUSD": {
    "behavioral": {
     "age_days": 0,
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-22",
+    "block_sha256": "0f239373aef6f31dab2a5ade8618df16a5254e6f1e365fa0e9de182ed36459ec",
+    "captions": [
+     "7-day max |deviation|: 2.8 bp",
+     "Share of liquidity among the 4 Ethereum pools Webacy lists, $84.9M",
+     "Net supply change, per Webacy",
+     "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 13,588 holders"
+    ],
+    "daggers": 0,
+    "depeg_stale": false,
+    "donut_caption": "Share of liquidity among the 4 Ethereum pools Webacy lists, $84.9M",
+    "donut_excluded": 0,
+    "donut_slices": 4,
+    "fetched": "2026-12-22 12:57",
+    "fetched_at": "2026-12-22T12:57:45+00:00",
+    "hci_found": true,
+    "hci_page": 1,
+    "hci_stale": false,
+    "holder_bar": true,
+    "holder_caption": "Share of supply held by organic holders (Webacy excludes exchange, bridge, pool and contract holders), 13,588 holders",
+    "holder_segments": [
+     "31.1%",
+     "3.4%",
+     "65.5%"
+    ],
+    "liquidity_exceeds_supply": false,
+    "liquidity_shown": true,
+    "markets": 4,
+    "max_abs_bp": "2.8",
+    "notes": [],
+    "notes_line": [],
+    "snapshot": "out/behavioral/RLUSD/20261222T125738Z.json",
+    "snapshot_sha256": "3a7b4e2e4d94a32a22afc6fe7db1501a0fc51ba3245aee47259e4d5a90520991",
+    "state": "rendered",
+    "suffixes": [],
+    "supply_bars": 3,
+    "supply_base": "$2.9B",
+    "supply_caption": "Net supply change, per Webacy",
+    "supply_not_shown": null,
+    "supply_shown": true,
+    "unknown_notes": []
+   },
+   "counts": "65 evaluated, 33 not applicable (archetype #3), 3 new",
+   "figures": "RLUSD supply on Ethereum at this block 2.3B RLUSD · reserves / outstanding units 105.45% · Exit liquidity, headline scenario 13.6M RLUSD",
+   "finding": "No written summary this run.",
+   "outcome": "published",
+   "pill": "<span class=\"pill amber\">2 notice(s): off-venue share 62.5% and written sections withheld</span>",
+   "report_hash": "1777f899eb13f326d72ab689fdae9cd42d221a2dd3f347cfb7b33a8f7fc12d34",
+   "rewrites": {
+    "index.html": {
+     "after": "be193e03c246a442378ef6fcfa338ef642c170c356fc432d749866596bfee572",
+     "before": "05f1597853dbb11c4345fee16480ca8e9d5a844290e52a522d39f33eae36015f",
+     "substitutions": [
+      {
+       "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/archetype-memo-3-reserve.md\"",
+       "old": "href=\"../../../docs/context/archetype-memo-3-reserve.md\""
+      },
+      {
+       "new": "href=\"https://github.com/amohazab/stablecoin_dashboard/blob/master/docs/context/intake-sheet-rlusd.md\"",
+       "old": "href=\"../../../docs/context/intake-sheet-rlusd.md\""
+      },
+      {
+       "new": "<a href=\"../index.html\">all tokens</a><a href=\"index.html\">report</a><a href=\"appendix.html\">appendix</a><a href=\"verify.html\">verify</a>",
+       "old": "<a href=\"index.html\">report</a><a href=\"appendix.html\">appendix</a><a href=\"verify.html\">verify</a>"
+      },
+      {
+       "new": "The behavioral tier — how the token trades: peg deviation, liquidity, holder concentration and supply flows — is shown under \"How it trades\", from Webacy's data fetched at a timestamp rather than read at this report's block.",
+       "old": "The behavioral tier — how the token trades: peg deviation, liquidity, holder concentration and flows — will come from an external monitoring service and is pending."
+      },
+      {
+       "new": "<h2 class=\"specialists\">Detail for specialists</h2>\n",
+       "old": "<h2 class=\"specialists\">Detail for specialists</h2>\n<p class=\"meta\">behavioral tier: pending</p>\n"
+      },
+      {
+       "new": "<behavioral block, sha256 0f239373aef6f31dab2a5ade8618df16a5254e6f1e365fa0e9de182ed36459ec><section id=\"check\">",
+       "old": "<section id=\"check\">"
+      }
+     ]
+    }
+   },
+   "run_block": 26685617
+  },
+  "USDS": {
+   "behavioral": {
+    "age_days": 2,
+    "as_of": "2026-12-22",
     "block_sha256": "339dbf74e330831340e4b64efd07cfa2484abf405d59da02bf3635db79b2b428",
     "captions": [
      "7-day max |deviation|: 8.4 bp",
@@ -375,8 +460,8 @@
   },
   "USDe": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-12-20",
+    "age_days": 2,
+    "as_of": "2026-12-22",
     "block_sha256": "cc614908aeef1cf9fc1a068bbba90d22dbe4ac9ee2e25a911ec5e5b65febec01",
     "captions": [
      "7-day max |deviation|: 7.9 bp",
@@ -460,8 +545,8 @@
   },
   "USDtb": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-12-20",
+    "age_days": 2,
+    "as_of": "2026-12-22",
     "block_sha256": "4151cf58b5e7b2f5e5bd22f3a53693368a651954d59fffc84d4ef36af44e1b74",
     "captions": [
      "7-day max |deviation|: 13.7 bp",
@@ -545,8 +630,8 @@
   },
   "crvUSD": {
    "behavioral": {
-    "age_days": 0,
-    "as_of": "2026-12-20",
+    "age_days": 2,
+    "as_of": "2026-12-22",
     "block_sha256": "2c8ef63e06e7934755da6079c6b6bf2e6f660f152c3593bee0d5c3ae87cff3be",
     "captions": [
      "7-day max |deviation|: 48.8 bp",

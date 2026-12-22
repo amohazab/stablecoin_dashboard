@@ -10,7 +10,7 @@
 
 <section>
 <h2>Every on-chain number traces to a pinned call</h2>
-<p class="prose">Every on-chain figure in a report is computed from Ethereum data read at one fixed block, with one declared exception: the USDtb report reads one value, the token's supply at its examination's as-of time, at a second block. Each such value is stored with the contract call that produced it, so anyone can repeat that call on their own node, at that block, and get the same number. Figures that come from an issuer's disclosure or examination are not read from the chain; the report names their source. An AI model writes the explanatory text around the figures. It never supplies a number: its text is checked against the report's data table before anything is published.</p>
+<p class="prose">Every on-chain figure in a report is computed from Ethereum data read at one fixed block, with one declared exception: each reserve-backed report (USDtb, RLUSD) reads one value, the token's supply at its examination's as-of time, at a second block. Each such value is stored with the contract call that produced it, so anyone can repeat that call on their own node, at that block, and get the same number. Figures that come from an issuer's disclosure or examination are not read from the chain; the report names their source. An AI model writes the explanatory text around the figures. It never supplies a number: its text is checked against the report's data table before anything is published.</p>
 </section>
 
 <section>
@@ -37,7 +37,7 @@
 
 <section>
 <h2>A third family: reserve-backed, attestation-verified</h2>
-<p class="prose">USDtb belongs to a third archetype. An issuer-controlled role creates its supply against cash and tokenized fund shares that the issuer holds outside the token contract, and their value is checked only by an independent accountant's periodic examination. Nothing about that backing is read on Ethereum, so its report shows all of it as dependent on disclosures; the examined figures are typed into the token's intake sheet with the examination document's hash. The pipeline reproduces one side of the examination on-chain: the token's Ethereum supply at the examination's as-of time. Its stress rows are this family's own: redemption closed so that holders must exit through the market, the loss of the uninsured bank cash, and a fall in the value of the fund. They are not comparable with the other families' results.</p>
+<p class="prose">USDtb and RLUSD belong to a third archetype. An issuer-controlled role creates their supply against reserve assets the issuer holds outside the token contract (for USDtb, cash and tokenized fund shares; for RLUSD, Treasury bills, money market fund shares and cash), and their value is checked only by an independent accountant's periodic examination. Nothing about that backing is read on Ethereum, so each report shows all of it as dependent on disclosures; the examined figures are typed into the token's intake sheet with the examination document's hash. The pipeline checks one side of the examination on-chain: the token's Ethereum supply at the examination's as-of time, which USDtb's examination lets it reproduce and RLUSD's, printing only a total across all networks, lets it bound. The stress rows are this family's own: redemption closed so that holders must exit through the market, the loss of bank cash, and a fall in the value of the reserve's non-cash assets. They are not comparable with the other families' results.</p>
 </section>
 
 <section>

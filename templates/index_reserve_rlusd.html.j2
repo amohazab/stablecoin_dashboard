@@ -68,11 +68,11 @@
 <h3>{{ sw.row3_title }}</h3>
 <p class="prose">{{ sw.row3_why }}</p>
 <p class="prose" title="cell.S3-h100.haircut cell.S3-h100.post_loss_ratio">{{ sw.row3_sentence.format(h=d('cell.S3-h100.haircut'), ratio=c('cell.S3-h100.post_loss_ratio')) }} ({{ sw.headline_mark }})</p>
-<table class="striped"><tr><th>{{ sw.sens_x }}</th><th class="num">loss (US dollars)</th><th class="num">reserves after (US dollars)</th><th class="num">reserves ÷ redeemable tokens</th></tr>
+<table class="striped"><tr><th>{{ sw.sens_x }}</th><th class="num">loss (US dollars)</th><th class="num">reserves after (US dollars)</th><th class="num">reserves ÷ outstanding units</th></tr>
 {% for cid in ('S3-h050', 'S3-h100', 'S3-h300') %}<tr><td title="cell.{{ cid }}.haircut">{{ d('cell.' ~ cid ~ '.haircut') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.loss') }}</td><td class="num">{{ v('cell.' ~ cid ~ '.post_loss_backing') }}</td><td class="num" title="cell.{{ cid }}.post_loss_ratio">{{ c('cell.' ~ cid ~ '.post_loss_ratio') }}</td></tr>
 {% endfor %}</table>
 <p class="prose" title="stress.input.break_even_haircut">{{ sw.break_even_line.format(haircut=c('stress.input.break_even_haircut')) }}</p>
-<figure class="wide" title="exam.reserve_ratio exam.full_cover stress.input.break_even_haircut">{{ sens_chart | safe }}<figcaption>{{ sw.sens_note }}</figcaption></figure>
+<figure class="wide" title="exam.reserve_ratio exam.full_cover stress.input.break_even_haircut">{{ sens_chart | safe }}<figcaption>{{ sw.sens_note }}{% if breakeven_beyond %} {{ sw.sens_beyond.format(fall=c('stress.input.break_even_haircut'), level=c('exam.full_cover')) }}{% endif %}</figcaption></figure>
 
 <h3>{{ sw.cf_title }}</h3>
 <ul class="plain">
@@ -84,7 +84,7 @@
 <section id="rules">
 <h2>Who can change the rules {{ tip('rules') }}</h2>
 <p class="prose">{{ sw.banner_line[0] | upper }}{{ sw.banner_line[1:] }}.</p>
-<ul class="plain">{% for a in admin_list %}<li>{% if a.power == 'set_ceiling' and a.holder_type == 'none' %}{{ sw.no_cap_line }}{% else %}{{ w.powers[a.power] | capitalize }}: {% endif %}{% if a.holder_type == 'none' %}{% if a.power != 'set_ceiling' %}no holder.{% endif %}{% else %}<code>{{ v(a.prefix ~ '.holder_address') }}</code>, {{ sw.multisig_note.format(threshold=v(a.prefix ~ '.A3.threshold'), weight=v(a.prefix ~ '.A3.count')) if (a.prefix ~ '.A3.threshold') in rows else sw.holder_note }}, {{ w.delays[a.bucket or 'none'] }}.{% endif %}</li>
+<ul class="plain">{% for a in admin_list %}<li>{% if a.power == 'set_ceiling' and a.holder_type == 'none' %}{{ sw.no_cap_line }}{% else %}{{ w.powers[a.power] | capitalize }}: {% endif %}{% if a.holder_type == 'none' %}{% if a.power != 'set_ceiling' %}no holder.{% endif %}{% else %}<code>{{ v(a.prefix ~ '.holder_address') }}</code>, {{ sw.multisig_note.format(threshold=v(a.prefix ~ '.A3.threshold'), weight=v(a.prefix ~ '.A3.count')) if (a.prefix ~ '.A3.threshold') in rows else sw.holder_note }}, {{ w.delays[a.bucket or 'none'] }}{% if a.power == 'mint' %}; {{ sw.mint_bridge_holder }}{% endif %}.{% endif %}</li>
 {% endfor %}</ul>
 <p class="meta" title="admin.blocked.frozen admin.blocked.candidates">{{ sw.blocked_line.format(blocked=v('admin.blocked.frozen'), candidates=v('admin.blocked.candidates')) }} Paused: {{ v('admin.paused') }}.</p>
 <h3>{{ sw.redemption_title }}</h3>
@@ -203,6 +203,7 @@
 <td>{{ v(p ~ '.delay_bucket') }}</td><td>{{ v(p ~ '.veto_address') }}</td><td>{{ sw.upgrade_words.get(raw(p ~ '.upgradeability'), v(p ~ '.upgradeability')) }}</td>
 <td>{% for a in raw(p ~ '.scope') or [] %}<code>{{ a | fmt('address') }}</code> {% endfor %}</td>
 <td>{{ v(p ~ '.A8') | replace('_', ' ') }}{% if (p ~ '.A8.function') in rows %}: {{ v(p ~ '.A8.function') }}{% endif %}</td></tr>
+{% if f.split('.')[1] == 'mint' %}<tr><td>{{ w.powers['mint'] }}</td><td><code>{{ sw.ntt_address }}</code></td><td>{{ sw.ntt_type }}</td><td>none</td><td></td><td></td><td></td><td>{{ sw.ntt_evidence }}</td></tr>{% endif %}
 {% endfor %}</table>
 </details>
 
@@ -220,7 +221,7 @@
 <details id="conflicts"><summary>{{ sw.summaries.conflicts }}</summary>
 <h3>{{ sw.conflicts_title }}</h3>
 <table class="striped"><tr><th>id</th><th>documents say</th><th>code, chain or examination says</th><th>model follows</th></tr>
-{% for f in ids('conflict.') if f.endswith('.id') %}{% set p = f[:-3] %}<tr><td>{{ v(f) }}</td><td>{{ v(p ~ '.docs') }} <a href="{{ raw(p ~ '.docs_url') }}">source</a></td><td>{{ v(p ~ '.source') }} <a href="{{ raw(p ~ '.source_url') }}">source</a></td><td>{{ v(p ~ '.follows') }}</td></tr>
+{% for f in ids('conflict.') if f.endswith('.id') %}{% set p = f[:-3] %}<tr><td>{{ v(f) }}</td><td>{{ v(p ~ '.docs') }} <a href="{{ raw(p ~ '.docs_url') }}">source</a></td><td>{{ v(p ~ '.source') }} {% if (raw(p ~ '.source_url') or '').startswith('http') %}<a href="{{ raw(p ~ '.source_url') }}">source</a>{% else %}{{ raw(p ~ '.source_url') }}{% endif %}</td><td>{{ v(p ~ '.follows') }}</td></tr>
 {% endfor %}</table>
 </details>
 
@@ -230,13 +231,16 @@
 {% if 'audit.tag_agent.audits' in rows %}<p class="meta">Audit list: agent-supplied {{ v('audit.tag_agent.audits') }}.</p>{% endif %}
 <p class="meta">Bug bounty: {{ v('audit.bug_bounty.platform') }}, max {{ v('audit.bug_bounty.max') }}{% if 'audit.tag_agent.bug_bounty' in rows %} (agent-supplied {{ v('audit.tag_agent.bug_bounty') }}){% endif %}. Last material change audited: {{ v('audit.last_material_change_audited') }}{% if 'audit.tag_agent.last_material_change_audited' in rows %} (agent-supplied {{ v('audit.tag_agent.last_material_change_audited') }}){% endif %}. {{ w.rubric.audit_status.format(date=v('audit.staleness_date')) }}</p>
 <h3>{{ sw.counterparty_title }}</h3>
-<p class="meta">Counterparties: {{ provenance(v('audit.counterparties')) }}</p>
+<table class="striped"><tr><th>name</th><th>role</th><th class="num">examined amount (US dollars)</th></tr>
+{% for cp in sw.counterparty_list %}<tr><td>{{ cp.name }}</td><td>{{ cp.role }}</td><td class="num"{% if cp.row %} title="{{ cp.row }}"{% endif %}>{{ v(cp.row) if cp.row else sw.no_examined_amount }}</td></tr>
+{% endfor %}</table>
 </details>
 
 <details id="sources"><summary>{{ sw.summaries.sources }}</summary>
 <table class="striped"><tr><th>id</th><th>value</th><th>source</th><th>as of</th><th>fetched</th></tr>
 {% for f in ids('source.') if f.endswith('.id') %}{% set p = f[:-3] %}<tr><td>{{ v(f) }}</td><td>{{ v(p ~ '.value') }}</td><td><a href="{{ raw(p ~ '.url') }}">source</a></td><td>{{ v(p ~ '.asof') }}</td><td>{{ v(p ~ '.date') }}</td></tr>
 {% endfor %}</table>
+<p class="meta">{{ sw.enumeration_label }} {{ provenance(v('audit.counterparties')) }}</p>
 </details>
 
 <nav class="links">

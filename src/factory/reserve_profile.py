@@ -21,6 +21,7 @@ PROFILE: dict[str, dict] = {
                    "surplus": "surplus", "row2_break_even": False,
                    "bank_loss": "the examined uninsured cash is lost in full",
                    "fund_haircut": "fund NAV falls by h in {0.5%, 1%, 3%}"},
+        "scope_fund_line": "the fund's own holdings and liquidity are not analyzed (memo #3 §7)",
         # the report table's per-token rows (P-12.06's rows, unchanged)
         "table": {"exam": (("as_of", "utc_second"), ("signed", "plain_date"),
                            ("reserves_total", "usd"), ("tokens_total", "tokens"),
@@ -51,6 +52,8 @@ PROFILE: dict[str, dict] = {
                                 "insured share",
                    "fund_haircut": "the bills and funds lines fall together by h in "
                                    "{0.5%, 1%, 3%}"},
+        # A-81 (Amin, gate (d) B item 7): the funds are several
+        "scope_fund_line": "the funds' own holdings and liquidity are not analyzed (memo #3 §7)",
         "table": {"exam": (("as_of", "utc_second"), ("as_of_earlier", "utc_second"),
                            ("signed", "plain_date"), ("reserves_total", "usd"),
                            ("units_total", "tokens"), ("frozen_units", "tokens"),

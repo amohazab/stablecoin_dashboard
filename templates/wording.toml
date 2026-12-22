@@ -1185,7 +1185,7 @@ sens_x = "fall in the value of bills and funds"
 sens_y = "reserves ÷ outstanding units"
 sens_ref = "reserves equal outstanding units: {level}"
 blocked_line = "{blocked} accounts are frozen at this block, of {candidates} that the event log has ever named."
-multisig_note = "a Ripple multisignature contract needing signer weight {threshold} of {weight}, with no delay; its signers are not named in any issuer document"
+multisig_note = "a Ripple multisignature contract needing signer weight {threshold} of {weight}; its signers are not named in any issuer document"
 bridge_minter_line = "The Wormhole bridge contract (0x2a71afb11f4633a2681eaa19a01c47990f67e938) also holds the mint and burn roles: it burns RLUSD leaving Ethereum and mints RLUSD arriving, within its rate limit. It is not a redemption path."
 why_rows = "Three stress rows, each a different way this design can lose: holders have to exit through the market while the issuer redeems nothing, the bank cash is lost, and the Treasury bills and money market funds that hold most of the reserve fall in value. Results are not comparable with other report types."
 row1_reference = "For scale: the largest fall of Ethereum totalSupply() over any 7 days in the year to this block was {fall}, from {from_supply} to {to_supply} RLUSD (blocks {from_block} to {to_block}). It is context, not an input."
@@ -1204,6 +1204,14 @@ audit_absence = "Audit of the deployed code: no audit of the deployed implementa
 examiner_line = "Examiner: Deloitte & Touche LLP, an examination under AICPA attestation standards. Signed {signed}."
 feed_line = "Market reference only, never backing and never a stress input: Chainlink RLUSD / USD read {answer} at this block."
 sheet = "docs/context/intake-sheet-rlusd.md"
+sens_beyond = "Reserves reach {level} of outstanding units only at a {fall} fall in bills and funds, beyond this chart's range, so that point is not drawn."
+mint_bridge_holder = "and the Wormhole NttManager 0x2a71afb11f4633a2681eaa19a01c47990f67e938, which mints RLUSD arriving from other networks within its rate limit (owner 0x395886e76217ae8ac89340a51083667582d68722, unverified contract code)"
+ntt_address = "0x2a71afb11f4633a2681eaa19a01c47990f67e938"
+ntt_type = "Wormhole NttManager (bridge); owner 0x395886e76217ae8ac89340a51083667582d68722, unverified contract code"
+ntt_evidence = "contract read: MINTER_ROLE held (the signed sheet's comparands and disclosure line)"
+no_examined_amount = "no examined amount"
+enumeration_label = "Counterparty enumeration as signed on the intake sheet:"
+scope_lines = ["oracle manipulation out of scope — no oracle prices backing; attested values (memo #3 §7)", "the funds' own holdings and liquidity are not analyzed (memo #3 §7)", "other-chain issuance and reserve shares are printed at examined figures, not read (memo #3 §7)", "sequencer/infra risk n/a — mainnet only"]
 check_this = "Every balance and state read for this report is pinned to its block, except one: totalSupply() at the examination's later report time. The 7-day supply fall is replayed from mint and burn events up to the report's block, and the exit pool set was fixed at its freeze block. Reserve figures can be re-checked only against the examination document, whose hash the intake sheet records."
 
 [reserve_RLUSD.tips]
@@ -1263,3 +1271,33 @@ post_loss_ratio = "reserves ÷ outstanding units after the loss"
 "U.S. Treasury bills (held directly)" = "Treasury bills"
 "Government money market funds" = "Money market funds"
 "Cash (demand deposits)" = "Bank cash"
+
+[[reserve_RLUSD.counterparty_list]]
+name = "Standard Custody & Trust Company, LLC (d/b/a Ripple Custody & Trust Co.)"
+role = "issuer"
+row = ""
+
+[[reserve_RLUSD.counterparty_list]]
+name = "U.S. Treasury bills, held directly"
+role = "reserve line; custodian not named by the examination"
+row = "exam.line_tbills"
+
+[[reserve_RLUSD.counterparty_list]]
+name = "Government money market funds (unnamed)"
+role = "reserve line"
+row = "exam.line_mmf"
+
+[[reserve_RLUSD.counterparty_list]]
+name = "Banks (unnamed)"
+role = "cash deposits"
+row = "exam.line_cash"
+
+[[reserve_RLUSD.counterparty_list]]
+name = "BNY"
+role = "primary reserve custodian, per the issuer's release"
+row = ""
+
+[[reserve_RLUSD.counterparty_list]]
+name = "Ripple National Trust Bank"
+role = "collateral trustee, per the terms; see C3"
+row = ""

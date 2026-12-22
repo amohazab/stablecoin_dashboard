@@ -44,6 +44,11 @@ def test_rlusd_rows_carry_the_bound_the_networks_and_both_break_evens():
 def test_the_wording_overlay_names_rlusds_rows_and_leaves_rubric_literals_shared():
     w = tomllib.loads((REPO / "templates/wording.toml").read_text(encoding="utf-8"))
     over = w["reserve_RLUSD"]
-    assert "observation_literal" not in over and "scope_lines" not in over   # DET-54/56
+    assert "observation_literal" not in over                                   # DET-54 shared
+    from factory import reserve_profile as rp
+    from factory.validate.harness import A69_SENTENCES
+    want = [rp.profile("RLUSD")["scope_fund_line"] if x == A69_SENTENCES[1] else x
+            for x in A69_SENTENCES]
+    assert over["scope_lines"] == want                                         # A-81 (DET-56)
     assert "{share}" in over["asof_line"] and "{excess}" in over["asof_line"]
     assert (REPO / "templates/index_reserve_rlusd.html.j2").exists()

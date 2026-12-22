@@ -3593,8 +3593,10 @@ def det_56(b: Bundle, t: VerifiabilityTree, r: StressReport, page: dict) -> str:
         if missing:
             raise Level3(f"DET-56: not printed: {missing}")
         return "archetype-#4 scope-out sentences printed"
-    if t.reserve is not None:                                         # A-69
-        missing = [x for x in A69_SENTENCES if x not in txt]
+    if t.reserve is not None:                                         # A-69, A-81
+        fund = rp.profile(t.token)["scope_fund_line"]
+        missing = [fund if x == A69_SENTENCES[1] else x for x in A69_SENTENCES]
+        missing = [x for x in missing if x not in txt]
         if missing:
             raise Level3(f"DET-56: not printed: {missing}")
         return "archetype-#3 scope-out sentences printed"

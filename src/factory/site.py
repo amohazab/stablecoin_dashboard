@@ -56,8 +56,9 @@ from factory import behavioral, eventlog
 from factory.report.render import TOKEN_UNITS, Formatter, environment, structural_zero
 from factory.rubric import read_trigger_table
 
-# BOLD: gate 7, P-11.13; USDtb: gate 11 ("publish"); USDS: gate (d), Step 13 ("publish")
-TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb", "USDS")
+# BOLD: gate 7, P-11.13; USDtb: gate 11 ("publish"); USDS: gate (d), Step 13 ("publish");
+# RLUSD: gate (d), Step 14 ("publish", P-14.07)
+TOKEN_ORDER = ("crvUSD", "GHO", "LUSD", "USDe", "BOLD", "USDtb", "USDS", "RLUSD")
 PAGE_SET = ("index.html", "appendix.html", "verify.html", "data")
 CARD_ROWS = (("supply_card", "supply.supply_ruled"), ("bad_debt_card", "headline.m2.bad_debt"),
              ("exit_card", "headline.m3.exit_depth"))
@@ -108,13 +109,20 @@ def first_sentence(text: str) -> str:
     return head + "." if sep else para
 
 
+def token_wording(w: dict, arch: str, token: str | None) -> dict:
+    """An archetype's wording with a token's own section laid over it (`[reserve_RLUSD]`,
+    P-14.06/P-14.07), as `render_reserve` reads it; unchanged where a token has none."""
+    return {**w[arch], **w.get(f"{arch}_{token}", {})}
+
+
 def rewrites(w: dict, arch: str = "cdp",
              token: str | None = None) -> list[tuple[str, str]]:
     """D4: (old, new) pairs - the memo/sheet hrefs to the repository on its branch, and
     the header nav gaining the selector link, both exactly as the fixed templates render.
     P-10.10: an archetype-#2 page links memo #2 and its own sheet."""
     blob = f'{w["repo"]["url"]}/blob/{w["repo"]["branch"]}'
-    docs = ([w[arch]["memo"], w[arch]["sheet"]] if arch != "cdp"
+    aw = token_wording(w, arch, token) if arch != "cdp" else {}
+    docs = ([aw["memo"], aw["sheet"]] if arch != "cdp"
             else [w["memo"]["section"],               # P-11.12: a token's own sheet file
                   w.get("memo_sheet", {}).get(token, w["memo"]["sheet"])])
     pairs = [(f'href="../../../{d}"', f'href="{blob}/{d}"') for d in docs]
@@ -313,8 +321,9 @@ def token_card(repo: pathlib.Path, token: str, w: dict, mf: dict, pairs, as_of: 
                                                                        "ratio_card")
                  else w["balance_sheet"]["supply_card_label"]
                  if (arch, key) == ("balance_sheet", "supply_card")
-                 else w["reserve"]["headline_ratio_label"] if key == "ratio_card"
-                 else w["reserve"]["supply_card_label"]
+                 else token_wording(w, "reserve", token)["headline_ratio_label"]
+                 if key == "ratio_card"
+                 else token_wording(w, "reserve", token)["supply_card_label"]
                  if (arch, key) == ("reserve", "supply_card") else w["labels"][key])
         figures.append(f"{label} {text}, structurally zero"
                        if fid == "headline.m2.bad_debt" and sz_flag else f"{label} {text}")

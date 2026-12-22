@@ -283,7 +283,7 @@ def stacked_columns(points: list[tuple[str, Decimal, Decimal, str]], title: str,
 
 
 def sensitivity_line(points: list[tuple[Decimal, Decimal, str, str]],
-                     reference: tuple[Decimal, str], breakeven: tuple[Decimal, str],
+                     reference: tuple[Decimal, str], breakeven: tuple[Decimal, str] | None,
                      title: str, x_title: str, y_title: str) -> str:
     """Gate 11 (xii): one line over a numeric x (a loss size) and y (a cover ratio), a
     dashed horizontal reference line and a marked break-even x. `points` =
@@ -309,9 +309,11 @@ def sensitivity_line(points: list[tuple[Decimal, Decimal, str, str]],
             f'y2="{_r(py(reference[0]))}" stroke="{WARN}" stroke-dasharray="6 4"/>',
             _text(left + pw, py(reference[0]) - 8, reference[1], anchor="end", size=12,
                   fill="#7a5418"),
-            f'<line x1="{_r(px(breakeven[0]))}" y1="{top}" x2="{_r(px(breakeven[0]))}" '
-            f'y2="{top + ph}" stroke="{WARN}" stroke-dasharray="2 4"/>',
-            _text(px(breakeven[0]) + 6, top + ph - 10, breakeven[1], size=12, fill="#7a5418"),
+            *([f'<line x1="{_r(px(breakeven[0]))}" y1="{top}" x2="{_r(px(breakeven[0]))}" '
+               f'y2="{top + ph}" stroke="{WARN}" stroke-dasharray="2 4"/>',
+               _text(px(breakeven[0]) + 6, top + ph - 10, breakeven[1], size=12,
+                     fill="#7a5418")]
+              if breakeven is not None else []),    # gate (d) B 1: none beyond the last cell
             '<polyline points="'
             + " ".join(f"{_r(px(x))},{_r(py(y))}" for x, y, _a, _b in points)
             + f'" fill="none" stroke="{ACCENT}" stroke-width="2.5"/>']

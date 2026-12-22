@@ -71,7 +71,7 @@ Status: DONE (opened 2026-11-29, P-12.01; closed P-12.08)
 Status: OPEN (opened 2026-11-29, P-13.01)
 
 ## Step 14 — RLUSD; archetype #3, second token
-Status: OPEN (opened 2026-12-22, P-14.01)
+Status: DONE (opened 2026-12-22, P-14.01; closed P-14.07)
 
 ## P-3.01 — Block 0.1 anomaly dispositions; Python stack ruling; checksum task
 - **Date:** 2026-09-03
@@ -13414,3 +13414,68 @@ Status: OPEN (opened 2026-12-22, P-14.01)
   `--record-file` replay overwriting the dry record in the same folder; **before 2026-12-31** crvUSD's sheet (the new
   `ControllerFactory.admin()`: a research read, then a draft for Amin's signature); **before 2027-01-06** the USDS
   DET-63 count traced; T-29 on the 2026-10-30 report from 2026-12-29.
+
+## P-14.07 — RLUSD published on Amin's order (gate d: B, then "publish"); A-81; Step 14 closed
+
+- **Date:** 2026-12-22
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (gate d B, line 4682; publish order, line 4990; standing /round ruling, P-11.04); reviewed by design-reviewer on 1bd7978e971f1111240b0df4b4ed25f922ecbdf914c8943de0c5af90de6ddc35
+- **Content:**
+  **P-14.06 APPENDED:** draft `717bcc9d`, slice `5c0628422f6a95cb2472b3ff74f4791050a450be2bdf4ca2c34bec61b7920d4c`,
+  commit `fc71e44`, pushed; suite 547 last; ruff clean; review call 2 47,566 agent tokens (its REVISE applied under
+  P-13.02).
+  **AMIN (session log `8dfbe217…jsonl` line 4682), verbatim in `out/reports/step14-gate-d.md`:** "gate d: B. Wording
+  and template only, no figure changes, no model call:" seven items (the row 3 chart's off-canvas break-even marker;
+  the row 3 header; "with no delay" once; both mint holders with the bridge's owner; a short counterparty list with
+  RNTB's line referring to C3; C1's "per-run read" as plain text; "the funds' own holdings"), "Bring the page back
+  once; then I publish." First, in the same message: "which shell is still running? If you started it, end it by PID
+  and confirm." — RL1's first command (`cat` waiting on stdin), bash 7284 and 27696 with conhost 5680, stopped by PID.
+  **B APPLIED** (dry, same record, no model call): `svg.sensitivity_line` draws no marker past the last cell and the
+  caption says so (USDtb's break-even lies inside its range); RLUSD's template and wording for items 2–6; the signed
+  enumeration DET-73 reads moved to the sources section. Item 7 is a DET-56 literal: **A-81**, Amin's ruling (item 7;
+  shown at the end of `out/reports/step14-gate-d.md`, then "publish") (rubric `acfb9f19` → `c5bda606`), RLUSD's
+  sentence in `reserve_profile`, DET-56 reading it. Page back once: `9f064a35`.
+  **AMIN (line 4990):** "publish. At the close give me the three schtasks /create lines together: RLUSD, USDtb and
+  USDS."
+  **PUBLISHED** from the record (no model call): block 26685617, report `1777f899`, `published`, 64 pass, 6 not
+  evaluated, 1 fail (DET-80, the withheld summary: T-28 Level 1); T-02 Level 1; the record names the hosted writer.
+  The page equals the held one before the site stage added the Webacy block and links. RLUSD eighth in
+  `site.TOKEN_ORDER`, `behavioral.ROOTS`, `chain.TOKENS`; its summary in `chain.WITHHELD_SLOTS` until its prompt
+  instance lands. One Webacy fetch for RLUSD alone (3 requests, all 200, stamp 20261222T125738Z). Site: the builder
+  lays a token's wording section over its archetype's (the sheet link, the card labels); methodology's two USDtb-only
+  sentences reworded for two reserve tokens; the public log 71 rows. The 7 other tokens' pages are byte-identical; the
+  front page, methodology and `site.json` changed. `docs/scheduler.md`: RLUSD on day 8 at 01:00, and the task count
+  corrected (it said seven). Task XML `out/reports/task_rlusd.xml` (gitignored) is USDS's with the name, day 8 and
+  argument changed.
+  **REVIEWER DECISIONS, overrulable by Amin:** RLUSD's summary in `WITHHELD_SLOTS` at scheduled runs (P-13.13's form);
+  the enumeration moved, not dropped (DET-73).
+  **IMPLEMENTER DEFAULTS:** the counterparty table's rows and roles, worded from the signed enumeration; the
+  methodology wording; the site's `token_wording` helper.
+  **AS-COUNTED.** Builder: RL1's first command left `cat` waiting on stdin for the whole step and P-14.01's read-back
+  said it had ended on its own; the first publish ran before RLUSD was in `TOKEN_ORDER` and came out
+  `held_first_publication` (its record, log lines and manifest discarded uncommitted, P-12.08's precedent); the site
+  builder stopped on the sheet link (USDtb's wording); four tests read the token set; RL6's own test asserted the
+  scope lines shared; at review call 1 Amin's request for the three `schtasks /create` lines appeared in neither the
+  read-back nor this entry. Design layer: P-14.01's review passed the claim that RL1's command "ended on its own"
+  without asking for a process listing.
+  **PROOFS:** suite **547 passed**; ruff clean; no stored bundle, tree or stress file of any token changed.
+  **STEP 14 CLOSED.** **QUEUE:** USDe's RLUSD label row links to RLUSD's tree at USDe's next monthly run (Q37's
+  pattern), and so does any RLUSD node on another token's sheet; RLUSD's writer prompt instance; the `--record-file`
+  replay overwriting the dry record; before 2026-12-31 crvUSD's sheet (the new `ControllerFactory.admin()`); before
+  2027-01-06 USDS's DET-63 count; T-29 on RLUSD's 2026-10-30 examination from 2026-12-29 (its first scheduled run is
+  2027-01-08) unless the November report is entered first; Amin: re-date the T-16 roots, and register the three tasks
+  (the lines below); the earlier queue from P-13.13 stands.
+  **THE THREE TASKS** (Amin runs them; the XML files are gitignored, with the account SID):
+    `schtasks /create /tn "stablecoin monthly RLUSD" /xml "D:\projects\stable_dashboard\out\reports\task_rlusd.xml"`
+    `schtasks /create /tn "stablecoin monthly USDtb" /xml "D:\projects\stable_dashboard\out\reports\task_usdtb.xml"`
+    `schtasks /create /tn "stablecoin monthly USDS" /xml "D:\projects\stable_dashboard\out\reports\task_usds.xml"`
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T09:46:05Z`, read 13:06:58Z): claude-opus-5-5: 669 msgs,
+  input 1,376, output 555,235, cache write 1,553,119, cache read 264,434,178 · claude-sonnet-5-5: 87 msgs, input 174,
+  output 70,202, cache write 274,635, cache read 13,664,313.
+- **Artifacts:** `docs/context/rubic_v1.md` (A-81), `docs/scheduler.md`, `src/factory/{chain,behavioral,site,
+  reserve_profile}.py`, `src/factory/report/{render,svg}.py`, `src/factory/validate/harness.py`,
+  `templates/{index_reserve_rlusd.html.j2,wording.toml,site/methodology.html.j2}`,
+  `tests/test_{rlusd_report,b13,behavioral,site}.py`, `out/{evaluation,site,report}/RLUSD/`, `out/behavioral/RLUSD/`,
+  `out/logs/events_rlusd.jsonl`, `out/site/{index,methodology}.html`, `out/site/site.json`, `PROGRESS.md` (this entry
+  and Step 14's status line).
+- **Follow-ups spawned:** the queue above.

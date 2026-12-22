@@ -927,14 +927,18 @@ def render_reserve(repo: pathlib.Path, token: str, doc: dict, grid: dict, man: d
     sens_points += [(Decimal(raw(f"cell.{x}.haircut")), Decimal(raw(f"cell.{x}.post_loss_ratio")),
                      c(f"cell.{x}.haircut"), c(f"cell.{x}.post_loss_ratio"))
                     for x in ("S3-h050", "S3-h100", "S3-h300")]
+    # gate (d) B 1 (RLUSD): a break-even beyond the last cell is not drawn; the caption says so
+    be = Decimal(raw("stress.input.break_even_haircut"))
+    beyond = be > max(p[0] for p in sens_points)
     sens_chart = svg.sensitivity_line(
         sens_points,
         (Decimal(raw("exam.full_cover")),
          sw["sens_ref"].format(level=c("exam.full_cover"))),
-        (Decimal(raw("stress.input.break_even_haircut")),
-         sw["sens_breakeven"].format(fall=c("stress.input.break_even_haircut"))),
+        None if beyond else (be, sw["sens_breakeven"].format(
+            fall=c("stress.input.break_even_haircut"))),
         sw["sens_title"], sw["sens_x"], sw["sens_y"])
     ctx = dict(token=token, rows=rows, v=v, c=c, d=shown, label=label, day=day,
+               breakeven_beyond=beyond,
                sens_chart=sens_chart, raw=raw, ids=ids, ratio1=ratio1, grid=grid,
                doc=doc, man=man, rec=rec, w=w, sw=sw, tnames=tnames, log=log,
                tree_svg=tree_svg, chart_b=chart_b, fmt=fmt, pills=pl,
