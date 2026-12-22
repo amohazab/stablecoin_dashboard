@@ -1,0 +1,57 @@
+# RLUSD discovery roots - from the signed sheet (intake-sheet-rlusd.md, 6555e95f), P-14.04.
+#
+# THE HARD GATE (memo #1 §9, memo #3 §9). Every contract a getter reaches is DERIVED per
+# run and never appears here (role holders <- logs and hasRole; the implementation <- the
+# EIP-1967 slot). A root is an address no getter reaches, or the anchor.
+
+schema_version = 1
+
+# Archetype #3 has no lend markets. THIS KEY MUST PRECEDE EVERY `[[root]]` TABLE (P-4.16).
+lend_factory = []
+
+[[root]]
+id = "rlusd_token"
+address = "0x8292bb45bf1ee4d140127049757c2e0ff06317ed"
+role = "token anchor; totalSupply(), hasRole(), accountPaused(), balanceOf()"
+derivation_route = "analyst anchor"
+source = "intake-sheet-rlusd.md, Contracts to read; FR-R01"
+date = 2026-12-22
+
+[[root]]
+id = "ntt_manager"
+address = "0x2a71afb11f4633a2681eaa19a01c47990f67e938"
+role = "Wormhole NTT manager, burning mode; token() = RLUSD; holds MINTER and BURNER"
+derivation_route = "analyst root: no RLUSD getter returns it (found by its MINTER/BURNER grants, P-14.01)"
+source = "intake-sheet-rlusd.md, Contracts to read; FR-R03"
+date = 2026-12-22
+
+# ---- Curve enumeration: PIN-ONLY REUSE, not a new discovery root (the P-10.06 form) ----
+[[root]]
+id = "pool_factory_stable_ng"
+address = "0x6a8cbed756804b16e05e741edabd5cb544ae21bf"
+role = "Curve pool enumeration (pool_count/pool_list) for the registry class factory-stable-ng"
+derivation_route = "pin-only reuse of a signed root"
+source = "config/discovery_roots.toml's `pool_factory_stable_ng` row (P-3.35), unchanged"
+date = 2026-12-22
+
+# ---- the bridge row (DET-33) --------------------------------------------------
+[[bridge]]
+address = "0x2a71afb11f4633a2681eaa19a01c47990f67e938"
+bridge_type = "burn_and_mint"
+source = "intake-sheet-rlusd.md, Bridged supply (getMode() = 1, burning, at block 26685160)"
+date = 2026-12-22
+
+# ---- the pool set (memo #3 §5) ---------------------------------------------------
+# TOML has no null: "none" is the literal the set file records (Q18's form).
+[pool_set]
+floor_usd = 500000
+member2_target = "none"
+member2_note = "no Member 2 in this family"
+source = "memo #1 §5.5 dust floor; memo #3 §5; intake-sheet-rlusd.md, Pool set"
+
+# ---- the reference feed (memo #3 §4): a market price, never backing, never a stress input
+[market_feed]
+address = "0x26c46b7ad0012ca71f2298ada567dc9af14e7f2a"
+description = "RLUSD / USD"
+source = "intake-sheet-rlusd.md, Reference feed; FR-R09"
+date = 2026-12-22

@@ -951,7 +951,7 @@ def _det_55_reserve(b: Bundle, ctx) -> None:
                  if any(rows.get(c, {}).get(k) != v for k, v in A35_ATTESTED.items()))
     if off or b.oracle_rows:
         raise Level3(f"DET-55: attested rows off on {off}; oracle rows {len(b.oracle_rows)}")
-    feed = b.reserve.reads.get("FR-T10")
+    feed = b.reserve.reads.get(rp.tag(b.header.token, "feed"))
     if feed is None or any(p.block != b.header.run_block for p in feed.provenance):
         raise Level3("DET-55: the reference feed read is absent or off run_block")
 
@@ -1114,11 +1114,12 @@ def det_66(b: Bundle, ctx) -> None:
                     ("state_conditional", param), ("capacity_limited", None)]:
                 raise Level3(f"DET-66: BOLD R6 = {{state_conditional({param}), "
                              f"capacity_limited}}; got {p.r6_gates}")
-    elif token == "USDtb":
-        # A-67 (memo #3 §12): one issuer path off-chain, whitelisted, US dollars at face
-        # value, pausable, no capacity figure, disclaimed.
+    elif token in rp.PROFILE:
+        # A-67 (memo #3 §12): archetype #3's one issuer path off-chain, whitelisted, US
+        # dollars at face value, pausable, no capacity figure, disclaimed (USDtb; RLUSD's
+        # sheet signs the same values, P-14.02).
         if len(paths) != 1 or paths[0].r1_path != "issuer_offchain":
-            raise Level3("DET-66: USDtb requires exactly one issuer_offchain path; got "
+            raise Level3(f"DET-66: {token} requires exactly one issuer_offchain path; got "
                          f"{[p.r1_path for p in paths]}")
         p0 = paths[0]
         got = (p0.r2_who, p0.r3_received, p0.r4_rate, p0.r5_minimum,
@@ -1126,7 +1127,7 @@ def det_66(b: Bundle, ctx) -> None:
         want = ("whitelisted", "US dollars", "face_value", "none", ["pausable"],
                 "unbounded", "disclaimed")
         if got != want:
-            raise Level3(f"DET-66: USDtb's path {got} differs from the sheet's {want}")
+            raise Level3(f"DET-66: {token}'s path {got} differs from the sheet's {want}")
     elif token == "USDS":
         # A-74 (memo #4 §12; gate 12 question 18): one swap-module path, open to anyone,
         # paying the module's boxed gem at face value, pausable and capacity-limited, R9

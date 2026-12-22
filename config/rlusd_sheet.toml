@@ -1,0 +1,389 @@
+# DERIVED MIRROR - NOT AUTHORITATIVE (P-3.04 binding).
+# Source of truth: docs/context/intake-sheet-rlusd.md, RLUSD section.
+# Derived from sheet version sha256_first8 = a202eb2a.
+# DET-77's sheet_hash check binds this mirror to that source; drift is caught
+# mechanically, never trusted away. Regenerated, never hand-patched.
+schema_version = 1
+sheet_hash = "a202eb2a"
+
+near_bound_threshold = 0.80
+counterparties = "memo #3 §14, amounts from the 2026-10-30 examination — Standard Custody & Trust Company, LLC, d/b/a Ripple Custody & Trust Co. (issuer) [AGENT-SUPPLIED 2026-12-22: Issuer entity: \"Ripple Custody & Trust Co. is a d/b/a of Standard Custody & Trust Company, LLC, a New York limited purpose trust company chartered and supervised by the New York State Department of Financial Services (NMLS ID: 2261284)\"; complaints address \"119 West 19th Street, 6th Floor, New York, New York\"; the 2026 whitepaper (version date November 30, 2026) lists \"Issuer: Standard Custody & Trust Company, LLC, doing business as ...\"; https://ripple.com/legal/stablecoin/; as-of 2026-11-16; sha256 dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb]; unnamed government money market funds (379,268,055); unnamed banks (cash deposits 393,335,074); U.S. Treasury bills held directly (1,791,207,637), custodian not named by the examination; BNY, named as primary reserve custodian in the issuer's release, with no examined amount [AGENT-SUPPLIED 2026-12-22: Ripple release \"Oct 26, 2026\": \"The Office of the Comptroller of the Currency (OCC) today announced that Ripple ... has been granted final approval for chartering Ripple National Trust Bank (RNTB)\"; \"RLUSD will continue to be issued by Standard Custody & Trust Company (SCTC)\"; \"Upon opening, the national trust bank will be authorized to provide fiduciary digital asset custody services\"; \"BNY serves as the primary reserve custodian for RLUSD\"; \"RLUSD ... has grown to a $2.5 billion market cap\"; https://ripple.com/ripple-press/ripple-receives-final-occ-approval-to-establish-national-trust-bank/; as-of 2026-10-26; sha256 c2a6b26fb01b93abeb3003701c25013d0bf2f0699c3981bbacc6129e0ab773e2]; Ripple National Trust Bank, collateral trustee per the terms [AGENT-SUPPLIED 2026-12-22: reserve and legal-claim structure: s.2.1(b) Reserve \"at least equal to the number of then outstanding RLUSD multiplied by one (1) U.S. dollar\" as of 5:00 pm New York time each Business Day, segregated, in T-bills <=3 months, overnight reverse repos, U.S. government money-market funds, deposit accounts; s.2.1(c) \"RNTB [Ripple National Trust Bank] holds a security interest in the Reserve as collateral trustee and secured party for the benefit of all RLUSD holders\"; \"RNTB may take possession of the Reserve if certain RCTC default events occur and are not cured\"; holders \"agree not to bring any claim against RNTB except in connection with RNTB taking possession of the Reserve\"; s.2.1(d) \"Ripple is entitled to and may withdraw from the Reserve all net returns earned on assets held in the Reserve to the extent not required to maintain the Reserve at the minimum market value\"; s.3.2 \"RLUSD IS PROVIDED AS IS\"; s.12.13 New York law, SDNY / New York courts exclusive; https://ripple.com/legal/stablecoin/; as-of 2026-11-16; sha256 dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb]."
+attribution_method = "direct"
+# member2_target - not mirrored: DET-50's owner is the set file (R-B3.6, P-7.01 R8).
+
+# m4_fields[] - not applicable to archetype #2 (Q19, Q28).
+# bias_table[] date - the P-6.07 signed edit's; the sheet table has no date column (P-7.01 R8).
+bias_table_date = 2026-12-22
+# networks - memo #3 §8 (c): the examination's network list (A-80).
+networks = ["XRP Ledger", "Ethereum", "Base", "Unichain", "Optimism", "Ink", "XRPL EVM Sidechain", "Robinhood"]
+
+# disclosure[] - DET-76(e), 3 node-table rows; owner: the sheet (C-8).
+
+[[disclosure]]
+row_key = "U.S. Treasury bills (held directly)"
+memo_row = "U.S. Treasury bills (held directly)"
+disclosure_cadence = "monthly"
+last_disclosure_date = "2026-10-30"
+source = "AGENT-SUPPLIED 2026-12-22: RLUSD report date October 30, 2026 (pair: October 13, 2026 and October 30, 2026, 5:00pm Eastern Time); out 2,431,297,558; res $2,563,810,766; tb $1,791,207,637; mmf $379,268,055; cash $393,335,074; firm Deloitte & Touche LLP (San Francisco); signed 2026-11-23; https://cdn.sanity.io/files/ior4a5y3/production/cde668014d46ea16250f8eda81d4785b87f31105.pdf/RLUSD_Attestation_Report_-_October_2026%20Final.pdf; as-of 2026-10-30; sha256 68f1d59b65a2c3d93e6bcf8c1c5c3731451d3854d25588f09384be7bd6d9fcc3"
+
+[[disclosure]]
+row_key = "Government money market funds"
+memo_row = "Government money market funds"
+disclosure_cadence = "monthly"
+last_disclosure_date = "2026-10-30"
+source = "AGENT-SUPPLIED 2026-12-22: RLUSD report date October 30, 2026 (pair: October 13, 2026 and October 30, 2026, 5:00pm Eastern Time); out 2,431,297,558; res $2,563,810,766; tb $1,791,207,637; mmf $379,268,055; cash $393,335,074; firm Deloitte & Touche LLP (San Francisco); signed 2026-11-23; https://cdn.sanity.io/files/ior4a5y3/production/cde668014d46ea16250f8eda81d4785b87f31105.pdf/RLUSD_Attestation_Report_-_October_2026%20Final.pdf; as-of 2026-10-30; sha256 68f1d59b65a2c3d93e6bcf8c1c5c3731451d3854d25588f09384be7bd6d9fcc3"
+
+[[disclosure]]
+row_key = "Cash (demand deposits)"
+memo_row = "Cash (demand deposits)"
+disclosure_cadence = "monthly"
+last_disclosure_date = "2026-10-30"
+source = "AGENT-SUPPLIED 2026-12-22: RLUSD report date October 30, 2026 (pair: October 13, 2026 and October 30, 2026, 5:00pm Eastern Time); out 2,431,297,558; res $2,563,810,766; tb $1,791,207,637; mmf $379,268,055; cash $393,335,074; firm Deloitte & Touche LLP (San Francisco); signed 2026-11-23; https://cdn.sanity.io/files/ior4a5y3/production/cde668014d46ea16250f8eda81d4785b87f31105.pdf/RLUSD_Attestation_Report_-_October_2026%20Final.pdf; as-of 2026-10-30; sha256 68f1d59b65a2c3d93e6bcf8c1c5c3731451d3854d25588f09384be7bd6d9fcc3"
+
+# oracle_feed[] - DET-54/55, 0 signed rows (P-7.01 R21).
+
+# audit_status - DET-73's structured block, values as signed (P-7.04).
+[audit_status]
+last_material_change_audited = "no"
+staleness_date = "2026-12-22"
+bug_bounty = { platform = "Bugcrowd (private, invite-only)", max = "not published" }
+audits = [
+  { firm = "OpenZeppelin", date = "2024-07-01", scope = "V1 token, proxy, account freeze and MultiSign" },
+  { firm = "OpenZeppelin", date = "2026-01-22", scope = "V2 token (review May 2025)" },
+  { firm = "OpenZeppelin", date = "2026-09-08", scope = "both published versions, proxy, account freeze and MultiSign; on-chain deployment out of scope" },
+]
+
+# audit_tag_date - DET-74 class D: each §14 line's ANALYST-SUPPLIED date (B-11c′).
+[audit_tag_date]
+audits = "2026-12-22"
+bug_bounty = "2026-12-22"
+
+# node_note[] - DET-74 class D: node-table analyst notes, rendered on their rows (B-11d).
+
+# audit_tag_agent - the audit lines an agent supplied (A-58, A-59).
+[audit_tag_agent]
+audits = "2026-12-22"
+bug_bounty = "2026-12-22"
+
+[[agent_source]]
+id = "S01"
+value = "Ripple insights post \"December 16, 2025\": \"the launch of RLUSD on its first Layer 2 (L2) networks ahead of its official debut next year (pending regulatory approval). Testing will begin on Optimism, Base, Ink, and Unichain, in partnership with Wormhole ... and its NTT token standard\"; \"Ripple to maintain native issuance and control of RLUSD\"; \"RLUSD launch on subsequent chains is subject to testing and approval by NYDFS\""
+url = "https://ripple.com/insights/ripple-usd-rlusd-expands-to-l2s-with-wormhole-ntt-standard/"
+asof = "2025-12-16"
+date = "2026-12-22"
+sha256 = "7a7ae081b3c7bb87f1f505607d48ba017ddf99c7b76c1e666d9fadf96a33ca0a"
+
+[[agent_source]]
+id = "S02"
+value = "RLUSD report date October 30, 2026 (pair: October 13, 2026 and October 30, 2026, 5:00pm Eastern Time); out 2,431,297,558; res $2,563,810,766; tb $1,791,207,637; mmf $379,268,055; cash $393,335,074; firm Deloitte & Touche LLP (San Francisco); signed 2026-11-23"
+url = "https://cdn.sanity.io/files/ior4a5y3/production/cde668014d46ea16250f8eda81d4785b87f31105.pdf/RLUSD_Attestation_Report_-_October_2026%20Final.pdf"
+asof = "2026-10-30"
+date = "2026-12-22"
+sha256 = "68f1d59b65a2c3d93e6bcf8c1c5c3731451d3854d25588f09384be7bd6d9fcc3"
+
+[[agent_source]]
+id = "S03"
+value = "RLUSD report date October 13, 2026 (pair: October 13, 2026 and October 30, 2026, 5:00pm Eastern Time); out 2,395,845,163; res $2,524,280,492; tb $1,651,839,310; mmf $536,849,429; cash $335,591,753; firm Deloitte & Touche LLP (San Francisco); signed 2026-11-23"
+url = "https://cdn.sanity.io/files/ior4a5y3/production/cde668014d46ea16250f8eda81d4785b87f31105.pdf/RLUSD_Attestation_Report_-_October_2026%20Final.pdf"
+asof = "2026-10-13"
+date = "2026-12-22"
+sha256 = "68f1d59b65a2c3d93e6bcf8c1c5c3731451d3854d25588f09384be7bd6d9fcc3"
+
+[[agent_source]]
+id = "S04"
+value = "feeds-mainnet.json (305 entries) contains one RLUSD entry: name \"RLUSD / USD\", proxyAddress 0x26C46B7aD0012cA71F2298ada567dC9Af14E7f2A, contractAddress (aggregator) 0x7d95b7bf7bB7750d818F42Df114739B6C88CF9bC, decimals 8, heartbeat 86400, threshold 0.3, feedCategory \"low\", feedType \"Crypto\", docs.assetSubClass \"Stablecoin\", docs.blockchainName \"Ethereum\", docs.attributeType \"cex_price\", ens \"rlusd-usd\""
+url = "https://reference-data-directory.vercel.app/feeds-mainnet.json"
+asof = "NOT-STATED"
+date = "2026-12-22"
+sha256 = "ecc55ba2aafc5e7d511651c16b1f1603b5e1e16eaef26a4365edb3e95888aaa8"
+
+[[agent_source]]
+id = "S05"
+value = "who may redeem: \"to purchase RLUSD from or redeem RLUSD with Ripple, you must be a Customer subject to the RLUSD Customer Agreement\" (s.1 preamble); \"Each RLUSD can be redeemed by Customers for one (1) U.S. dollar with Ripple, subject to applicable conditions and limitations in the RLUSD Customer Agreement.\" (s.2.1(a)); docs: \"Direct customers are limited to enterprise institutions that meet bank-level Know Your Customer (KYC) and Anti-Money Laundering (AML) requirements\""
+url = "https://ripple.com/legal/stablecoin/"
+asof = "2026-11-16"
+date = "2026-12-22"
+sha256 = "dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb"
+
+[[agent_source]]
+id = "S06"
+value = "right to suspend/refuse: s.2.2 \"Ripple may, directly or indirectly, suspend or otherwise deny a User's access to, or support for, RLUSD ... without incurring any resulting obligation or liability, if\" a government/regulatory/judicial authority directs or requests it, or Ripple believes \"in its good faith and sole discretion\" in breach, fraud, legal violation, data breach or security incident, material financial or reputational risk, or termination; s.8.1 \"Ripple may terminate these Terms at any time, at its sole discretion\"; s.11.5 freeze/blacklist addresses \"with or without advance notice\", burn and re-mint \"at its sole discretion if required to do so by Applicable Law or Ripple's internal compliance policies\", \"RIPPLE SHALL NOT BE LIABLE TO USER FOR ANY LOSSES OR DAMAGES RESULTING FROM SUCH FREEZING OR BURNING\"; s.11.4 \"RLUSD transactions are irreversible\"; s.11.7 no deposit insurance, not legal tender"
+url = "https://ripple.com/legal/stablecoin/"
+asof = "2026-11-16"
+date = "2026-12-22"
+sha256 = "dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb"
+
+[[agent_source]]
+id = "S07"
+value = "holder-level claim: \"Sending RLUSD to another blockchain address automatically transfers and assigns to that holder, and any subsequent holder, the right to redeem RLUSD for an equivalent amount of U.S. dollars from Ripple so long as the holder of such RLUSD is eligible to, and does, become a Customer.\" (s.11.12); \"RLUSD does not convey any right to withdraw any assets held in the Reserve.\" (s.2.1(d)); \"a Customer can always redeem one (1) RLUSD for 1 U.S. dollar ($1) with Ripple, less Fees\" (s.11.10); \"Ripple does not provide any trust or fiduciary services to any User under these Terms.\" (s.12.3)"
+url = "https://ripple.com/legal/stablecoin/"
+asof = "2026-11-16"
+date = "2026-12-22"
+sha256 = "dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb"
+
+[[agent_source]]
+id = "S08"
+value = "reserve and legal-claim structure: s.2.1(b) Reserve \"at least equal to the number of then outstanding RLUSD multiplied by one (1) U.S. dollar\" as of 5:00 pm New York time each Business Day, segregated, in T-bills <=3 months, overnight reverse repos, U.S. government money-market funds, deposit accounts; s.2.1(c) \"RNTB [Ripple National Trust Bank] holds a security interest in the Reserve as collateral trustee and secured party for the benefit of all RLUSD holders\"; \"RNTB may take possession of the Reserve if certain RCTC default events occur and are not cured\"; holders \"agree not to bring any claim against RNTB except in connection with RNTB taking possession of the Reserve\"; s.2.1(d) \"Ripple is entitled to and may withdraw from the Reserve all net returns earned on assets held in the Reserve to the extent not required to maintain the Reserve at the minimum market value\"; s.3.2 \"RLUSD IS PROVIDED AS IS\"; s.12.13 New York law, SDNY / New York courts exclusive"
+url = "https://ripple.com/legal/stablecoin/"
+asof = "2026-11-16"
+date = "2026-12-22"
+sha256 = "dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb"
+
+[[agent_source]]
+id = "S09"
+value = "RLUSD User Terms \"Last updated: November 16, 2026\"; \"These RLUSD user terms apply to you if you are a user of RLUSD and do not have a RippleNet Home customer account with Ripple Custody & Trust Co. (RCTC), the issuer of RLUSD, or another subsidiary of Ripple Labs Inc.\""
+url = "https://ripple.com/legal/stablecoin/"
+asof = "2026-11-16"
+date = "2026-12-22"
+sha256 = "dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb"
+
+[[agent_source]]
+id = "S10"
+value = "Issuer entity: \"Ripple Custody & Trust Co. is a d/b/a of Standard Custody & Trust Company, LLC, a New York limited purpose trust company chartered and supervised by the New York State Department of Financial Services (NMLS ID: 2261284)\"; complaints address \"119 West 19th Street, 6th Floor, New York, New York\"; the 2026 whitepaper (version date November 30, 2026) lists \"Issuer: Standard Custody & Trust Company, LLC, doing business as ...\""
+url = "https://ripple.com/legal/stablecoin/"
+asof = "2026-11-16"
+date = "2026-12-22"
+sha256 = "dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb"
+
+[[agent_source]]
+id = "S11"
+value = "Ripple release \"Oct 26, 2026\": \"The Office of the Comptroller of the Currency (OCC) today announced that Ripple ... has been granted final approval for chartering Ripple National Trust Bank (RNTB)\"; \"RLUSD will continue to be issued by Standard Custody & Trust Company (SCTC)\"; \"Upon opening, the national trust bank will be authorized to provide fiduciary digital asset custody services\"; \"BNY serves as the primary reserve custodian for RLUSD\"; \"RLUSD ... has grown to a $2.5 billion market cap\""
+url = "https://ripple.com/ripple-press/ripple-receives-final-occ-approval-to-establish-national-trust-bank/"
+asof = "2026-10-26"
+date = "2026-12-22"
+sha256 = "c2a6b26fb01b93abeb3003701c25013d0bf2f0699c3981bbacc6129e0ab773e2"
+
+# examination - memo #3 §2's keyed values, from the signed sheet.
+[examination]
+as_of = "2026-10-30T21:00:00Z"
+as_of_earlier = "2026-10-13T21:00:00Z"
+signed = "2026-11-23"
+units_total = "2431297558"
+frozen_units = "40845373"
+line_tbills = "1791207637"
+line_mmf = "379268055"
+line_cash = "393335074"
+adj_timing = "0"
+reserves_total = "2563810766"
+
+# comparands - memo #3 §8 (g), (h), signed.
+[comparands]
+implementation = "0x9747a0d261c2d56eb93f542068e5d1e23170fa9e"
+default_admin = ["0x66fc2d9e4897cf3886a340a4cabc23cca2ac6a0e"]
+upgrader = ["0x863c8754c298d3efec3863f2a46f1c71a355ce6c"]
+minter = ["0x2a71afb11f4633a2681eaa19a01c47990f67e938", "0x97e9d0b0bcbe86e1e230b0ffd3a5f1f9b8428591"]
+burner = ["0x1073d55dfb892ed86151015402db8b1cdb6ede78", "0x2a71afb11f4633a2681eaa19a01c47990f67e938", "0x7272b2a0d2e9ae6f381677887760e953bc9f2cec", "0x7463f8deb5767df59dbec2a20c9fa5bb92f9cc86", "0x860a80bd349dc4e46dc7345600eb627552ff898e", "0x9b8a83e875023c3fefd8354044e011d8bc847a34", "0xa2eea193444b16fe2d18cfe977aceeea6dd9c367", "0xb723d5ef303711d774fed6435ed6f5e82ed155ea", "0xc2a26188e4d7521960c2ddd31947afa9b2fdd8ac", "0xd4707b518a03d3a05dd2a33df5d1fb33690385d1", "0xd48ede10152fcad67621fc5a6ae30b5b79fedd68", "0xd65556e97fea8e392be86a79b1c885d3737202fc", "0xf8a1c5c010c4028123fcbe75391f588b74e69b83", "0xfbca8b5f5794456b59ad4177e5b212d0db600bb6"]
+pauser = ["0x83f7f1c6a1547afe2841943f428cf6ff28541fa9"]
+clawbacker = ["0x83f7f1c6a1547afe2841943f428cf6ff28541fa9"]
+
+# source_conflict[] - P-11.08's standing rule, printed on the page (DET-73).
+[[source_conflict]]
+id = "C1"
+docs = "The issuer's design document says only Ripple's issuer account can mint."
+docs_url = "https://raw.githubusercontent.com/ripple/RLUSD-Implementation/main/doc/rlusd-evm-compatible-design.md"
+docs_sha256 = "4835c4e56be6331189b5ff9e37023fa16153b723f6b1a3f3a62c78d7d83aa52f"
+source = "The Wormhole NttManager also holds MINTER_ROLE (`hasRole` true at block 26685160)."
+source_url = "per-run read"
+source_sha256 = ""
+follows = "the chain"
+
+[[source_conflict]]
+id = "C2"
+docs = "The terms allow a burn where law or Ripple's internal compliance policies require it."
+docs_url = "https://ripple.com/legal/stablecoin/"
+docs_sha256 = "dbe85a75e0736eb0a4b2c530edf794a9859d572b5ffe4872d98b99f328221ceb"
+source = "`clawback(from, value)` carries no condition: the CLAWBACKER can destroy any address's balance."
+source_url = "https://raw.githubusercontent.com/ripple/RLUSD-Implementation/main/contracts/StablecoinUpgradeableV2.sol"
+source_sha256 = "e68627eae643d584fabf885b92850686839cc1dcaab84115f85ee3257b2073df"
+follows = "the code"
+
+[[source_conflict]]
+id = "C3"
+docs = "Ripple's release says the OCC granted final approval for Ripple National Trust Bank."
+docs_url = "https://ripple.com/ripple-press/ripple-receives-final-occ-approval-to-establish-national-trust-bank/"
+docs_sha256 = "c2a6b26fb01b93abeb3003701c25013d0bf2f0699c3981bbacc6129e0ab773e2"
+source = "No OCC document of the final approval located as of 2026-12-22; the latest found is the preliminary conditional approval of 2025-12-12."
+source_url = "https://www.occ.gov/news-issuances/news-releases/2025/nr-occ-2025-125b.pdf"
+source_sha256 = "7c706d22099f21bd18f9345ac8e8975a8a9742ba7ca5d1e40df45f5d932f7fa6"
+follows = "not used; printed"
+
+[[source_conflict]]
+id = "C4"
+docs = "OpenZeppelin's 2026 review covers both published versions of the token."
+docs_url = "https://raw.githubusercontent.com/ripple/RLUSD-Implementation/main/doc/Ripple%20Stablecoin%20Audit%20-%20Summary%20Report.pdf"
+docs_sha256 = "54cb2798288c58e222f7526d6feef0ff602a522ec3743e74bf3871763b9013a3"
+source = "The deployed implementation's verified source differs from the repository's main branch in its initializer functions, and no document ties it to an audited commit."
+source_url = "https://etherscan.io/address/0x9747a0d261c2d56eb93f542068e5d1e23170fa9e#code"
+source_sha256 = "f814c8c4a0aa67ac3348655ca89c403feafaadf38e4fe3e9b7d92e5600d36bd2"
+follows = "the code"
+
+[[source_conflict]]
+id = "C5"
+docs = "Ripple's release says RLUSD is a DFSA recognised crypto token."
+docs_url = "https://ripple.com/ripple-press/rlusd-stablecoin-dfsa-approval/"
+docs_sha256 = "252e15599bd802c883d42dd9724f87f8d3e2cdca88e36ce6f8c886b785f870f8"
+source = "Ripple's own DFSA disclosure page lists XRP, BTC and ETH only."
+source_url = "https://ripple.com/legal/compliance/"
+source_sha256 = "dded12fcb91638253adaf9cea99f3994989ada100e6ad0f770505588f5bfa9e9"
+follows = "not used; printed"
+
+[[source_conflict]]
+id = "C6"
+docs = "The transparency page labels the December 2024 report \"Dec 2025\" and the December 2025 report \"Dec 2026\"."
+docs_url = "https://ripple.com/products/stablecoin/transparency/"
+docs_sha256 = "fa980f3384dcf859e32b0298fa6c83b8d8a5233da50ef738b7e11e1f08f5f699"
+source = "The reports' own report dates."
+source_url = "https://cdn.sanity.io/files/ior4a5y3/production/d152131c3d5ad6ff6f3555f11d6fa9699044be95.pdf/RLUSD_Reserves%20Report_Dec%202024_Issued.pdf"
+source_sha256 = "c84c63123b9fad1475698d451f0176dda56919fb2896290e78c5f66d2e20d6a8"
+follows = "the examination"
+
+[[source_conflict]]
+id = "C7"
+docs = "Reports through May 2026 define outstanding units on the XRP Ledger and Ethereum only."
+docs_url = "https://cdn.sanity.io/files/ior4a5y3/production/00bb3899f244c392ab77e55e65dee33cf271dfce.pdf/RLUSD_Attestation_Report_-_May_2026_Final.pdf"
+docs_sha256 = "eb893d6eb4dc125f80151b8e2d2b945122a95048d40db0b5fd766347bbfb21f7"
+source = "The issuer announced L2 issuance through Wormhole NTT on 2025-12-16, and the NttManager holds MINTER."
+source_url = "https://ripple.com/insights/ripple-usd-rlusd-expands-to-l2s-with-wormhole-ntt-standard/"
+source_sha256 = "7a7ae081b3c7bb87f1f505607d48ba017ddf99c7b76c1e666d9fadf96a33ca0a"
+follows = "the examination's figure"
+
+
+# first_run_reads[] - 14 rows mirrored from the stamped sheet.
+# status stays "open" until a stamped sheet edit retires the prose tag (P-3.14).
+
+[[first_run_read]]
+tag_id = "FR-R01"
+sheet_location = "RLUSD § Reads per run"
+bundle_field_path = "supply.total_supply"
+read_spec = "TKN.totalSupply()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R02"
+sheet_location = "RLUSD § Reads per run"
+bundle_field_path = "reserve.proxy.slots"
+read_spec = "EIP-1967 implementation and admin slots of TKN"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R03"
+sheet_location = "RLUSD § Reads per run"
+bundle_field_path = "reserve.bridge_mode"
+read_spec = "NttManager.getMode(), token()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R04"
+sheet_location = "RLUSD § Reads per run"
+bundle_field_path = "reserve.roles[]"
+read_spec = "RoleGranted / RoleRevoked logs, then hasRole()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R05"
+sheet_location = "RLUSD § Reads per run"
+bundle_field_path = "reserve.paused"
+read_spec = "TKN.paused()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R06"
+sheet_location = "RLUSD § Reads per run"
+bundle_field_path = "reserve.blocked_count"
+read_spec = "AccountPaused / AccountUnpaused logs, each confirmed by accountPaused()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R07"
+sheet_location = "RLUSD § Reads per run"
+bundle_field_path = "reserve.holder_types[]"
+read_spec = "eth_getCode per role holder; quorum(), signers(), signerWeight()"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R08"
+sheet_location = "RLUSD § Bridged supply"
+bundle_field_path = "supply.bridges[]"
+read_spec = "TKN.balanceOf(NttManager)"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R09"
+sheet_location = "RLUSD § Reference feed"
+bundle_field_path = "reserve.reference_feed"
+read_spec = "latestRoundData() on the signed feed"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R10"
+sheet_location = "RLUSD § As-of supply check"
+bundle_field_path = "reserve.as_of"
+read_spec = "block timestamps at and after the as-of block; TKN.totalSupply() at the as-of block"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R11"
+sheet_location = "RLUSD § Row 1 reference point"
+bundle_field_path = "reserve.supply_fall_7d"
+read_spec = "mint and burn Transfer logs over 2,628,000 blocks"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R12"
+sheet_location = "RLUSD § Pool set"
+bundle_field_path = "pools[]"
+read_spec = "pool discovery, memo #1 §5"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R13"
+sheet_location = "RLUSD § Pool set — off-venue"
+bundle_field_path = "offvenue_share"
+read_spec = "DET-32 over the disclosed Ethereum DEX venue set"
+status = "open"
+
+[[first_run_read]]
+tag_id = "FR-R14"
+sheet_location = "RLUSD § Disclosure lines — Ethena"
+bundle_field_path = "reserve.ethena_holdings[]"
+read_spec = "TKN.balanceOf() per listed address"
+status = "open"
+
+# bias_table[] - DET-53, 5 rows mirrored from the stamped sheet; no mandatory rows on an archetype-#2 sheet (A-32).
+
+[[bias_table]]
+mechanism = "Issuer redemption set to zero"
+tokens = ["RLUSD"]
+direction = "overstates"
+reason = "on-chain burns show the issuer has processed large redemptions"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Whole exit assumed to hit mainnet Curve"
+tokens = ["RLUSD"]
+direction = "overstates"
+reason = "lending markets, other venues and over-the-counter exits are not modeled"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Supply on other chains left out of the exit"
+tokens = ["RLUSD"]
+direction = "understates"
+reason = "its holders draw on the same reserve and issuer"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Whole cash line lost"
+tokens = ["RLUSD"]
+direction = "overstates"
+reason = "part of it is insured; the examination does not say how much"
+mandatory = false
+
+[[bias_table]]
+mechanism = "Bills and funds haircut together"
+tokens = ["RLUSD"]
+direction = "overstates"
+reason = "bills of three months or less held to maturity lose little to rates"
+mandatory = false
+
+# sell_side_capacity - DET-52, per volatile node, signed at P-6.07.

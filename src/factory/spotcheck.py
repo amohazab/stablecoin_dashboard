@@ -1237,6 +1237,47 @@ def write_spotcheck_usdtb(bundle, out_dir: pathlib.Path) -> pathlib.Path:
     return path
 
 
+def spotcheck_rlusd_text(bundle) -> str:
+    """R17 for RLUSD (P-14.04): USDtb's form with RLUSD's reads - the as-of row at the
+    second pin, the bridge's mode and balance, the six role sets, the frozen count."""
+    from factory import reserve_profile as rp
+    r, rb = bundle.reserve, bundle.header.run_block
+    tkn = bundle.supply.reads["total_supply"].source_contract
+    br = bundle.supply.bridges[0]
+    feed = r.reads[rp.tag("RLUSD", "feed")].value
+    ethena = r.reads[rp.tag("RLUSD", "ethena")].value
+    top = max(ethena["balances"].items(), key=lambda kv: kv[1])
+    rows = [
+        (rb, tkn, "totalSupply()", bundle.supply.total_supply),
+        (r.as_of.block, tkn, "totalSupply() - the as-of block", r.as_of.total_supply),
+        (rb, tkn, f"balanceOf({br.bridge_address})", br.amount),
+        (rb, br.bridge_address, "getMode()", r.reads["FR-R03"].value["mode"]),
+        (rb, tkn, "paused()", r.reads["FR-R05"].value),
+        (rb, tkn, "implementation slot (EIP-1967)", r.implementation),
+        (rb, feed["feed"], "latestRoundData() answer", feed["answer"]),
+        (rb, tkn, f"balanceOf({top[0]}) - largest Ethena address", top[1]),
+    ]
+    out = [f"# Spot-check - RLUSD bundle at run_block {rb}", "",
+           f"As-of second {r.as_of.as_of_second}: block {r.as_of.block} at "
+           f"{r.as_of.block_timestamp}, the next block at {r.as_of.next_block_timestamp}.",
+           "", "| # | block | contract | call | value in the bundle |",
+           "|---|---|---|---|---|"]
+    out += [f"| {i} | {b_} | {c_} | `{f_}` | {v} |"
+            for i, (b_, c_, f_, v) in enumerate(rows, 1)]
+    frozen = r.reads["FR-R06"].value["frozen"]
+    out += ["", f"Frozen accounts (accountPaused at run_block): {frozen}",
+            "", "Role holders (hasRole at run_block):", ""]
+    out += [f"- {k}: {', '.join(v)}" for k, v in sorted(r.role_holders.items())]
+    return "\n".join(out) + "\n"
+
+
+def write_spotcheck_rlusd(bundle, out_dir: pathlib.Path) -> pathlib.Path:
+    path = out_dir / "RLUSD" / f"{bundle.header.run_block}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(spotcheck_rlusd_text(bundle), encoding="utf-8")
+    return path
+
+
 def write_tree_reserve(bundle, tree, out_dir: pathlib.Path) -> pathlib.Path:
     """R17 for the archetype-#3 tree: each share from its examined line."""
     lines = bundle.reserve.lines

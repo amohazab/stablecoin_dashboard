@@ -15,6 +15,7 @@ PROFILE: dict[str, dict] = {
         "roles": {"default_admin": "DEFAULT_ADMIN", "minter_burner": "MINTER_BURNER_ROLE",
                   "blocklister": "BLOCKLISTER_ROLE", "pauser": "PAUSER_ROLE"},
         "mint_roles": ("minter_burner",),            # DET-15(b): the only mint path's role
+        "tags": {"feed": "FR-T10", "supply_fall": "FR-T12", "ethena": "FR-T15"},
     },
     "RLUSD": {                                       # A-80 (gate 13, P-14.02)
         "tokens_key": "units_total",                 # D-4: outstanding units as printed
@@ -24,6 +25,7 @@ PROFILE: dict[str, dict] = {
                   "minter": "MINTER_ROLE", "burner": "BURNER_ROLE", "pauser": "PAUSER_ROLE",
                   "clawbacker": "CLAWBACKER_ROLE"},
         "mint_roles": ("minter",),
+        "tags": {"feed": "FR-R09", "supply_fall": "FR-R11", "ethena": "FR-R14"},
     },
 }
 
@@ -37,6 +39,11 @@ def profile(token: str) -> dict:
         return PROFILE[token]
     except KeyError:
         raise ProfileError(f"{token}: no archetype-#3 profile (no ruled instances)") from None
+
+
+def tag(token: str, read: str) -> str:
+    """The sheet registry's tag id for one read every archetype-#3 sheet carries."""
+    return profile(token)["tags"][read]
 
 
 def lines(examination: dict) -> dict[str, int]:

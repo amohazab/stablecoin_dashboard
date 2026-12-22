@@ -17,6 +17,7 @@ from decimal import Decimal
 from factory.adapters import bold as bold_adapter
 from factory.adapters import gho as gho_adapter
 from factory.adapters import lusd as lusd_adapter
+from factory.adapters import rlusd as rlusd_adapter
 from factory.adapters import usde as usde_adapter
 from factory.adapters import usds as usds_adapter
 from factory.adapters import usdtb as usdtb_adapter
@@ -747,6 +748,7 @@ ASSEMBLIES = {"crvUSD": assemble, "GHO": gho_adapter.assemble,
               "USDe": usde_adapter.assemble,                    # P-10.06
               "USDtb": usdtb_adapter.assemble,                  # P-12.04
               "USDS": usds_adapter.assemble,                    # P-13.04
+              "RLUSD": rlusd_adapter.assemble,                  # P-14.04
               "BOLD": bold_adapter.assemble}                    # P-11.10
 # EMPTY at P-4.16: the three pilot adapters all exist. The dict stays because
 # the shape is the contract - a fourth token (USDe, Step 10) gets a row here
@@ -762,6 +764,7 @@ _TOKEN_ROOT = {"GHO": "gho_token", "LUSD": "lusd_token",
                "USDe": "usde_token",                     # P-10.05, with TOKEN_FILES["USDe"]
                "USDtb": "usdtb_token",                   # P-12.04
                "USDS": "usds_token",                     # P-13.04
+               "RLUSD": "rlusd_token",                   # P-14.04
                "BOLD": "bold_token"}                     # P-11.10
 
 
@@ -886,6 +889,9 @@ def _promote(repo, cfg, token, bundle, extra, outcome, t0) -> dict:
     elif token == "USDtb":                             # P-12.04: archetype #3
         from factory.spotcheck import write_spotcheck_usdtb
         sheet_path = write_spotcheck_usdtb(stamped, repo / "out/spotcheck")
+    elif token == "RLUSD":                             # P-14.04: archetype #3, A-80
+        from factory.spotcheck import write_spotcheck_rlusd
+        sheet_path = write_spotcheck_rlusd(stamped, repo / "out/spotcheck")
     elif token == "USDS":                              # P-13.04: archetype #4
         from factory.spotcheck import write_spotcheck_usds
         sheet_path = write_spotcheck_usds(stamped, repo / "out/spotcheck")

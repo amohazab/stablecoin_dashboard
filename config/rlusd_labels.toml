@@ -1,0 +1,46 @@
+# RLUSD label config - from the signed sheet (intake-sheet-rlusd.md, 6555e95f), P-14.04.
+#
+# `[[node]]`: one node per reserve asset line of the examination (`line_*`), keyed by
+# category plus the report reference (memo #3 §4; DET-02 per A-44). An `adj_*` line is no
+# node (A-80). An examination line with no node here is an unlisted node (memo #1 §8.2).
+
+schema_version = 1
+
+[[node]]
+category = "U.S. Treasury bills (held directly)"
+line = "tbills"
+attestation_ref = "RLUSD_Attestation_Report_-_October_2026 Final"
+label = "recurses"
+node_class = "stable"
+lst_discount_applies = false
+label_source = "memo #3 §4.5 Treasury bills row (gate 13); intake-sheet-rlusd.md, Backing nodes"
+date = 2026-12-22
+
+[[node]]
+category = "Government money market funds"
+line = "mmf"
+attestation_ref = "RLUSD_Attestation_Report_-_October_2026 Final"
+label = "recurses_truncated"
+reason = "the funds' holdings, not analyzed; funds unnamed"
+node_class = "stable"
+lst_discount_applies = false
+label_source = "memo #3 §4.5 money market funds row (gate 13); intake-sheet-rlusd.md, Backing nodes"
+date = 2026-12-22
+
+[[node]]
+category = "Cash (demand deposits)"
+line = "cash"
+attestation_ref = "RLUSD_Attestation_Report_-_October_2026 Final"
+label = "recurses"
+node_class = "stable"
+lst_discount_applies = false
+label_source = "memo #3 §4.5 Cash row; intake-sheet-rlusd.md, Backing nodes"
+date = 2026-12-22
+
+# ---- paired assets of modeled pools (DET-11) ----------------------------------
+[[paired_asset]]
+address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+symbol = "USDC"
+label = "recurses"
+label_source = "memo 4.5 USDC row - Circle attestation; same row config/labels.toml signed at P-3.24"
+date = 2026-12-22

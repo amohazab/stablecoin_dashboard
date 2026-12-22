@@ -166,6 +166,9 @@ TOKEN_FILES: dict[str, dict[str, str]] = {
     # P-13.04: USDS / DAI (archetype #4); the frozen set lands at its first freeze.
     "USDS": {"roots": "usds_roots.toml", "labels": "usds_labels.toml",
              "sheet": "usds_sheet.toml", "frozen_set": "frozen_set_usds.json"},
+    # P-14.04: RLUSD (archetype #3, A-80); the frozen set lands at its first freeze.
+    "RLUSD": {"roots": "rlusd_roots.toml", "labels": "rlusd_labels.toml",
+              "sheet": "rlusd_sheet.toml", "frozen_set": "frozen_set_rlusd.json"},
 }
 
 

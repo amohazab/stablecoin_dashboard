@@ -88,11 +88,13 @@ def parse_sell_side(sheet_path: pathlib.Path, token: str) -> list[dict[str, str]
 # reads; a token not listed is archetype #1. The sheet file each token's section
 # lives in (Q28: one sheet file per archetype-#2 token).
 ARCHETYPE = {"USDe": "synthetic", "USDtb": "reserve",          # reserve: A-65
-             "USDS": "balance_sheet"}                         # A-71 (P-13.04)
+             "USDS": "balance_sheet",                         # A-71 (P-13.04)
+             "RLUSD": "reserve"}                              # A-80 (P-14.04)
 ARCHETYPE_NUMBER = {"cdp": "archetype #1", "synthetic": "archetype #2",
                     "reserve": "archetype #3", "balance_sheet": "archetype #4"}
 SHEET_FILE = {"USDe": "intake-sheet-usde.md", "BOLD": "intake-sheet-bold.md",
-              "USDtb": "intake-sheet-usdtb.md", "USDS": "intake-sheet-usds.md"}
+              "USDtb": "intake-sheet-usdtb.md", "USDS": "intake-sheet-usds.md",
+              "RLUSD": "intake-sheet-rlusd.md"}
 
 
 def archetype(token: str) -> str:
@@ -129,7 +131,8 @@ BIAS_MANDATORY = {
 # new date here, by ruling.
 BIAS_TABLE_DATE = "2026-09-14"                # B-11d signed edit C changed a reason
 # NAMED IMPLEMENTER DEFAULT (P-10.02): USDe's table lands at the round-4 signed edit.
-BIAS_TABLE_DATE_BY_TOKEN = {"USDe": "2026-10-25", "USDtb": "2026-11-29", "USDS": "2026-11-29"}
+BIAS_TABLE_DATE_BY_TOKEN = {"USDe": "2026-10-25", "USDtb": "2026-11-29", "USDS": "2026-11-29",
+                           "RLUSD": "2026-12-22"}
 
 BIAS_HEADING = "stock-only capacity — direction of error per mechanism"
 
@@ -241,9 +244,10 @@ def parse_disclosure_inheritance(sheet_path: pathlib.Path, token: str) -> list[d
 
 
 CONFLICT_HEADING = "**Source conflicts, printed on the page"
+PER_RUN_SOURCE_TOKENS = frozenset({"RLUSD"})
 # A-59 DET-74 (BOLD): every class-D agent tag not already printed by the audit line or the
 # conflict notes is listed on the page with its date and source.
-AGENT_SOURCE_TOKENS = frozenset({"BOLD", "USDtb", "USDS"})
+AGENT_SOURCE_TOKENS = frozenset({"BOLD", "USDtb", "USDS", "RLUSD"})
 
 
 def parse_agent_sources(sheet_path: pathlib.Path, token: str) -> list[dict]:
@@ -304,7 +308,9 @@ def parse_source_conflicts(sheet_path: pathlib.Path, token: str) -> list[dict]:
             tags = list(AGENT_TAG.finditer(cell))
             # P-13.04 (S3 reviewer decision): on archetype #4 the chain side is a per-run
             # read, never a dated copy, so it carries no agent tag
-            if key == "source" and not tags and archetype(token) == "balance_sheet":
+            # P-14.04 (reviewer decision): RLUSD's C1 chain side is the same per-run read
+            if key == "source" and not tags and (archetype(token) == "balance_sheet"
+                                                 or token in PER_RUN_SOURCE_TOKENS):
                 row[key], row[f"{key}_url"], row[f"{key}_sha256"] = cell, "per-run read", ""
                 continue
             if len(tags) != 1:
@@ -446,7 +452,7 @@ def parse_oracle_feeds(sheet_path: pathlib.Path, token: str) -> list[dict]:
 ATTRIBUTION_METHOD = {"crvUSD": "direct", "GHO": "per_position", "LUSD": "direct",
                       "USDe": "direct", "BOLD": "direct", "USDtb": "direct",
                       # P-13.04: each sleeve's debt attributes to its own ilk on the ledger
-                      "USDS": "direct"}
+                      "USDS": "direct", "RLUSD": "direct"}
 
 
 def parse_examination(sheet_path: pathlib.Path, token: str) -> dict[str, str]:
@@ -498,6 +504,24 @@ def parse_comparands_balance_sheet(line: str, token: str) -> dict:
     return out
 
 
+# A-80: RLUSD's six roles; MINTER and BURNER sign several holders (a set, "0x…, 0x…").
+COMPARAND_KEYS_SETS = {"implementation": "implementation", "DEFAULT_ADMIN": "default_admin",
+                       "UPGRADER": "upgrader", "MINTER": "minter", "BURNER": "burner",
+                       "PAUSER": "pauser", "CLAWBACKER": "clawbacker"}
+COMPARAND_SETS_TOKENS = frozenset({"RLUSD"})
+
+
+def parse_networks(sheet_path: pathlib.Path, token: str) -> list[str]:
+    """Memo #3 §8 (c), RLUSD (A-80): the examination's network list, the line
+    "**Networks in the examination ...:** A, B, ... (N, ...)"."""
+    got = [ln for ln in _section(sheet_path, token)
+           if ln.startswith("**Networks in the examination")]
+    if len(got) != 1:
+        raise ValueError(f"{token}: {len(got)} network-list lines")
+    names = got[0].split(":**", 1)[1].split(" (", 1)[0]
+    return [n.strip() for n in names.split(",") if n.strip()]
+
+
 def parse_comparands(sheet_path: pathlib.Path, token: str) -> dict:
     """Memo #3 §8 (g), (h): the sheet's signed implementation and control-role holders."""
     got = [ln for ln in _section(sheet_path, token) if ln.startswith("**Signed comparands**")]
@@ -505,6 +529,15 @@ def parse_comparands(sheet_path: pathlib.Path, token: str) -> dict:
         raise ValueError(f"{token}: {len(got)} signed-comparand lines")
     if archetype(token) == "balance_sheet":
         return parse_comparands_balance_sheet(got[0], token)
+    if token in COMPARAND_SETS_TOKENS:
+        out = {}
+        for name, key in COMPARAND_KEYS_SETS.items():
+            m = re.search(rf"\b{name} ((?:0x[0-9a-f]{{40}}(?:, )?)+)", got[0])
+            if m is None:
+                raise ValueError(f"{token}: signed comparand {name} absent")
+            addrs = re.findall(r"0x[0-9a-f]{40}", m.group(1))
+            out[key] = addrs[0] if key == "implementation" else sorted(addrs)
+        return out
     out = {}
     for name, key in COMPARAND_KEYS.items():
         m = re.search(rf"\b{name} (0x[0-9a-f]{{40}})", got[0])
@@ -551,6 +584,9 @@ def generate(sheet_path: pathlib.Path, token: str) -> str:
         "column (P-7.01 R8).",
         f"bias_table_date = {BIAS_TABLE_DATE_BY_TOKEN.get(token, BIAS_TABLE_DATE)}",
     ]
+    if token in COMPARAND_SETS_TOKENS:      # a top-level key, before the first table
+        out += ["# networks - memo #3 §8 (c): the examination's network list (A-80).",
+                "networks = [" + ", ".join(_q(n) for n in parse_networks(sheet_path, token)) + "]"]
     out += [
         "",
         f"# disclosure[] - DET-76(e), {len(disc)} node-table rows; owner: the sheet (C-8).",
@@ -598,8 +634,11 @@ def generate(sheet_path: pathlib.Path, token: str) -> str:
                 "[examination]",
                 *[f"{k} = {_q(v)}" for k, v in parse_examination(sheet_path, token).items()],
                 "", "# comparands - memo #3 §8 (g), (h), signed.", "[comparands]",
-                *[f"{k} = {_q(v)}" for k, v in parse_comparands(sheet_path, token).items()],
+                *[f"{k} = " + ("[" + ", ".join(_q(x) for x in v) + "]" if isinstance(v, list)
+                               else _q(v))
+                  for k, v in parse_comparands(sheet_path, token).items()],
                 ""]
+
     if archetype(token) == "balance_sheet":
         out += ["# comparands - DET-97's keys, from the USDS sheet's signed line (A-72).",
                 "[comparands]",

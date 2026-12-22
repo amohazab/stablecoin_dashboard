@@ -13211,3 +13211,73 @@ Status: OPEN (opened 2026-12-22, P-14.01)
   RL6; the page outputs A-80 and the question-1 and question-4 deltas require (T-32's printed excess, the sentence on
   Ethereum's share of the examined units, row 2's printed break-even) come with the report round; RL4 logs RLUSD's
   first `intake_trigger` on sheet `ecf12bf8` (DET-77).
+
+## P-14.04 — RLUSD config, mirror, adapter and the as-of read; the rehearsal
+
+- **Date:** 2026-12-22
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on d2f6f821f9c6e398e30d52df9f6969e53aa06d98f92fee91e6dfc2a8bd723b92
+- **Content:**
+  **P-14.03 APPENDED:** confirmed on `dda9476f`, slice
+  `f1267b01df959ad188019554f9d6c8c5e78fad1b108a9e80f14f048fb0082142`, commit `d2f48c3`, pushed; suite 541 passed last
+  (the RL4 files set aside, review call 2's ruling); ruff clean; review calls 64,711 and 53,464 agent tokens.
+  **MIRROR / CONFIG:** `mirror` registers RLUSD (archetype `reserve`, its sheet file, bias date, agent sources,
+  attribution) and parses its signed comparands as six role sets (MINTER and BURNER hold several) and its network list
+  as a top-level `networks` key; a conflict row's chain side may be a per-run read for RLUSD as for USDS
+  (`PER_RUN_SOURCE_TOKENS`). `config/rlusd_roots.toml` (the token anchor, the NTT manager, the pin-only Curve factory;
+  the `burn_and_mint` bridge row; `[pool_set]` floor 500,000, `member2_target = "none"`; `[market_feed]`),
+  `rlusd_labels.toml` (three category nodes tied to `line_tbills`, `line_mmf`, `line_cash`; USDC paired) and the
+  mirror `rlusd_sheet.toml`, the generator's output. RLUSD declared in `config.py` and `run.py`. The seven other
+  mirrors regenerate byte-identical.
+  **ADAPTER** `src/factory/adapters/rlusd.py` (FR-R01…FR-R14), on USDtb's archetype-#3 helpers: the role ids are read
+  from the token's own getters (`MINTER_ROLE()` …; they are not the keccak of their names); the account freeze by
+  `AccountPaused`/`AccountUnpaused` as pointer and `accountPaused` as verdict; the NTT manager's `token()` and
+  `getMode()` (a mode other than burning stops); the UUPS admin slot must be zero; Ripple's MultiSign probed by
+  `quorum()`/`signers()`/`signerWeight()`. A-64's as-of read and the Ethena cross-reference run unchanged.
+  **PROFILE / HARNESS:** `reserve_profile` gains each sheet's tag ids for the feed, the supply fall and the Ethena
+  line; DET-55 reads the feed's through it; DET-66's archetype-#3 clause applies to every profiled token (RLUSD's
+  sheet signs A-67's path values). `spotcheck` gains RLUSD's sheet (the as-of row, the bridge's mode and balance, the
+  role sets, the frozen count), hooked in `run.py`.
+  **SHEET** (`docs/context/intake-sheet-rlusd.md`, `ecf12bf8` → `a202eb2a`; rubric header that stamp only, `32112f6d`
+  → `acfb9f19`): form fixes the parsers found, no value moved — the frozen-account disclosure line cites FR-R06
+  instead of repeating its tag (DET-75's literal count now equals the registry's rows); the V2 audit item reads "Firm
+  date, scope (note)"; four markers' "as-of UNDATED (…)" read A-58's `NOT-STATED`; conflicts C4–C7 each carry one tag
+  per side (C4 and C5 Builder-fetched on the saved Etherscan source and Ripple's compliance page; C6 and C7 the
+  researcher's report-date markers).
+  **REHEARSAL** in a throwaway copy with no `.env` (the two keys passed as process variables; the copy deleted, its
+  bundle and spot-check sheet kept under `out/research/RLUSD/rehearsal/`): run 1 stopped at DET-77 (no logged
+  `intake_trigger`); a rehearsal freeze there at 26685493 (one pool, USDC/RLUSD `0xd001…a186`, coverage 1.0000, DET-09
+  M 0.000127, factory index 327 of 1,095) and a rehearsal intake line; the next runs stopped in turn at DET-55, DET-66
+  and DET-68 and at the spot-check writer, each fixed in code above; run at 26685514: S0/S1 23/23 pass, no trigger.
+  Against the inventory: the as-of block 26308122 reads 1,690.24M; largest 7-day fall 17.85%; 222 of 224 candidates
+  frozen; 18 role holders, every one a multisig; off-venue 62.45%. **Held at Ethena's 14 addresses:** 296.13M RLUSD,
+  12.63% of supply — USDtb's line runs with RLUSD's address unchanged, so it is kept (the kickoff).
+  **REVIEWER DECISIONS, overrulable by Amin:** the sheet's four form fixes as signed-sheet edits, no value moved
+  (P-12.09's form; P-14.03's key edit); C1's chain side as a per-run read (P-13.04's USDS exception extended); C4's
+  and C5's Builder-fetched markers in A-58's form (C4's sha256 is of the saved `getsourcecode` API response, its URL
+  the public page for the same address, the key withheld); DET-68 for the weighted MultiSign: m = `quorum()`, n = the
+  signers' weight sum, A3's count the same weight sum, one unit (DET-68's m ≤ n); the Ethena-held line kept, its code
+  unchanged (the kickoff's FR-T15 sentence).
+  **IMPLEMENTER DEFAULTS:** the role and freeze log walks start at block 20,000,000 (before the first `Upgraded`); the
+  signers' identity `undisclosed` (no issuer document names them); the admin row's holder is the signed MultiSign
+  where it holds the role (P-12.04's form).
+  **AS-COUNTED.** Builder: the first draft listed the DET-68 weight unit as a default and A-67's DET-66 application as
+  a decision, and named no cause for crvUSD's re-fold (review call 1); RL4 files were written while P-14.03 was in
+  review (RL3 call 2's ruling 6); the RL2 sheet drafted a duplicate tag, a non-parsing audit item, off-form as-of
+  fields and untagged conflict sides, which the config round found; the first adapter took role ids as keccak of their
+  names; a script wrote a backspace byte into `mirror.py` and another collapsed `\n` (both fixed before any run).
+  Design layer: RL2's review calls passed the sheet's parser-form defects.
+  **PROOFS:** suite **544 passed** (541 + 3); ruff clean; with and without RLUSD declared the seven other tokens'
+  trees fold byte-identical (46 files; re-folding against the stored USDtb and crvUSD trees differs either way:
+  USDtb's banner is A-70's later wording (P-12.08); crvUSD's GHO link reads GHO's newer tree, `GHO@26514942` →
+  `GHO@26541042`, its linked shares and `tree_hash` with it (P-5.04)); `git status` shows no file under `out/`. No
+  RLUSD bundle, tree or set file is promoted.
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T09:46:05Z`, read 11:08:20Z): claude-opus-5-5: 355 msgs,
+  input 728, output 311,092, cache write 903,197, cache read 91,150,815 · claude-sonnet-5-5: 87 msgs, input 174,
+  output 70,202, cache write 274,635, cache read 13,664,313.
+- **Artifacts:** `config/rlusd_{roots,labels,sheet}.toml` (new), `src/factory/adapters/rlusd.py` (new),
+  `tests/test_rlusd_adapter.py` (new), `src/factory/{config,mirror,reserve_profile,run,spotcheck}.py`,
+  `src/factory/validate/harness.py`, `docs/context/{intake-sheet-rlusd,rubic_v1}.md`, `PROGRESS.md`.
+- **Follow-ups spawned:** RL5: the first freeze with its `intake_trigger` on sheet `a202eb2a` and the pin row, the
+  tree, the stress cells and the first promoted run; the tree, cells and table read the profile; the report round: the
+  admin table names the weighted m-of-n unit (weight, Ripple MultiSign).
