@@ -15,7 +15,7 @@ from factory.run import AssemblyStop, crvusd_admin_rows
 from factory.validate import harness
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-PROXY = "0xeda020b067872717901916a3b8c724c21f6080d1"
+PROXY = "0xeda010c47aef0574fe98d02b0de3648f81daf149"  # P-15.01 (gate 14 E)
 DAO = "0x40907540d8a6c65c637785e8f8b742ae6b0b9968"
 EM = "0x467947ee34af926cf1dcac093870f613c96b1e0c"
 CF, REG = "0xc9332fdcb1c491dcc683bae86fe3cb70360738bc", "0x36a04caffc681fa179558b2aaba30395cddd855f"

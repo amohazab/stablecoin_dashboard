@@ -73,6 +73,9 @@ Status: OPEN (opened 2026-11-29, P-13.01)
 ## Step 14 — RLUSD; archetype #3, second token
 Status: DONE (opened 2026-12-22, P-14.01; closed P-14.07)
 
+## Step 15 — January-run maintenance
+Status: OPEN (opened 2026-12-22, P-15.01)
+
 ## P-3.01 — Block 0.1 anomaly dispositions; Python stack ruling; checksum task
 - **Date:** 2026-09-03
 - **Type:** flag-disposition
@@ -13479,3 +13482,69 @@ Status: DONE (opened 2026-12-22, P-14.01; closed P-14.07)
   `out/logs/events_rlusd.jsonl`, `out/site/{index,methodology}.html`, `out/site/site.json`, `PROGRESS.md` (this entry
   and Step 14's status line).
 - **Follow-ups spawned:** the queue above.
+
+## P-15.01 — crvUSD's factory admin: the Unified Owner Proxy signed (gate 14: E); rehearsed, no stop
+
+- **Date:** 2026-12-23
+- **Type:** decision + implementation
+- **Confirmed by:** Amin (gate 14: E; standing /round ruling, P-11.04); reviewed by design-reviewer on 32052804ebb8220126b8f0f4f064bd710adb3342e181281dc93bdea69e4e2b1c
+- **Content:**
+  **STEP 15 OPENED** ("January-run maintenance"). **AMIN, verbatim** (session log
+  `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl`, line 5561): "MAINTENANCE BEFORE THE JANUARY RUNS: the two stops found
+  at P-14.06's rehearsal, through the /round loop. No new token." Rounds M1 and M2. Orientation: HEAD `9c1a110`, tree
+  clean, suite 547, ruff clean, no shell left running.
+  **FACT** (block 26688599): `ControllerFactory.admin()` is `0xeda010c47aef0574fe98d02b0de3648f81daf149` (`Unified
+  Owner Proxy`, verified, vyper:0.4.3), not the sheet's `0xeda020b067872717901916a3b8c724c21f6080d1`. It changed at
+  block 26585741 (2026-12-08T13:20:11Z, tx `0xe8bdaf4881a79db0d7b1774dceadf20d1c9eeedc38bbd8d61b10ad7ac73583ce`):
+  Curve ownership vote 1540, executed by `0xf7bd34dd44b92fb2f9c3d2e31aaad06570a853a6` through the voting contract
+  `0xe478de485ad2fe566d49342cbd03e49ed7db3356`. The parties are the same: DAO
+  `0x40907540d8a6c65c637785e8f8b742ae6b0b9968`, Emergency DAO `0x467947ee34af926cf1dcac093870f613c96b1e0c`; the
+  regulator's `emergency_admin()` is the same. No power stays with the old proxy. The same vote moved the stable-ng
+  and tricrypto pool factories to the new proxy.
+  **ADDED POWERS** (`out/reports/step15-M1-readback.md` §2): the Emergency DAO, with no vote, on pools under the
+  proxy: stable-ng `ramp_A` (at most 10-fold over 86400 s), `set_new_fee` (up to 50%), `set_ma_exp_time` (non-zero
+  only); tricrypto `commit_new_parameters` (`ma_time` above 86 s, applied after 3 days). These reach 3 PegKeeper pools
+  and 6 market-oracle constituent pools. The DAO gained `set_permission`/`forward` (1 grant, outside scope) and a
+  `dao` handover (`future_dao` zero). Researcher: vote text found; no audit and no forum thread (reported missing).
+  Review calls 1 and 2 (REVISE, then GATE 14) on the read-back; no notice-not-halt question queued.
+  **GATE 14** (`out/reports/step11-gate-14.md`): options A–E; recommended E. **AMIN, verbatim:** "gate 14: E".
+  **APPLIED** (E, as rendered in the gate file): the Owner proxy paragraph, the Emergency DAO `set_oracle` and
+  `set_parameters` rows and the Qualifier line of `docs/context/intake-sheets-cdp.md`; sheet `32f005e2` → `ba3e2ad0`;
+  rubric header stamp; mirrors crvUSD `e6f06133`, GHO `71429f27`, LUSD `7017624a`; one `intake_trigger` each (set
+  files unchanged); `[[admin_proxy]]` → `0xeda010c47aef0574fe98d02b0de3648f81daf149`, dated 2026-12-23. No code
+  change; FR rows unchanged.
+  **AS-COUNTED (Builder):** the two new Etherscan markers carried " (key withheld)" after the URL, which breaks A-58's
+  form. The first rehearsal's dry report failed DET-74 on it, and on a marker it swallowed. The note was deleted from
+  both markers; the text is otherwise as signed. No suite run on the applied tree before the draft. Call 1's items: an
+  unread PegKeeper value stated, the handover functions missing, a placeholder in the draft, the bounds unprinted, two
+  claims without a path. Call 2's: the Qualifier line and the cancel-only and Twocrypto-form calls missing, and the
+  tokens line without its invocation.
+  **AS-COUNTED (design layer):** review calls 1 and 2 passed and recommended the two markers with " (key withheld)";
+  the gate file told Amin that the emergency `set_oracle` and `set_parameters` rows change text on the page, but their
+  scope is built in code (`src/factory/run.py` lines 239–242), and Amin answered with that sentence in front of him.
+  **REHEARSAL** (throwaway copy, no `.env`; evidence `out/research/crvusd/m1/rehearsal/`): crvUSD at block 26688892:
+  run 26/26 (T-16(L1), T-17(L1)), tree 14/14, stress 26/26 (47 cells); no DET-68 stop. Report dry build: not passing
+  DET-79, DET-80, LLM-01, LLM-02, LLM-03, LLM-04, LLM-05, LLM-06, DET-85, all from running offline, as in P-11.18. GHO
+  (26688923) and LUSD (26688939) runs pass 26/26 and 26/26 on the new sheet.
+  **PAGE:** the admin rows are 12 of 12 identical to the live page, apart from the block. The rows print holders, and
+  the scope comes from code (`run.crvusd_admin_rows`: the oracles with a Chainlink switch; the mint markets), so the
+  new A7 scope text is not on the page: the gate file said these rows change text; they do not (design layer,
+  as-counted). Not published: the 1 January scheduled run publishes.
+  **PROOFS:** suite 547 passed on the applied tree, ruff clean, after the pins of the old sheet hash and the old proxy
+  were moved to the new ones in `tests/test_{b10,crvusd_admin,discovery,schema}.py` (the first run on the applied tree
+  failed those four files); no stored bundle, tree or stress file changed.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) " (key withheld)" deleted after signature, accepted as a form fix:
+  no value moved, and as signed the text would fail DET-74 on the 1 January run (P-14.04; P-12.09). (b) The emergency
+  rows' scope gets the pools under the proxy through a per-run read, in round M1b before the 1 January run, because
+  the page prints scope and the gap shows in the output; each PegKeeper pool and FR-17 constituent pool is kept where
+  its `factory()`'s `admin()` is the proxy; the sheet's dated counts stay as signed (P-11.18; the hard gate on
+  hardcoded lists; P-3.03 rule 1).
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T21:19:52Z --until 2026-12-23T23:59:59Z`): window
+  2026-12-22T21:19:52Z .. 2026-12-23T23:59:59Z; claude-opus-5-5: 253 msgs | input 518 | output 212,670 | cache write
+  1,559,691 | cache read 54,669,310; claude-sonnet-5-6: 14 msgs | input 28 | output 21,751 | cache write 128,771 |
+  cache read 1,044,542.
+- **Artifacts:** `docs/context/intake-sheets-cdp.md`, `docs/context/rubic_v1.md` (header stamp),
+  `config/discovery_roots.toml`, `config/{crvusd,gho,lusd}_sheet.toml`, `out/logs/events_{crvusd,gho,lusd}.jsonl`,
+  `tests/test_{b10,crvusd_admin,discovery,schema}.py`, `PROGRESS.md` (Step 15 heading and this entry).
+- **Follow-ups spawned:** M1b: the emergency rows' A7 scope carries the pools under the proxy, by a per-run
+  `factory()`/`admin()` read, before the 1 January run; then M2 (USDS, gate 15: B).
