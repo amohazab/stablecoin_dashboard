@@ -105,3 +105,45 @@ def test_det68_and_the_banner():
 def test_a_row_without_signers_serialises_as_before():
     plain = rows()[0]
     assert plain.signers is None and "signers" not in plain.model_dump(mode="json")
+
+
+def test_pools_under_the_proxy_enter_the_emergency_scope():
+    """P-15.01 / M1b (gate 14 E): a PegKeeper pool and an oracle constituent pool whose
+    factory names the proxy join the Emergency DAO's `set_parameters` and `set_oracle`
+    scope; a pool whose factory has another admin does not."""
+    cfg = load(REPO / "config", "crvUSD")
+    facs = {k: r.address.lower() for k, r in cfg.roots.items() if k.startswith("pool_factory_")}
+    sng, tri = facs["pool_factory_stable_ng"], facs["pool_factory_tricrypto"]
+    keeper, hop, other = "0x" + "d" * 40, "0x" + "e" * 40, "0x" + "f" * 40
+    answers = {(f, "admin()"): ("0x" + "9" * 40) for f in facs.values()}
+    answers |= {(sng, "admin()"): PROXY, (tri, "admin()"): PROXY}
+
+    class PoolRpc(Rpc):
+        def read(self, calls):
+            out = []
+            for c in calls:
+                key = (c.target.lower(), c.signature)
+                if c.signature == "get_n_coins(address)":
+                    # only stable-ng has the getter; elsewhere it reverts, as on chain
+                    v = 2 if (c.target.lower(), c.args[0]) == (sng, keeper) else 0
+                    ok = c.target.lower() == sng
+                elif c.signature == "get_coins(address)":
+                    # stable-ng answers a dynamic array: never asked once get_n_coins answered
+                    assert c.target.lower() != sng
+                    hit = (c.target.lower(), c.args[0]) == (tri, hop) and "3" in c.outputs[0]
+                    v, ok = (["0x" + "1" * 40] * 3 if hit else ["0x" + "0" * 40] * 2), True
+                else:
+                    v, ok = self.answers[key], True
+                out.append(types.SimpleNamespace(one=lambda v=v: v, ok=ok))
+            return out
+
+    ora = types.SimpleNamespace(feed_or_source=ORA, use_chainlink=False, update_condition=
+                                types.SimpleNamespace(constituents=[{"hop": hop, "via": "pool"},
+                                                                    {"hop": other, "via": "pool"}]))
+    got = crvusd_admin_rows(
+        PoolRpc(answers=answers), cfg, CF, REG, 1, immutable=True,
+        markets=[types.SimpleNamespace(address=CTL)], oracle_rows=[ora],
+        scans=dict.fromkeys(("FR-18", "FR-29", "FR-30"), "absent"), keeper_pools=(keeper, other))
+    em = {r.power: r.scope for r in got if r.holder_address == EM}
+    assert em["set_oracle"] == [ORA, hop]
+    assert em["set_parameters"] == [CTL, keeper]

@@ -196,10 +196,44 @@ def safe_signers(rpc, cfg: Config, holder: str, rb: int) -> tuple[Signers, dict]
              "signers_identity": AnalystSupplied(source=row["source"], date=row["date"])})
 
 
+def pools_under_proxy(rpc, cfg: Config, proxy: str, pools: list[str]) -> list[str]:
+    """P-15.01 / M1b (gate 14 E): the pools whose factory names `proxy` as admin, so the
+    Emergency DAO reaches them with no vote. The factories are the discovery roots
+    `pool_factory_*`, never a list; a factory counts only if its `admin()` is the proxy.
+    NAMED IMPLEMENTER DEFAULT: membership is `get_n_coins(pool)` > 0; a factory without that
+    getter (it reverts) is asked `get_coins(pool)` as `address[2]` or `address[3]` instead, a
+    non-zero coin meaning member - stable-ng pools carry no
+    `factory()` getter, so the pool cannot name its own factory."""
+    if not pools:
+        return []
+    facs = sorted(r.address.lower() for k, r in cfg.roots.items() if k.startswith("pool_factory_"))
+    admins = rpc.read([Call(f, "admin()", ("address",)) for f in facs])
+    mine = [f for f, a in zip(facs, admins, strict=True) if a.ok and a.one().lower() == proxy]
+    found = []
+    for p in dict.fromkeys(x.lower() for x in pools):
+        for f in mine:
+            n = rpc.read([Call(f, "get_n_coins(address)", ("uint256",), (p,))])[0]
+            hit = n.ok and int(n.one()) > 0
+            # only a factory without `get_n_coins` falls back to its fixed-size `get_coins`;
+            # a dynamic-array reply decoded as `address[2]` would read its offset as a coin
+            for ret in ((("address[2]",), ("address[3]",)) if not n.ok else ()):
+                if hit:
+                    break
+                c = rpc.read([Call(f, "get_coins(address)", ret, (p,))])[0]
+                hit = c.ok and any(int(x, 16) for x in c.one())
+            if hit:
+                found.append(p)
+                break
+    return found
+
+
 def crvusd_admin_rows(rpc, cfg: Config, cf: str, reg: str, rb: int, *, immutable: bool,
-                      markets: list, oracle_rows: list, scans: dict) -> list:
-    """Sheet § Admin-power surface (2026-11-28): the DAO's route through the owner proxy
-    (the vote delay) and, beside it, the Emergency DAO's direct calls with no delay."""
+                      markets: list, oracle_rows: list, scans: dict,
+                      keeper_pools: tuple = ()) -> list:
+    """Sheet § Admin-power surface (2026-11-28; P-15.01): the DAO's route through the owner
+    proxy (the vote delay) and, beside it, the Emergency DAO's direct calls with no delay -
+    on the mint markets and oracles, and on the PegKeeper pools and the oracles' constituent
+    pools whose factory names the same proxy (M1b)."""
     cf_admin = rpc.read([Call(cf, "admin()", ("address",))])[0].one().lower()
     parties = owner_proxy_parties(rpc, cfg, cf_admin, rb)
     dao, emergency = parties["dao"], parties["emergency"]
@@ -230,6 +264,11 @@ def crvusd_admin_rows(rpc, cfg: Config, cf: str, reg: str, rb: int, *, immutable
                         reads={**delay["reads"], **signer_reads})
 
     via_proxy = _cr(cf_admin, "emergency_dao()", rb)
+    hops = [h["hop"] for o in oracle_rows
+            for h in (getattr(getattr(o, "update_condition", None), "constituents", None) or [])
+            if h.get("via") == "pool"]
+    oc_pools = pools_under_proxy(rpc, cfg, cf_admin, hops)
+    pk_pools = pools_under_proxy(rpc, cfg, cf_admin, list(keeper_pools))
     rows = []
     for p in A1_POWERS:
         if p == "mint":
@@ -237,9 +276,9 @@ def crvusd_admin_rows(rpc, cfg: Config, cf: str, reg: str, rb: int, *, immutable
         elif p == "set_ceiling":
             rows += [dao_row(p), em_row(p, [cf], via_proxy)]
         elif p == "set_oracle":
-            rows += [dao_row(p), em_row(p, switches, via_proxy)]
+            rows += [dao_row(p), em_row(p, switches + oc_pools, via_proxy)]
         elif p == "set_parameters":
-            rows += [dao_row(p), em_row(p, [m.address for m in markets], via_proxy)]
+            rows += [dao_row(p), em_row(p, [m.address for m in markets] + pk_pools, via_proxy)]
         elif p == "pause":
             rows.append(em_row(p, [reg], _cr(reg, "emergency_admin()", rb), live=True,
                                consumed=("DET-45 is_killed",)))
@@ -655,7 +694,8 @@ def assemble(cfg: Config, rpc: RpcClient, repo: pathlib.Path, token: str,
             raise AssemblyStop(f"E9: {evidence} - the registry expects absence")
         scans[tag] = evidence
     admin = crvusd_admin_rows(rpc, cfg, cf, reg, rb, immutable=immutable,
-                              markets=markets, oracle_rows=oracle_rows, scans=scans)
+                              markets=markets, oracle_rows=oracle_rows, scans=scans,
+                              keeper_pools=tuple(o.paired_pool_address for o in ops))
 
     # ---- per-run pool pass: EXTRACTED to `discovery.py` (P-4.11) ----------
     # The 85 lines that used to sit here now live with the module both adapters

@@ -13548,3 +13548,54 @@ Status: OPEN (opened 2026-12-22, P-15.01)
   `tests/test_{b10,crvusd_admin,discovery,schema}.py`, `PROGRESS.md` (Step 15 heading and this entry).
 - **Follow-ups spawned:** M1b: the emergency rows' A7 scope carries the pools under the proxy, by a per-run
   `factory()`/`admin()` read, before the 1 January run; then M2 (USDS, gate 15: B).
+
+## P-15.02 — crvUSD's emergency rows carry the pools under the owner proxy (M1b)
+
+- **Date:** 2026-12-23
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on effe897077d7f82ac2606019fb083e5c3782863dd147371a6a5557d72ab3c47f
+- **Content:**
+  **P-15.01 APPENDED** at `b07e0db`, pushed: confirmed draft
+  `32052804ebb8220126b8f0f4f064bd710adb3342e181281dc93bdea69e4e2b1c`; the appended text (header filled) and the slice
+  both `e600ba1530dad1b44fd63a5cb225933dd27d304d4c9f01faa1c6cf3767c5dc1b`, present in the commit's `PROGRESS.md`; the
+  committed sheet blob hashes to `ba3e2ad0`. The suite and ruff ran last before that commit: 547 passed, ruff clean
+  (session log `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl`, line 7955).
+  **AS-COUNTED (Builder, from P-15.01's confirming call):** P-15.01 quotes "gate 14: E" without its session-log line;
+  it is line 7131 of `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl`. The working copy of
+  `docs/context/intake-sheets-cdp.md` was left CRLF; `.gitattributes` stores it LF, so the blob hash above is the
+  signed hash.
+  **M1b** (P-15.01 reviewer decision (b)): `run.pools_under_proxy` reads `admin()` on each discovery-root
+  `pool_factory_*` and keeps the factories whose admin is the owner proxy. For each candidate pool it tests
+  membership: `get_n_coins(pool)` > 0, or, only where a factory has no `get_n_coins`, a non-zero coin in
+  `get_coins(pool)` as `address[2]` or `address[3]`. The candidates are the PegKeeper pools (the regulator's
+  `peg_keepers`) and the market oracles' constituent pools (FR-17's hops). `crvusd_admin_rows` adds the found pools to
+  the Emergency DAO's `set_oracle` scope (constituent pools) and `set_parameters` scope (PegKeeper pools). Holders,
+  delays, DET-68 and the DAO's rows are unchanged. No new read tag, so no FR row; the rows' existing `[FIRST-RUN
+  READ]` tags cover them.
+  **IMPLEMENTER DEFAULT** (named in the code): a factory without `get_n_coins` is asked `get_coins(pool)` as
+  `address[2]`, then `address[3]`.
+  **REVIEWER DECISIONS, overrulable by Amin:** (a) membership is read at the factory, not through the pool's
+  `factory()` as P-15.01 (b) said: 5 pools return no `factory()` (`out/research/crvusd/m1/oracle-26688599.json`), and
+  M1 counted through the factories (P-15.01 (b); P-3.03 rule 1).
+  **AS-COUNTED (Builder):** the first M1b rehearsal fell back to `get_coins` after stable-ng had answered
+  `get_n_coins` = 0. Its dynamic-array reply, decoded as `address[2]`, read the offset word as a coin, so every
+  candidate pool matched. The fallback now runs only where `get_n_coins` reverts; the test asserts that stable-ng is
+  never asked `get_coins`. The draft first said P-15.01's suite count was unsaved (it is at the log line above),
+  called a departure from a reviewer instruction an implementer default, and cited "M1's probe" without a path.
+  **AS-COUNTED (design layer):** P-15.01 (b) prescribed the pool's `factory()` then `admin()`, though M1's evidence
+  showed `factory()` null on 5 pools and M1 had read membership at the factories.
+  **REHEARSAL** (throwaway copy, no `.env`; evidence `out/research/crvusd/m1b/`): crvUSD at block 26689020: run 26/26
+  (T-16(L1), T-17(L1)), tree 14/14, stress 26/26 (47 cells). Report dry build: not passing DET-79, DET-80, LLM-01,
+  LLM-02, LLM-03, LLM-04, LLM-05, LLM-06, DET-85, all from running offline. Emergency `set_oracle` scope 11 (5 oracles
+  with a switch + 6 constituent pools); `set_parameters` scope 12 (9 mint markets + 3 PegKeeper pools). The pools
+  found match M1's independent read at block 26688599. **PAGE:** 2 of 12 admin rows change, the Emergency DAO's
+  "oracle settings" and "risk parameters", by the added pool addresses; the other rows are identical to the live page.
+  **TEST:** `test_pools_under_the_proxy_enter_the_emergency_scope` (a keeper pool and a constituent pool under the
+  proxy join, a pool under another admin does not). Suite 548 passed (log `out/research/crvusd/m1b/suite.log`), ruff
+  clean; no stored bundle, tree or stress file changed. Not published: the 1 January scheduled run publishes.
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T21:19:52Z --until 2026-12-23T23:59:59Z`): window
+  2026-12-22T21:19:52Z .. 2026-12-23T23:59:59Z; claude-opus-5-5: 322 msgs | input 660 | output 264,118 | cache write
+  1,713,750 | cache read 70,964,506; claude-sonnet-5-6: 14 msgs | input 28 | output 21,751 | cache write 128,771 |
+  cache read 1,044,542.
+- **Artifacts:** `src/factory/run.py`, `tests/test_crvusd_admin.py`, `PROGRESS.md` (this entry).
+- **Follow-ups spawned:** M2 (USDS, gate 15: B).
