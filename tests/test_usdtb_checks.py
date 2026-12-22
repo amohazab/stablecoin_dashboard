@@ -25,7 +25,7 @@ SHEET = {
 
 def bundle(supply="496571141850000000000000000", impl="0xaa", minter=("0x02",),
            lines=None, block_ts=ASOF - 5, next_ts=ASOF + 7):
-    return NS(reserve=NS(
+    return NS(header=NS(token="USDtb"), reserve=NS(               # A-80: checks read the profile
         lines=lines or {"cash": 5705161, "buidl": 532696711}, implementation=impl,
         role_holders={"default_admin": ["0x01"], "minter_burner": list(minter),
                       "blocklister": ["0x03"], "pauser": ["0x04"]},

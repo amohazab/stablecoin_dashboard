@@ -1,0 +1,56 @@
+"""Archetype #3's per-token instances in one place (A-66..A-69 for USDtb; A-80 for RLUSD).
+
+Memo #3 is one archetype; its tokens differ only where a ruling says so (Q39 deltas).
+Each literal below is a rubric instance, named by the amendment that owns it; the harness,
+the stress cells and the report read them from here and keep no token branch of their own.
+"""
+
+from __future__ import annotations
+
+PROFILE: dict[str, dict] = {
+    "USDtb": {                                       # A-66..A-69 (gate 10)
+        "tokens_key": "tokens_total",                # memo #3 §2: redeemable tokens
+        "identities": ("lines", "chains", "surplus"),  # DET-91: all three keyed
+        "as_of_check": "gap",                        # DET-92: |supply - tokens_ethereum| <= 1
+        "roles": {"default_admin": "DEFAULT_ADMIN", "minter_burner": "MINTER_BURNER_ROLE",
+                  "blocklister": "BLOCKLISTER_ROLE", "pauser": "PAUSER_ROLE"},
+        "mint_roles": ("minter_burner",),            # DET-15(b): the only mint path's role
+    },
+    "RLUSD": {                                       # A-80 (gate 13, P-14.02)
+        "tokens_key": "units_total",                 # D-4: outstanding units as printed
+        "identities": ("lines",),                    # D-3: one keyed identity, adj_* counted
+        "as_of_check": "bound",                      # D-2: supply at the as-of block <= units
+        "roles": {"default_admin": "DEFAULT_ADMIN", "upgrader": "UPGRADER_ROLE",
+                  "minter": "MINTER_ROLE", "burner": "BURNER_ROLE", "pauser": "PAUSER_ROLE",
+                  "clawbacker": "CLAWBACKER_ROLE"},
+        "mint_roles": ("minter",),
+    },
+}
+
+
+class ProfileError(Exception):
+    """An archetype-#3 token with no profile: no instance has been ruled for it."""
+
+
+def profile(token: str) -> dict:
+    try:
+        return PROFILE[token]
+    except KeyError:
+        raise ProfileError(f"{token}: no archetype-#3 profile (no ruled instances)") from None
+
+
+def lines(examination: dict) -> dict[str, int]:
+    """The reserve asset lines (`line_*`): the tree's nodes (DET-14/19)."""
+    return {k.removeprefix("line_"): int(v) for k, v in examination.items()
+            if k.startswith("line_")}
+
+
+def adjustments(examination: dict) -> dict[str, int]:
+    """Printed accrual or timing lines (`adj_*`, A-80): in DET-91's sum, never a node."""
+    return {k.removeprefix("adj_"): int(v) for k, v in examination.items()
+            if k.startswith("adj_")}
+
+
+def tokens(examination: dict, token: str) -> int:
+    """The headline's denominator (memo #3 §2; RLUSD: D-4)."""
+    return int(examination[profile(token)["tokens_key"]])

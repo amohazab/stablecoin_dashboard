@@ -19,6 +19,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 
+from factory import reserve_profile as rp
 from factory.provenance import AbsenceRead, AnalystSupplied, ContractRead, DisclosureSnapshot
 from factory.rubric import ARCHETYPES, base_id
 from factory.schema import Bundle, GateResult, StressReport, VerifiabilityTree
@@ -216,16 +217,19 @@ def det_91(b: Bundle, ctx) -> None:
     reserve = _reserve_block(b, "DET-91")
     x = ctx["sheet"]["examination"]
     # the line and chain names are the sheet's own keys, never a list kept here
-    lines = {k.removeprefix("line_"): int(v) for k, v in x.items() if k.startswith("line_")}
-    chains = [int(v) for k, v in x.items()
-              if k.startswith("tokens_") and k != "tokens_total"]
-    total, tokens = int(x["reserves_total"]), int(x["tokens_total"])
-    bad = [name for name, ok in (
-        ("asset lines != total reserves", sum(lines.values()) == total),
-        ("chain lines != redeemable tokens", sum(chains) == tokens),
-        ("reserves - tokens != surplus", total - tokens == int(x["surplus"])),
-        ("bundle lines != sheet lines", reserve.lines == lines),
-    ) if not ok]
+    keyed = rp.profile(b.header.token)["identities"]        # A-66 (USDtb), A-80 (RLUSD)
+    lines = rp.lines(x)
+    total, tokens = int(x["reserves_total"]), rp.tokens(x, b.header.token)
+    checks = [("asset lines != total reserves",
+               sum(lines.values()) + sum(rp.adjustments(x).values()) == total)]
+    if "chains" in keyed:
+        chains = [int(v) for k, v in x.items()
+                  if k.startswith("tokens_") and k != "tokens_total"]
+        checks.append(("chain lines != redeemable tokens", sum(chains) == tokens))
+    if "surplus" in keyed:
+        checks.append(("reserves - tokens != surplus", total - tokens == int(x["surplus"])))
+    checks.append(("bundle lines != sheet lines", reserve.lines == lines))
+    bad = [name for name, ok in checks if not ok]
     if bad:
         raise Level3(f"DET-91: {'; '.join(bad)}", fired=[("T-33", 3)])
 
@@ -250,8 +254,11 @@ def det_92(b: Bundle, ctx) -> tuple[str, int] | None:
         ctx["sheet"]["examination"]["as_of"].replace("Z", "+00:00")).timestamp())
     if a.as_of_second != want or not a.block_timestamp <= want < a.next_block_timestamp:
         raise Level3(f"DET-92: as-of block {a.block} is not proven for second {want}")
-    gap = abs(Decimal(a.total_supply) / Decimal(10) ** DET92_DECIMALS
-              - Decimal(ctx["sheet"]["examination"]["tokens_ethereum"]))
+    supply = Decimal(a.total_supply) / Decimal(10) ** DET92_DECIMALS
+    x = ctx["sheet"]["examination"]
+    if rp.profile(b.header.token)["as_of_check"] == "bound":    # A-80 (memo #3 §2, D-2)
+        return ("T-32", 1) if supply > rp.tokens(x, b.header.token) else None
+    gap = abs(supply - Decimal(x["tokens_ethereum"]))
     return ("T-32", 1) if gap > DET92_TOLERANCE_TOKENS else None
 
 
@@ -262,8 +269,11 @@ def det_93(b: Bundle, ctx) -> tuple[str, int] | None:
     c = ctx["sheet"]["comparands"]
     if reserve.implementation.lower() != c["implementation"]:
         return ("T-34", 2)
-    moved = [role for role in ("default_admin", "minter_burner", "blocklister", "pauser")
-             if [h.lower() for h in reserve.role_holders.get(role, [])] != [c[role]]]
+    def signed(role):                       # one signed holder, or a signed set (A-80)
+        v = c[role]
+        return sorted(h.lower() for h in (v if isinstance(v, list) else [v]))
+    moved = [role for role in rp.profile(b.header.token)["roles"]
+             if sorted(h.lower() for h in reserve.role_holders.get(role, [])) != signed(role)]
     return ("T-35", 1) if moved else None
 
 
@@ -492,9 +502,10 @@ def det_21(b: Bundle, ctx) -> None:
 RESERVE_RATIO_MIN = Decimal("1.001")
 
 
-def reserve_ratio(examination: dict) -> Decimal:
-    """Memo #3 §2's headline: total reserves over redeemable tokens, one examination."""
-    return Decimal(examination["reserves_total"]) / Decimal(examination["tokens_total"])
+def reserve_ratio(examination: dict, token: str = "USDtb") -> Decimal:
+    """Memo #3 §2's headline: total reserves over redeemable tokens, one examination
+    (RLUSD: outstanding units as printed, A-80)."""
+    return Decimal(examination["reserves_total"]) / Decimal(rp.tokens(examination, token))
 
 
 # A-37 (memo #2 §8(d)): archetype #2's two DET-61 instances and their bounds.
@@ -518,7 +529,7 @@ def det61_figures(b: Bundle) -> dict:
 def det_61(b: Bundle, ctx) -> tuple[str, int] | None:
     """Mechanism near bound -> T-07 at the sheet threshold (default 0.80)."""
     if getattr(b, "reserve", None) is not None:                       # A-67 (memo #3 §8(d))
-        return ("T-07", 1) if reserve_ratio(ctx["sheet"]["examination"]) \
+        return ("T-07", 1) if reserve_ratio(ctx["sheet"]["examination"], b.header.token) \
             < RESERVE_RATIO_MIN else None
     if b.synthetic is not None:                                       # A-37 (P-10.09)
         # `near_bound_threshold` does not apply to archetype #2's two instances
@@ -1941,8 +1952,9 @@ def det_15(b: Bundle, t: VerifiabilityTree) -> str:
     elif b.reserve is not None:
         # A-68 (memo #3 §2): A-29's form - O = mainnet totalSupply(); the evidence of the
         # only mint path is the mint-burn role's holder set read at run_block.
-        if not b.reserve.role_holders.get("minter_burner"):
-            raise Level3("DET-15(b): the mint-burn role has no holder read (A-68)")
+        if not all(b.reserve.role_holders.get(r)
+                   for r in rp.profile(b.header.token)["mint_roles"]):
+            raise Level3("DET-15(b): the mint role has no holder read (A-68, A-80)")
         o = sp.total_supply
         if sum(br.amount for br in sp.bridges) > o:
             raise Level3(f"DET-15(b): the bridge escrow exceeds O {o}")

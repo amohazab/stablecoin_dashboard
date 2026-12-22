@@ -13160,3 +13160,54 @@ Status: OPEN (opened 2026-12-22, P-14.01)
   `PROGRESS.md`.
 - **Follow-ups spawned:** the rubric round (RL3: DET-91, DET-92 and T-32's RLUSD clauses; the archetype-#3
   instances); Amin: re-date the crvUSD, GHO and LUSD roots (T-16); the config round parses the new sheet whole.
+
+## P-14.03 — Rubric: RLUSD's archetype-#3 instances (A-80); the per-token profile; the sheet's adjustment key
+
+- **Date:** 2026-12-22
+- **Type:** implementation
+- **Confirmed by:** Amin (standing /round ruling, P-11.04); reviewed by design-reviewer on dda9476f2b5a2515a2b10193b50dded9b58f2721988f2da1bb4dd2831a0205bb
+- **Content:**
+  **P-14.02 APPENDED:** confirmed on `d2149ea2`, slice
+  `30b27d544a820f24b8ea768dc059c409a9f02033b7f398c13b7fb13d1d905b6f`, commit `e1c2a28`, pushed; suite 536 passed last;
+  ruff clean; entry review calls 74,420 and 38,305 agent tokens.
+  **A-80** (`docs/context/rubic_v1.md`, amendment log, after A-79): RLUSD's instances of DET-08, DET-15(b), DET-44,
+  DET-53, DET-57, DET-61, DET-63, DET-91, DET-92, DET-93 and T-32, as memo #3's RLUSD deltas rule them (gate 13);
+  USDtb's A-66 to A-69 unchanged. DET-91: one keyed identity, `line_*` plus `adj_*` = `reserves_total`, zero
+  tolerance; no chain-line or surplus identity. DET-92: after A-64's proof, supply at the as-of block above
+  `units_total` fires T-32 Level 1 with the excess printed; T-32's row, title, level and section unchanged, so the
+  printed trigger table still matches row for row. DET-93: the six roles compared as sets. DET-61 over `units_total`;
+  DET-63 over the network list; DET-08: an `adj_*` line is no node; DET-44 row 2's printed break-even (no cell) and
+  row 3 over bills and funds; DET-53's two `overstates` rows; DET-57's `fund_haircut` without a new ID.
+  **CODE:** `src/factory/reserve_profile.py` (new) holds each archetype-#3 token's instance literals in one table
+  (denominator key, keyed identities, as-of mode, role set, mint roles), with the line and adjustment readers; a
+  reserve token with no profile stops (`ProfileError`). `harness.py`: DET-15(b), DET-61, DET-91, DET-92 and DET-93
+  read the profile; USDtb's results unchanged (its tests pass; their fixture gains the header every bundle carries).
+  `tests/test_rlusd_checks.py` (new): the identity with and without a timing line, the bound at equality and one token
+  above, a new BURNER holder (T-35) and a new implementation (T-34), the near bound over outstanding units, a token
+  with no profile.
+  **SHEET** (`docs/context/intake-sheet-rlusd.md`, `05ceca0e` → `ecf12bf8`): the key `line_timing` reads `adj_timing`,
+  the form A-80 names, so the zero timing line is counted in DET-91 and never becomes a tree node; the value and its
+  marker are unchanged. Rubric header: that checksum and A-80 (`ca662fb5` → `32112f6d`).
+  **REVIEWER DECISIONS, overrulable by Amin:** A-80's `adj_*` class (DET-91, DET-08) and the sheet's `line_timing` →
+  `adj_timing` key edit, checksum refreshed, no value moved (nearest: P-12.09's form; memo #3 §4, §2 question-2
+  delta).
+  **IMPLEMENTER DEFAULTS:** the profile table as the single owner of the per-token literals (P-3.03; the rubric's
+  assembly rule, P-2: one owning entry per checkable condition); `reserve_ratio(examination, token)` keeps USDtb as
+  its default argument.
+  **AS-COUNTED.** Builder: the first harness edit used a line-continuation match that did not apply (nothing was
+  written); the first A-80 insert added a blank line the log does not carry (removed before the diff); the first draft
+  cited a hard gate that does not exist and left the `adj_*` class out of the decisions (review call 1). Design layer:
+  none.
+  **PROOFS:** suite **541 passed** (536 + 5); ruff clean; stored bundles, trees, stress files and the seven tokens'
+  mirrors byte-identical (`git status`: the rubric, the sheet, the profile, the harness, the two check test files,
+  `PROGRESS.md`).
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T09:46:05Z`, read 10:48:17Z): claude-opus-5-5: 256 msgs,
+  input 528, output 225,332, cache write 682,678, cache read 53,136,854 · claude-sonnet-5-5: 87 msgs, input 174,
+  output 70,202, cache write 274,635, cache read 13,664,313.
+- **Artifacts:** `docs/context/{rubic_v1,intake-sheet-rlusd}.md`, `src/factory/reserve_profile.py` (new),
+  `src/factory/validate/harness.py`, `tests/test_rlusd_checks.py` (new), `tests/test_usdtb_checks.py`, `PROGRESS.md`.
+- **Follow-ups spawned:** the config round (RL4): `RLUSD` in `factory.mirror`'s archetype map, the comparand
+  parser's six role sets, the adapter and the as-of read; the stress cells, tree and table read the profile in RL5 and
+  RL6; the page outputs A-80 and the question-1 and question-4 deltas require (T-32's printed excess, the sentence on
+  Ethereum's share of the examined units, row 2's printed break-even) come with the report round; RL4 logs RLUSD's
+  first `intake_trigger` on sheet `ecf12bf8` (DET-77).
