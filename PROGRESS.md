@@ -74,7 +74,7 @@ Status: OPEN (opened 2026-11-29, P-13.01)
 Status: DONE (opened 2026-12-22, P-14.01; closed P-14.07)
 
 ## Step 15 — January-run maintenance
-Status: OPEN (opened 2026-12-22, P-15.01)
+Status: DONE (opened 2026-12-22, P-15.01; closed P-15.04)
 
 ## P-3.01 — Block 0.1 anomaly dispositions; Python stack ruling; checksum task
 - **Date:** 2026-09-03
@@ -13682,3 +13682,53 @@ Status: OPEN (opened 2026-12-22, P-15.01)
   `PROGRESS.md` (this entry).
 - **Follow-ups spawned:** the Step 15 close; the rubric header's signed-date note for memo #4 and the USDS sheet
   (still "2026-11-29 (P-13.02)" beside `21a667a2`/`16527d69`), refreshed in the close's `rubric_change`.
+
+## P-15.04 — Step 15 closed: the rubric's signed-date note; the January runs; the queue
+
+- **Date:** 2026-12-23
+- **Type:** decision + closing
+- **Confirmed by:** Amin ("confirmed", session log `8dfbe217-7ee3-4e6d-a8c7-334cfb67990c.jsonl` line 9478;
+  standing /round ruling, P-11.04); reviewed by design-reviewer on e6952dbe0216750550bc200526dda3197951c6e4a27436942b809b5afebd6ff8
+- **Content:**
+  **P-15.03 APPENDED** at `e0b9a0f`, pushed: confirmed draft
+  `bc0dadd618d7cd88168611947bfbfc724711fdf4022a1d5563467fb70cf9ad87`; review call 2's REVISE applied under P-13.02,
+  the appended text and the slice both `514532a3f785038d2848cb06ff4c02cd152fa4aa96fe0a2ec11358991483ec2b`; suite 553
+  passed, ruff clean, last before the commit (session log line 9361).
+  **AMIN (line 9478), verbatim:** "P-15.03's length (67 lines): accepted. Rubric header draft: confirmed, provided it
+  changes only the signed-date note and the checksums for memo #4 and the USDS sheet. Append P-15.04 and close Step
+  15. Also: the three scheduled tasks are registered (done 22 Dec), take that off the queue."
+  **APPLIED** (`out/reports/step15-close-rubric-change.md`): the rubric header's memo #4 / USDS sheet clause now ends
+  "(P-13.02; gate 15 deltas signed 2026-12-23, P-15.03)". Nothing else changed in the rubric. The two checksums it
+  names, memo #4 `21a667a2` and the USDS sheet `16527d69`, were already moved at P-15.03 and equal the files now; this
+  edit leaves them unchanged. Rubric `fcdff971` → `a4c787db`.
+  **THE JANUARY RUNS, as rehearsed** (throwaway copies, nothing published):
+  **crvUSD, 1 January:** DET-68 passes on the signed Unified Owner Proxy (rehearsal block 26689020: run 26/26, tree
+  14/14, stress 26/26; notices T-16(L1), T-17(L1)). The Emergency DAO's "oracle settings" and "risk parameters" rows
+  list the pools under the proxy, read each run; the other 10 admin rows are unchanged. GHO (26688923) and LUSD
+  (26688939) passed 26/26 and 26/26 on the re-stamped shared sheet (P-15.01).
+  **USDS, 7 January:** no halt (rehearsal block 26689153: run 24/24, tree 11/11, stress 8/8). WBTC-B prints as T-40,
+  Level 1: "WBTC-B wound down: ceiling zero, debt repaid or liquidated"; lockstake prints "ceiling zero, 79.3M
+  outstanding" under T-07; the other notices are the published run's. Risk: if lockstake's debt reaches zero before
+  the run, T-12 fires at Level 2 (its prior ceiling was non-zero), a gate (c).
+  **STEP 15 CLOSED:** its status line reads "Status: DONE (opened 2026-12-22, P-15.01; closed P-15.04)".
+  **QUEUE:** RLUSD's November report before its 2027-01-08 run (T-29 on the 2026-10-30 examination from 2026-12-29
+  otherwise); Amin: re-date the T-16 roots (crvUSD, GHO, LUSD); USDe's RLUSD label row to RLUSD's tree at USDe's next
+  monthly run (Q37); RLUSD's writer prompt instance, then its `WITHHELD_SLOTS` entry lifted; the `--record-file`
+  replay overwriting the dry record; the lockstake risk above; P-13.13's queue. Off the queue, on Amin's word: the
+  three scheduled tasks (RLUSD, USDtb, USDS), registered 2026-12-22.
+  **REVIEWER DECISIONS FROM STEP 15 STILL OVERRULABLE BY AMIN** (all of them, in order): P-15.01 (a) " (key withheld)"
+  deleted after signature, as a form fix; P-15.01 (b) the emergency rows' scope carries the pools under the proxy by a
+  per-run read; P-15.02 (a) membership read at the pool factories, not through the pool's `factory()`; P-15.03 (a) the
+  debt-or-ceiling count compared by name; P-15.03 (b) the baseline covers all 10 zero-ceiling ilks with debt; P-15.03
+  (c) one DET-63 trigger per run, in the order T-12, T-06, T-40.
+  **AS-COUNTED.** Builder: the close draft said "No checksum changes" without saying the two checksums had moved at
+  P-15.03, which left Amin's condition to be checked here; the close message still listed the three tasks as owed. At
+  review call 1: the reviewer-decisions line named two of Step 15's six; the GHO and LUSD line stood under crvUSD's
+  rehearsal block with no source or blocks.
+  **PROOFS:** suite **553 passed** after the rubric edit; ruff clean; no stored bundle, tree, stress file or page of
+  any token changed in this round.
+  **TOKENS** (`tools/session_tokens.py --since 2026-12-22T21:19:52Z --until 2026-12-23T23:59:59Z`, read 06:54:44Z):
+  claude-opus-5-5: 479 msgs, input 982, output 385,853, cache write 2,084,128, cache read 113,569,326 ·
+  claude-sonnet-5-6: 14 msgs, input 28, output 21,751, cache write 128,771, cache read 1,044,542.
+- **Artifacts:** `docs/context/rubic_v1.md` (header note), `PROGRESS.md` (this entry and Step 15's status line).
+- **Follow-ups spawned:** the queue above.
